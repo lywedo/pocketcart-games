@@ -5,13 +5,18 @@
 ; OAM is split into classes so that what is drawn on top can differ from what is dropped first.
 
 .export _rnd_draw, _phys_move, _phys_x, _fx_step, _rnd8, _rng
+.export draw_parts, place
+.exportzp ptr, pal, flp, hitp, oamp, oend, ax, ay, lim, zone, own_ax, own_zone, own_oam
 
 .import _pc_oam
 .import _gfx_body, _gfx_body_big, _gfx_head, _gfx_fx
 .import _f_on, _f_x, _f_xs, _f_y, _f_z, _f_zs, _f_vx, _f_vz, _f_jit, _f_frame, _f_rattr, _f_head, _f_pal
 .import _fx_t, _fx_age, _fx_x, _fx_xs, _fx_y, _fx_ys, _fx_vx, _fx_vy, _fx_v, _fx_img, _fx_fl
 .import _fxt_life, _fxt_base, _fxt_shift, _fxt_mask, _fxt_grav
-.import _rnd_shake, _rnd_shadow
+.import _rnd_shadow
+.import scn_row
+.import wpn_held, wpn_loose, wpn_back
+.importzp scn_off, _f_wpn
 
 NF      = 3
 NFX     = 12
@@ -22,8 +27,9 @@ OAM     = _pc_oam
 
 ; Fighters take the slots after HIT and LIMB; shadows and dust get whatever they leave.
 R_HIT   = 0
-R_LIMB  = 10*4
-R_CORE  = 16*4
+R_LIMB  = 14*4
+R_CORE  = 20*4
+WP_ROOM = 3*4
 
 .segment "ZEROPAGE"
 ptr:    .res 2
@@ -39,8 +45,14 @@ ax:     .res 1
 ay:     .res 1
 lim:    .res 1
 idx:    .res 1
+zone:   .res 1                  ; $00: no part can leave the picture. $40: near its left edge. $C0: near its right
+own_ax:   .res NF               ; where each fighter was drawn, for the weapon in its hand
+own_zone: .res NF
+own_oam:  .res NF
+hitp:   .res 1                  ; the next free HIT slot: a weapon that swings comes before the effects
 
 NBK     = 131
+EDGE    = 32                    ; no part may start further than this from its object's anchor
 
 .segment "BSS"
 bk:     .res NBK
@@ -65,9 +77,10 @@ _rng:   .res 2
 
 .segment "CODE"
 
-; Anchors are biased by $80 so an overflow (V) means the part is off screen.
+; The y anchor is biased by $80 so an overflow (V) means the part is off screen. The x sum may wrap instead:
+; near an edge, a part whose x lands in the other half of the screen has left the picture.
 ; A part outside the body's middle 16 pixels is a limb: dropped before any body part.
-.macro PARTLOOP flipped, limbs
+.macro PARTLOOP flipped, limbs, edge
     .local loop, skip0, skip1, next, full, limb
 loop:
     lda (ptr),y
@@ -89,9 +102,11 @@ loop:
     clc
     adc axb
 .endif
-    bvs skip0
-    eor #$80
     sta tx
+.if edge
+    eor zone
+    bmi skip0
+.endif
     iny
     lda (ptr),y
     clc
@@ -158,7 +173,7 @@ limb:
 .endmacro
 
 .macro DEFER flipped
-    .local drop, drop1
+    .local drop, drop1, inside
     ldx nlb
     cpx #8
     bcs drop
@@ -171,9 +186,12 @@ limb:
     clc
     adc axb
 .endif
-    bvs drop
-    eor #$80
     sta lb_x,x
+    bit zone
+    bvc inside
+    eor zone
+    bmi drop
+inside:
     iny
     lda (ptr),y
     clc
@@ -203,12 +221,42 @@ drop1:
     rts
 .endmacro
 
-parts_r:    PARTLOOP 0, 0
-parts_l:    PARTLOOP 1, 0
-parts_rl:   PARTLOOP 0, 1
-parts_ll:   PARTLOOP 1, 1
+parts_r:    PARTLOOP 0, 0, 0
+parts_l:    PARTLOOP 1, 0, 0
+parts_rl:   PARTLOOP 0, 1, 0
+parts_ll:   PARTLOOP 1, 1, 0
+edge_r:     PARTLOOP 0, 0, 1
+edge_l:     PARTLOOP 1, 0, 1
+edge_rl:    PARTLOOP 0, 1, 1
+edge_ll:    PARTLOOP 1, 1, 1
 defer_r:    DEFER 0
 defer_l:    DEFER 1
+
+; A = an object's x on the ground, Y = the scanline of its feet: sets ax and zone. Changes A and Y.
+place:
+    sta zone
+    tya
+    lsr a
+    lsr a
+    lsr a
+    tay
+    lda scn_row,y
+    tay
+    lda zone
+    clc
+    adc scn_off,y
+    sta ax
+    sec
+    sbc #EDGE
+    cmp #256-2*EDGE
+    lda #$00
+    bcc @set
+    lda zone
+    and #$80
+    ora #$40
+@set:
+    sta zone
+    rts
 
 draw_parts:
     lda (ptr),y
@@ -230,39 +278,48 @@ draw_parts:
     lda flp
     bne @left
     lda ax
-    eor #$80
     sta axb
+    bit zone
+    bvs @edge_r
     bit lim
     bmi @rl
     jmp parts_r
 @rl:
     jmp parts_rl
+@edge_r:
+    bit lim
+    bmi @edge_rl
+    jmp edge_r
+@edge_rl:
+    jmp edge_rl
 @left:
     lda ax
-    cmp #8
-    bcs @ok
-    lda #8
-@ok:
     sec
     sbc #8
-    eor #$80
     sta axb
+    bit zone
+    bvs @edge_l
     bit lim
     bmi @ll
     jmp parts_l
 @ll:
     jmp parts_ll
+@edge_l:
+    bit lim
+    bmi @edge_ll
+    jmp edge_l
+@edge_ll:
+    jmp edge_ll
 @none:
     rts
 
 draw_fighter:
     stx idx
+    ldy _f_y,x
     lda _f_x,x
     clc
     adc _f_jit,x
-    clc
-    adc _rnd_shake
-    sta ax
+    jsr place
     lda _f_y,x
     sec
     sbc _f_z,x
@@ -346,10 +403,30 @@ draw_fighter:
     lda bptr+1
     sta ptr+1
 @body:
+    ldx idx
+    lda ax
+    sta own_ax,x
+    lda zone
+    sta own_zone,x
     ldy #3
     lda #$80
     sta lim
-    jmp draw_parts
+    jsr draw_parts
+; A held weapon is drawn when every fighter has its share of the lines, into slots kept right behind its holder.
+    ldx idx
+    lda _f_wpn,x
+    beq @bare
+    lda oamp
+    sta own_oam,x
+    beq @bare
+    clc
+    adc #WP_ROOM
+    bcc @kept
+    lda #0
+@kept:
+    sta oamp
+@bare:
+    rts
 
 emit_limbs:
     lda #R_LIMB
@@ -414,12 +491,10 @@ draw_fx:
     sta ptr
     lda _gfx_fx+1,y
     sta ptr+1
+    ldy _fx_y,x
+    sty ay
     lda _fx_x,x
-    clc
-    adc _rnd_shake
-    sta ax
-    lda _fx_y,x
-    sta ay
+    jsr place
     lda _fx_fl,x
     and #3
     sta pal
@@ -452,12 +527,10 @@ draw_shadows:
     tax
     lda _f_z,x
     beq @next
+    ldy _f_y,x
+    sty ay
     lda _f_x,x
-    clc
-    adc _rnd_shake
-    sta ax
-    lda _f_y,x
-    sta ay
+    jsr place
     lda _f_pal,x
     sta pal
     lda #0
@@ -556,17 +629,24 @@ _rnd_draw:
     lda oamp
     sta lowp
     lda #R_HIT
+    sta hitp
+    jsr wpn_held
+    lda hitp
     sta oamp
     lda #R_LIMB
     sta oend
     lda #0
     jsr draw_fx
     jsr emit_limbs
+    lda #R_CORE
+    sta oend
+    jsr wpn_loose
     lda lowp
     sta oamp
     lda #0
     sta oend
     jsr draw_shadows
+    jsr wpn_back
     lda #FL_LOW
     jmp draw_fx
 

@@ -27,10 +27,13 @@
 #define EV_CLEAR 0x11
 
 #define HAPTIC_BAO_DOWN 0x10
+#define HAPTIC_WHIRL 0x11
+#define HAPTIC_PAN 0x12
 
 #define SW_IRON_BAO 0
 #define SW_ONE_PUNCH 1
 #define SW_BOSS_NOW 2
+#define SW_PAN 3
 
 enum { T_BAO, T_SKEWER, T_TOFU, T_WOK };
 enum {
@@ -39,12 +42,13 @@ enum {
 };
 enum {
   E_NONE, E_IMPACT, E_SPARK, E_DUST, E_SWEAT, E_DIZZY, E_SHOCK, E_SPLINTER, E_DIGIT, E_GLOW, E_BUN, E_CRATE, E_BIG,
-  E_BLAST
+  E_BLAST, E_BURST, E_RING, E_STREAK
 };
-enum { K_LIGHT, K_HEAVY, K_LAUNCH, K_DOWN, K_TRIP, K_SLAM };
+enum { K_LIGHT, K_HEAVY, K_LAUNCH, K_DOWN, K_TRIP, K_SLAM, K_WHIRL, K_FLING };
 enum {
   M_JAB, M_CROSS, M_UPPER, M_KICK, M_SPIN, M_AIRK, M_RUSH, M_SLIDE,
-  M_SKP, M_SKK, M_TOJ, M_TOR, M_WK1, M_WK2, M_WK3, M_WKH, M_COUNT
+  M_SKP, M_SKK, M_TOJ, M_TOR, M_WK1, M_WK2, M_WK3, M_WKH,
+  M_WHIRL, M_TWH, M_WLAND, M_THROW, M_PIN1, M_PIN2, M_PAN, M_EPIN, M_EPAN, M_COUNT
 };
 enum { G_TITLE, G_CARD, G_FIGHT, G_PAUSE, G_CLEAR, G_WINBAN, G_RESULTS, G_LOSE, G_TRY };
 
@@ -76,8 +80,6 @@ extern unsigned char final_ko;
 #define J_NAMES 0x20
 #define J_COMBO 0x40
 #define J_MSG 0x80
-#define J2_CROWD0 0x01
-#define J2_CROWD1 0x02
 #define J2_CRATE 0x04
 
 /* render.s */
@@ -107,6 +109,9 @@ void clamp_x(void);
 unsigned char air_step(void);
 void phys(void);
 extern unsigned char cr_st[2], cr_col[2], cr_row[2], cr_job[2];
+
+/* weapon.c */
+void wpn_clear(void);
 
 /* main.c */
 void banner(const char *text);

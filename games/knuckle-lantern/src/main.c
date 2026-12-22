@@ -2,6 +2,10 @@
 
 #include <string.h>
 #include "game.h"
+#include "scene.h"
+
+#define WORLD_COL (GFX_WORLD_X0 / 8)
+#define RUSH_KO 24
 
 unsigned char gs, gt, round_no, fight_on;
 unsigned char jobs, jobs2;
@@ -12,7 +16,7 @@ void shake_tick(void);
 static unsigned char ban[32];
 static unsigned char tb[32];
 unsigned char flash_t, hype, hold_jobs;
-static unsigned char i, n, c, ch, lan_t, lan_i, crowd_t, crowd_ph, slow, again, posed;
+static unsigned char i, n, c, ch, slow, again, posed;
 static unsigned char tm_f, tm_s, tm_m;
 static const char *msg_text;
 
@@ -20,9 +24,16 @@ static const char *msg_text;
 static const unsigned char *bs;
 #pragma bss-name (pop)
 
+static const struct scene title_scene = {
+  gfx_title_bands, gfx_title_cycles, GFX_TITLE_BANDS, GFX_TITLE_CYCLES, 1, SCENE_TITLE
+};
+static const struct scene stage_scene = {
+  gfx_stage_bands, gfx_stage_cycles, GFX_STAGE_BANDS, GFX_STAGE_CYCLES, GFX_STAGE_ABOVE_DECK, SCENE_STAGE
+};
+
 static const char * const names[4] = { "BAO", "SKEWER", "TOFU", "WOK" };
 static const unsigned char bar_tile[5] = { GFX_T_BAR0, GFX_T_BAR1, GFX_T_BAR2, GFX_T_BAR3, GFX_T_BAR4 };
-static const unsigned char bar_scale[4] = { 0, 103, 128, 37 };
+static const unsigned char bar_scale[4] = { 0, 71, 90, 23 };
 static const char round_txt[3][8] = { "ROUND 1", "ROUND 2", "ROUND 3" };
 
 void banner(const char *s) {
@@ -45,8 +56,8 @@ void banner(const char *s) {
 }
 
 void banner_off(void) {
-  memcpy(ban, gfx_banner_restore + 8, 16);
-  memcpy(ban + 16, gfx_banner_restore + 40, 16);
+  memcpy(ban, gfx_banner_restore + GFX_BANNER_COL, 16);
+  memcpy(ban + 16, gfx_banner_restore + 32 + GFX_BANNER_COL, 16);
   jobs |= J_BAN0 | J_BAN1;
 }
 
@@ -107,11 +118,12 @@ void combo_text(void) {
 }
 
 void crate_tiles(void) {
+  const unsigned char *floor;
   for (i = 0; i < 2; ++i) {
     if (!cr_job[i]) {
       continue;
     }
-    c = cr_col[i];
+    c = cr_col[i] + WORLD_COL;
     n = cr_row[i];
     if (cr_job[i] == 1) {
       tb[0] = GFX_T_CRATE_TL;
@@ -119,10 +131,11 @@ void crate_tiles(void) {
       tb[2] = GFX_T_CRATE_BL;
       tb[3] = GFX_T_CRATE_BR;
     } else {
-      tb[0] = gfx_floor_pat[((n & 3) << 2) + (c & 3)];
-      tb[1] = gfx_floor_pat[((n & 3) << 2) + ((c + 1) & 3)];
-      tb[2] = gfx_floor_pat[(((n + 1) & 3) << 2) + (c & 3)];
-      tb[3] = gfx_floor_pat[(((n + 1) & 3) << 2) + ((c + 1) & 3)];
+      floor = gfx_floor_box + ((unsigned int)(n - GFX_FLOOR_ROW0) << 5) + c;
+      tb[0] = floor[0];
+      tb[1] = floor[1];
+      tb[2] = floor[32];
+      tb[3] = floor[33];
     }
     pc_tiles(c, n, tb, 2);
     pc_tiles(c, n + 1, tb + 2, 2);
@@ -135,11 +148,11 @@ void crate_tiles(void) {
 /* One HUD job a frame after the banner keeps the NMI copy under 60 bytes and the CPU cost flat. */
 void ppu_jobs(void) {
   if (jobs & J_BAN0) {
-    pc_tiles(8, GFX_BANNER_ROW, ban, 16);
+    pc_tiles(GFX_BANNER_COL, GFX_BANNER_ROW, ban, 16);
     jobs &= ~J_BAN0;
   }
   if (jobs & J_BAN1) {
-    pc_tiles(8, GFX_BANNER_ROW + 1, ban + 16, 16);
+    pc_tiles(GFX_BANNER_COL, GFX_BANNER_ROW + 1, ban + 16, 16);
     jobs &= ~J_BAN1;
   }
   if (pc_vbuf_len >= 30) {
@@ -171,14 +184,6 @@ void ppu_jobs(void) {
     jobs &= ~J_MSG;
   } else if (jobs2 & J2_CRATE) {
     crate_tiles();
-  } else if (jobs2 & J2_CROWD0) {
-    if (pc_vbuf_len < 25) {
-      pc_tiles(0, GFX_CROWD_ROW, crowd_ph ? gfx_crowd_b : gfx_crowd_a, 32);
-      jobs2 &= ~J2_CROWD0;
-    }
-  } else if (jobs2 & J2_CROWD1 && pc_vbuf_len < 25) {
-    pc_tiles(0, GFX_CROWD_ROW + 1, (crowd_ph ? gfx_crowd_b : gfx_crowd_a) + 32, 32);
-    jobs2 &= ~J2_CROWD1;
   }
 }
 
@@ -195,33 +200,19 @@ void __fastcall__ pal_backdrop(unsigned char col) {
 }
 
 void ambient(void) {
-  if (++lan_t >= 8) {
-    lan_t = 0;
-    if (++lan_i >= GFX_LANTERN_STEPS) {
-      lan_i = 0;
-    }
-    pc_pal[GFX_LANTERN_PAL * 4 + 1] = gfx_lantern_cycle[lan_i][0];
-    pc_pal[GFX_LANTERN_PAL * 4 + 2] = gfx_lantern_cycle[lan_i][1];
-    pc_pal[GFX_LANTERN_PAL * 4 + 3] = gfx_lantern_cycle[lan_i][2];
-    pc_pal_dirty = 1;
-  }
-  i = 20;
   if (hype) {
     --hype;
-    i = 6;
-  }
-  if (++crowd_t >= i) {
-    crowd_t = 0;
-    crowd_ph ^= 1;
-#if GFX_CROWD_ROWS > 1
-    jobs2 |= J2_CROWD0 | J2_CROWD1;
-#else
-    jobs2 |= J2_CROWD0;
-#endif
   }
   if (flash_t && !--flash_t) {
     pal_backdrop(gfx_pal_stage[0]);
   }
+}
+
+static void load_scene(const unsigned char *left, const unsigned char *right, unsigned char look) {
+  pc_far_screen(left, GFX_NT_FAR_BANK, 0x20);
+  pc_far_screen(right, GFX_NT_FAR_BANK, 0x24);
+  pc_chr(0, GFX_BANK_COMMON);
+  memcpy(pc_chr_slot + 2, gfx_spr_slots[look], 4);
 }
 
 void clear_sprites(void) {
@@ -231,6 +222,7 @@ void clear_sprites(void) {
   for (i = 0; i < NFX; ++i) {
     fx_t[i] = 0;
   }
+  wpn_clear();
   shake_amp = 0;
   shake_tick();
   rnd_draw();
@@ -239,11 +231,12 @@ void clear_sprites(void) {
 void title_enter(void) {
   pc_screen_off();
   pc_palette(gfx_pal_title);
-  gfx_load_nt(gfx_nt_title, 0x20);
+  load_scene(gfx_nt_title_a, gfx_nt_title_b, 0);
   if (pc_link >= 2) {
-    pc_text(2, GFX_TITLE_LINK_ROW, "RUMBLE WITH POCKETCART LINK");
+    pc_text(GFX_TITLE_LINK_COL, GFX_TITLE_LINK_ROW, "RUMBLE WITH POCKETCART LINK");
   }
   clear_sprites();
+  scene_open(&title_scene);
   jobs = 0;
   jobs2 = 0;
   pc_screen_on();
@@ -256,7 +249,9 @@ void title_enter(void) {
 void round_enter(void) {
   pc_screen_off();
   pc_palette(gfx_pal_stage);
-  gfx_load_nt(gfx_nt_stage, 0x20);
+  load_scene(gfx_nt_stage_a, gfx_nt_stage_b, round_no + 1);
+  /* A star of the sky here would touch the first enemy's name. */
+  pc_text(22, 1, " ");
   pc_text(2, 2, "BAO");
   jobs = 0;
   jobs2 = 0;
@@ -273,6 +268,7 @@ void round_enter(void) {
   hype = 0;
   fight_update();
   shake_tick();
+  scene_open(&stage_scene);
   rnd_draw();
   pc_screen_on();
   if (round_no == 2) {
@@ -345,6 +341,7 @@ void fight_tick(void) {
     gt = 0;
     banner("K.O.!");
     pal_backdrop(0x30);
+    scene_rush(RUSH_KO);
     flash_t = 4;
     hype = 150;
     combo_t = 0;
@@ -356,6 +353,7 @@ void fight_tick(void) {
     banner("K.O.");
     music_play(SONG_NONE);
     pal_backdrop(0x16);
+    scene_rush(RUSH_KO);
     flash_t = 3;
   }
 }
@@ -433,10 +431,12 @@ void results_enter(void) {
   for (i = 0; i < NFX; ++i) {
     fx_t[i] = 0;
   }
+  wpn_clear();
   f_x[0] = 128;
   f_y[0] = 172;
   shake_amp = 0;
   shake_tick();
+  scene_close();
   rnd_draw();
   pc_screen_on();
   gs = G_RESULTS;
@@ -474,8 +474,7 @@ void main(void) {
       if (!(gt & 15)) {
         pc_put(GFX_TITLE_PROMPT_COL, GFX_TITLE_PROMPT_ROW, (gt & 16) ? "PRESS START" : "           ");
       }
-      ambient();
-      jobs2 = 0;
+      scene_tick();
       if (pc_pad_new & PAD_START) {
         game_start(0);
       }
@@ -537,6 +536,7 @@ void main(void) {
     }
     shake_tick();
     ambient();
+    scene_tick();
     /* A hit frame is the heaviest one; its bar and text updates can wait a frame. */
     if (hold_jobs) {
       hold_jobs = 0;

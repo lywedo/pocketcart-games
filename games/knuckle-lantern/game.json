@@ -3,16 +3,16 @@
   "title": { "en": "Knuckle Lantern", "zh": "灯笼擂台" },
   "author": "lywedo",
   "year": "2026",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "license": "GPL-3.0-only",
   "shellColor": "#D9432B",
   "tagline": {
-    "en": "Brainless rooftop brawling under festival lanterns. Big hits. One big boss.",
-    "zh": "灯笼底下，屋顶开打。不用动脑，拳拳到肉！"
+    "en": "Brainless rooftop brawling under neon. Spin kicks, frying pans, one big boss.",
+    "zh": "霓虹灯笼底下，屋顶开打。旋风腿、平底锅，拳拳到肉！"
   },
   "description": {
-    "en": "Festival night, and the rival food stalls want your rooftop. You are Bao, a bun cook with very fast fists.\nNothing to memorise: mash away to chain punches and kicks, launch thugs into the night sky, juggle them, bounce them off the walls and send crates into their friends. Hold B, let go, and the Lantern Slam makes the whole roof jump.\nThree rounds. At the end waits Wok: tall hat, big moustache, and light jabs barely bother him.\nOn phones that can vibrate, you feel every hit.",
-    "zh": "庙会之夜，灯笼高挂，对手摊档的打手盯上了你的屋顶。你是包子铺的小厨师阿包，拳头比刚出笼的包子还烫。\n不用背招式，放开了打就行：连拳连脚，把人挑上天，空中追打，撞墙弹回来再补一脚，还能把木箱踹到他们脸上。按住 B 再松开，“灯笼重锤”一砸，整个屋顶都跟着跳。\n三回合打到底，压轴的是大厨“铁锅”：帽子高，胡子翘，轻拳轻脚他根本不放在眼里。\n手机支持震动的话，每一拳都有手感。"
+    "en": "Festival night, and the rival food stalls want your rooftop. You are Bao, a bun cook with very fast fists.\nNothing to memorise: chain punches and kicks, launch thugs into the night sky, juggle them and kick crates at their friends. Jump and press B for the Lantern Whirl. Grab a rolling pin or a frying pan, swing it, throw it. The thugs grab them too.\nThe roof runs off towards the skyline, and the neon signs, lanterns and crowd slide past as the fight moves.\nThree rounds, then Wok: tall hat, big moustache, and light jabs barely bother him.\nOn phones that can vibrate, you feel every hit.",
+    "zh": "庙会之夜，灯笼高挂，对手摊档的打手盯上了你的屋顶。你是包子铺的小厨师阿包，拳头比刚出笼的包子还烫。\n不用背招式，放开了打就行：连拳连脚，把人挑上天，空中追打，还能把木箱踹到他们脸上。跳起来按 B 就是“灯笼旋风”，转着圈连踢四下。地上的擀面杖和平底锅捡起来就能抡、能扔，不过小心，打手们也会抢。\n屋顶一路伸向远处的天际线，霓虹招牌、灯笼和看热闹的人群随着打斗左右滑动。\n三回合打到底，压轴的是大厨“铁锅”：帽子高，胡子翘，轻拳轻脚他根本不放在眼里。\n手机支持震动的话，每一拳都有手感。"
   },
   "controls": [
     {
@@ -36,8 +36,15 @@
       "action": { "en": "Jump", "zh": "跳跃" }
     },
     {
-      "input": { "en": "A or B in the air", "zh": "空中按 A 或 B" },
+      "input": { "en": "A in the air", "zh": "空中按 A" },
       "action": { "en": "Flying kick (knocks down)", "zh": "飞踢，把人踢倒" }
+    },
+    {
+      "input": { "en": "B in the air", "zh": "空中按 B" },
+      "action": {
+        "en": "Lantern Whirl: a spin of four kicks, the last one launches",
+        "zh": "灯笼旋风：旋转连踢四下，最后一脚把人踢飞"
+      }
     },
     {
       "input": { "en": "Run, then B", "zh": "奔跑中按 B" },
@@ -49,7 +56,25 @@
     },
     {
       "input": { "en": "Hold B, release", "zh": "按住 B 再松开" },
-      "action": { "en": "Lantern Slam: a shockwave that launches everyone near", "zh": "灯笼重锤：冲击波震飞周围所有人" }
+      "action": {
+        "en": "Lantern Slam (empty hands): launches everyone near",
+        "zh": "灯笼重锤（空手时）：冲击波震飞周围所有人"
+      }
+    },
+    {
+      "input": { "en": "Walk over a weapon", "zh": "走到武器上" },
+      "action": { "en": "Pick up the rolling pin or the frying pan", "zh": "捡起擀面杖或平底锅" }
+    },
+    {
+      "input": { "en": "B with a weapon", "zh": "持武器时按 B" },
+      "action": {
+        "en": "Swing: the pin hits twice, the pan launches",
+        "zh": "挥击：擀面杖连打两下，平底锅一下打飞"
+      }
+    },
+    {
+      "input": { "en": "Hold B with a weapon", "zh": "持武器时按住 B" },
+      "action": { "en": "Bao winds up; let go to throw it", "zh": "阿包蓄力后松开，把武器扔出去" }
     },
     {
       "input": { "en": "Start", "zh": "Start" },
@@ -88,6 +113,15 @@
         "zh": "跳过前两回合，开局就和铁锅正面较量。只在新一局开始时生效，请先打开再按 Start。"
       },
       "code": ["03FA:01"]
+    },
+    {
+      "id": "pan-in-hand",
+      "name": { "en": "Pan for Life", "zh": "平底锅不离手" },
+      "description": {
+        "en": "Bao always has a frying pan, and it never breaks. Throw it or drop it, and it comes straight back.",
+        "zh": "阿包手里永远有一口平底锅，怎么砸都不会坏。扔出去或掉在地上，马上又回到手里。"
+      },
+      "code": ["03FB:01"]
     }
   ],
   "haptics": {
@@ -99,7 +133,9 @@
     "6": [10, 30, 10],
     "7": [45],
     "8": [30, 40, 30, 40, 160],
-    "16": [70, 40, 70, 40, 300]
+    "16": [70, 40, 70, 40, 300],
+    "17": [18, 20, 18],
+    "18": [60, 30, 90]
   },
-  "screenshots": ["boot-title", "win-combo-ko", "win-wok-slam", "win-r3-names"]
+  "screenshots": ["title-later", "win-combo-ko", "whirl-hit-2", "weapon-pan-hit"]
 }

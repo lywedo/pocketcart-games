@@ -24,7 +24,12 @@ function ink(hex) {
 const ramp = (text) => text.split(" ").map(ink);
 
 const INK = ink("#14081c");
-const NIGHT = ramp("#080a20 #0d1030 #141844 #1f2058 #33286a #562f6e #863a62 #b84a4c #e2703a #f8a544 #ffd878 #fff6cc");
+const NIGHT = ramp("#0a0620 #140a34 #240e4e #3c1470 #5c1c90 #8a2aa4 #c03ca4 #f0589c #ff8474 #ffb058 #ffd878 #fff6cc");
+const PINK = ramp("#5c1070 #b0208c #ff4cb8 #ffb4ec");
+const CYAN = ramp("#0c3c70 #1480b0 #2ce0f0 #d0ffff");
+const FLOOR_NAVY = ramp("#0a0a2c #0c1a50 #123078 #2450a8 #4c84d8");
+const FLOOR_PLUM = ramp("#1c0838 #3c0c60 #641488 #9428a8 #d050c8");
+const STEEL = ramp("#1c1834 #3c3c64 #7078a0 #c8d4ec");
 const SKIN = ramp("#a8483c #e08a5c #ffc890 #ffeccc");
 const SKIN_COOL = ramp("#7a3c5c #c07468 #f4b494 #ffe0c4");
 const SKIN_BOSS = ramp("#5c2c54 #9c5460 #d8947c #ffd0a0");
@@ -208,7 +213,9 @@ const LANTERNS = [
   [30, 9, 9], [104, 22, 16], [236, 25, 14], [288, 20, 12], [358, 22, 13], [452, 18, 17],
 ];
 const SMALL_LANTERNS = Array.from({ length: 15 }, (_, i) => [i * 34 + 6, 84 + Math.sin(i * 1.05) * 5 + i * 0.6]);
-const HIT = [334, 50];
+const HIT = [374, 46];
+const HORIZON = 62;
+const DECK_TOP = 146;
 
 const spread = (x, y, cx, cy, size) => Math.exp(-Math.hypot(x - cx, y - cy) / size);
 
@@ -290,24 +297,40 @@ function box(x, y, w, h, colour) {
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) plot(x + i, y + j, colour);
 }
 
-function drawStall(x, y, wide, words) {
-  box(x + 2, y + 12, 3, 44, WOOD[1]);
-  box(x + wide - 5, y + 12, 3, 44, WOOD[1]);
-  box(x + 5, y + 14, wide - 10, 30, WOOD[4]);
-  for (let i = 0; i < wide; i++) {
-    const stripe = Math.floor(i / 7) % 2;
-    const drop = 20 + (Math.abs((i % 7) - 3) < 3 ? 2 : 0);
-    for (let j = 12; j < drop; j++) plot(x + i, y + j, (stripe ? SKIN : RED)[j > 17 ? 1 : 2]);
+function drawNeonSign(x, y, words, tube) {
+  const wide = words.length * 8 + 10;
+  for (let j = -7; j < 23; j++) {
+    for (let i = -7; i < wide + 7; i++) {
+      const d = Math.max(-i, i - wide, -j, j - 16, 0);
+      if (d && bayer(x + i, y + j) > 0.25 + d / 9) plot(x + i, y + j, tube[0]);
+    }
   }
-  box(x, y, wide, 12, INK);
-  box(x + 1, y + 1, wide - 2, 10, RED[0]);
-  smallText(x + Math.floor((wide - words.length * 8) / 2), y + 2, words, PAPER[3]);
+  box(x, y, wide, 16, INK);
+  for (const [i, j, w, h] of [[1, 1, wide - 2, 1], [1, 14, wide - 2, 1], [1, 1, 1, 14], [wide - 2, 1, 1, 14]]) {
+    box(x + i, y + j, w, h, tube[2]);
+  }
+  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) smallText(x + 5 + dx, y + 4 + dy, words, tube[1]);
+  smallText(x + 5, y + 4, words, tube[3]);
 }
 
-const SHIRTS = [RED[1], NIGHT[4], ORANGE[1], GREEN[1], NIGHT[5], WOOD[4]];
+function drawPagoda(cx, foot) {
+  [[52, 0], [42, 17], [32, 33], [22, 47]].forEach(([half, up], n) => {
+    const y = foot - up;
+    box(cx - half + 12, y - 13, (half - 12) * 2, 13, NIGHT[0]);
+    for (let i = -half + 16; i < half - 16; i += 6) {
+      box(cx + i, y - 10, 3, 6, n === 1 && i > -4 && i < 4 ? PAPER[5] : ORANGE[3]);
+    }
+    paint(fill([[cx - half, y - 18], [cx - half + 8, y - 15], [cx - half + 14, y - 20], [cx + half - 14, y - 20],
+      [cx + half - 8, y - 15], [cx + half, y - 18], [cx + half - 6, y - 11], [cx - half + 6, y - 11]]), NIGHT[0]);
+    line([[cx - half + 14, y - 20], [cx + half - 14, y - 20]], 0.6, NIGHT[5], false);
+  });
+  box(cx - 1, foot - 84, 2, 20, NIGHT[0]);
+}
+
+const SHIRTS = [PINK[1], NIGHT[4], CYAN[1], PINK[0], NIGHT[5], CYAN[0]];
 
 function drawCrowd() {
-  for (const [y0, step, tone] of [[157, 12, 0], [164, 14, 1]]) {
+  for (const [y0, step, tone] of [[128, 12, 0], [135, 14, 1]]) {
     for (let x = 2 - tone * 5, i = 0; x < W + 8; x += step, i++) {
       const y = Math.round(y0 + between(-2.5, 2.5));
       const face = tone ? SKIN[1] : NIGHT[7];
@@ -325,26 +348,30 @@ function drawCrowd() {
   }
 }
 
+// The deck is a true ground plane: checkered panels and a painted ring, seen from the horizon line down.
 function drawDeck() {
-  const top = 176;
-  for (let y = top; y < H; y++) {
-    const depth = (y - top) / (H - top);
+  for (let y = DECK_TOP; y < H; y++) {
+    const below = y - HORIZON;
+    const deep = 12600 / below;
     for (let x = 0; x < W; x++) {
-      const across = (x - 250) / (0.5 + depth * 1.6);
-      const plank = Math.floor(across / 17);
-      const seam = Math.abs(across / 17 - Math.round(across / 17)) < 0.05;
-      const grain = Math.sin(plank * 12.9) * 0.45;
-      let light = 2.2 * Math.exp(-(((x - 262) / 130) ** 2) - ((depth - 0.12) / 0.4) ** 2);
-      for (const [cx, , r] of LANTERNS) light += 1.9 * Math.exp(-(((x - cx) / (r * 1.4)) ** 2)) * depth;
-      plot(x, y, seam ? WOOD[0] : dither(x, y, 1.1 + grain + light, WOOD));
+      const across = ((x - 240) * 150) / below;
+      const [u, v] = [across / 52, deep / 21];
+      const plum = (Math.floor(u) + Math.floor(v)) & 1;
+      const joint = Math.abs(u - Math.round(u)) < 0.018 || Math.abs(v - Math.round(v)) < 0.03;
+      const ring = Math.abs(Math.hypot(across, (deep - 104) * 3.4) - 150);
+      let light = 1.8 * Math.exp(-(((x - 250) / 170) ** 2)) + (y - DECK_TOP) / 150;
+      for (const [cx, , r] of LANTERNS) light += 0.9 * Math.exp(-(((x - cx) / (r * 1.6)) ** 2));
+      if (ring < 5) plot(x, y, dither(x, y, 0.6 + light * 0.8, [ORANGE[1], ORANGE[2], ORANGE[3], PAPER[4]]));
+      else if (joint || ring < 7) plot(x, y, INK);
+      else plot(x, y, dither(x, y, 0.7 + light, plum ? FLOOR_PLUM : FLOOR_NAVY));
     }
   }
-  box(0, 170, W, 2, WOOD[5]);
-  box(0, 172, W, 3, WOOD[3]);
-  box(0, 175, W, 2, INK);
-  for (let x = 8; x < W; x += 40) {
-    box(x, 168, 5, 12, WOOD[3]);
-    box(x, 168, 2, 12, WOOD[5]);
+  box(0, DECK_TOP - 7, W, 2, ORANGE[3]);
+  box(0, DECK_TOP - 5, W, 3, PINK[1]);
+  box(0, DECK_TOP - 2, W, 3, INK);
+  for (let x = 0; x < W; x += 12) {
+    const flag = [[x, DECK_TOP - 5], [x + 11, DECK_TOP - 5], [x + 5.5, DECK_TOP + 2]];
+    paint(fill(flag), (x / 12) & 1 ? CYAN[2] : ORANGE[3]);
   }
 }
 
@@ -386,7 +413,7 @@ function fist(put, skin, opts = {}) {
 }
 
 function drawBao() {
-  const at = frame(262, 95, 1.13);
+  const at = frame(244, 95, 1.13);
   const spot = (x, y) => at([[x, y]])[0];
 
   const sash = [[-20, 50], [-44, 49], [-60, 37], [-76, 36], [-64, 43], [-75, 50], [-46, 57], [-20, 56]];
@@ -453,7 +480,41 @@ function drawBao() {
   for (const y of [-8, -14, -20]) {
     paint(both(wrap, tube(at([[36 - y * 0.2, y - 2, 0.7], [62 - y * 0.2, y + 4, 0.7]]))), WHITE[0]);
   }
-  fist(frame(...spot(57, -41), 1.42, 0.2), SKIN);
+  drawPan(...spot(57, -36), 358, 29);
+  fist(frame(...spot(57, -38), 1.2, 0.5), SKIN);
+}
+
+// A frying pan swung edge up: handle from the hand, round iron body, a hot rim on the side that hits.
+function drawPan(hx, hy, cx, cy) {
+  const [dx, dy] = [hx - cx, hy - cy];
+  const handle = tube([[hx + dx * 0.35, hy + dy * 0.35, 4.4], [cx + dx * 0.4, cy + dy * 0.4, 3.6]], false);
+  shade(handle, WOOD.slice(2), { dark: 2, light: 1.2 });
+  const body = fill(oval(cx, cy, 23, 27, 0.25));
+  shade(body, STEEL, { dark: 7, light: 3, edge: 2 });
+  const well = fill(oval(cx - 2, cy + 1, 16.5, 20.5, 0.25));
+  paint(well, (x, y) => dither(x, y, 0.4 + Math.hypot(x - cx + 8, y - cy + 10) / 22, [STEEL[2], STEEL[1], STEEL[0]]));
+  line([[cx - 13, cy - 8], [cx - 8, cy - 15], [cx - 1, cy - 18]], 1.4, STEEL[3]);
+  line([[cx + 15, cy - 18], [cx + 22, cy - 3], [cx + 18, cy + 13]], 1.5, PAPER[4]);
+}
+
+// The whirl: a tilted ribbon of light round Bao. The far half is drawn before Bao, the near half after.
+function drawWhirl(near) {
+  const [cx, cy, tilt] = [240, 128, -0.16];
+  const ribbon = (rx, ry, thick, colour, from, to) => {
+    const side = (grow) => Array.from({ length: 49 }, (_, i) => {
+      const t = i / 48;
+      const a = from + (to - from) * t;
+      const w = 1 + (grow * thick * Math.sin(t * Math.PI) ** 0.7) / rx;
+      const [x, y] = [Math.cos(a) * rx * w, Math.sin(a) * ry * w + grow * thick * 0.35 * Math.sin(t * Math.PI)];
+      return [cx + x * Math.cos(tilt) - y * Math.sin(tilt), cy + x * Math.sin(tilt) + y * Math.cos(tilt)];
+    });
+    paint(fill([...side(1), ...side(-1).reverse()]), colour);
+  };
+  const [a, b] = near ? [-0.25, 2.9] : [3.05, 6.0];
+  ribbon(112, 40, 11, near ? RED[2] : RED[1], a, b);
+  ribbon(112, 40, 7.5, near ? ORANGE[2] : ORANGE[1], a + 0.1, b - 0.08);
+  ribbon(112, 40, 4, PAPER[4], a + 0.25, b - 0.2);
+  if (near) ribbon(112, 40, 1.8, WHITE[3], a + 0.5, b - 0.5);
 }
 
 function drawSkewer() {
@@ -566,22 +627,6 @@ function drawBurst() {
   }
 }
 
-function drawSwing() {
-  const arc = (r0, r1, from, to) => {
-    const side = (r, back) => Array.from({ length: 31 }, (_, i) => {
-      const t = back ? 1 - i / 30 : i / 30;
-      const a = from + (to - from) * t;
-      const swell = r0 + (r - r0) * Math.sin(t * Math.PI * 0.5);
-      return [254 + Math.cos(a) * swell, 96 + Math.sin(a) * swell * 1.02];
-    });
-    return fill([...side(r1, false), ...side(r0, true)]);
-  };
-  paint(arc(70, 108, 1.75, -0.42), (x, y) => dither(x, y, 1.6, [RED[1], RED[2]]));
-  paint(arc(76, 104, 1.6, -0.42), ORANGE[2]);
-  paint(arc(82, 100, 1.4, -0.42), PAPER[4]);
-  paint(arc(87, 95, 1.15, -0.42), WHITE[3]);
-}
-
 const GLYPHS = {
   K: [[[0, 0], [10, 0], [10, 16], [17, 0], [28, 0], [19, 20], [28, 44], [17, 44], [10, 27], [10, 44], [0, 44]]],
   N: [[[0, 0], [9, 0], [18, 22], [18, 0], [28, 0], [28, 44], [19, 44], [10, 22], [10, 44], [0, 44]]],
@@ -660,9 +705,9 @@ function drawDebris() {
 drawSky();
 drawMoon();
 drawCity();
-drawStall(66, 128, 72, "HOT SOUP");
-drawStall(290, 128, 72, "");
-drawStall(388, 128, 72, "NOODLES");
+drawPagoda(312, 128);
+drawNeonSign(70, 98, "HOT SOUP", CYAN);
+drawNeonSign(392, 100, "NOODLES", PINK);
 drawCrowd();
 drawDeck();
 drawLanterns();
@@ -676,10 +721,11 @@ layers[0].forEach((v, i) => {
   if (v >= 0 && bayer(i % W, y) < (y - 173) / 9) layers[0][i] = INK;
 });
 cutout(layers[0], 1);
-drawSwing();
 drawBurst();
 cutout(layers[1], 1);
+drawWhirl(false);
 cutout(layers[2], 1.5);
+drawWhirl(true);
 drawDebris();
 drawPlaque();
 drawLogo();

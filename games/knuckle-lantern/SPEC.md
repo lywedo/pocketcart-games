@@ -329,3 +329,241 @@ The game says what happened, and `game.json` says how it feels, so patterns can 
 | `cheat-iron-bao` | The presses of `lose`, past the moment Bao is knocked out there: no lose event |
 | `cheat-one-punch` | The first jab of `moves` is a knockout, at frame 153; `moves` has no knockout at all |
 | `cheat-boss-now` | Start, three knockouts with no round cleared before them, then the win |
+
+## 17. Version 2.0.0: a stage with depth, the Lantern Whirl and weapons, 2026-12-23
+
+Asked for by Lin (through Muse, 2026-12-23): the scene "cooler and eye-catching", an "HD-remaster feel", a scene that "can be 3D" within what the console can do, the core fight unchanged, a jump attack that spins, weapons to pick up, "modern style without losing retro classic". It stays a plain ROM: no emulator-side picture layer.
+
+Where the budget forces a choice, the order is: the stage with depth, then the whirl, then weapons, then extra character animation.
+
+### 17.1 The cartridge
+
+Version 1 filled mapper 0: 10 sprite tiles and 8 background tiles free, and no way to change the scroll part-way down the screen without spending the whole frame waiting. Version 2 moves to **mapper 4 (MMC3)**, the board most late Famicom games used. It is still an ordinary ROM that every emulator and flash cartridge runs.
+
+| Part | Use |
+|---|---|
+| Program | 64 KB in eight 8 KB banks. The last 32 KB (banks 4 to 7) is the "home" image, mapped at `$8000`-`$FFFF` for the whole run, so C code needs no bank switching. Banks 0 to 3 are "far" data (packed screens first), mapped at `$8000` only by routines in the `FIXED` segment, which the linker keeps in the last bank |
+| Tiles | CHR-ROM in 1 KB banks. Background table at `$0000`: slot 0 (`$0000`, 2 KB, tiles `$00`-`$7F`) always holds the **common** bank (fonts, HUD, plain fills, rails); slot 1 (`$0800`, 2 KB, tiles `$80`-`$FF`) is switched **per band of the screen**. Sprite table at `$1000`: four 1 KB slots. Sprites stay 8x8 |
+| Mirroring | Vertical: two screens side by side, a 512 px wide picture |
+| Scanline counter | Splits the screen: each band of the stage gets its own horizontal scroll and its own slot 1 bank |
+
+Rules that keep the splits clean on PocketCart, in Mesen and on a console:
+
+- Background tiles only from `$0000`, sprite tiles only from `$1000`, or the counter miscounts on real boards.
+- The counter is armed in the vertical blank after every write to the picture unit is done, and switched off by the last split of the frame.
+- A split disturbs exactly one scanline: the one just above the band's first line. Measured on PocketCart and in Mesen over 639 stress frames, late frames included, nothing else ever differed from the ideal picture.
+- A split that changes the slot 1 bank lands inside a **separator row**: one whole row of 8 px that uses only common-bank tiles, the same tile in every column, with one palette along the row (plain fills, rails, ledges). The band table gives the first line of that row; the scene code asks the runtime for the split 4 lines lower, so the disturbed scanline sits in the middle of the row.
+- A split that changes only the scroll lands on a **seam**: the last scanline of the row above is the same in every column. The art keeps the first scanline of the row below empty too, as a spare.
+- Scrolling the picture up or down does not move the splits, so the stage only ever shakes sideways.
+
+### 17.2 The stage has depth
+
+The fight's own coordinates do not change: `f_x` runs from `X_MIN` 24 to `X_MAX` 232, depth from `Y_MIN` 136 to `Y_MAX` 214, and every hit box, AI distance and wall stays as it was. What changes is where things are drawn.
+
+- **Camera.** One number, `cam`, from -24 to +24 px. It follows the middle of the fighters on screen (their mean `f_x` minus 128, scaled and clamped) and moves at most 1 px a frame, so nobody is ever pushed off screen. Screen shake is added on top.
+- **Bands.** The picture is cut into horizontal bands. A band with weight `w` (0 to 255) is scrolled by `cam * w / 256`. The sky barely moves, the stalls and lanterns a little, the crowd more, and the floor is cut into several bands whose weight grows toward the bottom of the screen. As the brawl drifts across the deck the floor shears like a real floor seen from above and the layers behind slide at their own speeds.
+- **World offset.** The stage is drawn 32 px to the right of the screen: world x = fight x + 32. A band's scroll is `32 + cam * w / 256`, so it stays between 8 and 56 and never needs the second screen's select bit. The first screen holds world columns 0 to 31, the second holds columns 32 to 39; columns 1 to 38 can come into view.
+- **Floor weight.** At scanline `y` on the deck (120 to 239) the weight is `96 + (y - 120) * 4 / 3`: 96 at the far edge, 255 at the near edge. A floor band uses the weight of its middle line. Sprites use the weight of the 8 px row their feet (or, for an effect, its centre) are on, so fighters stay planted on the floor as it shears.
+- **The HUD** (rows 0 to 4) is its own band with scroll 0 and does not shake.
+- **Tiles that move by themselves.** A band may have several frames of its slot 1 bank; the engine steps through them on a clock. Lantern strings sway, signs blink, steam rises and the crowd bobs without a single tile being rewritten. The crowd's old row rewriting goes away.
+- **Colours that move.** The palette cycles stay and grow: lantern glow, plus a neon flicker.
+- **Rush.** For a knockout, a slam and the last hit of a whirl the engine swaps every band above the deck to the **rush bank** for a few frames: 128 tiles that are all speed lines, so the whole backdrop turns into streaks in the stage's own colours, with the backdrop flash that is already there. No tile is rewritten and it costs no sprites.
+- **Crates** stay background tiles on the 16 px grid of the deck. Their columns move 4 to the right with the world offset. A crate sits inside one floor band or across a seam; its tiles follow the seam rule (first scanline of each of its two rows is colour 0).
+- **Not done, and why.** Fighters are not scaled by depth: that needs a second, smaller set of every body frame, and the sprite table is full. Depth is told by the shear, the shadow and who is drawn in front.
+
+### 17.3 Title
+
+A showpiece for the same engine. The logo band stands still; behind and below it the night market scrolls by in layers at different speeds (far skyline slowest), wrapping around the 512 px picture, with the tile animation and palette cycles running. Title bands carry a **speed** (sixteenths of a pixel a frame) where stage bands carry a camera weight. "PRESS START" and the Link line are written by the engine into a band that stands still. The controls stay as at most two short lines.
+
+### 17.4 The Lantern Whirl
+
+- **Input:** in the air, **B** (alone or with A) starts the whirl; **A** alone is still the flying kick. One whirl per jump.
+- Bao tucks and spins for up to 28 frames or until he lands. Gravity is cut to 40% for the first 16 frames (hang time). Left and right drift him 1 px a frame.
+- It hits on both sides every 7 frames, up to 4 hits, within 22 px in x and 12 px in depth. Hits 1 to 3: 3 damage, light hitstop, the victim is popped up a little and can be hit again (the whirl may add 2 juggle hits beyond the normal limit). The 4th hit, or the hit on the frame he lands: 8 damage, heavy, launches away, with the rush backdrop for 8 frames.
+- Landing recovery: 12 frames in which he can be hit.
+- Against Wok hits 1 to 3 count as light hits; the last one knocks him down.
+- Sound: a rising whoosh per hit (`SFX_WHIRL`). Haptics: cue `$11` on hits 1 to 3, `HAPTIC_HEAVY` on the last.
+- **Enemies answer it.** From round 2 an enemy that sees the whirl start may step back out of reach (chance 25% in round 2, 45% in round 3) and, if it holds the attack token, strike during the landing recovery. Tofu has a short whirl of his own from round 2 (2 hits, no hang time), used now and then when he holds the token at middle range.
+
+### 17.5 Weapons
+
+Two, with different feels. At most two weapon objects exist at once.
+
+| | Rolling pin | Frying pan |
+|---|---|---|
+| Swing (B) | Fast two-swing chain, 7 then 9 damage, the second knocks down. Reach 12 px past a punch | One slow heavy swing (10 frames of wind-up), 14 damage, launches. Reach 10 px past a punch |
+| Thrown | Flies flat at 4 px a frame, 12 damage, knocks down the first enemy it meets, then drops | Flies spinning, 16 damage, launches, bounces off the first enemy and can hit a second |
+| Hits before it breaks | 5 | 3 |
+| Sound and feel | Wooden knock | A loud clang (`SFX_CLANG`), haptic cue `$12` |
+
+- **Where they come from.** Round 1 starts with a pin on the deck, round 2 with a pan, round 3 with both. Of each round's two crates one drops a bun and the other a weapon.
+- **Picking up** is automatic: Bao takes a weapon by walking over it with empty hands. `SFX_PICKUP`, `HAPTIC_PICKUP`.
+- **Armed controls.** B swings. A still kicks. In the air B is still the whirl. **Hold B and release throws the weapon** (the Lantern Slam needs empty hands). A thrown weapon loses one hit of life and can be picked up again where it lands.
+- **Losing it.** A heavy hit, a launch or a knockdown makes the holder drop the weapon; it lands nearby for anyone to take. Light hits do not. At zero hits left it breaks into splinters (`SFX_BREAK`).
+- **Enemies use them too.** An unarmed Skewer or Tofu without the attack token and within 64 px of a free weapon may go and take it (chance per decision 20%, 40%, 60% by round). Armed, its strike is a telegraphed swing (the weapon is raised and flashes for 14 frames): 10 damage with the pin, 14 with the pan and a knockdown. Enemies do not throw. Wok never takes a weapon.
+- **HUD.** While Bao is armed a small picture of the weapon and its hits left sit beside his health bar.
+- Hit boxes stay generous: a swing reaches 4 px past the drawn weapon, depth tolerance 12 px.
+
+### 17.6 Balance
+
+A recorded win took 52 seconds and an idle player lasted 72. Aim: a good recorded clear of 1:30 to 2:00, a first clear of 3 to 5 minutes, an idle player out within about a minute. Retry stays as fast as it was.
+
+- Round 1: three Skewers (two, then one walks in). Round 2: Tofu and Skewer, then a Tofu, then a Skewer. Round 3: Wok and Skewer, then a Tofu, then a second Tofu.
+- Enemy health up by about a sixth; Wok's by a quarter.
+- Reaction delay 22, 15 and 10 frames by round (was 26, 18, 12), and the token is handed on sooner.
+- Bao's health and the buns do not change. These are starting numbers; the final ones go in the README.
+
+### 17.7 Haptics, events, cheats
+
+- New cues: `$11` whirl hit, `$12` pan hit. Bao's side still sends one cue a frame; the order of strength is KO, slam, heavy, pan, whirl, light.
+- Events do not change.
+- The three cheats keep their switches and meanings. A fourth: switch 3, `pan-in-hand` (`03FB:01`): Bao starts every round holding a frying pan that never breaks, and gets it back when he drops it.
+
+### 17.8 Limits
+
+| Limit | Plan |
+|---|---|
+| Frame time | Zero late frames in every run; worst frame at most 28,500 of 29,780. A split costs 79 cycles (the last 67), so the stage's eight cost about 620 a frame. The split list is rebuilt only on a frame where the camera, the shake, a tile frame or the rush changed |
+| Tiles | 128 KB of CHR-ROM: 33 background banks of 2 KB (common, sky, market, deck, logo, title, rush and their frames) and 4 KB of sprites |
+| Sprites per line | 8, never raised. A held weapon is 1 sprite per line. Big bursts are at most 32 px wide, short, and dropped before a fighter's sprites |
+| Sprite tiles | 256 at a time. New: whirl frames, two weapons, larger bursts, a whirl ring, a speed streak. `gfx_spr_slots` may give a round its own bank in a slot if that is what makes room |
+| Program | The home image keeps a tenth free; packed screens move to a far bank |
+
+### 17.9 Graphics contract for version 2
+
+`src/gfx.h` includes `gfx_bg.h` and `gfx_spr.h`. Each half is written by its own generator, with `gfx_bg.s` and `gfx_spr.s`.
+
+**Tile sheets.** `assets/chr/<name>.png`, 128 px wide (16 tiles), any height that is a multiple of 32 px (each 32 px is one 1 KB bank), four greys. The build joins them in name order and writes `build/chr.inc` and `build/chr.h` with one symbol a sheet: `CHR_<NAME>`, the sheet's first 1 KB bank number (name in capitals, `-` becomes `_`). Background sheets are named `bg-*` and are whole 2 KB banks (height a multiple of 64 px); sprite sheets are named `spr-*`. A sheet with several animation frames stacks them: frame `f` of a 2 KB bank is at `CHR_<NAME> + 2 * f`.
+
+**Background side (`gfx_bg.h`).**
+
+```c
+/* A band of the screen. line: its first scanline. The first band of a list starts at line 0.
+   move: on the stage a camera weight 0..255; on the title a speed in sixteenths of a pixel a frame.
+   bank: 1 KB bank number for slot 1 in this band, or $FF for "as the band above".
+   frames, rate: bank + 2 * ((clock / rate) % frames). frames 1 = still. */
+#define GFX_BAND_BYTES 5      /* line, move, bank, frames, rate */
+#define GFX_STAGE_BANDS ...   /* at most 10 */
+#define GFX_TITLE_BANDS ...   /* at most 10 */
+extern const unsigned char gfx_stage_bands[], gfx_title_bands[];
+#define GFX_STAGE_ABOVE_DECK ...  /* bands before the first deck band; these take the rush bank */
+#define GFX_BANK_COMMON ...       /* slot 0, always */
+#define GFX_BANK_RUSH ...         /* slot 1 during a rush */
+#define GFX_RUSH_FRAMES ...       /* 1 or 2 */
+
+/* Packed screens, in a far bank: 960 tiles + 64 attribute bytes each. _a is the first screen, _b the second. */
+extern const unsigned char gfx_nt_stage_a[], gfx_nt_stage_b[], gfx_nt_title_a[], gfx_nt_title_b[];
+#define GFX_NT_FAR_BANK ...
+
+extern const unsigned char gfx_pal_title[32], gfx_pal_stage[32];
+/* Palette cycles: pal (0..3 background palette), steps, rate (frames per step), then steps * 3 colours. */
+#define GFX_STAGE_CYCLES ...
+#define GFX_TITLE_CYCLES ...
+extern const unsigned char * const gfx_stage_cycles[], * const gfx_title_cycles[];
+
+#define GFX_WORLD_X0 32
+#define GFX_DECK_LINE0 120
+#define GFX_DECK_W0 96
+```
+
+Kept from version 1 with the same meaning: the HUD bar tiles, `GFX_T_BLANK`, the big banner font (`gfx_big_top`, `gfx_big_bot`), `GFX_BANNER_ROW` and `gfx_banner_restore` (the first screen's 64 tiles of that band, columns 0 to 31), the title prompt and Link rows, `GFX_T_CRATE_*`, `gfx_floor_pat` and the `GFX_FLOOR_*` box (in tile columns of the first screen). Gone: `gfx_crowd_a`, `gfx_crowd_b`, `GFX_CROWD_*`, `gfx_lantern_cycle` and `GFX_LANTERN_*` (bands and cycles replace them), `gfx_nt_stage`, `gfx_nt_title`.
+
+Stage layout: rows 0-4 HUD over plain sky (common bank only); then sky and skyline; stalls, lanterns, signs and the banner band; crowd and railing; rows 15-29 the deck. The exact rows are the art's choice and are told through the band table.
+
+**Sprite side (`gfx_spr.h`).** The part format, `gfx_body`, `gfx_body_big`, `gfx_head`, `gfx_fx` and `gfx_fighter_cols` keep their meaning. Added:
+
+```c
+/* After FR_TAUNT, before FR_COUNT. An entry may point at an existing frame's data where no new art is drawn. */
+FR_WHIRL0, FR_WHIRL1,          /* tucked spin, two poses; the engine also flips facing every few frames */
+FR_SWING_WIND, FR_SWING,       /* weapon raised, weapon through */
+FR_THROW,
+/* After FX_DIGIT9, before FX_COUNT. */
+FX_BURST0, FX_BURST1, FX_BURST2,   /* 32 px hit burst, three steps */
+FX_RING0, FX_RING1,                /* whirl ring around the fighter */
+FX_STREAK,                         /* 16 px speed streak */
+FX_ICON_PIN, FX_ICON_PAN,          /* 16x8 HUD pictures */
+
+enum { W_PIN, W_PAN, W_COUNT };
+enum { WP_GROUND, WP_UP, WP_FWD, WP_DIAG, WP_DOWN, WP_COUNT };
+/* n and parts for a weapon in a pose, anchored at the grip; a pose is at most 3 sprites and 1 per scanline
+   upright, 2 lying flat. Thrown weapons cycle UP, DIAG, FWD, DOWN. */
+extern const unsigned char * const gfx_weapon[W_COUNT * WP_COUNT];
+/* Where the hand is in each body frame: dx, dy from the body anchor, and the weapon pose to draw there
+   ($FF: draw no weapon in this frame). */
+extern const signed char gfx_hand[FR_COUNT][3];
+extern const signed char gfx_hand_big[FR_COUNT][3];
+/* The 1 KB bank for each sprite slot: [0] title, [1..3] rounds 1 to 3. */
+extern const unsigned char gfx_spr_slots[4][4];
+```
+
+### 17.10 Sound contract for version 2
+
+Added after `SFX_PAUSE`: `SFX_WHIRL`, `SFX_SWING`, `SFX_KNOCK` (pin hit), `SFX_CLANG` (pan hit), `SFX_BREAK`, `SFX_THROW`.
+
+### 17.11 Runs for version 2
+
+Every run is recorded again, because the fight is tuned. Kept: `boot`, `moves`, `win`, `lose`, `pause`, `soak`, `bun`, the three cheat runs. Added:
+
+| Run | What it proves, with a screenshot of each |
+|---|---|
+| `title` | Two shots some seconds apart: the layers have moved against each other and the tiles have changed |
+| `camera` | The stage at rest, then with the fight on the far left and the far right: the floor shears and the layers slide |
+| `whirl` | Jump, B: several hits on one enemy, the last one with the rush backdrop, then the landing recovery. Cue `$11` |
+| `weapon` | Pick up the pin, swing twice, throw it; pick up the pan, swing; a weapon breaks. Cue `$12` |
+| `cheat-pan-in-hand` | Bao starts armed and the pan outlasts its three hits |
+
+### 17.12 Who owns what in the version 2 build
+
+| Owner | Files |
+|---|---|
+| Engine | `cfg/`, `tools/` (both equal to the game maker's `nes-mmc3` template), `src/runtime.s`, `src/pcart.*`, `src/chr.s`, `src/scene.s` and `src/scene.h` (camera, bands, bank clock, cycles, rush, far loader), the shift in `src/render.s`, the stage and title parts of `src/main.c` |
+| Scene art | `art/make-bg.mjs` and the background modules, `assets/chr/bg-*.png`, `src/gfx_bg.s`, `src/gfx_bg.h`, `art/make-cover.mjs`, `assets/cover.png` |
+| Sprite art | `art/make-spr.mjs` and the sprite modules, `assets/chr/spr-*.png`, `src/gfx_spr.s`, `src/gfx_spr.h` |
+| Gameplay | `src/fight.c`, `src/weapon.c`, `src/hot.s`, `src/game.h`, `src/sound.s`, `src/sound.h`, `src/music.s`, the fight parts of `src/main.c`, `test/gates.json` |
+| Lead | `SPEC.md`, `src/gfx.h`, `game.json`, `README.md`, `PROVENANCE.md`, `PLAYTEST.md`, release |
+
+### 17.13 As built: where the numbers ended
+
+Tuning against scripted players moved some of the numbers above. Where this section and 17.4 to 17.6 differ, this section is what the game does.
+
+**Lantern Whirl**
+
+- Hits land on frames 3, 10, 17 and 24 of the spin; if Bao lands early, the last hit comes on landing. Damage 3, 3, 3, then 8 with a fling. Reach is 28 px each side (22 felt too tight), depth 12. It breaks crates.
+- Enemies other than Wok step out of it 0, 64 or 115 times in 256 by round, then punish the landing.
+- Tofu's whirl, from round 2, at 40 to 60 px: a 10-frame crouch, then 4 damage, then 7 with a knockdown.
+
+**Weapons**
+
+| | Rolling pin | Frying pan |
+|---|---|---|
+| Hits before it breaks | 5 | 3 |
+| Bao's swing | 7, then 9 on the second | 14, launches, 10 frames of wind-up |
+| Reach | 46 px | 44 px |
+| Thrown | 12, knocks down | 16, launches, bounces towards the other enemy |
+| Enemy swing, after a 14-frame flashing warning | 10, heavy | 14, knocks down |
+| Lies on the deck at the start of | rounds 1 and 3 | rounds 2 and 3 |
+| Dropped by a crate in | round 2 | rounds 1 and 3 |
+
+- A crate drops no weapon while two are already out. Weapons do not carry over between rounds.
+- To throw, keep B held for at least 14 frames until Bao winds up, then let go. The press itself always swings first; with the pan that means holding through its 33-frame swing.
+- Pickup box: 13 px each side, 10 in depth. An unarmed Skewer or Tofu goes for a weapon within 80 px, 51, 102 or 153 times in 256 per decision by round.
+- The rush backdrop runs for 8 frames on the whirl's last hit, 10 on a slam, 14 on a knockout and 24 on the final one.
+
+**Balance**
+
+- Health: Bao 96, Skewer 58 (was 40), Tofu 46 (was 32), Wok 180 (was 112). That is more than 17.6 planned; the length goal needed it. Skewer's poke and kick do 5 and 7 (were 6 and 8).
+- Enemies per round: 3, 4, 4. Reaction 22, 15 and 10 frames; pause between enemy turns 64, 22 and 12 frames; back-off 40, 32 and 26.
+
+| Scripted player | Result |
+|---|---|
+| Uses every move (the recorded win) | Wins in 1:34 with 51 damage taken |
+| Only the moves of version 1 | Wins in 1:35 with 30 health left |
+| Slower | Loses in round 3 at 1:50 |
+| Beginner: no slam, whirl or weapons | Loses in round 3 at 1:34 |
+| Idle | Knocked out at 1:00 |
+
+No person has played this balance yet; `PLAYTEST.md` is where that verdict goes.
+
+### 17.14 Originality of the additions
+
+Section 14a still holds. What version 2 takes from the genre and the console: weapons that lie on the floor and can be swung, thrown and knocked out of a hand; a spinning attack in the air; bands of the screen that scroll at different speeds. What is this game's own: the rolling pin and the frying pan as a cook's weapons, every frame of the whirl, the swings and the bursts, the rooftop with its ring, signs, crowd and skyline, the title screen and the cover. No name, sprite, sound, screen layout or number comes from another game.

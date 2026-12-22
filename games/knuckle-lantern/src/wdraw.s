@@ -1,0 +1,277 @@
+; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+
+.export wpn_held, wpn_loose, wpn_back, _wpn_move
+
+.import draw_parts, place
+.importzp ptr, pal, flp, hitp, oamp, oend, ax, ay, lim, zone, own_ax, own_zone, own_oam
+.import _gfx_weapon, _gfx_hand, _gfx_hand_big, _gfx_fx
+.import _f_y, _f_z, _f_frame, _f_rattr
+.importzp _f_wpn, _w_st, _w_kind, _w_hits, _w_own, _w_t, _w_x, _w_xs, _w_y, _w_z, _w_zs, _w_vx, _w_vz
+.import _wpn_icons, _wpn_digits
+
+NW       = 2
+W_GROUND = 1
+W_HELD   = 2
+W_FALL   = 3
+WP_COUNT = 5
+WP_GROUND = 0
+WP_ROOM  = 3*4                  ; this and R_LIMB as in render.s, FR_SWING as in gfx_spr.h
+R_LIMB   = 14*4
+FR_SWING = 37
+RA_FLIP  = $40
+RA_HIDE  = $20
+GRAV     = 4
+FLOOR    = $c0
+HUD_X    = 104
+HUD_Y    = 20
+
+.segment "ZEROPAGE"
+wx:     .res 1
+pose:   .res 1
+
+.segment "RODATA"
+spin:   .byte 1, 3, 2, 4
+
+.segment "FIXED"
+
+wpn_held:
+    ldx #NW-1
+@n:
+    lda _w_st,x
+    cmp #W_HELD
+    bne @next
+    stx wx
+    jsr held
+    ldx wx
+@next:
+    dex
+    bpl @n
+    rts
+
+; Weapons in flight or falling, in the slots that the limbs left over.
+wpn_loose:
+    ldx #NW-1
+@n:
+    lda _w_st,x
+    cmp #W_FALL
+    bcc @next
+    stx wx
+    lda _w_t,x
+    lsr a
+    lsr a
+    and #3
+    tay
+    lda spin,y
+    jsr loose
+    ldx wx
+@next:
+    dex
+    bpl @n
+    rts
+
+; Weapons on the deck lie behind the fighters; the picture beside the health bar does not shake.
+wpn_back:
+    ldx #NW-1
+@n:
+    lda _w_st,x
+    cmp #W_GROUND
+    bne @next
+    stx wx
+    lda #WP_GROUND
+    jsr loose
+    ldx wx
+@next:
+    dex
+    bpl @n
+    lda _f_wpn
+    beq nohud
+    tax
+    dex
+    lda #HUD_X
+    sta ax
+    lda #HUD_Y
+    sta ay
+    lda #0
+    sta zone
+    sta pal
+    sta flp
+    sta lim
+    ldy _w_kind,x
+    lda _w_hits,x
+    pha
+    lda _wpn_icons,y
+    jsr effect
+    pla
+    cmp #10
+    bcs nohud
+    adc _wpn_digits
+    pha
+    lda #HUD_X+14
+    sta ax
+    pla
+effect:
+    asl a
+    tay
+    lda _gfx_fx,y
+    sta ptr
+    lda _gfx_fx+1,y
+    sta ptr+1
+    ldy #0
+    jmp draw_parts
+nohud:
+    rts
+
+loose:
+    sta pose
+    ldy _w_y,x
+    lda _w_x,x
+    jsr place
+    lda _w_y,x
+    sec
+    sbc _w_z,x
+    sta ay
+    lda _w_vx,x
+    lsr a
+    and #RA_FLIP
+    sta flp
+    jmp draw_pose
+
+held:
+    ldy _w_own,x
+    lda _f_rattr,y
+    and #RA_HIDE
+    bne nohud
+    lda _f_frame,y
+    cmp #FR_SWING
+    bne @kept
+    lda hitp
+    sta oamp
+    lda #R_LIMB
+    sta oend
+    jsr @place
+    lda oamp
+    sta hitp
+    rts
+@kept:
+    ldx own_oam,y
+    beq nohud
+    stx oamp
+    txa
+    clc
+    adc #WP_ROOM
+    bcc @room
+    lda #0
+@room:
+    sta oend
+@place:
+    lda _f_frame,y
+    asl a
+    clc
+    adc _f_frame,y
+    tax
+    lda _f_rattr,y
+    bmi @big
+    lda _gfx_hand+2,x
+    sta pose
+    lda _gfx_hand+1,x
+    sta ay
+    lda _gfx_hand,x
+    jmp @got
+@big:
+    lda _gfx_hand_big+2,x
+    sta pose
+    lda _gfx_hand_big+1,x
+    sta ay
+    lda _gfx_hand_big,x
+@got:
+    bit pose
+    bmi none
+    sta ax
+    ldx own_zone,y
+    stx zone
+    lda _f_rattr,y
+    and #RA_FLIP
+    sta flp
+    beq @right
+    lda #0
+    sec
+    sbc ax
+    sta ax
+@right:
+    lda ax
+    clc
+    adc own_ax,y
+    sta ax
+    lda _f_y,y
+    clc
+    adc ay
+    sec
+    sbc _f_z,y
+    sta ay
+    ldx wx
+draw_pose:
+    lda _w_kind,x
+    beq @pin
+    lda #WP_COUNT
+@pin:
+    clc
+    adc pose
+    asl a
+    tay
+    lda _gfx_weapon,y
+    sta ptr
+    lda _gfx_weapon+1,y
+    sta ptr+1
+    lda #3
+    sta pal
+    lda #0
+    sta lim
+    tay
+    jmp draw_parts
+none:
+    rts
+
+.macro STEP sub, vel, pos
+    lda sub,x
+    clc
+    adc vel,x
+    tay
+    and #$0f
+    sta sub,x
+    tya
+    cmp #$80
+    ror a
+    cmp #$80
+    ror a
+    cmp #$80
+    ror a
+    cmp #$80
+    ror a
+    clc
+    adc pos,x
+    sta pos,x
+.endmacro
+
+; unsigned char __fastcall__ wpn_move(unsigned char i)
+_wpn_move:
+    tax
+    STEP _w_xs, _w_vx, _w_x
+    lda _w_st,x
+    cmp #W_FALL
+    bne @air
+    lda _w_vz,x
+    sec
+    sbc #GRAV
+    sta _w_vz,x
+    STEP _w_zs, _w_vz, _w_z
+    cmp #FLOOR
+    bcc @air
+    lda #0
+    sta _w_z,x
+    lda #1
+    ldx #0
+    rts
+@air:
+    lda #0
+    tax
+    rts

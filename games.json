@@ -8,27 +8,27 @@
       "author": "lywedo",
       "year": "2026",
       "file": "games/knuckle-lantern/release/knuckle-lantern.nes",
-      "size": 40976,
-      "sha256": "16773e72ce3b635107141031b318d1c5f3a59dec415c8b547c8a10d94ceed95a",
-      "crc32": "8B0B04CE",
-      "mapper": 0,
+      "size": 196624,
+      "sha256": "643959c6cc2d03aca1831fa77edd842af6b0b8717f4adae9bdd0c7ffcde5994b",
+      "crc32": "BD16F0E0",
+      "mapper": 4,
       "battery": false,
       "shellColor": "#D9432B",
       "package": {
         "v": 1,
-        "version": "1.1.0",
+        "version": "2.0.0",
         "license": "GPL-3.0-only",
         "title": {
           "en": "Knuckle Lantern",
           "zh": "灯笼擂台"
         },
         "tagline": {
-          "en": "Brainless rooftop brawling under festival lanterns. Big hits. One big boss.",
-          "zh": "灯笼底下，屋顶开打。不用动脑，拳拳到肉！"
+          "en": "Brainless rooftop brawling under neon. Spin kicks, frying pans, one big boss.",
+          "zh": "霓虹灯笼底下，屋顶开打。旋风腿、平底锅，拳拳到肉！"
         },
         "description": {
-          "en": "Festival night, and the rival food stalls want your rooftop. You are Bao, a bun cook with very fast fists.\nNothing to memorise: mash away to chain punches and kicks, launch thugs into the night sky, juggle them, bounce them off the walls and send crates into their friends. Hold B, let go, and the Lantern Slam makes the whole roof jump.\nThree rounds. At the end waits Wok: tall hat, big moustache, and light jabs barely bother him.\nOn phones that can vibrate, you feel every hit.",
-          "zh": "庙会之夜，灯笼高挂，对手摊档的打手盯上了你的屋顶。你是包子铺的小厨师阿包，拳头比刚出笼的包子还烫。\n不用背招式，放开了打就行：连拳连脚，把人挑上天，空中追打，撞墙弹回来再补一脚，还能把木箱踹到他们脸上。按住 B 再松开，“灯笼重锤”一砸，整个屋顶都跟着跳。\n三回合打到底，压轴的是大厨“铁锅”：帽子高，胡子翘，轻拳轻脚他根本不放在眼里。\n手机支持震动的话，每一拳都有手感。"
+          "en": "Festival night, and the rival food stalls want your rooftop. You are Bao, a bun cook with very fast fists.\nNothing to memorise: chain punches and kicks, launch thugs into the night sky, juggle them and kick crates at their friends. Jump and press B for the Lantern Whirl. Grab a rolling pin or a frying pan, swing it, throw it. The thugs grab them too.\nThe roof runs off towards the skyline, and the neon signs, lanterns and crowd slide past as the fight moves.\nThree rounds, then Wok: tall hat, big moustache, and light jabs barely bother him.\nOn phones that can vibrate, you feel every hit.",
+          "zh": "庙会之夜，灯笼高挂，对手摊档的打手盯上了你的屋顶。你是包子铺的小厨师阿包，拳头比刚出笼的包子还烫。\n不用背招式，放开了打就行：连拳连脚，把人挑上天，空中追打，还能把木箱踹到他们脸上。跳起来按 B 就是“灯笼旋风”，转着圈连踢四下。地上的擀面杖和平底锅捡起来就能抡、能扔，不过小心，打手们也会抢。\n屋顶一路伸向远处的天际线，霓虹招牌、灯笼和看热闹的人群随着打斗左右滑动。\n三回合打到底，压轴的是大厨“铁锅”：帽子高，胡子翘，轻拳轻脚他根本不放在眼里。\n手机支持震动的话，每一拳都有手感。"
         },
         "controls": [
           {
@@ -83,12 +83,22 @@
           },
           {
             "input": {
-              "en": "A or B in the air",
-              "zh": "空中按 A 或 B"
+              "en": "A in the air",
+              "zh": "空中按 A"
             },
             "action": {
               "en": "Flying kick (knocks down)",
               "zh": "飞踢，把人踢倒"
+            }
+          },
+          {
+            "input": {
+              "en": "B in the air",
+              "zh": "空中按 B"
+            },
+            "action": {
+              "en": "Lantern Whirl: a spin of four kicks, the last one launches",
+              "zh": "灯笼旋风：旋转连踢四下，最后一脚把人踢飞"
             }
           },
           {
@@ -117,8 +127,38 @@
               "zh": "按住 B 再松开"
             },
             "action": {
-              "en": "Lantern Slam: a shockwave that launches everyone near",
-              "zh": "灯笼重锤：冲击波震飞周围所有人"
+              "en": "Lantern Slam (empty hands): launches everyone near",
+              "zh": "灯笼重锤（空手时）：冲击波震飞周围所有人"
+            }
+          },
+          {
+            "input": {
+              "en": "Walk over a weapon",
+              "zh": "走到武器上"
+            },
+            "action": {
+              "en": "Pick up the rolling pin or the frying pan",
+              "zh": "捡起擀面杖或平底锅"
+            }
+          },
+          {
+            "input": {
+              "en": "B with a weapon",
+              "zh": "持武器时按 B"
+            },
+            "action": {
+              "en": "Swing: the pin hits twice, the pan launches",
+              "zh": "挥击：擀面杖连打两下，平底锅一下打飞"
+            }
+          },
+          {
+            "input": {
+              "en": "Hold B with a weapon",
+              "zh": "持武器时按住 B"
+            },
+            "action": {
+              "en": "Bao winds up; let go to throw it",
+              "zh": "阿包蓄力后松开，把武器扔出去"
             }
           },
           {
@@ -187,6 +227,20 @@
             "code": [
               "03FA:01"
             ]
+          },
+          {
+            "id": "pan-in-hand",
+            "name": {
+              "en": "Pan for Life",
+              "zh": "平底锅不离手"
+            },
+            "description": {
+              "en": "Bao always has a frying pan, and it never breaks. Throw it or drop it, and it comes straight back.",
+              "zh": "阿包手里永远有一口平底锅，怎么砸都不会坏。扔出去或掉在地上，马上又回到手里。"
+            },
+            "code": [
+              "03FB:01"
+            ]
           }
         ],
         "haptics": {
@@ -234,41 +288,51 @@
             70,
             40,
             300
+          ],
+          "17": [
+            18,
+            20,
+            18
+          ],
+          "18": [
+            60,
+            30,
+            90
           ]
         },
         "cover": {
           "file": "cover.png",
-          "size": 26151,
-          "sha256": "41c795365abc3aec99ea755f4e145231941cb3a32c4ad3641ef25fad0bc26194",
+          "size": 26699,
+          "sha256": "fd8cef8b8e6b338a9a87096e810c6020d0a05b2444dd573754a3b76ef09b73d9",
           "width": 960,
           "height": 512
         },
         "screenshots": [
           {
             "file": "shot-1.png",
-            "size": 11683,
-            "sha256": "0dd4754c235830356fa17c0ec160ceeb5824a48da1c4276e4685b49633d63f28",
+            "size": 14241,
+            "sha256": "fb43dc81b6b627ac8e3f39ac4063359dcc1c56b152986e2a174cdd7c9dd4f582",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-2.png",
-            "size": 14071,
-            "sha256": "777ccbc880972873569c86044e058a1ccc168f544395a22c88a5758f812f6724",
+            "size": 16178,
+            "sha256": "e4d87bc1c5f6c05badf583c19fe557ed8c9d58b7c67a9a88aac928538b79c0f7",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-3.png",
-            "size": 14784,
-            "sha256": "d6ab59b562de6672843d207160cc99c7a781cd94ce6536aef18b30d008815dda",
+            "size": 13468,
+            "sha256": "6d101d131d1ce3b4568efed1895533ed7825e519bb415e430d157695fbef4b07",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-4.png",
-            "size": 14318,
-            "sha256": "a6809783cb6de73a7340ca3534d0d7c816e0efbe5a55ee7478c89d13828ca1f8",
+            "size": 13137,
+            "sha256": "00bbfc509cf6ac824e20fa3068b2652da5f1745d8482d29c13478bf3cb3efbec",
             "width": 256,
             "height": 240
           }

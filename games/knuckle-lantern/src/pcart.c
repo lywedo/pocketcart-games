@@ -13,8 +13,9 @@
 #define LINK_RUMBLE   (*(unsigned char *)0x4101)
 #define LINK_HAPTIC   (*(unsigned char *)0x4102)
 
-#define NAMETABLE 0x2000
-#define SHOW_ALL  0x1e
+#define NAMETABLE     0x2000
+#define SECOND_SCREEN 0x0400
+#define SHOW_ALL      0x1e
 
 void pc_screen_off(void) {
     pc_ppu_mask = 0;
@@ -31,20 +32,16 @@ void pc_palette(const unsigned char *colours) {
     pc_pal_dirty = 1;
 }
 
-void __fastcall__ pc_fill(unsigned char tile) {
-    unsigned int n;
-    PPU_ADDR = NAMETABLE >> 8;
-    PPU_ADDR = 0;
-    for (n = 0; n < 960; ++n) {
-        PPU_DATA = tile;
+static unsigned int __fastcall__ address(unsigned char x, unsigned char y) {
+    unsigned int at = NAMETABLE + ((unsigned int)y << 5) + (x & 31);
+    if (x & 32) {
+        at += SECOND_SCREEN;
     }
-    for (n = 0; n < 64; ++n) {
-        PPU_DATA = 0;
-    }
+    return at;
 }
 
 void __fastcall__ pc_text(unsigned char x, unsigned char y, const char *text) {
-    unsigned int at = NAMETABLE + ((unsigned int)y << 5) + x;
+    unsigned int at = address(x, y);
     PPU_ADDR = at >> 8;
     PPU_ADDR = (unsigned char)at;
     while (*text) {
@@ -54,7 +51,7 @@ void __fastcall__ pc_text(unsigned char x, unsigned char y, const char *text) {
 }
 
 unsigned char __fastcall__ pc_tiles(unsigned char x, unsigned char y, const unsigned char *tiles, unsigned char count) {
-    unsigned int at = NAMETABLE + ((unsigned int)y << 5) + x;
+    unsigned int at = address(x, y);
     unsigned char *entry = pc_vbuf + pc_vbuf_len;
     if (count == 0 || pc_vbuf_len + count + 4 > PC_VBUF_SIZE) {
         return 0;

@@ -260,6 +260,9 @@ SEQ n_rumble, snd_arp_data
 SEQ n_crunch, snd_arp_data
     .byte 5, 8, 6, 9, 7, 10, 8, 11, 9, 12
     SEQ_HOLD snd_arp_data
+SEQ a_clang, snd_arp_data
+    .byte 0, 6, 13, 9
+    SEQ_LOOP
 .assert * - snd_arp_data < 255, error, "arpeggios pass 255 bytes"
 
 snd_pit_data:
@@ -334,6 +337,7 @@ INST I_SWISH,         v_whoosh,     a_swish,      0,         D12,  1
 INST I_SWISH2,        v_whoosh2,    a_swish2,     0,         D25,  0
 INST I_LAND_T,        v_ramp1,      a_drop,       0,         0,    8
 INST I_PING_T,        v_ramp1,      0,            0,         0,    6
+INST I_CLANG,         v_ramp2,      a_clang,      0,         D12,  0
 ; A drum's duty column is the length in frames of the triangle kick played under it.
 INST DK,              v_fast,       n_kick,       0,         4,    0
 INST DS,              v_ramp1,      n_snare,      0,         0,    1
@@ -1240,6 +1244,76 @@ fx_pause_p:
     n E6,3, B5,5
     END
 
+fx_whirl_n:
+    n N_WHOOSH2,9
+    END
+
+fx_whirl_p:
+    INS I_SWISH
+    n G3,4, C4,3, F4,3
+    END
+
+fx_swing_n:
+    n N_WHOOSH2,12
+    END
+
+fx_swing_p:
+    INS I_SWISH
+    n E3,9
+    END
+
+fx_knock_p:
+    INS I_PLINK
+    n B4,2, Fs4,4
+    END
+
+fx_knock_t:
+    INS I_THUMP_S
+    n A3,6
+    END
+
+fx_knock_n:
+    n DB2,2, DT1,8
+    END
+
+fx_clang_p:
+    INS I_CLANG
+    n B5,2, Gs5,26
+    END
+
+fx_clang_t:
+    INS I_THUMP
+    n C4,9
+    END
+
+fx_clang_n:
+    n N_BURST,3, DB1,3, DB2,8
+    END
+
+fx_break_p:
+    INS I_SNAP
+    n A4,3, Ds4,4
+    END
+
+fx_break_t:
+    INS I_THUMP_S
+    n G3,6
+    END
+
+fx_break_n:
+    n N_CRACK,5, N_CRUNCH,8, DB2,4
+    END
+
+fx_throw_p:
+    INS I_SWISH
+    n D4,4, A4,8
+    END
+
+fx_throw_n:
+    n N_WHOOSH,10
+    END
+
+NSFX = 22
 HOLDS = $80
 SFX 0,  1,          fx_whoosh_p,  0,           fx_whoosh_n
 SFX 1,  2,          fx_whoosh2_p, 0,           fx_whoosh2_n
@@ -1257,20 +1331,26 @@ SFX 12, 1,          fx_menu_p,    0,           0
 SFX 13, 5,          fx_start_p,   0,           fx_start_n
 SFX 14, 5,          fx_fight_p,   fx_fight_t,  fx_fight_n
 SFX 15, 1,          fx_pause_p,   0,           0
+SFX 16, 2,          fx_whirl_p,   0,           fx_whirl_n
+SFX 17, 2,          fx_swing_p,   0,           fx_swing_n
+SFX 18, 4,          fx_knock_p,   fx_knock_t,  fx_knock_n
+SFX 19, 5,          fx_clang_p,   fx_clang_t,  fx_clang_n
+SFX 20, 4,          fx_break_p,   fx_break_t,  fx_break_n
+SFX 21, 2,          fx_throw_p,   0,           fx_throw_n
 
 snd_sfx_prio:
-.repeat 16, i
+.repeat NSFX, i
     .byte .ident(.sprintf("_sp%d", i))
 .endrepeat
 snd_sfx_lo:
 .repeat 3, row
-.repeat 16, i
+.repeat NSFX, i
     .lobytes .ident(.sprintf("_s%d_%d", row, i))
 .endrepeat
 .endrepeat
 snd_sfx_hi:
 .repeat 3, row
-.repeat 16, i
+.repeat NSFX, i
     .hibytes .ident(.sprintf("_s%d_%d", row, i))
 .endrepeat
 .endrepeat

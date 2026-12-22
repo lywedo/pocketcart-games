@@ -23,6 +23,40 @@ The fight itself is unchanged, so nothing above needs a second look. Two things 
 - **Vibration**, on an Android phone in PocketCart: is a jab a tick and a knockout a thump, can you tell the slam from a heavy hit, and is a long jab combo pleasant or a buzz? The patterns were chosen by numbers and nobody has felt them. They live in `game.json`, so tuning them does not change the ROM.
 - **Cheats**: are they funny for more than a minute, and does switching one on and off from the pause menu feel right?
 
+### New in 2.0.0, for the same playtest
+
+This version changes the fight, so the whole form above applies to it. Beyond that, a person should judge:
+
+- **Length and difficulty.** Enemies have about half as much health again, there is one more of them in rounds 2 and 3, and they react sooner. A scripted player that uses every move wins in 1:34; a scripted beginner that never slams, whirls or picks up a weapon loses in round 3. Is a first game too hard, and does a win now take the right time?
+- **The Lantern Whirl** (jump, then B): is it easy to throw on purpose, does the hang time feel good, and is landing next to an enemy fair?
+- **Weapons:** is a weapon on the deck easy to see and pick up, is "hold B, then let go" a natural way to throw, and do you miss the Lantern Slam while armed? Is an enemy's flashing wind-up enough warning?
+- **The stage:** does the floor read as running into the distance when the fight moves from side to side, and do the speed lines on a knockout feel like a reward or a distraction? Any torn or flickering line anywhere is a bug to report with the phone and browser used.
+- **Vibration:** two new patterns, the whirl's short double tick and the pan's thud.
+- **Sound:** six new effects (whirl, swing, knock, clang, break, throw), again never heard by anyone.
+
+## Agent playtest of 2.0, 2026-12-23
+
+As for 1.0 below, this is no substitute for a person. Sixteen scripted runs, on the live PocketCart and again in Mesen, for the release bytes (sha256 `643959c6…cde5994b`): 29,058 frames, about eight minutes of game time for each pass. No frame was late; the busiest took 27,977 of 29,780 cycles.
+
+**What the 98 screenshots show.**
+
+- The title is a showpiece: a tall logo with 灯笼擂台 on a signboard, skyline, signs, crowd and a wet floor sliding past at five speeds, and Bao's portrait in the corner (`title-early.png`, `title-later.png`).
+- The stage has depth: with the fight on the far left or right the floor strips shear and the signs and skyline slide by different amounts (`camera-left.png`, `camera-rest.png`, `camera-right.png`). The splits show no torn line in either emulator.
+- The whirl reads as a spin, with a ring of fire around Bao (`whirl-hit-2.png`); its last hit flings the enemy under a backdrop of speed lines (`whirl-last-hit.png`).
+- Weapons read in the hand and on the HUD, where a picture of the weapon and its hits left sit by Bao's bar (`weapon-pin-pickup.png`, `weapon-pin-hit-1.png`, `weapon-pan-hit.png`); a thrown pan flies with a streak (`cheat-pan-in-hand-pan-bounce.png`). Enemies raise a flashing weapon before they swing (`enemy-weapons-pin-warning.png`, `enemy-weapons-pan-warning.png`).
+- A knockout is now the loudest picture in the game: speed lines above the deck, a 32-pixel burst, the banner (`win-combo-ko.png`, `win-final-ko.png`).
+
+**What looks weak.**
+
+1. A rolling pin lying on the deck is small and easy to miss (`weapon-pin-on-deck.png`).
+2. When three fighters line up in depth, the 8-sprites-a-line budget drops the pan's disc or half of the whirl's ring for a frame (`enemy-weapons-pan-hit.png`).
+3. The frying pan is drawn edge-on when held upright and looks narrow.
+4. Tofu's own whirl is only caught half hidden behind Wok (`win-tofu-whirl.png`), and no run shows an enemy stepping out of Bao's whirl.
+5. Fighters are the same size wherever they stand; only their place on the floor and their shadow say how far back they are.
+6. The balance was tuned against scripted players only.
+
+One fault of 1.0 and 1.1 was found and fixed on the way: when Wok charged into a wall his move never ended, and the fight stood still until someone hit him.
+
 ## Agent playtest of 1.0, 2026-12-23
 
 This is not a substitute for the playtest above. An agent cannot hold a controller, hear sound or feel timing. It played the game only through scripted button presses, and looked at still pictures.
