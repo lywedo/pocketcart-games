@@ -6,23 +6,27 @@ Each game is a small, complete thing: one idea you can enjoy in about three minu
 
 ## Playing
 
-Released games are offered on [game.lywedo.com](https://game.lywedo.com/).
+Every game listed in [games.json](games.json) is playable on [game.lywedo.com](https://game.lywedo.com/). The site reads this repo's main branch live, so a game shows up there a few minutes after its release is merged, and each one links back to its folder here.
 
 Every game is also an ordinary `.nes` file that runs on other NES emulators. Some extras need PocketCart: the games carry PocketCart Link, a small port that only PocketCart answers, used for things like device rumble. Each game's README says which extras it has. Nothing you need in order to play depends on it.
 
 ## Building a game yourself
 
-You need cc65 2.19, GNU make and Python 3. The `nix develop` shell in pocketcart-game-maker provides exactly the versions these games were released with.
+A game needs only Node.js 22 or newer and cc65 2.19 to build. The easiest way to get exactly the versions the games were released with is the container in [pocketcart-game-maker](https://github.com/lywedo/pocketcart-game-maker), which needs only Docker. Clone that repo beside this one, then from this folder:
 
 ```sh
-make -C games/<name>      # writes games/<name>/build/<name>.nes
+../pocketcart-game-maker/pcart node games/<name>/tools/build.mjs    # writes games/<name>/build/<name>.nes
 ```
 
-A release is repeatable: the same commit gives the same ROM bytes, and each game's `test/out/report.json` records the sha256 of the ROM that was tested.
+A release is repeatable: the same commit gives the same ROM bytes. Each released game keeps its ROM in `games/<name>/release/`, and its `test/out/report.json` records the sha256 of the ROM that was tested; the game maker's `verify-games` tool checks that all three agree.
 
 ## What is in a game's folder
 
 See [games/README.md](games/README.md).
+
+## Contributing
+
+Pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Because the site reads main directly, merging a pull request publishes it.
 
 ## Licence
 

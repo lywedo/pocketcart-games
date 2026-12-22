@@ -9,10 +9,11 @@ One folder per game, named in lower-case letters, digits and dashes. A folder is
 | `PROVENANCE.md` | Who and what made every file, and the signed originality checklist |
 | `PLAYTEST.md` | The playtest notes that cleared the game for release |
 | `LICENSE` | GPL-3.0-only |
-| `Makefile`, `cfg/`, `src/`, `assets/`, `tools/` | The full source and build |
+| `cfg/`, `src/`, `assets/`, `tools/` | The full source; `tools/build.mjs` builds the ROM |
 | `test/gates.json` | The scripted runs the game must pass on PocketCart |
 | `test/out/` | The report and screenshots from the run that cleared the release |
+| `release/<name>.nes` | The released ROM, once the game is released; a clean build of the same commit gives the same bytes |
 
-Built files (`build/`) are not kept here; a released ROM is rebuilt from its commit and offered on PocketCart.
+Build output (`build/`) is not kept here. A game is released when its entry is in [../games.json](../games.json); PocketCart lists exactly those games.
 
 No games have been released yet.
