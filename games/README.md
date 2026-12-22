@@ -16,4 +16,8 @@ One folder per game, named in lower-case letters, digits and dashes. A folder is
 
 Build output (`build/`) is not kept here. A game is released when its entry is in [../games.json](../games.json); PocketCart lists exactly those games.
 
-No games have been released yet.
+## Released
+
+| Game | What it is |
+|---|---|
+| [Knuckle Lantern (灯笼擂台)](knuckle-lantern/) | A one-screen brawler on a night-market rooftop: three rounds, two enemies at a time, a boss at the end |

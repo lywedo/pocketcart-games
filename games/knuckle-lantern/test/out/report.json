@@ -1,0 +1,5087 @@
+{
+  "tool": "pcart-check",
+  "interface": 1,
+  "site": {
+    "url": "https://game.lywedo.com/",
+    "version": 1,
+    "build": "1290257"
+  },
+  "browser": {
+    "engine": "chromium",
+    "version": "156.0.8078.159"
+  },
+  "rom": {
+    "path": "build/knuckle-lantern.nes",
+    "ok": true,
+    "platform": "nes",
+    "mapper": 0,
+    "battery": false,
+    "link": true,
+    "size": 40976,
+    "crc32": "DF023970",
+    "sha256": "994ee20b6f52638c3eb52d39722b418bee61fe94953aa02d8046feaac474b901"
+  },
+  "passed": true,
+  "gates": [
+    {
+      "run": "rom",
+      "gate": "opens",
+      "ok": true,
+      "detail": "PocketCart reads it as nes"
+    },
+    {
+      "run": "rom",
+      "gate": "mapper",
+      "ok": true,
+      "detail": "mapper 0 (NROM)"
+    },
+    {
+      "run": "rom",
+      "gate": "size",
+      "ok": true,
+      "detail": "40976 bytes (limit 40976)"
+    },
+    {
+      "run": "rom",
+      "gate": "link",
+      "ok": true,
+      "detail": "carries the PocketCart Link marker"
+    },
+    {
+      "run": "rom",
+      "gate": "battery",
+      "ok": true,
+      "detail": "battery save off (expected off)"
+    },
+    {
+      "run": "boot",
+      "gate": "runs",
+      "ok": true,
+      "detail": "60 frames without a crash"
+    },
+    {
+      "run": "boot",
+      "gate": "speed",
+      "ok": true,
+      "detail": "no late frames"
+    },
+    {
+      "run": "boot",
+      "gate": "events",
+      "ok": true,
+      "detail": "events 01"
+    },
+    {
+      "run": "boot",
+      "gate": "rumble",
+      "ok": true,
+      "detail": "0 rumbles (expected 0)"
+    },
+    {
+      "run": "boot",
+      "gate": "sprites",
+      "ok": true,
+      "detail": "at most 0 sprites on one line (limit 8)"
+    },
+    {
+      "run": "boot",
+      "gate": "sound",
+      "ok": true,
+      "detail": "step 1 should make sound (level 0.474)"
+    },
+    {
+      "run": "boot",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot title shows 10 colours"
+    },
+    {
+      "run": "boot",
+      "gate": "repeatable",
+      "ok": true,
+      "detail": "a second identical run gives the same pictures and events"
+    },
+    {
+      "run": "boot",
+      "gate": "memory",
+      "ok": true,
+      "detail": "the run does not depend on what RAM held at power on"
+    },
+    {
+      "run": "moves",
+      "gate": "runs",
+      "ok": true,
+      "detail": "896 frames without a crash"
+    },
+    {
+      "run": "moves",
+      "gate": "speed",
+      "ok": true,
+      "detail": "no late frames"
+    },
+    {
+      "run": "moves",
+      "gate": "events",
+      "ok": true,
+      "detail": "events 01 02"
+    },
+    {
+      "run": "moves",
+      "gate": "rumble",
+      "ok": true,
+      "detail": "8 rumbles (expected 8)"
+    },
+    {
+      "run": "moves",
+      "gate": "sprites",
+      "ok": true,
+      "detail": "at most 8 sprites on one line (limit 8)"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot card shows 13 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot names shows 13 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot fight shows 13 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot walk shows 13 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "sound",
+      "ok": true,
+      "detail": "step 14 should make sound (level 0.335)"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot jab shows 12 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot cross shows 12 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot upper shows 12 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot launch shows 13 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot kick shows 12 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot spin shows 12 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot airkick shows 12 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot run shows 13 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot rush shows 12 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot rush-second shows 12 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot slide shows 10 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot charge shows 13 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "sound",
+      "ok": true,
+      "detail": "step 80 should make sound (level 0.528)"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot slam-flash shows 12 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot slam shows 13 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot slam-spread shows 12 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot after shows 13 colours"
+    },
+    {
+      "run": "moves",
+      "gate": "repeatable",
+      "ok": true,
+      "detail": "a second identical run gives the same pictures and events"
+    },
+    {
+      "run": "moves",
+      "gate": "memory",
+      "ok": true,
+      "detail": "the run does not depend on what RAM held at power on"
+    },
+    {
+      "run": "lose",
+      "gate": "runs",
+      "ok": true,
+      "detail": "4585 frames without a crash"
+    },
+    {
+      "run": "lose",
+      "gate": "speed",
+      "ok": true,
+      "detail": "no late frames"
+    },
+    {
+      "run": "lose",
+      "gate": "events",
+      "ok": true,
+      "detail": "events 01 02 04 02"
+    },
+    {
+      "run": "lose",
+      "gate": "rumble",
+      "ok": true,
+      "detail": "13 rumbles (expected 13)"
+    },
+    {
+      "run": "lose",
+      "gate": "sprites",
+      "ok": true,
+      "detail": "at most 8 sprites on one line (limit 8)"
+    },
+    {
+      "run": "lose",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot bao-ko shows 13 colours"
+    },
+    {
+      "run": "lose",
+      "gate": "sound",
+      "ok": true,
+      "detail": "step 5 should make sound (level 0.515)"
+    },
+    {
+      "run": "lose",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot try-again shows 13 colours"
+    },
+    {
+      "run": "lose",
+      "gate": "sound",
+      "ok": true,
+      "detail": "step 8 should make sound (level 0.436)"
+    },
+    {
+      "run": "lose",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot retry shows 13 colours"
+    },
+    {
+      "run": "lose",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot refight shows 13 colours"
+    },
+    {
+      "run": "lose",
+      "gate": "repeatable",
+      "ok": true,
+      "detail": "a second identical run gives the same pictures and events"
+    },
+    {
+      "run": "lose",
+      "gate": "memory",
+      "ok": true,
+      "detail": "the run does not depend on what RAM held at power on"
+    },
+    {
+      "run": "win",
+      "gate": "runs",
+      "ok": true,
+      "detail": "4343 frames without a crash"
+    },
+    {
+      "run": "win",
+      "gate": "speed",
+      "ok": true,
+      "detail": "no late frames"
+    },
+    {
+      "run": "win",
+      "gate": "events",
+      "ok": true,
+      "detail": "events 01 02 10 10 11 10 10 10 11 10 10 10 11 03 02"
+    },
+    {
+      "run": "win",
+      "gate": "rumble",
+      "ok": true,
+      "detail": "50 rumbles (expected 50)"
+    },
+    {
+      "run": "win",
+      "gate": "sprites",
+      "ok": true,
+      "detail": "at most 8 sprites on one line (limit 8)"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot r1-launch shows 12 colours"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot r1-air shows 13 colours"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot r1-ko shows 12 colours"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot ko-banner shows 10 colours"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot ko-fly shows 12 colours"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot r1-pose shows 12 colours"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot r2-names shows 13 colours"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot crate-hit shows 11 colours"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot combo-ko shows 12 colours"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot r2-final-ko shows 10 colours"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot r3-names shows 12 colours"
+    },
+    {
+      "run": "win",
+      "gate": "sound",
+      "ok": true,
+      "detail": "step 336 should make sound (level 0.306)"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot r3-fight shows 12 colours"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot wall-bounce shows 12 colours"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot slam-wok shows 12 colours"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot slam-ko shows 12 colours"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot wok-slam shows 11 colours"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot final-ko shows 10 colours"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot final-fly shows 11 colours"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot you-win shows 10 colours"
+    },
+    {
+      "run": "win",
+      "gate": "sound",
+      "ok": true,
+      "detail": "step 522 should make sound (level 0.604)"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot results shows 6 colours"
+    },
+    {
+      "run": "win",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot again shows 13 colours"
+    },
+    {
+      "run": "win",
+      "gate": "repeatable",
+      "ok": true,
+      "detail": "a second identical run gives the same pictures and events"
+    },
+    {
+      "run": "win",
+      "gate": "memory",
+      "ok": true,
+      "detail": "the run does not depend on what RAM held at power on"
+    },
+    {
+      "run": "pause",
+      "gate": "runs",
+      "ok": true,
+      "detail": "336 frames without a crash"
+    },
+    {
+      "run": "pause",
+      "gate": "speed",
+      "ok": true,
+      "detail": "no late frames"
+    },
+    {
+      "run": "pause",
+      "gate": "events",
+      "ok": true,
+      "detail": "events 01 02"
+    },
+    {
+      "run": "pause",
+      "gate": "rumble",
+      "ok": true,
+      "detail": "0 rumbles (expected 0)"
+    },
+    {
+      "run": "pause",
+      "gate": "sprites",
+      "ok": true,
+      "detail": "at most 6 sprites on one line (limit 8)"
+    },
+    {
+      "run": "pause",
+      "gate": "sound",
+      "ok": true,
+      "detail": "step 3 should make sound (level 0.473)"
+    },
+    {
+      "run": "pause",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot fight shows 13 colours"
+    },
+    {
+      "run": "pause",
+      "gate": "sound",
+      "ok": true,
+      "detail": "step 6 should be silent (level 0.000)"
+    },
+    {
+      "run": "pause",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot paused shows 13 colours"
+    },
+    {
+      "run": "pause",
+      "gate": "sound",
+      "ok": true,
+      "detail": "step 7 should be silent (level 0.000)"
+    },
+    {
+      "run": "pause",
+      "gate": "sound",
+      "ok": true,
+      "detail": "step 9 should make sound (level 0.568)"
+    },
+    {
+      "run": "pause",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot resumed shows 13 colours"
+    },
+    {
+      "run": "pause",
+      "gate": "repeatable",
+      "ok": true,
+      "detail": "a second identical run gives the same pictures and events"
+    },
+    {
+      "run": "pause",
+      "gate": "memory",
+      "ok": true,
+      "detail": "the run does not depend on what RAM held at power on"
+    },
+    {
+      "run": "soak",
+      "gate": "runs",
+      "ok": true,
+      "detail": "7230 frames without a crash"
+    },
+    {
+      "run": "soak",
+      "gate": "speed",
+      "ok": true,
+      "detail": "no late frames"
+    },
+    {
+      "run": "soak",
+      "gate": "events",
+      "ok": true,
+      "detail": "events 01 02 10 10 11 10"
+    },
+    {
+      "run": "soak",
+      "gate": "rumble",
+      "ok": true,
+      "detail": "24 rumbles (expected 24)"
+    },
+    {
+      "run": "soak",
+      "gate": "sprites",
+      "ok": true,
+      "detail": "at most 8 sprites on one line (limit 8)"
+    },
+    {
+      "run": "soak",
+      "gate": "repeatable",
+      "ok": true,
+      "detail": "a second identical run gives the same pictures and events"
+    },
+    {
+      "run": "soak",
+      "gate": "memory",
+      "ok": true,
+      "detail": "the run does not depend on what RAM held at power on"
+    }
+  ],
+  "runs": [
+    {
+      "name": "boot",
+      "crashed": null,
+      "steps": [
+        {
+          "frame": 60,
+          "hash": "1eeccdd3",
+          "swing": 0.4739,
+          "spritesPerLine": 0
+        }
+      ],
+      "events": [
+        {
+          "frame": 5,
+          "code": 1
+        }
+      ],
+      "rumbles": [],
+      "shots": [
+        "boot-title.png"
+      ]
+    },
+    {
+      "name": "moves",
+      "crashed": null,
+      "steps": [
+        {
+          "frame": 30,
+          "hash": "705fd6af",
+          "swing": 0.4739,
+          "spritesPerLine": 0
+        },
+        {
+          "frame": 32,
+          "hash": "173eddc5",
+          "swing": 0.2244,
+          "spritesPerLine": 0
+        },
+        {
+          "frame": 42,
+          "hash": "72f041ce",
+          "swing": 0.4246,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 72,
+          "hash": "b1a87139",
+          "swing": 0.4173,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 100,
+          "hash": "0da7f3ec",
+          "swing": 0.47,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 124,
+          "hash": "2a0f909c",
+          "swing": 0.3768,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 137,
+          "hash": "176de68d",
+          "swing": 0.3139,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 140,
+          "hash": "879844f9",
+          "swing": 0.2662,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 142,
+          "hash": "1d6e1487",
+          "swing": 0.2564,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 144,
+          "hash": "502e6bc9",
+          "swing": 0.2507,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 152,
+          "hash": "abf10172",
+          "swing": 0.2943,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 155,
+          "hash": "f9032452",
+          "swing": 0.3634,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 157,
+          "hash": "0ff5b350",
+          "swing": 0.2928,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 159,
+          "hash": "743e832c",
+          "swing": 0.3354,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 161,
+          "hash": "753815a5",
+          "swing": 0.4533,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 163,
+          "hash": "4193e539",
+          "swing": 0.3139,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 167,
+          "hash": "0158e14c",
+          "swing": 0.2847,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 168,
+          "hash": "2b450db2",
+          "swing": 0.3672,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 169,
+          "hash": "1994b608",
+          "swing": 0.4247,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 180,
+          "hash": "9aa54b2a",
+          "swing": 0.4223,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 196,
+          "hash": "a7260e21",
+          "swing": 0.5173,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 239,
+          "hash": "e40b4dfd",
+          "swing": 0.486,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 261,
+          "hash": "08c07e06",
+          "swing": 0.4966,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 264,
+          "hash": "c72fc81b",
+          "swing": 0.0826,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 266,
+          "hash": "1d9c8646",
+          "swing": 0.4968,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 269,
+          "hash": "b52aaaf1",
+          "swing": 0.5027,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 272,
+          "hash": "7aec63bb",
+          "swing": 0.4823,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 274,
+          "hash": "27329f7a",
+          "swing": 0.3532,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 283,
+          "hash": "986fb4e0",
+          "swing": 0.4768,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 344,
+          "hash": "8e08a08c",
+          "swing": 0.5862,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 346,
+          "hash": "b9ad901d",
+          "swing": 0.3942,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 374,
+          "hash": "0cab0d4f",
+          "swing": 0.5329,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 376,
+          "hash": "14b5f498",
+          "swing": 0.441,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 378,
+          "hash": "d573fd07",
+          "swing": 0.3476,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 380,
+          "hash": "b03b610a",
+          "swing": 0.319,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 382,
+          "hash": "c89b78a1",
+          "swing": 0.3136,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 384,
+          "hash": "fb923ba6",
+          "swing": 0.2953,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 387,
+          "hash": "653fb38c",
+          "swing": 0.2879,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 389,
+          "hash": "292fe7cb",
+          "swing": 0.1685,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 393,
+          "hash": "6f983c15",
+          "swing": 0.4721,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 395,
+          "hash": "8a4465d9",
+          "swing": 0.3421,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 397,
+          "hash": "66bf1f16",
+          "swing": 0.2754,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 399,
+          "hash": "bcbd5bc3",
+          "swing": 0.4771,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 401,
+          "hash": "45b1d3be",
+          "swing": 0.4212,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 403,
+          "hash": "dd264a22",
+          "swing": 0.3867,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 410,
+          "hash": "3cd7f55b",
+          "swing": 0.5819,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 412,
+          "hash": "197a7e10",
+          "swing": 0.4829,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 416,
+          "hash": "170bc8f9",
+          "swing": 0.4985,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 418,
+          "hash": "a4dd42c2",
+          "swing": 0.3194,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 419,
+          "hash": "0a2eeea6",
+          "swing": 0.3536,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 498,
+          "hash": "b49f053d",
+          "swing": 0.5797,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 550,
+          "hash": "6f3d87ce",
+          "swing": 0.5812,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 567,
+          "hash": "177bcd18",
+          "swing": 0.5568,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 580,
+          "hash": "94645412",
+          "swing": 0.3586,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 583,
+          "hash": "6f6cdde2",
+          "swing": 0.13,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 585,
+          "hash": "8711ab88",
+          "swing": 0.4305,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 587,
+          "hash": "c307ce5a",
+          "swing": 0.3405,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 594,
+          "hash": "edee4301",
+          "swing": 0.4272,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 595,
+          "hash": "5b890ebf",
+          "swing": 0.355,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 597,
+          "hash": "3d28f17c",
+          "swing": 0.243,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 604,
+          "hash": "880da192",
+          "swing": 0.4581,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 613,
+          "hash": "f858a4d4",
+          "swing": 0.5,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 677,
+          "hash": "8af8c2ad",
+          "swing": 0.5431,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 679,
+          "hash": "7eef81f6",
+          "swing": 0.136,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 683,
+          "hash": "9e56eeae",
+          "swing": 0.4212,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 704,
+          "hash": "8f7b9e7a",
+          "swing": 0.4803,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 706,
+          "hash": "2081748a",
+          "swing": 0.3131,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 708,
+          "hash": "9026d1c5",
+          "swing": 0.2905,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 710,
+          "hash": "3bc9fbbe",
+          "swing": 0.426,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 712,
+          "hash": "784518e8",
+          "swing": 0.4453,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 716,
+          "hash": "207d9dde",
+          "swing": 0.3441,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 718,
+          "hash": "61b51fe1",
+          "swing": 0.3162,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 720,
+          "hash": "9bda9fea",
+          "swing": 0.296,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 726,
+          "hash": "4bf5e969",
+          "swing": 0.3587,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 728,
+          "hash": "cd13c770",
+          "swing": 0.4417,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 730,
+          "hash": "54f8bc9c",
+          "swing": 0.5041,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 762,
+          "hash": "743ab12a",
+          "swing": 0.497,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 802,
+          "hash": "3909dcf5",
+          "swing": 0.5316,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 806,
+          "hash": "7a6aaa5a",
+          "swing": 0.4001,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 825,
+          "hash": "f199579f",
+          "swing": 0.5284,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 829,
+          "hash": "2ca1bf71",
+          "swing": 0.5139,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 832,
+          "hash": "2cb550f2",
+          "swing": 0.4493,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 862,
+          "hash": "7abfa7e3",
+          "swing": 0.4796,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 896,
+          "hash": "e42a915e",
+          "swing": 0.4419,
+          "spritesPerLine": 8
+        }
+      ],
+      "events": [
+        {
+          "frame": 5,
+          "code": 1
+        },
+        {
+          "frame": 30,
+          "code": 2
+        }
+      ],
+      "rumbles": [
+        {
+          "frame": 178,
+          "frames": 6
+        },
+        {
+          "frame": 281,
+          "frames": 6
+        },
+        {
+          "frame": 417,
+          "frames": 6
+        },
+        {
+          "frame": 602,
+          "frames": 6
+        },
+        {
+          "frame": 611,
+          "frames": 6
+        },
+        {
+          "frame": 728,
+          "frames": 6
+        },
+        {
+          "frame": 823,
+          "frames": 12
+        },
+        {
+          "frame": 823,
+          "frames": 6
+        }
+      ],
+      "shots": [
+        "moves-card.png",
+        "moves-names.png",
+        "moves-fight.png",
+        "moves-walk.png",
+        "moves-jab.png",
+        "moves-cross.png",
+        "moves-upper.png",
+        "moves-launch.png",
+        "moves-kick.png",
+        "moves-spin.png",
+        "moves-airkick.png",
+        "moves-run.png",
+        "moves-rush.png",
+        "moves-rush-second.png",
+        "moves-slide.png",
+        "moves-charge.png",
+        "moves-slam-flash.png",
+        "moves-slam.png",
+        "moves-slam-spread.png",
+        "moves-after.png"
+      ]
+    },
+    {
+      "name": "lose",
+      "crashed": null,
+      "steps": [
+        {
+          "frame": 30,
+          "hash": "705fd6af",
+          "swing": 0.4739,
+          "spritesPerLine": 0
+        },
+        {
+          "frame": 32,
+          "hash": "173eddc5",
+          "swing": 0.2244,
+          "spritesPerLine": 0
+        },
+        {
+          "frame": 4319,
+          "hash": "e0e1f0ff",
+          "swing": 0.7134,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 4347,
+          "hash": "6c3880bc",
+          "swing": 0.4433,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 4422,
+          "hash": "da778a3c",
+          "swing": 0.5146,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 4443,
+          "hash": "7d304402",
+          "swing": 0.5032,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 4445,
+          "hash": "173eddc5",
+          "swing": 0.3163,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 4505,
+          "hash": "fddf5fad",
+          "swing": 0.4358,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 4585,
+          "hash": "02465033",
+          "swing": 0.4766,
+          "spritesPerLine": 7
+        }
+      ],
+      "events": [
+        {
+          "frame": 5,
+          "code": 1
+        },
+        {
+          "frame": 30,
+          "code": 2
+        },
+        {
+          "frame": 4390,
+          "code": 4
+        },
+        {
+          "frame": 4443,
+          "code": 2
+        }
+      ],
+      "rumbles": [
+        {
+          "frame": 420,
+          "frames": 6
+        },
+        {
+          "frame": 574,
+          "frames": 6
+        },
+        {
+          "frame": 724,
+          "frames": 6
+        },
+        {
+          "frame": 874,
+          "frames": 6
+        },
+        {
+          "frame": 1466,
+          "frames": 6
+        },
+        {
+          "frame": 1622,
+          "frames": 6
+        },
+        {
+          "frame": 1772,
+          "frames": 6
+        },
+        {
+          "frame": 1922,
+          "frames": 6
+        },
+        {
+          "frame": 2072,
+          "frames": 6
+        },
+        {
+          "frame": 2802,
+          "frames": 6
+        },
+        {
+          "frame": 3871,
+          "frames": 6
+        },
+        {
+          "frame": 4318,
+          "frames": 6
+        },
+        {
+          "frame": 4318,
+          "frames": 30
+        }
+      ],
+      "shots": [
+        "lose-bao-ko.png",
+        "lose-try-again.png",
+        "lose-retry.png",
+        "lose-refight.png"
+      ]
+    },
+    {
+      "name": "win",
+      "crashed": null,
+      "steps": [
+        {
+          "frame": 30,
+          "hash": "705fd6af",
+          "swing": 0.4739,
+          "spritesPerLine": 0
+        },
+        {
+          "frame": 32,
+          "hash": "173eddc5",
+          "swing": 0.2244,
+          "spritesPerLine": 0
+        },
+        {
+          "frame": 124,
+          "hash": "2a0f909c",
+          "swing": 0.4729,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 136,
+          "hash": "a03bacee",
+          "swing": 0.3139,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 149,
+          "hash": "725ee443",
+          "swing": 0.301,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 151,
+          "hash": "386de094",
+          "swing": 0.0487,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 155,
+          "hash": "9abae6d5",
+          "swing": 0.4549,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 157,
+          "hash": "67ce6b10",
+          "swing": 0.3088,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 161,
+          "hash": "23ce680a",
+          "swing": 0.2651,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 163,
+          "hash": "a37010b3",
+          "swing": 0.4146,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 167,
+          "hash": "fbaeaf39",
+          "swing": 0.3701,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 169,
+          "hash": "5429ae02",
+          "swing": 0.2229,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 175,
+          "hash": "527027be",
+          "swing": 0.4519,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 177,
+          "hash": "f07694d8",
+          "swing": 0.4521,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 181,
+          "hash": "a0bffb7c",
+          "swing": 0.3512,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 183,
+          "hash": "c643c762",
+          "swing": 0.2522,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 187,
+          "hash": "58bda1a8",
+          "swing": 0.2471,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 189,
+          "hash": "36593871",
+          "swing": 0.3373,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 193,
+          "hash": "b0c4837a",
+          "swing": 0.1738,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 195,
+          "hash": "48837dae",
+          "swing": 0.2086,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 199,
+          "hash": "3f1802af",
+          "swing": 0.4182,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 201,
+          "hash": "f1e59b9a",
+          "swing": 0.3576,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 205,
+          "hash": "58debeb1",
+          "swing": 0.2909,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 207,
+          "hash": "0f48da87",
+          "swing": 0.4832,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 211,
+          "hash": "fd665419",
+          "swing": 0.5344,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 213,
+          "hash": "49e99d1d",
+          "swing": 0.3041,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 217,
+          "hash": "f675ba8f",
+          "swing": 0.3628,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 219,
+          "hash": "5c0a12e9",
+          "swing": 0.5467,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 220,
+          "hash": "56c66ea3",
+          "swing": 0.4921,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 223,
+          "hash": "e2e81482",
+          "swing": 0.5049,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 225,
+          "hash": "611215e4",
+          "swing": 0.498,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 229,
+          "hash": "1a9eb5cb",
+          "swing": 0.4684,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 231,
+          "hash": "32ceaea6",
+          "swing": 0.4871,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 235,
+          "hash": "bc3c5a82",
+          "swing": 0.4848,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 237,
+          "hash": "acd6ce7d",
+          "swing": 0.2824,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 238,
+          "hash": "acd6ce7d",
+          "swing": 0.2271,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 241,
+          "hash": "99f7cdad",
+          "swing": 0.385,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 243,
+          "hash": "e31eb95e",
+          "swing": 0.4891,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 247,
+          "hash": "77b8d527",
+          "swing": 0.4506,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 249,
+          "hash": "a340fa23",
+          "swing": 0.3763,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 253,
+          "hash": "b873aee5",
+          "swing": 0.4989,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 255,
+          "hash": "f29a4ce7",
+          "swing": 0.4387,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 259,
+          "hash": "cd3408a6",
+          "swing": 0.3251,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 261,
+          "hash": "ee9d3ec4",
+          "swing": 0.3548,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 265,
+          "hash": "487d5641",
+          "swing": 0.3236,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 267,
+          "hash": "6e63575f",
+          "swing": 0.3915,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 271,
+          "hash": "964677fe",
+          "swing": 0.4499,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 273,
+          "hash": "1f2f6fe3",
+          "swing": 0.4789,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 277,
+          "hash": "6002e4ed",
+          "swing": 0.4604,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 279,
+          "hash": "5dd55056",
+          "swing": 0.3782,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 283,
+          "hash": "cf699f86",
+          "swing": 0.4729,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 285,
+          "hash": "51bc075d",
+          "swing": 0.4041,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 289,
+          "hash": "cba99639",
+          "swing": 0.3545,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 291,
+          "hash": "574756e5",
+          "swing": 0.4049,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 295,
+          "hash": "685311fc",
+          "swing": 0.3592,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 297,
+          "hash": "a63c9a9c",
+          "swing": 0.4723,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 301,
+          "hash": "6acb03c3",
+          "swing": 0.3417,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 303,
+          "hash": "d9284e6e",
+          "swing": 0.4225,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 307,
+          "hash": "9dccd81b",
+          "swing": 0.5156,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 309,
+          "hash": "3f002ae2",
+          "swing": 0.3111,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 313,
+          "hash": "e1db460d",
+          "swing": 0.3892,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 315,
+          "hash": "a3117c96",
+          "swing": 0.4844,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 319,
+          "hash": "ca8e5f39",
+          "swing": 0.4647,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 321,
+          "hash": "e95c11ad",
+          "swing": 0.4912,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 325,
+          "hash": "656e33f3",
+          "swing": 0.4476,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 327,
+          "hash": "acea1f0b",
+          "swing": 0.4105,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 331,
+          "hash": "547cef86",
+          "swing": 0.3624,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 333,
+          "hash": "bb6cfe78",
+          "swing": 0.3447,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 339,
+          "hash": "d132ddb9",
+          "swing": 0.331,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 341,
+          "hash": "4f01d06c",
+          "swing": 0.3319,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 350,
+          "hash": "0a6c255a",
+          "swing": 0.4923,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 352,
+          "hash": "9b4bc29e",
+          "swing": 0.3092,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 355,
+          "hash": "fef55b8c",
+          "swing": 0.372,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 357,
+          "hash": "034e50cc",
+          "swing": 0.3087,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 361,
+          "hash": "2a10ab92",
+          "swing": 0.5034,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 363,
+          "hash": "197cfc9b",
+          "swing": 0.4475,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 367,
+          "hash": "484d4ff2",
+          "swing": 0.4771,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 369,
+          "hash": "e176dcb3",
+          "swing": 0.443,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 373,
+          "hash": "3d90bc44",
+          "swing": 0.4011,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 375,
+          "hash": "40e8aceb",
+          "swing": 0.3217,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 381,
+          "hash": "18452532",
+          "swing": 0.4774,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 383,
+          "hash": "2cd661e4",
+          "swing": 0.5173,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 387,
+          "hash": "9e4c2a54",
+          "swing": 0.2931,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 389,
+          "hash": "2e9e779b",
+          "swing": 0.2412,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 400,
+          "hash": "bd57aaf3",
+          "swing": 0.4885,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 402,
+          "hash": "7bca30be",
+          "swing": 0.3958,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 404,
+          "hash": "45712bcf",
+          "swing": 0.3659,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 407,
+          "hash": "a3e097e0",
+          "swing": 0.4905,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 409,
+          "hash": "a72caacb",
+          "swing": 0.423,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 413,
+          "hash": "8227e777",
+          "swing": 0.3723,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 415,
+          "hash": "16e1b8d5",
+          "swing": 0.4071,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 419,
+          "hash": "ceb62696",
+          "swing": 0.4141,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 421,
+          "hash": "6b146b21",
+          "swing": 0.3487,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 427,
+          "hash": "b5719ad2",
+          "swing": 0.4682,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 429,
+          "hash": "e59305a2",
+          "swing": 0.5097,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 433,
+          "hash": "1c7e17b3",
+          "swing": 0.4399,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 435,
+          "hash": "7dd93b5c",
+          "swing": 0.3545,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 447,
+          "hash": "c5f0416f",
+          "swing": 0.425,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 449,
+          "hash": "9f93f52c",
+          "swing": 0.3797,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 451,
+          "hash": "51077c8d",
+          "swing": 0.3599,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 455,
+          "hash": "7c035ace",
+          "swing": 0.4963,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 457,
+          "hash": "981558dd",
+          "swing": 0.47,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 462,
+          "hash": "6130c302",
+          "swing": 0.4326,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 487,
+          "hash": "5d415232",
+          "swing": 0.5543,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 493,
+          "hash": "65874da9",
+          "swing": 0.3877,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 496,
+          "hash": "3ab9f9dd",
+          "swing": 0.4154,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 498,
+          "hash": "8dc72de3",
+          "swing": 0.3947,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 502,
+          "hash": "99b29674",
+          "swing": 0.3939,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 504,
+          "hash": "544df1a1",
+          "swing": 0.3573,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 508,
+          "hash": "bb61c9c8",
+          "swing": 0.4764,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 510,
+          "hash": "c9161e4b",
+          "swing": 0.4701,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 521,
+          "hash": "8eae69e1",
+          "swing": 0.4591,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 523,
+          "hash": "5e8822dc",
+          "swing": 0.5168,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 527,
+          "hash": "855cd725",
+          "swing": 0.5213,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 529,
+          "hash": "a39da56b",
+          "swing": 0.3906,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 533,
+          "hash": "bdfb10c0",
+          "swing": 0.3294,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 535,
+          "hash": "cfb17276",
+          "swing": 0.3136,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 539,
+          "hash": "3e4d5f3d",
+          "swing": 0.4505,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 541,
+          "hash": "3e4d5f3d",
+          "swing": 0.3524,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 545,
+          "hash": "e13f8c04",
+          "swing": 0.4619,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 547,
+          "hash": "8cb063cd",
+          "swing": 0.4964,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 551,
+          "hash": "7f611cc3",
+          "swing": 0.4647,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 553,
+          "hash": "ee1e5f74",
+          "swing": 0.2903,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 557,
+          "hash": "d1a673b7",
+          "swing": 0.3702,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 559,
+          "hash": "1de00a3a",
+          "swing": 0.4259,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 565,
+          "hash": "2cedb260",
+          "swing": 0.376,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 567,
+          "hash": "10a862c4",
+          "swing": 0.487,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 571,
+          "hash": "bc38bb83",
+          "swing": 0.5565,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 573,
+          "hash": "6608d4f5",
+          "swing": 0.4067,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 577,
+          "hash": "09d6f2ad",
+          "swing": 0.4576,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 579,
+          "hash": "88ec7b43",
+          "swing": 0.4029,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 595,
+          "hash": "53405a9e",
+          "swing": 0.4492,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 643,
+          "hash": "4fc87a5e",
+          "swing": 0.4642,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 686,
+          "hash": "9795776b",
+          "swing": 0.5464,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 688,
+          "hash": "d3a1defb",
+          "swing": 0.4045,
+          "spritesPerLine": 2
+        },
+        {
+          "frame": 705,
+          "hash": "bd05035a",
+          "swing": 0.5148,
+          "spritesPerLine": 4
+        },
+        {
+          "frame": 707,
+          "hash": "c38c891c",
+          "swing": 0.2942,
+          "spritesPerLine": 4
+        },
+        {
+          "frame": 710,
+          "hash": "6ac4d6fa",
+          "swing": 0.4223,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 753,
+          "hash": "458c7364",
+          "swing": 0.5686,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 798,
+          "hash": "a0a2520e",
+          "swing": 0.5564,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 933,
+          "hash": "fc1f5368",
+          "swing": 0.6062,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 981,
+          "hash": "3b2b9579",
+          "swing": 0.4569,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 993,
+          "hash": "af6ed4e7",
+          "swing": 0.3324,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1006,
+          "hash": "7da64824",
+          "swing": 0.3255,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1008,
+          "hash": "7a8ca496",
+          "swing": 0.0662,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1010,
+          "hash": "d475dd7f",
+          "swing": 0.3268,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1012,
+          "hash": "7b0804dc",
+          "swing": 0.4486,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1014,
+          "hash": "db8cbe6a",
+          "swing": 0.3835,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1018,
+          "hash": "f6b66c88",
+          "swing": 0.4273,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1020,
+          "hash": "0aef90c2",
+          "swing": 0.4286,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1024,
+          "hash": "e099f588",
+          "swing": 0.418,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1026,
+          "hash": "44bdb56b",
+          "swing": 0.3208,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1030,
+          "hash": "5e9fabc6",
+          "swing": 0.4442,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1032,
+          "hash": "12706a63",
+          "swing": 0.4265,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1036,
+          "hash": "0b5f4400",
+          "swing": 0.4418,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1038,
+          "hash": "c38d6013",
+          "swing": 0.4127,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1042,
+          "hash": "b9978b89",
+          "swing": 0.3888,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1044,
+          "hash": "7088b1f4",
+          "swing": 0.3836,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1048,
+          "hash": "aa5e1da0",
+          "swing": 0.3683,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1050,
+          "hash": "ec3f1827",
+          "swing": 0.1749,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1054,
+          "hash": "4cc9227e",
+          "swing": 0.3685,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1056,
+          "hash": "f6b830aa",
+          "swing": 0.358,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1060,
+          "hash": "01ebdd2a",
+          "swing": 0.3496,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1062,
+          "hash": "846cbc8a",
+          "swing": 0.2908,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1066,
+          "hash": "4ed4dc8d",
+          "swing": 0.4693,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1068,
+          "hash": "27aa8ba1",
+          "swing": 0.3724,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1072,
+          "hash": "1119b6e7",
+          "swing": 0.3264,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1074,
+          "hash": "608590c1",
+          "swing": 0.3087,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1078,
+          "hash": "fe851601",
+          "swing": 0.477,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1080,
+          "hash": "39b8d685",
+          "swing": 0.4008,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1084,
+          "hash": "89ad6b3d",
+          "swing": 0.5108,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1086,
+          "hash": "a289f21d",
+          "swing": 0.4947,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1090,
+          "hash": "e32ed510",
+          "swing": 0.4947,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1092,
+          "hash": "58b1e3a7",
+          "swing": 0.4307,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1096,
+          "hash": "caa699ef",
+          "swing": 0.3717,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1098,
+          "hash": "6b9bbacf",
+          "swing": 0.2963,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1114,
+          "hash": "6bb220b6",
+          "swing": 0.5048,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1116,
+          "hash": "c830194a",
+          "swing": 0.4074,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1118,
+          "hash": "92dd5f13",
+          "swing": 0.3376,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1121,
+          "hash": "c5a0d323",
+          "swing": 0.4992,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1123,
+          "hash": "fe6542f9",
+          "swing": 0.4305,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1127,
+          "hash": "bac68be5",
+          "swing": 0.3859,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1129,
+          "hash": "1ef344bb",
+          "swing": 0.464,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1133,
+          "hash": "bae0ee40",
+          "swing": 0.5035,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1135,
+          "hash": "b7bee263",
+          "swing": 0.3071,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1142,
+          "hash": "da79b97c",
+          "swing": 0.4902,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1144,
+          "hash": "1d75bc45",
+          "swing": 0.5096,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1148,
+          "hash": "85a3cb5d",
+          "swing": 0.2894,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1150,
+          "hash": "9c25fe51",
+          "swing": 0.2196,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1154,
+          "hash": "8b77b9f0",
+          "swing": 0.3304,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1156,
+          "hash": "244479e3",
+          "swing": 0.2957,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1160,
+          "hash": "44d37134",
+          "swing": 0.4735,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1162,
+          "hash": "188e6eba",
+          "swing": 0.4091,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1174,
+          "hash": "2a6ade09",
+          "swing": 0.4329,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1176,
+          "hash": "e917d9d4",
+          "swing": 0.4633,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1178,
+          "hash": "f1d674b8",
+          "swing": 0.4746,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1182,
+          "hash": "b3c5023d",
+          "swing": 0.515,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1184,
+          "hash": "b8445af1",
+          "swing": 0.4521,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1197,
+          "hash": "089f6f37",
+          "swing": 0.5201,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1242,
+          "hash": "6d89cdd3",
+          "swing": 0.5148,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1244,
+          "hash": "f72fa73a",
+          "swing": 0.2646,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1255,
+          "hash": "263b3c54",
+          "swing": 0.4344,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1258,
+          "hash": "f58b2073",
+          "swing": 0.4413,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1260,
+          "hash": "ddac5852",
+          "swing": 0.387,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1262,
+          "hash": "c4f6b781",
+          "swing": 0.2104,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1264,
+          "hash": "fd733b58",
+          "swing": 0.1014,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1266,
+          "hash": "b4b29fec",
+          "swing": 0.0784,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1268,
+          "hash": "6eb2d405",
+          "swing": 0.4685,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1270,
+          "hash": "fbec201f",
+          "swing": 0.3875,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1272,
+          "hash": "22030842",
+          "swing": 0.3242,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1274,
+          "hash": "7d9e797a",
+          "swing": 0.2777,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1278,
+          "hash": "8ec0913d",
+          "swing": 0.2761,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1281,
+          "hash": "21355b2d",
+          "swing": 0.4893,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1283,
+          "hash": "8aeb4898",
+          "swing": 0.3302,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1294,
+          "hash": "f4b4887e",
+          "swing": 0.5142,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 1307,
+          "hash": "64ae619a",
+          "swing": 0.4833,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1309,
+          "hash": "f3980e0d",
+          "swing": 0.3606,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1311,
+          "hash": "b8316eaa",
+          "swing": 0.1131,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1313,
+          "hash": "596a79bb",
+          "swing": 0.0869,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1315,
+          "hash": "5f1cad94",
+          "swing": 0.4818,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1318,
+          "hash": "378ef00f",
+          "swing": 0.5158,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1320,
+          "hash": "6a980237",
+          "swing": 0.4514,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1324,
+          "hash": "2a84c4f0",
+          "swing": 0.4792,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1326,
+          "hash": "bbecdcd8",
+          "swing": 0.4769,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1330,
+          "hash": "372b80dd",
+          "swing": 0.4734,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1332,
+          "hash": "e62261ce",
+          "swing": 0.4607,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1336,
+          "hash": "ba380e04",
+          "swing": 0.3858,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1338,
+          "hash": "d0306894",
+          "swing": 0.3987,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1342,
+          "hash": "a3276c57",
+          "swing": 0.5132,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1344,
+          "hash": "e60a6883",
+          "swing": 0.4976,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1348,
+          "hash": "847503b4",
+          "swing": 0.473,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1350,
+          "hash": "6f024fa8",
+          "swing": 0.4131,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1354,
+          "hash": "3b2070ee",
+          "swing": 0.465,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1356,
+          "hash": "453f61a2",
+          "swing": 0.4394,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1360,
+          "hash": "20f1bf4b",
+          "swing": 0.2329,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1362,
+          "hash": "87760c56",
+          "swing": 0.3346,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1366,
+          "hash": "82e3ef88",
+          "swing": 0.516,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1368,
+          "hash": "9573dce4",
+          "swing": 0.3461,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1371,
+          "hash": "87034e0e",
+          "swing": 0.3644,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1394,
+          "hash": "82a06737",
+          "swing": 0.512,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1404,
+          "hash": "244520d8",
+          "swing": 0.4001,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 1406,
+          "hash": "af2b50e6",
+          "swing": 0.1646,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 1410,
+          "hash": "ccbdebe4",
+          "swing": 0.4327,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1412,
+          "hash": "2dded6bb",
+          "swing": 0.5267,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1416,
+          "hash": "1dfc69f7",
+          "swing": 0.4462,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1418,
+          "hash": "a0cab2eb",
+          "swing": 0.4293,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1422,
+          "hash": "1390ed09",
+          "swing": 0.4659,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1424,
+          "hash": "826580cd",
+          "swing": 0.365,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1429,
+          "hash": "272c2a1c",
+          "swing": 0.4333,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1431,
+          "hash": "c5eaa19c",
+          "swing": 0.483,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1435,
+          "hash": "daf6ccf2",
+          "swing": 0.513,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1437,
+          "hash": "4510b69f",
+          "swing": 0.4694,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1441,
+          "hash": "97cafecb",
+          "swing": 0.3944,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1443,
+          "hash": "e5166281",
+          "swing": 0.3714,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1447,
+          "hash": "1c111692",
+          "swing": 0.3946,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1449,
+          "hash": "1c111692",
+          "swing": 0.3836,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1453,
+          "hash": "65731511",
+          "swing": 0.368,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1455,
+          "hash": "f15ed0fa",
+          "swing": 0.3738,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1459,
+          "hash": "8b4388bf",
+          "swing": 0.3513,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1461,
+          "hash": "a994f1eb",
+          "swing": 0.3631,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1465,
+          "hash": "05507088",
+          "swing": 0.3959,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1467,
+          "hash": "137411ec",
+          "swing": 0.3384,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1474,
+          "hash": "209eba63",
+          "swing": 0.4709,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1476,
+          "hash": "ec1fc1d2",
+          "swing": 0.507,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1480,
+          "hash": "77b2f3b5",
+          "swing": 0.4146,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1482,
+          "hash": "376d5d50",
+          "swing": 0.3177,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1486,
+          "hash": "25af1ffd",
+          "swing": 0.2827,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1488,
+          "hash": "25af1ffd",
+          "swing": 0.1324,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1492,
+          "hash": "8f223cad",
+          "swing": 0.4136,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1494,
+          "hash": "6158b781",
+          "swing": 0.3102,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1498,
+          "hash": "53f1ffbe",
+          "swing": 0.4166,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1500,
+          "hash": "16117fb7",
+          "swing": 0.4763,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1534,
+          "hash": "522e403f",
+          "swing": 0.512,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1536,
+          "hash": "3b7b5e6d",
+          "swing": 0.178,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1547,
+          "hash": "c990a321",
+          "swing": 0.5452,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1572,
+          "hash": "9978d209",
+          "swing": 0.4315,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1584,
+          "hash": "040b78f8",
+          "swing": 0.3646,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1586,
+          "hash": "68688446",
+          "swing": 0.4303,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1590,
+          "hash": "9300e0cc",
+          "swing": 0.4412,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1592,
+          "hash": "6d79be21",
+          "swing": 0.3753,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1596,
+          "hash": "cbccedd1",
+          "swing": 0.3136,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1598,
+          "hash": "f0c9c6d9",
+          "swing": 0.4561,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1610,
+          "hash": "2c2d74b2",
+          "swing": 0.4987,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1612,
+          "hash": "27d09f79",
+          "swing": 0.5245,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1616,
+          "hash": "dd85b224",
+          "swing": 0.3908,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1618,
+          "hash": "454b41dc",
+          "swing": 0.3358,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1622,
+          "hash": "536379e4",
+          "swing": 0.3252,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1624,
+          "hash": "46ff21c4",
+          "swing": 0.2879,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1628,
+          "hash": "855a431d",
+          "swing": 0.3181,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1630,
+          "hash": "85830f0f",
+          "swing": 0.1357,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1634,
+          "hash": "c27551b3",
+          "swing": 0.4655,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1636,
+          "hash": "a100e13b",
+          "swing": 0.4745,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1641,
+          "hash": "4af8f44e",
+          "swing": 0.397,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1643,
+          "hash": "48573e18",
+          "swing": 0.4197,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1655,
+          "hash": "e89a6d22",
+          "swing": 0.5007,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1657,
+          "hash": "f8a5e50a",
+          "swing": 0.4873,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1661,
+          "hash": "1867c7aa",
+          "swing": 0.3921,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 1663,
+          "hash": "fd10c71a",
+          "swing": 0.3656,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1667,
+          "hash": "f9d4bc0f",
+          "swing": 0.3428,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1669,
+          "hash": "c2e25526",
+          "swing": 0.3329,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1673,
+          "hash": "c2e25526",
+          "swing": 0.3066,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1675,
+          "hash": "602f6522",
+          "swing": 0.3496,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1679,
+          "hash": "2f68662b",
+          "swing": 0.5179,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1681,
+          "hash": "9a577818",
+          "swing": 0.5162,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1685,
+          "hash": "64ca1d6f",
+          "swing": 0.3771,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1687,
+          "hash": "62caa801",
+          "swing": 0.2802,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1691,
+          "hash": "3bf8b0e0",
+          "swing": 0.5117,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1693,
+          "hash": "0d50c5d8",
+          "swing": 0.3415,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1699,
+          "hash": "3fa1d196",
+          "swing": 0.3371,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1701,
+          "hash": "ce2dc074",
+          "swing": 0.5324,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1705,
+          "hash": "81a0ae20",
+          "swing": 0.5311,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1707,
+          "hash": "6c518e26",
+          "swing": 0.3913,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1711,
+          "hash": "d2715bd5",
+          "swing": 0.3554,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1713,
+          "hash": "d2715bd5",
+          "swing": 0.3304,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1717,
+          "hash": "efc21975",
+          "swing": 0.4264,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1719,
+          "hash": "efc21975",
+          "swing": 0.3049,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1723,
+          "hash": "f7382324",
+          "swing": 0.3403,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1725,
+          "hash": "9f5d5b06",
+          "swing": 0.5495,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1729,
+          "hash": "e466e56a",
+          "swing": 0.5147,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1731,
+          "hash": "1f4de338",
+          "swing": 0.356,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1735,
+          "hash": "93fc49eb",
+          "swing": 0.4956,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1737,
+          "hash": "77261456",
+          "swing": 0.3597,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1745,
+          "hash": "e2278d98",
+          "swing": 0.4235,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1747,
+          "hash": "b7ccffa6",
+          "swing": 0.5571,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1751,
+          "hash": "5524cacf",
+          "swing": 0.5022,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1753,
+          "hash": "e14f1f8a",
+          "swing": 0.3553,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1757,
+          "hash": "6d82e629",
+          "swing": 0.3405,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1759,
+          "hash": "6d82e629",
+          "swing": 0.3334,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1763,
+          "hash": "6d82e629",
+          "swing": 0.4626,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1765,
+          "hash": "fd63f55d",
+          "swing": 0.3374,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1769,
+          "hash": "26ddfc6f",
+          "swing": 0.3929,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1771,
+          "hash": "d88cc7d9",
+          "swing": 0.348,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 1778,
+          "hash": "2d7dde28",
+          "swing": 0.515,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2001,
+          "hash": "da5a69ba",
+          "swing": 0.5799,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2049,
+          "hash": "8a4becf8",
+          "swing": 0.4823,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 2052,
+          "hash": "51ffe171",
+          "swing": 0.306,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 2061,
+          "hash": "0ae1e933",
+          "swing": 0.431,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 2073,
+          "hash": "2411958c",
+          "swing": 0.391,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 2075,
+          "hash": "20c15750",
+          "swing": 0.3046,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 2077,
+          "hash": "195562b0",
+          "swing": 0.3198,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 2081,
+          "hash": "5eb1c38d",
+          "swing": 0.4348,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2083,
+          "hash": "95cabae7",
+          "swing": 0.4593,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2087,
+          "hash": "023d0ee6",
+          "swing": 0.3969,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2089,
+          "hash": "3c7fdaba",
+          "swing": 0.4126,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2093,
+          "hash": "e73ada37",
+          "swing": 0.404,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2095,
+          "hash": "a876bab7",
+          "swing": 0.3279,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2100,
+          "hash": "b547e662",
+          "swing": 0.4775,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2102,
+          "hash": "b9cafc07",
+          "swing": 0.5232,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2106,
+          "hash": "98431f2d",
+          "swing": 0.4384,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2108,
+          "hash": "5addcc57",
+          "swing": 0.2006,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2112,
+          "hash": "9401a4d4",
+          "swing": 0.4274,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2114,
+          "hash": "de119164",
+          "swing": 0.3336,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2118,
+          "hash": "e3dda25e",
+          "swing": 0.3626,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2120,
+          "hash": "2a931827",
+          "swing": 0.4047,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2124,
+          "hash": "aec61247",
+          "swing": 0.4854,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2126,
+          "hash": "f8cfdc34",
+          "swing": 0.4617,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2130,
+          "hash": "5841e863",
+          "swing": 0.4131,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2132,
+          "hash": "82100ae4",
+          "swing": 0.4109,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2136,
+          "hash": "1c5bd0b6",
+          "swing": 0.5018,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2138,
+          "hash": "5d691e4e",
+          "swing": 0.3552,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2142,
+          "hash": "44ec31da",
+          "swing": 0.3536,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2144,
+          "hash": "79841258",
+          "swing": 0.4934,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 2148,
+          "hash": "7003882f",
+          "swing": 0.5369,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2150,
+          "hash": "ad012258",
+          "swing": 0.5052,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2154,
+          "hash": "ba26e3e3",
+          "swing": 0.4514,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2156,
+          "hash": "c823fde8",
+          "swing": 0.4648,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2160,
+          "hash": "2e4de427",
+          "swing": 0.4617,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2162,
+          "hash": "763140fb",
+          "swing": 0.2755,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2166,
+          "hash": "ff65b202",
+          "swing": 0.3281,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2168,
+          "hash": "bb618f4b",
+          "swing": 0.3858,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2172,
+          "hash": "0d62f0c1",
+          "swing": 0.3394,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2174,
+          "hash": "7d53dbff",
+          "swing": 0.2749,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2178,
+          "hash": "7ead2efc",
+          "swing": 0.5163,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2180,
+          "hash": "0b5af317",
+          "swing": 0.3869,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2184,
+          "hash": "6c3429ff",
+          "swing": 0.4294,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2186,
+          "hash": "17605fa0",
+          "swing": 0.4258,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2190,
+          "hash": "949529fe",
+          "swing": 0.4859,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2192,
+          "hash": "68fa0e3d",
+          "swing": 0.4282,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2196,
+          "hash": "758d0d23",
+          "swing": 0.4925,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2198,
+          "hash": "306547db",
+          "swing": 0.4594,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2202,
+          "hash": "00b4f777",
+          "swing": 0.4914,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2204,
+          "hash": "49a890f9",
+          "swing": 0.3215,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2206,
+          "hash": "267f02ce",
+          "swing": 0.4488,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2208,
+          "hash": "ec7f8acb",
+          "swing": 0.4348,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2210,
+          "hash": "e0353645",
+          "swing": 0.4315,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2214,
+          "hash": "9aa50b9f",
+          "swing": 0.428,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2216,
+          "hash": "90da8702",
+          "swing": 0.2949,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2220,
+          "hash": "4cd40a74",
+          "swing": 0.3338,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2222,
+          "hash": "9269d4e8",
+          "swing": 0.4475,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2226,
+          "hash": "95a309c7",
+          "swing": 0.3451,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2228,
+          "hash": "f3957f82",
+          "swing": 0.3828,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2232,
+          "hash": "e26d301c",
+          "swing": 0.483,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2234,
+          "hash": "dd3a7606",
+          "swing": 0.4177,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2238,
+          "hash": "e9da5720",
+          "swing": 0.4889,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2240,
+          "hash": "7f4fa010",
+          "swing": 0.4908,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2244,
+          "hash": "2f486d44",
+          "swing": 0.39,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2246,
+          "hash": "fbe23aad",
+          "swing": 0.484,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2250,
+          "hash": "178dc980",
+          "swing": 0.5247,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2252,
+          "hash": "05cdf480",
+          "swing": 0.4141,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2256,
+          "hash": "5dcb7481",
+          "swing": 0.3521,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2258,
+          "hash": "bee58d4d",
+          "swing": 0.4049,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2262,
+          "hash": "e1a07051",
+          "swing": 0.3813,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2264,
+          "hash": "d3236378",
+          "swing": 0.2911,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2278,
+          "hash": "1b073118",
+          "swing": 0.4809,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2312,
+          "hash": "04fabb0f",
+          "swing": 0.5259,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2335,
+          "hash": "0f91f5f6",
+          "swing": 0.5078,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2357,
+          "hash": "36fd5eb7",
+          "swing": 0.4899,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2391,
+          "hash": "c77e9c05",
+          "swing": 0.4714,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2412,
+          "hash": "852f628f",
+          "swing": 0.5016,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2441,
+          "hash": "7ab01be6",
+          "swing": 0.5116,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2478,
+          "hash": "4feb0b31",
+          "swing": 0.4936,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2512,
+          "hash": "c214c691",
+          "swing": 0.5441,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2557,
+          "hash": "c6cad2b3",
+          "swing": 0.531,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2591,
+          "hash": "eeb7f987",
+          "swing": 0.484,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2627,
+          "hash": "78c7ebdb",
+          "swing": 0.567,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2629,
+          "hash": "37079b7b",
+          "swing": 0.4088,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2634,
+          "hash": "a5f65a44",
+          "swing": 0.4489,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2636,
+          "hash": "eba91969",
+          "swing": 0.3719,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 2640,
+          "hash": "f81c788a",
+          "swing": 0.44,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2642,
+          "hash": "49a007a2",
+          "swing": 0.4234,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2646,
+          "hash": "60ad2af9",
+          "swing": 0.3862,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2648,
+          "hash": "d1e535b2",
+          "swing": 0.4404,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2661,
+          "hash": "8b25d09c",
+          "swing": 0.4527,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2663,
+          "hash": "5a2ec3d1",
+          "swing": 0.3735,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2679,
+          "hash": "89631d4b",
+          "swing": 0.5183,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2686,
+          "hash": "48988386",
+          "swing": 0.5024,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2688,
+          "hash": "090cc2b3",
+          "swing": 0.4293,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 2690,
+          "hash": "239007b7",
+          "swing": 0.4195,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 2692,
+          "hash": "ec6e682d",
+          "swing": 0.4039,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 2694,
+          "hash": "33653e4b",
+          "swing": 0.5251,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 2696,
+          "hash": "2cd4fdae",
+          "swing": 0.4702,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 2698,
+          "hash": "6e34bb45",
+          "swing": 0.3615,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 2700,
+          "hash": "61f896b7",
+          "swing": 0.4099,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 2702,
+          "hash": "f4daa543",
+          "swing": 0.3848,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 2704,
+          "hash": "dbd837f7",
+          "swing": 0.3079,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 2706,
+          "hash": "240fabbd",
+          "swing": 0.4696,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 2708,
+          "hash": "1858b726",
+          "swing": 0.3794,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 2710,
+          "hash": "76a35d43",
+          "swing": 0.2701,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 2725,
+          "hash": "a3ff7325",
+          "swing": 0.5076,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2759,
+          "hash": "6d8dae1c",
+          "swing": 0.5672,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2804,
+          "hash": "bb2e8866",
+          "swing": 0.5461,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2806,
+          "hash": "b6e2289a",
+          "swing": 0.3366,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2810,
+          "hash": "d3efcdfe",
+          "swing": 0.4551,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 2812,
+          "hash": "72436dce",
+          "swing": 0.3533,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 2816,
+          "hash": "72594e42",
+          "swing": 0.4301,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2818,
+          "hash": "6d9ddd48",
+          "swing": 0.3972,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2822,
+          "hash": "0442b152",
+          "swing": 0.3933,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2824,
+          "hash": "401e4e8a",
+          "swing": 0.3524,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2828,
+          "hash": "dfffaffe",
+          "swing": 0.3872,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2830,
+          "hash": "f79fc3d1",
+          "swing": 0.3692,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2834,
+          "hash": "46999d70",
+          "swing": 0.3962,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2836,
+          "hash": "796cce43",
+          "swing": 0.456,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2840,
+          "hash": "a36d8838",
+          "swing": 0.5006,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2842,
+          "hash": "464fe8b4",
+          "swing": 0.4755,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 2846,
+          "hash": "5a4a60b7",
+          "swing": 0.4157,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 2848,
+          "hash": "0c43ca22",
+          "swing": 0.3112,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 2852,
+          "hash": "92609453",
+          "swing": 0.3901,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2854,
+          "hash": "63b53e8e",
+          "swing": 0.3584,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2858,
+          "hash": "1a573303",
+          "swing": 0.3459,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2860,
+          "hash": "f8ef1983",
+          "swing": 0.5054,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2864,
+          "hash": "02c5a50f",
+          "swing": 0.4373,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2866,
+          "hash": "2774fd98",
+          "swing": 0.4863,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2877,
+          "hash": "9a0c9ab3",
+          "swing": 0.485,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2879,
+          "hash": "f877adaf",
+          "swing": 0.4433,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2883,
+          "hash": "b716313c",
+          "swing": 0.4175,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2885,
+          "hash": "1f441ada",
+          "swing": 0.3802,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2894,
+          "hash": "d06e532f",
+          "swing": 0.403,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2896,
+          "hash": "ccc75ed3",
+          "swing": 0.3722,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2900,
+          "hash": "f1e7e78c",
+          "swing": 0.367,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2902,
+          "hash": "47c8044c",
+          "swing": 0.3581,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2906,
+          "hash": "785fe5c9",
+          "swing": 0.3857,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2908,
+          "hash": "c735297e",
+          "swing": 0.471,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2912,
+          "hash": "afb55db6",
+          "swing": 0.4684,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2914,
+          "hash": "fb878b94",
+          "swing": 0.3734,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2918,
+          "hash": "55288e92",
+          "swing": 0.2247,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2920,
+          "hash": "0dd31608",
+          "swing": 0.3453,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2923,
+          "hash": "469f5efd",
+          "swing": 0.3195,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2957,
+          "hash": "618031de",
+          "swing": 0.5302,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 2993,
+          "hash": "dea6b41a",
+          "swing": 0.524,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3005,
+          "hash": "84a25365",
+          "swing": 0.489,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3036,
+          "hash": "4a86d121",
+          "swing": 0.4401,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3038,
+          "hash": "b38a945f",
+          "swing": 0.2976,
+          "spritesPerLine": 5
+        },
+        {
+          "frame": 3040,
+          "hash": "39a31de7",
+          "swing": 0.2201,
+          "spritesPerLine": 2
+        },
+        {
+          "frame": 3042,
+          "hash": "b7101473",
+          "swing": 0.1016,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 3044,
+          "hash": "f18dae19",
+          "swing": 0.5053,
+          "spritesPerLine": 5
+        },
+        {
+          "frame": 3046,
+          "hash": "dd03bc83",
+          "swing": 0.3882,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3049,
+          "hash": "e4a90369",
+          "swing": 0.3349,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3051,
+          "hash": "ebbb5daa",
+          "swing": 0.3108,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3056,
+          "hash": "9152101c",
+          "swing": 0.3314,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3058,
+          "hash": "930d1e85",
+          "swing": 0.2992,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 3091,
+          "hash": "49d09819",
+          "swing": 0.5833,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 3136,
+          "hash": "d5453094",
+          "swing": 0.5094,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3170,
+          "hash": "c7bcb2e9",
+          "swing": 0.4552,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3236,
+          "hash": "f64a739c",
+          "swing": 0.5089,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3238,
+          "hash": "482749e7",
+          "swing": 0.3238,
+          "spritesPerLine": 5
+        },
+        {
+          "frame": 3240,
+          "hash": "588ac641",
+          "swing": 0.2868,
+          "spritesPerLine": 2
+        },
+        {
+          "frame": 3242,
+          "hash": "aea72029",
+          "swing": 0.3142,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 3244,
+          "hash": "102a9fe8",
+          "swing": 0.425,
+          "spritesPerLine": 5
+        },
+        {
+          "frame": 3246,
+          "hash": "a114e594",
+          "swing": 0.3371,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3249,
+          "hash": "d1ba9349",
+          "swing": 0.3164,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3251,
+          "hash": "11e408e3",
+          "swing": 0.3327,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3254,
+          "hash": "dcaf8144",
+          "swing": 0.3128,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3256,
+          "hash": "22e5069d",
+          "swing": 0.5178,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3258,
+          "hash": "cca287db",
+          "swing": 0.4819,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3291,
+          "hash": "ff7f697e",
+          "swing": 0.5172,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3336,
+          "hash": "3cc76137",
+          "swing": 0.5152,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3370,
+          "hash": "1942e550",
+          "swing": 0.4685,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3406,
+          "hash": "d05675df",
+          "swing": 0.5363,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3449,
+          "hash": "0f81a9fe",
+          "swing": 0.4468,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3457,
+          "hash": "0258ec50",
+          "swing": 0.402,
+          "spritesPerLine": 5
+        },
+        {
+          "frame": 3491,
+          "hash": "934c295a",
+          "swing": 0.5145,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 3514,
+          "hash": "6dadffb7",
+          "swing": 0.5634,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3536,
+          "hash": "2bd20114",
+          "swing": 0.4884,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3570,
+          "hash": "d34c73d4",
+          "swing": 0.4769,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3606,
+          "hash": "1738b5ad",
+          "swing": 0.5297,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3634,
+          "hash": "d33f6e7d",
+          "swing": 0.4522,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3755,
+          "hash": "a94193e9",
+          "swing": 0.5914,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3789,
+          "hash": "ac3d1a95",
+          "swing": 0.5527,
+          "spritesPerLine": 7
+        },
+        {
+          "frame": 3808,
+          "hash": "c5f043da",
+          "swing": 0.51,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 3838,
+          "hash": "d99a5f07",
+          "swing": 0.5048,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 4004,
+          "hash": "6fbe624a",
+          "swing": 0.6043,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 4154,
+          "hash": "9f4db7a4",
+          "swing": 0.6036,
+          "spritesPerLine": 3
+        },
+        {
+          "frame": 4232,
+          "hash": "fbca01a3",
+          "swing": 0.588,
+          "spritesPerLine": 3
+        },
+        {
+          "frame": 4234,
+          "hash": "173eddc5",
+          "swing": 0.1896,
+          "spritesPerLine": 3
+        },
+        {
+          "frame": 4326,
+          "hash": "7dd609a0",
+          "swing": 0.5214,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 4334,
+          "hash": "9ae5dcb0",
+          "swing": 0.3322,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 4338,
+          "hash": "c65dae40",
+          "swing": 0.2853,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 4343,
+          "hash": "2a6b8323",
+          "swing": 0.2706,
+          "spritesPerLine": 6
+        }
+      ],
+      "events": [
+        {
+          "frame": 5,
+          "code": 1
+        },
+        {
+          "frame": 30,
+          "code": 2
+        },
+        {
+          "frame": 460,
+          "code": 16
+        },
+        {
+          "frame": 707,
+          "code": 16
+        },
+        {
+          "frame": 767,
+          "code": 17
+        },
+        {
+          "frame": 1369,
+          "code": 16
+        },
+        {
+          "frame": 1498,
+          "code": 16
+        },
+        {
+          "frame": 1775,
+          "code": 16
+        },
+        {
+          "frame": 1835,
+          "code": 17
+        },
+        {
+          "frame": 2408,
+          "code": 16
+        },
+        {
+          "frame": 2861,
+          "code": 16
+        },
+        {
+          "frame": 3806,
+          "code": 16
+        },
+        {
+          "frame": 3866,
+          "code": 17
+        },
+        {
+          "frame": 3986,
+          "code": 3
+        },
+        {
+          "frame": 4232,
+          "code": 2
+        }
+      ],
+      "rumbles": [
+        {
+          "frame": 218,
+          "frames": 6
+        },
+        {
+          "frame": 267,
+          "frames": 6
+        },
+        {
+          "frame": 319,
+          "frames": 6
+        },
+        {
+          "frame": 460,
+          "frames": 6
+        },
+        {
+          "frame": 460,
+          "frames": 10
+        },
+        {
+          "frame": 567,
+          "frames": 6
+        },
+        {
+          "frame": 707,
+          "frames": 6
+        },
+        {
+          "frame": 707,
+          "frames": 10
+        },
+        {
+          "frame": 1008,
+          "frames": 6
+        },
+        {
+          "frame": 1029,
+          "frames": 6
+        },
+        {
+          "frame": 1315,
+          "frames": 6
+        },
+        {
+          "frame": 1336,
+          "frames": 6
+        },
+        {
+          "frame": 1369,
+          "frames": 6
+        },
+        {
+          "frame": 1369,
+          "frames": 10
+        },
+        {
+          "frame": 1498,
+          "frames": 6
+        },
+        {
+          "frame": 1498,
+          "frames": 10
+        },
+        {
+          "frame": 1775,
+          "frames": 6
+        },
+        {
+          "frame": 1775,
+          "frames": 10
+        },
+        {
+          "frame": 2144,
+          "frames": 6
+        },
+        {
+          "frame": 2193,
+          "frames": 6
+        },
+        {
+          "frame": 2329,
+          "frames": 12
+        },
+        {
+          "frame": 2329,
+          "frames": 6
+        },
+        {
+          "frame": 2408,
+          "frames": 12
+        },
+        {
+          "frame": 2408,
+          "frames": 6
+        },
+        {
+          "frame": 2408,
+          "frames": 10
+        },
+        {
+          "frame": 2529,
+          "frames": 12
+        },
+        {
+          "frame": 2529,
+          "frames": 6
+        },
+        {
+          "frame": 2608,
+          "frames": 12
+        },
+        {
+          "frame": 2714,
+          "frames": 6
+        },
+        {
+          "frame": 2776,
+          "frames": 12
+        },
+        {
+          "frame": 2776,
+          "frames": 6
+        },
+        {
+          "frame": 2824,
+          "frames": 6
+        },
+        {
+          "frame": 2861,
+          "frames": 6
+        },
+        {
+          "frame": 2861,
+          "frames": 10
+        },
+        {
+          "frame": 2877,
+          "frames": 6
+        },
+        {
+          "frame": 2895,
+          "frames": 6
+        },
+        {
+          "frame": 2974,
+          "frames": 12
+        },
+        {
+          "frame": 3108,
+          "frames": 12
+        },
+        {
+          "frame": 3108,
+          "frames": 6
+        },
+        {
+          "frame": 3187,
+          "frames": 12
+        },
+        {
+          "frame": 3308,
+          "frames": 12
+        },
+        {
+          "frame": 3308,
+          "frames": 6
+        },
+        {
+          "frame": 3387,
+          "frames": 12
+        },
+        {
+          "frame": 3508,
+          "frames": 12
+        },
+        {
+          "frame": 3508,
+          "frames": 6
+        },
+        {
+          "frame": 3587,
+          "frames": 12
+        },
+        {
+          "frame": 3673,
+          "frames": 6
+        },
+        {
+          "frame": 3806,
+          "frames": 12
+        },
+        {
+          "frame": 3806,
+          "frames": 6
+        },
+        {
+          "frame": 3806,
+          "frames": 10
+        }
+      ],
+      "shots": [
+        "win-r1-launch.png",
+        "win-r1-air.png",
+        "win-r1-ko.png",
+        "win-ko-banner.png",
+        "win-ko-fly.png",
+        "win-r1-pose.png",
+        "win-r2-names.png",
+        "win-crate-hit.png",
+        "win-combo-ko.png",
+        "win-r2-final-ko.png",
+        "win-r3-names.png",
+        "win-r3-fight.png",
+        "win-wall-bounce.png",
+        "win-slam-wok.png",
+        "win-slam-ko.png",
+        "win-wok-slam.png",
+        "win-final-ko.png",
+        "win-final-fly.png",
+        "win-you-win.png",
+        "win-results.png",
+        "win-again.png"
+      ]
+    },
+    {
+      "name": "pause",
+      "crashed": null,
+      "steps": [
+        {
+          "frame": 30,
+          "hash": "705fd6af",
+          "swing": 0.4739,
+          "spritesPerLine": 0
+        },
+        {
+          "frame": 32,
+          "hash": "173eddc5",
+          "swing": 0.2244,
+          "spritesPerLine": 0
+        },
+        {
+          "frame": 182,
+          "hash": "87ece5d7",
+          "swing": 0.4729,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 184,
+          "hash": "0ceb6e5a",
+          "swing": 0.3984,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 196,
+          "hash": "0ceb6e5a",
+          "swing": 0.3947,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 244,
+          "hash": "0ceb6e5a",
+          "swing": 0,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 274,
+          "hash": "0ceb6e5a",
+          "swing": 0,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 276,
+          "hash": "87ece5d7",
+          "swing": 0.2185,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 336,
+          "hash": "25ab9f5d",
+          "swing": 0.5681,
+          "spritesPerLine": 6
+        }
+      ],
+      "events": [
+        {
+          "frame": 5,
+          "code": 1
+        },
+        {
+          "frame": 30,
+          "code": 2
+        }
+      ],
+      "rumbles": [],
+      "shots": [
+        "pause-fight.png",
+        "pause-paused.png",
+        "pause-resumed.png"
+      ]
+    },
+    {
+      "name": "soak",
+      "crashed": null,
+      "steps": [
+        {
+          "frame": 30,
+          "hash": "705fd6af",
+          "swing": 0.4739,
+          "spritesPerLine": 0
+        },
+        {
+          "frame": 7230,
+          "hash": "9f3e60e0",
+          "swing": 0.7103,
+          "spritesPerLine": 8
+        }
+      ],
+      "events": [
+        {
+          "frame": 5,
+          "code": 1
+        },
+        {
+          "frame": 30,
+          "code": 2
+        },
+        {
+          "frame": 3522,
+          "code": 16
+        },
+        {
+          "frame": 3556,
+          "code": 16
+        },
+        {
+          "frame": 3616,
+          "code": 17
+        },
+        {
+          "frame": 5214,
+          "code": 16
+        }
+      ],
+      "rumbles": [
+        {
+          "frame": 977,
+          "frames": 12
+        },
+        {
+          "frame": 977,
+          "frames": 6
+        },
+        {
+          "frame": 977,
+          "frames": 6
+        },
+        {
+          "frame": 1366,
+          "frames": 6
+        },
+        {
+          "frame": 1654,
+          "frames": 6
+        },
+        {
+          "frame": 1737,
+          "frames": 6
+        },
+        {
+          "frame": 2883,
+          "frames": 6
+        },
+        {
+          "frame": 3153,
+          "frames": 6
+        },
+        {
+          "frame": 3442,
+          "frames": 6
+        },
+        {
+          "frame": 3522,
+          "frames": 6
+        },
+        {
+          "frame": 3522,
+          "frames": 10
+        },
+        {
+          "frame": 3556,
+          "frames": 6
+        },
+        {
+          "frame": 3556,
+          "frames": 10
+        },
+        {
+          "frame": 3959,
+          "frames": 6
+        },
+        {
+          "frame": 4132,
+          "frames": 6
+        },
+        {
+          "frame": 4290,
+          "frames": 6
+        },
+        {
+          "frame": 5107,
+          "frames": 6
+        },
+        {
+          "frame": 5110,
+          "frames": 6
+        },
+        {
+          "frame": 5214,
+          "frames": 6
+        },
+        {
+          "frame": 5214,
+          "frames": 10
+        },
+        {
+          "frame": 5378,
+          "frames": 12
+        },
+        {
+          "frame": 5378,
+          "frames": 6
+        },
+        {
+          "frame": 6136,
+          "frames": 6
+        },
+        {
+          "frame": 6365,
+          "frames": 6
+        }
+      ],
+      "shots": []
+    }
+  ]
+}

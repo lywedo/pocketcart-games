@@ -1,4 +1,19 @@
 {
   "format": 1,
-  "games": []
+  "games": [
+    {
+      "id": "knuckle-lantern",
+      "title": "Knuckle Lantern",
+      "titleZh": "灯笼擂台",
+      "author": "lywedo",
+      "year": "2026",
+      "file": "games/knuckle-lantern/release/knuckle-lantern.nes",
+      "size": 40976,
+      "sha256": "994ee20b6f52638c3eb52d39722b418bee61fe94953aa02d8046feaac474b901",
+      "crc32": "DF023970",
+      "mapper": 0,
+      "battery": false,
+      "shellColor": "#D9432B"
+    }
+  ]
 }
