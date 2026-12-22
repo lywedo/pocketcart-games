@@ -1,6 +1,6 @@
 # Games
 
-One folder per game, named in lower-case letters, digits and dashes. A folder is created with `node tools/new-game.mjs <name>` from the agent repo and holds everything needed to rebuild and re-test the game.
+One folder per game, named in lower-case letters, digits and dashes. A folder is created with `node tools/new-game.mjs <name>` from [pocketcart-game-maker](https://github.com/lywedo/pocketcart-game-maker) and holds everything needed to rebuild and re-test the game.
 
 | Path | What |
 |---|---|
