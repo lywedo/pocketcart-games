@@ -8,7 +8,7 @@
       "steps": [
         { "frames": 60, "shot": "title", "sound": true }
       ],
-      "expect": { "events": [1], "rumbles": 0 }
+      "expect": { "events": [1], "rumbles": 0, "haptics": {} }
     },
     {
       "name": "moves",
@@ -98,7 +98,7 @@
         { "frames": 30, "shot": "after" },
         { "frames": 34 }
       ],
-      "expect": { "events": [1, 2], "rumbles": 8 }
+      "expect": { "events": [1, 2], "rumbles": 0, "haptics": { "1": 3, "2": 5, "3": 1, "7": 2 } }
     },
     {
       "name": "lose",
@@ -113,7 +113,7 @@
         { "frames": 60, "shot": "retry", "sound": true },
         { "frames": 80, "shot": "refight" }
       ],
-      "expect": { "events": [1, 2, 4, 2], "rumbles": 13 }
+      "expect": { "events": [1, 2, 4, 2], "rumbles": 0, "haptics": { "7": 11, "16": 1 } }
     },
     {
       "name": "win",
@@ -647,7 +647,11 @@
         { "frames": 4, "hold": ["down", "left"] },
         { "frames": 5, "hold": ["left"] }
       ],
-      "expect": { "events": [1, 2, 16, 16, 17, 16, 16, 16, 17, 16, 16, 16, 17, 3, 2], "rumbles": 50 }
+      "expect": {
+        "events": [1, 2, 16, 16, 17, 16, 16, 16, 17, 16, 16, 16, 17, 3, 2],
+        "rumbles": 0,
+        "haptics": { "1": 51, "2": 9, "3": 11, "4": 8, "5": 1, "7": 3, "8": 4 }
+      }
     },
     {
       "name": "pause",
@@ -662,7 +666,7 @@
         { "frames": 2, "hold": ["start"] },
         { "frames": 60, "shot": "resumed", "sound": true }
       ],
-      "expect": { "events": [1, 2], "rumbles": 0 }
+      "expect": { "events": [1, 2], "rumbles": 0, "haptics": {} }
     },
     {
       "name": "soak",
@@ -670,7 +674,83 @@
         { "frames": 30 },
         { "mash": 7200, "seed": 7, "every": 5 }
       ],
-      "expect": { "events": [1, 2, 16, 16, 17, 16], "rumbles": 24 }
+      "expect": {
+        "events": [1, 2, 16, 16, 17, 16],
+        "rumbles": 0,
+        "haptics": { "1": 12, "2": 10, "3": 2, "4": 3, "7": 3, "8": 1 }
+      }
+    },
+    {
+      "name": "bun",
+      "steps": [
+        { "frames": 30 },
+        { "frames": 2, "hold": ["start"] },
+        { "frames": 92 },
+        { "frames": 28, "hold": ["down", "right"] },
+        { "frames": 21, "hold": ["right"] },
+        { "frames": 2, "hold": ["a"] },
+        { "frames": 30, "shot": "dropped" },
+        { "frames": 40, "hold": ["right"], "shot": "eaten", "sound": true }
+      ],
+      "expect": { "events": [1, 2], "rumbles": 0, "haptics": { "6": 1 } }
+    },
+    {
+      "name": "cheat-iron-bao",
+      "cheats": ["iron-bao"],
+      "steps": [
+        { "frames": 30 },
+        { "frames": 2, "hold": ["start"] },
+        { "frames": 4287 },
+        { "frames": 28, "shot": "still-standing" },
+        { "frames": 75, "shot": "still-fighting", "sound": true }
+      ],
+      "expect": { "events": [1, 2], "rumbles": 0, "haptics": { "7": 12 } }
+    },
+    {
+      "name": "cheat-one-punch",
+      "cheats": ["one-punch"],
+      "steps": [
+        { "frames": 30 },
+        { "frames": 2, "hold": ["start"] },
+        { "frames": 92 },
+        { "frames": 13, "hold": ["down", "left"] },
+        { "frames": 5, "hold": ["left"] },
+        { "frames": 2, "hold": ["up", "left"] },
+        { "frames": 8, "hold": ["left"] },
+        { "frames": 3 },
+        { "frames": 2, "hold": ["b"] },
+        { "frames": 3, "shot": "one-jab-ko", "sound": true },
+        { "frames": 60, "shot": "out-cold" }
+      ],
+      "expect": { "events": [1, 2, 16], "rumbles": 0, "haptics": { "4": 1 } }
+    },
+    {
+      "name": "cheat-boss-now",
+      "cheats": ["boss-now", "one-punch"],
+      "steps": [
+        { "frames": 30 },
+        { "frames": 2, "hold": ["start"] },
+        { "frames": 40, "shot": "boss-first" },
+        { "frames": 52 },
+        { "frames": 12, "hold": ["down", "left"] },
+        { "frames": 13, "hold": ["left"] },
+        { "frames": 2, "hold": ["b"] },
+        { "frames": 25 },
+        { "frames": 13, "hold": ["up", "right"] },
+        { "frames": 18, "hold": ["right"] },
+        { "frames": 2, "hold": ["b"] },
+        { "frames": 6, "shot": "wok-ko" },
+        { "frames": 101 },
+        { "frames": 12, "hold": ["up", "right"] },
+        { "frames": 27, "hold": ["right"] },
+        { "frames": 2, "hold": ["b"] },
+        { "frames": 243, "shot": "you-win" }
+      ],
+      "expect": {
+        "events": [1, 2, 16, 16, 16, 17, 3],
+        "rumbles": 0,
+        "haptics": { "4": 3, "5": 1, "8": 2 }
+      }
     }
   ]
 }

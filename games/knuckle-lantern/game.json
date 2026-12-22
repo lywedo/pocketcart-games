@@ -1,0 +1,105 @@
+{
+  "package": 1,
+  "title": { "en": "Knuckle Lantern", "zh": "灯笼擂台" },
+  "author": "lywedo",
+  "year": "2026",
+  "version": "1.1.0",
+  "license": "GPL-3.0-only",
+  "shellColor": "#D9432B",
+  "tagline": {
+    "en": "Brainless rooftop brawling under festival lanterns. Big hits. One big boss.",
+    "zh": "灯笼底下，屋顶开打。不用动脑，拳拳到肉！"
+  },
+  "description": {
+    "en": "Festival night, and the rival food stalls want your rooftop. You are Bao, a bun cook with very fast fists.\nNothing to memorise: mash away to chain punches and kicks, launch thugs into the night sky, juggle them, bounce them off the walls and send crates into their friends. Hold B, let go, and the Lantern Slam makes the whole roof jump.\nThree rounds. At the end waits Wok: tall hat, big moustache, and light jabs barely bother him.\nOn phones that can vibrate, you feel every hit.",
+    "zh": "庙会之夜，灯笼高挂，对手摊档的打手盯上了你的屋顶。你是包子铺的小厨师阿包，拳头比刚出笼的包子还烫。\n不用背招式，放开了打就行：连拳连脚，把人挑上天，空中追打，撞墙弹回来再补一脚，还能把木箱踹到他们脸上。按住 B 再松开，“灯笼重锤”一砸，整个屋顶都跟着跳。\n三回合打到底，压轴的是大厨“铁锅”：帽子高，胡子翘，轻拳轻脚他根本不放在眼里。\n手机支持震动的话，每一拳都有手感。"
+  },
+  "controls": [
+    {
+      "input": { "en": "D-pad", "zh": "方向键" },
+      "action": { "en": "Walk; up and down move along the deck", "zh": "走动，上下可前后走位" }
+    },
+    {
+      "input": { "en": "Left or right twice", "zh": "左或右连按两下" },
+      "action": { "en": "Run", "zh": "奔跑" }
+    },
+    {
+      "input": { "en": "B, B, B", "zh": "B、B、B" },
+      "action": { "en": "Jab, cross, then an uppercut that launches", "zh": "刺拳、直拳，再接上勾拳把人挑飞" }
+    },
+    {
+      "input": { "en": "A, A", "zh": "A、A" },
+      "action": { "en": "Snap kick, then a spinning heel kick", "zh": "弹踢，再接回旋踢" }
+    },
+    {
+      "input": { "en": "A + B", "zh": "A + B" },
+      "action": { "en": "Jump", "zh": "跳跃" }
+    },
+    {
+      "input": { "en": "A or B in the air", "zh": "空中按 A 或 B" },
+      "action": { "en": "Flying kick (knocks down)", "zh": "飞踢，把人踢倒" }
+    },
+    {
+      "input": { "en": "Run, then B", "zh": "奔跑中按 B" },
+      "action": { "en": "Rush punch (launches)", "zh": "冲刺拳，把人打飞" }
+    },
+    {
+      "input": { "en": "Run, then A", "zh": "奔跑中按 A" },
+      "action": { "en": "Sliding tackle (trips)", "zh": "滑铲，把人绊倒" }
+    },
+    {
+      "input": { "en": "Hold B, release", "zh": "按住 B 再松开" },
+      "action": { "en": "Lantern Slam: a shockwave that launches everyone near", "zh": "灯笼重锤：冲击波震飞周围所有人" }
+    },
+    {
+      "input": { "en": "Start", "zh": "Start" },
+      "action": { "en": "Start, pause, play again", "zh": "开始、暂停、再来一局" }
+    },
+    {
+      "input": { "en": "B after a game", "zh": "一局结束后按 B" },
+      "action": { "en": "Back to the title", "zh": "返回标题画面" }
+    }
+  ],
+  "capabilities": ["haptics"],
+  "cheats": [
+    {
+      "id": "iron-bao",
+      "name": { "en": "Iron Bao", "zh": "铁包子" },
+      "description": {
+        "en": "Bao's health never drops. He still flinches and gets knocked about, but nobody can knock him out.",
+        "zh": "阿包的体力不会再减少。挨了打照样会踉跄、会摔倒，但谁也没法把他 K.O.。"
+      },
+      "code": ["03F8:01"]
+    },
+    {
+      "id": "one-punch",
+      "name": { "en": "One Hit and Goodnight", "zh": "一拳倒" },
+      "description": {
+        "en": "Any hit from Bao is a knockout, even on Wok. Crates and flying thugs count too.",
+        "zh": "阿包碰到谁，谁就倒，连铁锅也不例外。被砸飞的木箱和打手撞到人也算。"
+      },
+      "code": ["03F9:01"]
+    },
+    {
+      "id": "boss-now",
+      "name": { "en": "Straight to Wok", "zh": "直面铁锅" },
+      "description": {
+        "en": "Skip to round 3 and face Wok at once. Only checked when a game starts, so switch it on before you press Start.",
+        "zh": "跳过前两回合，开局就和铁锅正面较量。只在新一局开始时生效，请先打开再按 Start。"
+      },
+      "code": ["03FA:01"]
+    }
+  ],
+  "haptics": {
+    "1": [12],
+    "2": [32],
+    "3": [20, 25, 55],
+    "4": [45, 35, 110],
+    "5": [40, 60, 40, 60, 180],
+    "6": [10, 30, 10],
+    "7": [45],
+    "8": [30, 40, 30, 40, 160],
+    "16": [70, 40, 70, 40, 300]
+  },
+  "screenshots": ["boot-title", "win-combo-ko", "win-wok-slam", "win-r3-names"]
+}

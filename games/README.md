@@ -12,7 +12,9 @@ One folder per game, named in lower-case letters, digits and dashes. A folder is
 | `cfg/`, `src/`, `assets/`, `tools/` | The full source; `tools/build.mjs` builds the ROM |
 | `test/gates.json` | The scripted runs the game must pass on PocketCart |
 | `test/out/` | The report and screenshots from the run that cleared the release |
-| `release/<name>.nes` | The released ROM, once the game is released; a clean build of the same commit gives the same bytes |
+| `game.json` | The package: text in English and Chinese, controls, cheats, capabilities and haptic patterns |
+| `assets/cover.png` | The cover, 960 by 512 |
+| `release/` | Once the game is released: `<name>.nes` (a clean build of the same commit gives the same bytes), `cover.png` and up to four screenshots |
 
 Build output (`build/`) is not kept here. A game is released when its entry is in [../games.json](../games.json); PocketCart lists exactly those games.
 

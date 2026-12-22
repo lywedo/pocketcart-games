@@ -240,7 +240,7 @@ void title_enter(void) {
   pc_screen_off();
   pc_palette(gfx_pal_title);
   gfx_load_nt(gfx_nt_title, 0x20);
-  if (pc_link) {
+  if (pc_link >= 2) {
     pc_text(2, GFX_TITLE_LINK_ROW, "RUMBLE WITH POCKETCART LINK");
   }
   clear_sprites();
@@ -275,7 +275,12 @@ void round_enter(void) {
   shake_tick();
   rnd_draw();
   pc_screen_on();
-  music_play(round_no == 2 ? SONG_BOSS : SONG_FIGHT);
+  if (round_no == 2) {
+    pc_haptic(HAPTIC_BOSS);
+    music_play(SONG_BOSS);
+  } else {
+    music_play(SONG_FIGHT);
+  }
   gs = G_CARD;
   gt = 0;
 }
@@ -283,7 +288,7 @@ void round_enter(void) {
 void game_start(unsigned char retry) {
   rng = 0xA5C3;
   fight_reset();
-  round_no = 0;
+  round_no = pc_switch[SW_BOSS_NOW] ? 2 : 0;
   tm_f = 0;
   tm_s = 0;
   tm_m = 0;
@@ -361,6 +366,7 @@ void clear_tick(void) {
     posed = gt;
     fight_win_pose();
     pc_event(EV_CLEAR);
+    pc_haptic(HAPTIC_WIN);
     music_play(SONG_CLEAR);
   }
   if (posed && gt == (unsigned char)(posed + 120)) {
@@ -369,6 +375,7 @@ void clear_tick(void) {
       gt = 0;
       banner("YOU WIN!");
       pc_event(EV_WIN);
+      pc_haptic(HAPTIC_WIN);
       music_play(SONG_WIN);
     } else {
       ++round_no;

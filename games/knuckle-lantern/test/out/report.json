@@ -4,7 +4,7 @@
   "site": {
     "url": "https://game.lywedo.com/",
     "version": 1,
-    "build": "1290257"
+    "build": "3b94612"
   },
   "browser": {
     "engine": "chromium",
@@ -18,8 +18,8 @@
     "battery": false,
     "link": true,
     "size": 40976,
-    "crc32": "DF023970",
-    "sha256": "994ee20b6f52638c3eb52d39722b418bee61fe94953aa02d8046feaac474b901"
+    "crc32": "8B0B04CE",
+    "sha256": "16773e72ce3b635107141031b318d1c5f3a59dec415c8b547c8a10d94ceed95a"
   },
   "passed": true,
   "gates": [
@@ -79,6 +79,12 @@
     },
     {
       "run": "boot",
+      "gate": "haptics",
+      "ok": true,
+      "detail": "haptic cues none"
+    },
+    {
+      "run": "boot",
       "gate": "sprites",
       "ok": true,
       "detail": "at most 0 sprites on one line (limit 8)"
@@ -87,7 +93,7 @@
       "run": "boot",
       "gate": "sound",
       "ok": true,
-      "detail": "step 1 should make sound (level 0.474)"
+      "detail": "step 1 should make sound (level 0.444)"
     },
     {
       "run": "boot",
@@ -99,7 +105,7 @@
       "run": "boot",
       "gate": "repeatable",
       "ok": true,
-      "detail": "a second identical run gives the same pictures and events"
+      "detail": "a second identical run gives the same pictures, events and cues"
     },
     {
       "run": "boot",
@@ -129,7 +135,13 @@
       "run": "moves",
       "gate": "rumble",
       "ok": true,
-      "detail": "8 rumbles (expected 8)"
+      "detail": "0 rumbles (expected 0)"
+    },
+    {
+      "run": "moves",
+      "gate": "haptics",
+      "ok": true,
+      "detail": "haptic cues 1 (3 times), 2 (5 times), 3 (1 times), 7 (2 times)"
     },
     {
       "run": "moves",
@@ -165,7 +177,7 @@
       "run": "moves",
       "gate": "sound",
       "ok": true,
-      "detail": "step 14 should make sound (level 0.335)"
+      "detail": "step 14 should make sound (level 0.330)"
     },
     {
       "run": "moves",
@@ -243,7 +255,7 @@
       "run": "moves",
       "gate": "sound",
       "ok": true,
-      "detail": "step 80 should make sound (level 0.528)"
+      "detail": "step 80 should make sound (level 0.533)"
     },
     {
       "run": "moves",
@@ -273,7 +285,7 @@
       "run": "moves",
       "gate": "repeatable",
       "ok": true,
-      "detail": "a second identical run gives the same pictures and events"
+      "detail": "a second identical run gives the same pictures, events and cues"
     },
     {
       "run": "moves",
@@ -303,7 +315,13 @@
       "run": "lose",
       "gate": "rumble",
       "ok": true,
-      "detail": "13 rumbles (expected 13)"
+      "detail": "0 rumbles (expected 0)"
+    },
+    {
+      "run": "lose",
+      "gate": "haptics",
+      "ok": true,
+      "detail": "haptic cues 7 (11 times), 16 (1 times)"
     },
     {
       "run": "lose",
@@ -321,7 +339,7 @@
       "run": "lose",
       "gate": "sound",
       "ok": true,
-      "detail": "step 5 should make sound (level 0.515)"
+      "detail": "step 5 should make sound (level 0.609)"
     },
     {
       "run": "lose",
@@ -333,7 +351,7 @@
       "run": "lose",
       "gate": "sound",
       "ok": true,
-      "detail": "step 8 should make sound (level 0.436)"
+      "detail": "step 8 should make sound (level 0.421)"
     },
     {
       "run": "lose",
@@ -351,7 +369,7 @@
       "run": "lose",
       "gate": "repeatable",
       "ok": true,
-      "detail": "a second identical run gives the same pictures and events"
+      "detail": "a second identical run gives the same pictures, events and cues"
     },
     {
       "run": "lose",
@@ -381,7 +399,13 @@
       "run": "win",
       "gate": "rumble",
       "ok": true,
-      "detail": "50 rumbles (expected 50)"
+      "detail": "0 rumbles (expected 0)"
+    },
+    {
+      "run": "win",
+      "gate": "haptics",
+      "ok": true,
+      "detail": "haptic cues 1 (51 times), 2 (9 times), 3 (11 times), 4 (8 times), 5 (1 times), 7 (3 times), 8 (4 times)"
     },
     {
       "run": "win",
@@ -459,7 +483,7 @@
       "run": "win",
       "gate": "sound",
       "ok": true,
-      "detail": "step 336 should make sound (level 0.306)"
+      "detail": "step 336 should make sound (level 0.303)"
     },
     {
       "run": "win",
@@ -513,7 +537,7 @@
       "run": "win",
       "gate": "sound",
       "ok": true,
-      "detail": "step 522 should make sound (level 0.604)"
+      "detail": "step 522 should make sound (level 0.661)"
     },
     {
       "run": "win",
@@ -531,7 +555,7 @@
       "run": "win",
       "gate": "repeatable",
       "ok": true,
-      "detail": "a second identical run gives the same pictures and events"
+      "detail": "a second identical run gives the same pictures, events and cues"
     },
     {
       "run": "win",
@@ -565,6 +589,12 @@
     },
     {
       "run": "pause",
+      "gate": "haptics",
+      "ok": true,
+      "detail": "haptic cues none"
+    },
+    {
+      "run": "pause",
       "gate": "sprites",
       "ok": true,
       "detail": "at most 6 sprites on one line (limit 8)"
@@ -573,7 +603,7 @@
       "run": "pause",
       "gate": "sound",
       "ok": true,
-      "detail": "step 3 should make sound (level 0.473)"
+      "detail": "step 3 should make sound (level 0.457)"
     },
     {
       "run": "pause",
@@ -603,7 +633,7 @@
       "run": "pause",
       "gate": "sound",
       "ok": true,
-      "detail": "step 9 should make sound (level 0.568)"
+      "detail": "step 9 should make sound (level 0.625)"
     },
     {
       "run": "pause",
@@ -615,7 +645,7 @@
       "run": "pause",
       "gate": "repeatable",
       "ok": true,
-      "detail": "a second identical run gives the same pictures and events"
+      "detail": "a second identical run gives the same pictures, events and cues"
     },
     {
       "run": "pause",
@@ -645,7 +675,13 @@
       "run": "soak",
       "gate": "rumble",
       "ok": true,
-      "detail": "24 rumbles (expected 24)"
+      "detail": "0 rumbles (expected 0)"
+    },
+    {
+      "run": "soak",
+      "gate": "haptics",
+      "ok": true,
+      "detail": "haptic cues 1 (12 times), 2 (10 times), 3 (2 times), 4 (3 times), 7 (3 times), 8 (1 times)"
     },
     {
       "run": "soak",
@@ -657,10 +693,292 @@
       "run": "soak",
       "gate": "repeatable",
       "ok": true,
-      "detail": "a second identical run gives the same pictures and events"
+      "detail": "a second identical run gives the same pictures, events and cues"
     },
     {
       "run": "soak",
+      "gate": "memory",
+      "ok": true,
+      "detail": "the run does not depend on what RAM held at power on"
+    },
+    {
+      "run": "bun",
+      "gate": "runs",
+      "ok": true,
+      "detail": "245 frames without a crash"
+    },
+    {
+      "run": "bun",
+      "gate": "speed",
+      "ok": true,
+      "detail": "no late frames"
+    },
+    {
+      "run": "bun",
+      "gate": "events",
+      "ok": true,
+      "detail": "events 01 02"
+    },
+    {
+      "run": "bun",
+      "gate": "rumble",
+      "ok": true,
+      "detail": "0 rumbles (expected 0)"
+    },
+    {
+      "run": "bun",
+      "gate": "haptics",
+      "ok": true,
+      "detail": "haptic cues 6 (1 times)"
+    },
+    {
+      "run": "bun",
+      "gate": "sprites",
+      "ok": true,
+      "detail": "at most 8 sprites on one line (limit 8)"
+    },
+    {
+      "run": "bun",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot dropped shows 13 colours"
+    },
+    {
+      "run": "bun",
+      "gate": "sound",
+      "ok": true,
+      "detail": "step 8 should make sound (level 0.563)"
+    },
+    {
+      "run": "bun",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot eaten shows 13 colours"
+    },
+    {
+      "run": "bun",
+      "gate": "repeatable",
+      "ok": true,
+      "detail": "a second identical run gives the same pictures, events and cues"
+    },
+    {
+      "run": "bun",
+      "gate": "memory",
+      "ok": true,
+      "detail": "the run does not depend on what RAM held at power on"
+    },
+    {
+      "run": "cheat-iron-bao",
+      "gate": "cheats",
+      "ok": true,
+      "detail": "switched on iron-bao"
+    },
+    {
+      "run": "cheat-iron-bao",
+      "gate": "runs",
+      "ok": true,
+      "detail": "4422 frames without a crash"
+    },
+    {
+      "run": "cheat-iron-bao",
+      "gate": "speed",
+      "ok": true,
+      "detail": "no late frames"
+    },
+    {
+      "run": "cheat-iron-bao",
+      "gate": "events",
+      "ok": true,
+      "detail": "events 01 02"
+    },
+    {
+      "run": "cheat-iron-bao",
+      "gate": "rumble",
+      "ok": true,
+      "detail": "0 rumbles (expected 0)"
+    },
+    {
+      "run": "cheat-iron-bao",
+      "gate": "haptics",
+      "ok": true,
+      "detail": "haptic cues 7 (12 times)"
+    },
+    {
+      "run": "cheat-iron-bao",
+      "gate": "sprites",
+      "ok": true,
+      "detail": "at most 8 sprites on one line (limit 8)"
+    },
+    {
+      "run": "cheat-iron-bao",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot still-standing shows 13 colours"
+    },
+    {
+      "run": "cheat-iron-bao",
+      "gate": "sound",
+      "ok": true,
+      "detail": "step 5 should make sound (level 0.619)"
+    },
+    {
+      "run": "cheat-iron-bao",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot still-fighting shows 13 colours"
+    },
+    {
+      "run": "cheat-iron-bao",
+      "gate": "repeatable",
+      "ok": true,
+      "detail": "a second identical run gives the same pictures, events and cues"
+    },
+    {
+      "run": "cheat-iron-bao",
+      "gate": "memory",
+      "ok": true,
+      "detail": "the run does not depend on what RAM held at power on"
+    },
+    {
+      "run": "cheat-one-punch",
+      "gate": "cheats",
+      "ok": true,
+      "detail": "switched on one-punch"
+    },
+    {
+      "run": "cheat-one-punch",
+      "gate": "runs",
+      "ok": true,
+      "detail": "220 frames without a crash"
+    },
+    {
+      "run": "cheat-one-punch",
+      "gate": "speed",
+      "ok": true,
+      "detail": "no late frames"
+    },
+    {
+      "run": "cheat-one-punch",
+      "gate": "events",
+      "ok": true,
+      "detail": "events 01 02 10"
+    },
+    {
+      "run": "cheat-one-punch",
+      "gate": "rumble",
+      "ok": true,
+      "detail": "0 rumbles (expected 0)"
+    },
+    {
+      "run": "cheat-one-punch",
+      "gate": "haptics",
+      "ok": true,
+      "detail": "haptic cues 4 (1 times)"
+    },
+    {
+      "run": "cheat-one-punch",
+      "gate": "sprites",
+      "ok": true,
+      "detail": "at most 8 sprites on one line (limit 8)"
+    },
+    {
+      "run": "cheat-one-punch",
+      "gate": "sound",
+      "ok": true,
+      "detail": "step 10 should make sound (level 0.397)"
+    },
+    {
+      "run": "cheat-one-punch",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot one-jab-ko shows 12 colours"
+    },
+    {
+      "run": "cheat-one-punch",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot out-cold shows 13 colours"
+    },
+    {
+      "run": "cheat-one-punch",
+      "gate": "repeatable",
+      "ok": true,
+      "detail": "a second identical run gives the same pictures, events and cues"
+    },
+    {
+      "run": "cheat-one-punch",
+      "gate": "memory",
+      "ok": true,
+      "detail": "the run does not depend on what RAM held at power on"
+    },
+    {
+      "run": "cheat-boss-now",
+      "gate": "cheats",
+      "ok": true,
+      "detail": "switched on boss-now, one-punch"
+    },
+    {
+      "run": "cheat-boss-now",
+      "gate": "runs",
+      "ok": true,
+      "detail": "600 frames without a crash"
+    },
+    {
+      "run": "cheat-boss-now",
+      "gate": "speed",
+      "ok": true,
+      "detail": "no late frames"
+    },
+    {
+      "run": "cheat-boss-now",
+      "gate": "events",
+      "ok": true,
+      "detail": "events 01 02 10 10 10 11 03"
+    },
+    {
+      "run": "cheat-boss-now",
+      "gate": "rumble",
+      "ok": true,
+      "detail": "0 rumbles (expected 0)"
+    },
+    {
+      "run": "cheat-boss-now",
+      "gate": "haptics",
+      "ok": true,
+      "detail": "haptic cues 4 (3 times), 5 (1 times), 8 (2 times)"
+    },
+    {
+      "run": "cheat-boss-now",
+      "gate": "sprites",
+      "ok": true,
+      "detail": "at most 8 sprites on one line (limit 8)"
+    },
+    {
+      "run": "cheat-boss-now",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot boss-first shows 12 colours"
+    },
+    {
+      "run": "cheat-boss-now",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot wok-ko shows 12 colours"
+    },
+    {
+      "run": "cheat-boss-now",
+      "gate": "picture",
+      "ok": true,
+      "detail": "shot you-win shows 10 colours"
+    },
+    {
+      "run": "cheat-boss-now",
+      "gate": "repeatable",
+      "ok": true,
+      "detail": "a second identical run gives the same pictures, events and cues"
+    },
+    {
+      "run": "cheat-boss-now",
       "gate": "memory",
       "ok": true,
       "detail": "the run does not depend on what RAM held at power on"
@@ -669,12 +987,13 @@
   "runs": [
     {
       "name": "boot",
+      "cheats": [],
       "crashed": null,
       "steps": [
         {
           "frame": 60,
           "hash": "1eeccdd3",
-          "swing": 0.4739,
+          "swing": 0.4438,
           "spritesPerLine": 0
         }
       ],
@@ -685,390 +1004,392 @@
         }
       ],
       "rumbles": [],
+      "haptics": [],
       "shots": [
         "boot-title.png"
       ]
     },
     {
       "name": "moves",
+      "cheats": [],
       "crashed": null,
       "steps": [
         {
           "frame": 30,
           "hash": "705fd6af",
-          "swing": 0.4739,
+          "swing": 0.4438,
           "spritesPerLine": 0
         },
         {
           "frame": 32,
           "hash": "173eddc5",
-          "swing": 0.2244,
+          "swing": 0.2186,
           "spritesPerLine": 0
         },
         {
           "frame": 42,
           "hash": "72f041ce",
-          "swing": 0.4246,
+          "swing": 0.4202,
           "spritesPerLine": 6
         },
         {
           "frame": 72,
           "hash": "b1a87139",
-          "swing": 0.4173,
+          "swing": 0.3917,
           "spritesPerLine": 6
         },
         {
           "frame": 100,
           "hash": "0da7f3ec",
-          "swing": 0.47,
+          "swing": 0.4548,
           "spritesPerLine": 6
         },
         {
           "frame": 124,
           "hash": "2a0f909c",
-          "swing": 0.3768,
+          "swing": 0.3946,
           "spritesPerLine": 6
         },
         {
           "frame": 137,
           "hash": "176de68d",
-          "swing": 0.3139,
+          "swing": 0.3184,
           "spritesPerLine": 6
         },
         {
           "frame": 140,
           "hash": "879844f9",
-          "swing": 0.2662,
+          "swing": 0.263,
           "spritesPerLine": 6
         },
         {
           "frame": 142,
           "hash": "1d6e1487",
-          "swing": 0.2564,
+          "swing": 0.2541,
           "spritesPerLine": 6
         },
         {
           "frame": 144,
           "hash": "502e6bc9",
-          "swing": 0.2507,
+          "swing": 0.2493,
           "spritesPerLine": 6
         },
         {
           "frame": 152,
           "hash": "abf10172",
-          "swing": 0.2943,
+          "swing": 0.2996,
           "spritesPerLine": 6
         },
         {
           "frame": 155,
           "hash": "f9032452",
-          "swing": 0.3634,
+          "swing": 0.3598,
           "spritesPerLine": 6
         },
         {
           "frame": 157,
           "hash": "0ff5b350",
-          "swing": 0.2928,
+          "swing": 0.2708,
           "spritesPerLine": 6
         },
         {
           "frame": 159,
           "hash": "743e832c",
-          "swing": 0.3354,
+          "swing": 0.3302,
           "spritesPerLine": 8
         },
         {
           "frame": 161,
           "hash": "753815a5",
-          "swing": 0.4533,
+          "swing": 0.4195,
           "spritesPerLine": 8
         },
         {
           "frame": 163,
           "hash": "4193e539",
-          "swing": 0.3139,
+          "swing": 0.3184,
           "spritesPerLine": 8
         },
         {
           "frame": 167,
           "hash": "0158e14c",
-          "swing": 0.2847,
+          "swing": 0.2748,
           "spritesPerLine": 8
         },
         {
           "frame": 168,
           "hash": "2b450db2",
-          "swing": 0.3672,
+          "swing": 0.2502,
           "spritesPerLine": 8
         },
         {
           "frame": 169,
           "hash": "1994b608",
-          "swing": 0.4247,
+          "swing": 0.3255,
           "spritesPerLine": 8
         },
         {
           "frame": 180,
           "hash": "9aa54b2a",
-          "swing": 0.4223,
+          "swing": 0.3687,
           "spritesPerLine": 8
         },
         {
           "frame": 196,
           "hash": "a7260e21",
-          "swing": 0.5173,
+          "swing": 0.4707,
           "spritesPerLine": 8
         },
         {
           "frame": 239,
           "hash": "e40b4dfd",
-          "swing": 0.486,
+          "swing": 0.4865,
           "spritesPerLine": 8
         },
         {
           "frame": 261,
           "hash": "08c07e06",
-          "swing": 0.4966,
+          "swing": 0.4637,
           "spritesPerLine": 8
         },
         {
           "frame": 264,
           "hash": "c72fc81b",
-          "swing": 0.0826,
+          "swing": 0.0842,
           "spritesPerLine": 8
         },
         {
           "frame": 266,
           "hash": "1d9c8646",
-          "swing": 0.4968,
+          "swing": 0.461,
           "spritesPerLine": 8
         },
         {
           "frame": 269,
           "hash": "b52aaaf1",
-          "swing": 0.5027,
+          "swing": 0.4566,
           "spritesPerLine": 8
         },
         {
           "frame": 272,
           "hash": "7aec63bb",
-          "swing": 0.4823,
+          "swing": 0.4404,
           "spritesPerLine": 8
         },
         {
           "frame": 274,
           "hash": "27329f7a",
-          "swing": 0.3532,
+          "swing": 0.3316,
           "spritesPerLine": 8
         },
         {
           "frame": 283,
           "hash": "986fb4e0",
-          "swing": 0.4768,
+          "swing": 0.4832,
           "spritesPerLine": 8
         },
         {
           "frame": 344,
           "hash": "8e08a08c",
-          "swing": 0.5862,
+          "swing": 0.5237,
           "spritesPerLine": 8
         },
         {
           "frame": 346,
           "hash": "b9ad901d",
-          "swing": 0.3942,
+          "swing": 0.4082,
           "spritesPerLine": 6
         },
         {
           "frame": 374,
           "hash": "0cab0d4f",
-          "swing": 0.5329,
+          "swing": 0.5704,
           "spritesPerLine": 8
         },
         {
           "frame": 376,
           "hash": "14b5f498",
-          "swing": 0.441,
+          "swing": 0.4526,
           "spritesPerLine": 6
         },
         {
           "frame": 378,
           "hash": "d573fd07",
-          "swing": 0.3476,
+          "swing": 0.321,
           "spritesPerLine": 6
         },
         {
           "frame": 380,
           "hash": "b03b610a",
-          "swing": 0.319,
+          "swing": 0.3418,
           "spritesPerLine": 6
         },
         {
           "frame": 382,
           "hash": "c89b78a1",
-          "swing": 0.3136,
+          "swing": 0.3059,
           "spritesPerLine": 8
         },
         {
           "frame": 384,
           "hash": "fb923ba6",
-          "swing": 0.2953,
+          "swing": 0.2919,
           "spritesPerLine": 8
         },
         {
           "frame": 387,
           "hash": "653fb38c",
-          "swing": 0.2879,
+          "swing": 0.2844,
           "spritesPerLine": 8
         },
         {
           "frame": 389,
           "hash": "292fe7cb",
-          "swing": 0.1685,
+          "swing": 0.1767,
           "spritesPerLine": 8
         },
         {
           "frame": 393,
           "hash": "6f983c15",
-          "swing": 0.4721,
+          "swing": 0.5182,
           "spritesPerLine": 8
         },
         {
           "frame": 395,
           "hash": "8a4465d9",
-          "swing": 0.3421,
+          "swing": 0.3724,
           "spritesPerLine": 8
         },
         {
           "frame": 397,
           "hash": "66bf1f16",
-          "swing": 0.2754,
+          "swing": 0.3035,
           "spritesPerLine": 8
         },
         {
           "frame": 399,
           "hash": "bcbd5bc3",
-          "swing": 0.4771,
+          "swing": 0.4753,
           "spritesPerLine": 8
         },
         {
           "frame": 401,
           "hash": "45b1d3be",
-          "swing": 0.4212,
+          "swing": 0.4105,
           "spritesPerLine": 8
         },
         {
           "frame": 403,
           "hash": "dd264a22",
-          "swing": 0.3867,
+          "swing": 0.3738,
           "spritesPerLine": 8
         },
         {
           "frame": 410,
           "hash": "3cd7f55b",
-          "swing": 0.5819,
+          "swing": 0.4703,
           "spritesPerLine": 8
         },
         {
           "frame": 412,
           "hash": "197a7e10",
-          "swing": 0.4829,
+          "swing": 0.4834,
           "spritesPerLine": 8
         },
         {
           "frame": 416,
           "hash": "170bc8f9",
-          "swing": 0.4985,
+          "swing": 0.4994,
           "spritesPerLine": 8
         },
         {
           "frame": 418,
           "hash": "a4dd42c2",
-          "swing": 0.3194,
+          "swing": 0.3426,
           "spritesPerLine": 6
         },
         {
           "frame": 419,
           "hash": "0a2eeea6",
-          "swing": 0.3536,
+          "swing": 0.3721,
           "spritesPerLine": 8
         },
         {
           "frame": 498,
           "hash": "b49f053d",
-          "swing": 0.5797,
+          "swing": 0.5847,
           "spritesPerLine": 8
         },
         {
           "frame": 550,
           "hash": "6f3d87ce",
-          "swing": 0.5812,
+          "swing": 0.537,
           "spritesPerLine": 8
         },
         {
           "frame": 567,
           "hash": "177bcd18",
-          "swing": 0.5568,
+          "swing": 0.5579,
           "spritesPerLine": 6
         },
         {
           "frame": 580,
           "hash": "94645412",
-          "swing": 0.3586,
+          "swing": 0.3822,
           "spritesPerLine": 6
         },
         {
           "frame": 583,
           "hash": "6f6cdde2",
-          "swing": 0.13,
+          "swing": 0.1296,
           "spritesPerLine": 6
         },
         {
           "frame": 585,
           "hash": "8711ab88",
-          "swing": 0.4305,
+          "swing": 0.4338,
           "spritesPerLine": 6
         },
         {
           "frame": 587,
           "hash": "c307ce5a",
-          "swing": 0.3405,
+          "swing": 0.3303,
           "spritesPerLine": 6
         },
         {
           "frame": 594,
           "hash": "edee4301",
-          "swing": 0.4272,
+          "swing": 0.4196,
           "spritesPerLine": 8
         },
         {
           "frame": 595,
           "hash": "5b890ebf",
-          "swing": 0.355,
+          "swing": 0.3439,
           "spritesPerLine": 8
         },
         {
           "frame": 597,
           "hash": "3d28f17c",
-          "swing": 0.243,
+          "swing": 0.24,
           "spritesPerLine": 8
         },
         {
           "frame": 604,
           "hash": "880da192",
-          "swing": 0.4581,
+          "swing": 0.4755,
           "spritesPerLine": 8
         },
         {
           "frame": 613,
           "hash": "f858a4d4",
-          "swing": 0.5,
+          "swing": 0.5224,
           "spritesPerLine": 8
         },
         {
           "frame": 677,
           "hash": "8af8c2ad",
-          "swing": 0.5431,
+          "swing": 0.5493,
           "spritesPerLine": 8
         },
         {
@@ -1080,121 +1401,121 @@
         {
           "frame": 683,
           "hash": "9e56eeae",
-          "swing": 0.4212,
+          "swing": 0.3897,
           "spritesPerLine": 8
         },
         {
           "frame": 704,
           "hash": "8f7b9e7a",
-          "swing": 0.4803,
+          "swing": 0.4807,
           "spritesPerLine": 8
         },
         {
           "frame": 706,
           "hash": "2081748a",
-          "swing": 0.3131,
+          "swing": 0.3112,
           "spritesPerLine": 6
         },
         {
           "frame": 708,
           "hash": "9026d1c5",
-          "swing": 0.2905,
+          "swing": 0.2914,
           "spritesPerLine": 6
         },
         {
           "frame": 710,
           "hash": "3bc9fbbe",
-          "swing": 0.426,
+          "swing": 0.4407,
           "spritesPerLine": 6
         },
         {
           "frame": 712,
           "hash": "784518e8",
-          "swing": 0.4453,
+          "swing": 0.4521,
           "spritesPerLine": 8
         },
         {
           "frame": 716,
           "hash": "207d9dde",
-          "swing": 0.3441,
+          "swing": 0.3554,
           "spritesPerLine": 8
         },
         {
           "frame": 718,
           "hash": "61b51fe1",
-          "swing": 0.3162,
+          "swing": 0.302,
           "spritesPerLine": 8
         },
         {
           "frame": 720,
           "hash": "9bda9fea",
-          "swing": 0.296,
+          "swing": 0.294,
           "spritesPerLine": 8
         },
         {
           "frame": 726,
           "hash": "4bf5e969",
-          "swing": 0.3587,
+          "swing": 0.3694,
           "spritesPerLine": 8
         },
         {
           "frame": 728,
           "hash": "cd13c770",
-          "swing": 0.4417,
+          "swing": 0.4351,
           "spritesPerLine": 8
         },
         {
           "frame": 730,
           "hash": "54f8bc9c",
-          "swing": 0.5041,
+          "swing": 0.5004,
           "spritesPerLine": 8
         },
         {
           "frame": 762,
           "hash": "743ab12a",
-          "swing": 0.497,
+          "swing": 0.516,
           "spritesPerLine": 8
         },
         {
           "frame": 802,
           "hash": "3909dcf5",
-          "swing": 0.5316,
+          "swing": 0.5277,
           "spritesPerLine": 8
         },
         {
           "frame": 806,
           "hash": "7a6aaa5a",
-          "swing": 0.4001,
+          "swing": 0.4228,
           "spritesPerLine": 8
         },
         {
           "frame": 825,
           "hash": "f199579f",
-          "swing": 0.5284,
+          "swing": 0.5327,
           "spritesPerLine": 8
         },
         {
           "frame": 829,
           "hash": "2ca1bf71",
-          "swing": 0.5139,
+          "swing": 0.4632,
           "spritesPerLine": 8
         },
         {
           "frame": 832,
           "hash": "2cb550f2",
-          "swing": 0.4493,
+          "swing": 0.4593,
           "spritesPerLine": 8
         },
         {
           "frame": 862,
           "hash": "7abfa7e3",
-          "swing": 0.4796,
+          "swing": 0.4643,
           "spritesPerLine": 8
         },
         {
           "frame": 896,
           "hash": "e42a915e",
-          "swing": 0.4419,
+          "swing": 0.4449,
           "spritesPerLine": 8
         }
       ],
@@ -1208,38 +1529,51 @@
           "code": 2
         }
       ],
-      "rumbles": [
+      "rumbles": [],
+      "haptics": [
+        {
+          "frame": 157,
+          "code": 1
+        },
+        {
+          "frame": 166,
+          "code": 1
+        },
         {
           "frame": 178,
-          "frames": 6
+          "code": 2
+        },
+        {
+          "frame": 267,
+          "code": 1
         },
         {
           "frame": 281,
-          "frames": 6
+          "code": 2
+        },
+        {
+          "frame": 347,
+          "code": 7
         },
         {
           "frame": 417,
-          "frames": 6
+          "code": 2
+        },
+        {
+          "frame": 512,
+          "code": 7
         },
         {
           "frame": 602,
-          "frames": 6
-        },
-        {
-          "frame": 611,
-          "frames": 6
+          "code": 2
         },
         {
           "frame": 728,
-          "frames": 6
+          "code": 2
         },
         {
           "frame": 823,
-          "frames": 12
-        },
-        {
-          "frame": 823,
-          "frames": 6
+          "code": 3
         }
       ],
       "shots": [
@@ -1267,60 +1601,61 @@
     },
     {
       "name": "lose",
+      "cheats": [],
       "crashed": null,
       "steps": [
         {
           "frame": 30,
           "hash": "705fd6af",
-          "swing": 0.4739,
+          "swing": 0.4438,
           "spritesPerLine": 0
         },
         {
           "frame": 32,
           "hash": "173eddc5",
-          "swing": 0.2244,
+          "swing": 0.2186,
           "spritesPerLine": 0
         },
         {
           "frame": 4319,
           "hash": "e0e1f0ff",
-          "swing": 0.7134,
+          "swing": 0.6808,
           "spritesPerLine": 8
         },
         {
           "frame": 4347,
           "hash": "6c3880bc",
-          "swing": 0.4433,
+          "swing": 0.4294,
           "spritesPerLine": 8
         },
         {
           "frame": 4422,
           "hash": "da778a3c",
-          "swing": 0.5146,
+          "swing": 0.6092,
           "spritesPerLine": 8
         },
         {
           "frame": 4443,
           "hash": "7d304402",
-          "swing": 0.5032,
+          "swing": 0.4869,
           "spritesPerLine": 8
         },
         {
           "frame": 4445,
           "hash": "173eddc5",
-          "swing": 0.3163,
+          "swing": 0.3146,
           "spritesPerLine": 8
         },
         {
           "frame": 4505,
           "hash": "fddf5fad",
-          "swing": 0.4358,
+          "swing": 0.4208,
           "spritesPerLine": 6
         },
         {
           "frame": 4585,
           "hash": "02465033",
-          "swing": 0.4766,
+          "swing": 0.4314,
           "spritesPerLine": 7
         }
       ],
@@ -1342,58 +1677,55 @@
           "code": 2
         }
       ],
-      "rumbles": [
+      "rumbles": [],
+      "haptics": [
         {
           "frame": 420,
-          "frames": 6
+          "code": 7
         },
         {
           "frame": 574,
-          "frames": 6
+          "code": 7
         },
         {
           "frame": 724,
-          "frames": 6
+          "code": 7
         },
         {
           "frame": 874,
-          "frames": 6
+          "code": 7
         },
         {
           "frame": 1466,
-          "frames": 6
+          "code": 7
         },
         {
           "frame": 1622,
-          "frames": 6
+          "code": 7
         },
         {
           "frame": 1772,
-          "frames": 6
+          "code": 7
         },
         {
           "frame": 1922,
-          "frames": 6
+          "code": 7
         },
         {
           "frame": 2072,
-          "frames": 6
+          "code": 7
         },
         {
           "frame": 2802,
-          "frames": 6
+          "code": 7
         },
         {
           "frame": 3871,
-          "frames": 6
+          "code": 7
         },
         {
           "frame": 4318,
-          "frames": 6
-        },
-        {
-          "frame": 4318,
-          "frames": 30
+          "code": 16
         }
       ],
       "shots": [
@@ -1405,900 +1737,901 @@
     },
     {
       "name": "win",
+      "cheats": [],
       "crashed": null,
       "steps": [
         {
           "frame": 30,
           "hash": "705fd6af",
-          "swing": 0.4739,
+          "swing": 0.4438,
           "spritesPerLine": 0
         },
         {
           "frame": 32,
           "hash": "173eddc5",
-          "swing": 0.2244,
+          "swing": 0.2186,
           "spritesPerLine": 0
         },
         {
           "frame": 124,
           "hash": "2a0f909c",
-          "swing": 0.4729,
+          "swing": 0.4573,
           "spritesPerLine": 6
         },
         {
           "frame": 136,
           "hash": "a03bacee",
-          "swing": 0.3139,
+          "swing": 0.3184,
           "spritesPerLine": 6
         },
         {
           "frame": 149,
           "hash": "725ee443",
-          "swing": 0.301,
+          "swing": 0.3129,
           "spritesPerLine": 6
         },
         {
           "frame": 151,
           "hash": "386de094",
-          "swing": 0.0487,
+          "swing": 0.0457,
           "spritesPerLine": 6
         },
         {
           "frame": 155,
           "hash": "9abae6d5",
-          "swing": 0.4549,
+          "swing": 0.4471,
           "spritesPerLine": 8
         },
         {
           "frame": 157,
           "hash": "67ce6b10",
-          "swing": 0.3088,
+          "swing": 0.4427,
           "spritesPerLine": 8
         },
         {
           "frame": 161,
           "hash": "23ce680a",
-          "swing": 0.2651,
+          "swing": 0.2976,
           "spritesPerLine": 8
         },
         {
           "frame": 163,
           "hash": "a37010b3",
-          "swing": 0.4146,
+          "swing": 0.4286,
           "spritesPerLine": 8
         },
         {
           "frame": 167,
           "hash": "fbaeaf39",
-          "swing": 0.3701,
+          "swing": 0.3614,
           "spritesPerLine": 8
         },
         {
           "frame": 169,
           "hash": "5429ae02",
-          "swing": 0.2229,
+          "swing": 0.223,
           "spritesPerLine": 8
         },
         {
           "frame": 175,
           "hash": "527027be",
-          "swing": 0.4519,
+          "swing": 0.4354,
           "spritesPerLine": 8
         },
         {
           "frame": 177,
           "hash": "f07694d8",
-          "swing": 0.4521,
+          "swing": 0.4335,
           "spritesPerLine": 8
         },
         {
           "frame": 181,
           "hash": "a0bffb7c",
-          "swing": 0.3512,
+          "swing": 0.347,
           "spritesPerLine": 8
         },
         {
           "frame": 183,
           "hash": "c643c762",
-          "swing": 0.2522,
+          "swing": 0.2487,
           "spritesPerLine": 8
         },
         {
           "frame": 187,
           "hash": "58bda1a8",
-          "swing": 0.2471,
+          "swing": 0.2494,
           "spritesPerLine": 8
         },
         {
           "frame": 189,
           "hash": "36593871",
-          "swing": 0.3373,
+          "swing": 0.3369,
           "spritesPerLine": 8
         },
         {
           "frame": 193,
           "hash": "b0c4837a",
-          "swing": 0.1738,
+          "swing": 0.2682,
           "spritesPerLine": 8
         },
         {
           "frame": 195,
           "hash": "48837dae",
-          "swing": 0.2086,
+          "swing": 0.2135,
           "spritesPerLine": 8
         },
         {
           "frame": 199,
           "hash": "3f1802af",
-          "swing": 0.4182,
+          "swing": 0.3799,
           "spritesPerLine": 8
         },
         {
           "frame": 201,
           "hash": "f1e59b9a",
-          "swing": 0.3576,
+          "swing": 0.3363,
           "spritesPerLine": 8
         },
         {
           "frame": 205,
           "hash": "58debeb1",
-          "swing": 0.2909,
+          "swing": 0.2498,
           "spritesPerLine": 8
         },
         {
           "frame": 207,
           "hash": "0f48da87",
-          "swing": 0.4832,
+          "swing": 0.4089,
           "spritesPerLine": 8
         },
         {
           "frame": 211,
           "hash": "fd665419",
-          "swing": 0.5344,
+          "swing": 0.442,
           "spritesPerLine": 8
         },
         {
           "frame": 213,
           "hash": "49e99d1d",
-          "swing": 0.3041,
+          "swing": 0.3202,
           "spritesPerLine": 8
         },
         {
           "frame": 217,
           "hash": "f675ba8f",
-          "swing": 0.3628,
+          "swing": 0.3917,
           "spritesPerLine": 7
         },
         {
           "frame": 219,
           "hash": "5c0a12e9",
-          "swing": 0.5467,
+          "swing": 0.4683,
           "spritesPerLine": 8
         },
         {
           "frame": 220,
           "hash": "56c66ea3",
-          "swing": 0.4921,
+          "swing": 0.518,
           "spritesPerLine": 8
         },
         {
           "frame": 223,
           "hash": "e2e81482",
-          "swing": 0.5049,
+          "swing": 0.4636,
           "spritesPerLine": 8
         },
         {
           "frame": 225,
           "hash": "611215e4",
-          "swing": 0.498,
+          "swing": 0.4587,
           "spritesPerLine": 8
         },
         {
           "frame": 229,
           "hash": "1a9eb5cb",
-          "swing": 0.4684,
+          "swing": 0.4427,
           "spritesPerLine": 8
         },
         {
           "frame": 231,
           "hash": "32ceaea6",
-          "swing": 0.4871,
+          "swing": 0.5048,
           "spritesPerLine": 8
         },
         {
           "frame": 235,
           "hash": "bc3c5a82",
-          "swing": 0.4848,
+          "swing": 0.4651,
           "spritesPerLine": 8
         },
         {
           "frame": 237,
           "hash": "acd6ce7d",
-          "swing": 0.2824,
+          "swing": 0.2556,
           "spritesPerLine": 8
         },
         {
           "frame": 238,
           "hash": "acd6ce7d",
-          "swing": 0.2271,
+          "swing": 0.224,
           "spritesPerLine": 8
         },
         {
           "frame": 241,
           "hash": "99f7cdad",
-          "swing": 0.385,
+          "swing": 0.4035,
           "spritesPerLine": 8
         },
         {
           "frame": 243,
           "hash": "e31eb95e",
-          "swing": 0.4891,
+          "swing": 0.4676,
           "spritesPerLine": 8
         },
         {
           "frame": 247,
           "hash": "77b8d527",
-          "swing": 0.4506,
+          "swing": 0.4537,
           "spritesPerLine": 8
         },
         {
           "frame": 249,
           "hash": "a340fa23",
-          "swing": 0.3763,
+          "swing": 0.3967,
           "spritesPerLine": 8
         },
         {
           "frame": 253,
           "hash": "b873aee5",
-          "swing": 0.4989,
+          "swing": 0.3967,
           "spritesPerLine": 8
         },
         {
           "frame": 255,
           "hash": "f29a4ce7",
-          "swing": 0.4387,
+          "swing": 0.3745,
           "spritesPerLine": 8
         },
         {
           "frame": 259,
           "hash": "cd3408a6",
-          "swing": 0.3251,
+          "swing": 0.3264,
           "spritesPerLine": 8
         },
         {
           "frame": 261,
           "hash": "ee9d3ec4",
-          "swing": 0.3548,
+          "swing": 0.3416,
           "spritesPerLine": 8
         },
         {
           "frame": 265,
           "hash": "487d5641",
-          "swing": 0.3236,
+          "swing": 0.3318,
           "spritesPerLine": 8
         },
         {
           "frame": 267,
           "hash": "6e63575f",
-          "swing": 0.3915,
+          "swing": 0.3766,
           "spritesPerLine": 8
         },
         {
           "frame": 271,
           "hash": "964677fe",
-          "swing": 0.4499,
+          "swing": 0.5417,
           "spritesPerLine": 8
         },
         {
           "frame": 273,
           "hash": "1f2f6fe3",
-          "swing": 0.4789,
+          "swing": 0.4468,
           "spritesPerLine": 8
         },
         {
           "frame": 277,
           "hash": "6002e4ed",
-          "swing": 0.4604,
+          "swing": 0.468,
           "spritesPerLine": 8
         },
         {
           "frame": 279,
           "hash": "5dd55056",
-          "swing": 0.3782,
+          "swing": 0.4867,
           "spritesPerLine": 8
         },
         {
           "frame": 283,
           "hash": "cf699f86",
-          "swing": 0.4729,
+          "swing": 0.4748,
           "spritesPerLine": 8
         },
         {
           "frame": 285,
           "hash": "51bc075d",
-          "swing": 0.4041,
+          "swing": 0.3965,
           "spritesPerLine": 8
         },
         {
           "frame": 289,
           "hash": "cba99639",
-          "swing": 0.3545,
+          "swing": 0.3718,
           "spritesPerLine": 8
         },
         {
           "frame": 291,
           "hash": "574756e5",
-          "swing": 0.4049,
+          "swing": 0.3884,
           "spritesPerLine": 8
         },
         {
           "frame": 295,
           "hash": "685311fc",
-          "swing": 0.3592,
+          "swing": 0.3649,
           "spritesPerLine": 8
         },
         {
           "frame": 297,
           "hash": "a63c9a9c",
-          "swing": 0.4723,
+          "swing": 0.4552,
           "spritesPerLine": 8
         },
         {
           "frame": 301,
           "hash": "6acb03c3",
-          "swing": 0.3417,
+          "swing": 0.341,
           "spritesPerLine": 8
         },
         {
           "frame": 303,
           "hash": "d9284e6e",
-          "swing": 0.4225,
+          "swing": 0.3577,
           "spritesPerLine": 8
         },
         {
           "frame": 307,
           "hash": "9dccd81b",
-          "swing": 0.5156,
+          "swing": 0.4893,
           "spritesPerLine": 8
         },
         {
           "frame": 309,
           "hash": "3f002ae2",
-          "swing": 0.3111,
+          "swing": 0.3093,
           "spritesPerLine": 8
         },
         {
           "frame": 313,
           "hash": "e1db460d",
-          "swing": 0.3892,
+          "swing": 0.4057,
           "spritesPerLine": 8
         },
         {
           "frame": 315,
           "hash": "a3117c96",
-          "swing": 0.4844,
+          "swing": 0.4919,
           "spritesPerLine": 8
         },
         {
           "frame": 319,
           "hash": "ca8e5f39",
-          "swing": 0.4647,
+          "swing": 0.4147,
           "spritesPerLine": 8
         },
         {
           "frame": 321,
           "hash": "e95c11ad",
-          "swing": 0.4912,
+          "swing": 0.5003,
           "spritesPerLine": 8
         },
         {
           "frame": 325,
           "hash": "656e33f3",
-          "swing": 0.4476,
+          "swing": 0.4644,
           "spritesPerLine": 8
         },
         {
           "frame": 327,
           "hash": "acea1f0b",
-          "swing": 0.4105,
+          "swing": 0.4201,
           "spritesPerLine": 8
         },
         {
           "frame": 331,
           "hash": "547cef86",
-          "swing": 0.3624,
+          "swing": 0.3782,
           "spritesPerLine": 8
         },
         {
           "frame": 333,
           "hash": "bb6cfe78",
-          "swing": 0.3447,
+          "swing": 0.3434,
           "spritesPerLine": 8
         },
         {
           "frame": 339,
           "hash": "d132ddb9",
-          "swing": 0.331,
+          "swing": 0.3619,
           "spritesPerLine": 8
         },
         {
           "frame": 341,
           "hash": "4f01d06c",
-          "swing": 0.3319,
+          "swing": 0.3603,
           "spritesPerLine": 8
         },
         {
           "frame": 350,
           "hash": "0a6c255a",
-          "swing": 0.4923,
+          "swing": 0.4224,
           "spritesPerLine": 8
         },
         {
           "frame": 352,
           "hash": "9b4bc29e",
-          "swing": 0.3092,
+          "swing": 0.2779,
           "spritesPerLine": 8
         },
         {
           "frame": 355,
           "hash": "fef55b8c",
-          "swing": 0.372,
+          "swing": 0.4569,
           "spritesPerLine": 8
         },
         {
           "frame": 357,
           "hash": "034e50cc",
-          "swing": 0.3087,
+          "swing": 0.355,
           "spritesPerLine": 8
         },
         {
           "frame": 361,
           "hash": "2a10ab92",
-          "swing": 0.5034,
+          "swing": 0.5046,
           "spritesPerLine": 8
         },
         {
           "frame": 363,
           "hash": "197cfc9b",
-          "swing": 0.4475,
+          "swing": 0.4915,
           "spritesPerLine": 8
         },
         {
           "frame": 367,
           "hash": "484d4ff2",
-          "swing": 0.4771,
+          "swing": 0.4828,
           "spritesPerLine": 8
         },
         {
           "frame": 369,
           "hash": "e176dcb3",
-          "swing": 0.443,
+          "swing": 0.5048,
           "spritesPerLine": 8
         },
         {
           "frame": 373,
           "hash": "3d90bc44",
-          "swing": 0.4011,
+          "swing": 0.3742,
           "spritesPerLine": 8
         },
         {
           "frame": 375,
           "hash": "40e8aceb",
-          "swing": 0.3217,
+          "swing": 0.3134,
           "spritesPerLine": 8
         },
         {
           "frame": 381,
           "hash": "18452532",
-          "swing": 0.4774,
+          "swing": 0.4686,
           "spritesPerLine": 8
         },
         {
           "frame": 383,
           "hash": "2cd661e4",
-          "swing": 0.5173,
+          "swing": 0.4791,
           "spritesPerLine": 8
         },
         {
           "frame": 387,
           "hash": "9e4c2a54",
-          "swing": 0.2931,
+          "swing": 0.327,
           "spritesPerLine": 8
         },
         {
           "frame": 389,
           "hash": "2e9e779b",
-          "swing": 0.2412,
+          "swing": 0.2599,
           "spritesPerLine": 8
         },
         {
           "frame": 400,
           "hash": "bd57aaf3",
-          "swing": 0.4885,
+          "swing": 0.459,
           "spritesPerLine": 8
         },
         {
           "frame": 402,
           "hash": "7bca30be",
-          "swing": 0.3958,
+          "swing": 0.3932,
           "spritesPerLine": 8
         },
         {
           "frame": 404,
           "hash": "45712bcf",
-          "swing": 0.3659,
+          "swing": 0.3604,
           "spritesPerLine": 6
         },
         {
           "frame": 407,
           "hash": "a3e097e0",
-          "swing": 0.4905,
+          "swing": 0.3727,
           "spritesPerLine": 6
         },
         {
           "frame": 409,
           "hash": "a72caacb",
-          "swing": 0.423,
+          "swing": 0.3931,
           "spritesPerLine": 8
         },
         {
           "frame": 413,
           "hash": "8227e777",
-          "swing": 0.3723,
+          "swing": 0.3791,
           "spritesPerLine": 8
         },
         {
           "frame": 415,
           "hash": "16e1b8d5",
-          "swing": 0.4071,
+          "swing": 0.4314,
           "spritesPerLine": 6
         },
         {
           "frame": 419,
           "hash": "ceb62696",
-          "swing": 0.4141,
+          "swing": 0.4909,
           "spritesPerLine": 8
         },
         {
           "frame": 421,
           "hash": "6b146b21",
-          "swing": 0.3487,
+          "swing": 0.3001,
           "spritesPerLine": 8
         },
         {
           "frame": 427,
           "hash": "b5719ad2",
-          "swing": 0.4682,
+          "swing": 0.463,
           "spritesPerLine": 6
         },
         {
           "frame": 429,
           "hash": "e59305a2",
-          "swing": 0.5097,
+          "swing": 0.5194,
           "spritesPerLine": 8
         },
         {
           "frame": 433,
           "hash": "1c7e17b3",
-          "swing": 0.4399,
+          "swing": 0.404,
           "spritesPerLine": 8
         },
         {
           "frame": 435,
           "hash": "7dd93b5c",
-          "swing": 0.3545,
+          "swing": 0.3097,
           "spritesPerLine": 8
         },
         {
           "frame": 447,
           "hash": "c5f0416f",
-          "swing": 0.425,
+          "swing": 0.4416,
           "spritesPerLine": 8
         },
         {
           "frame": 449,
           "hash": "9f93f52c",
-          "swing": 0.3797,
+          "swing": 0.384,
           "spritesPerLine": 8
         },
         {
           "frame": 451,
           "hash": "51077c8d",
-          "swing": 0.3599,
+          "swing": 0.3628,
           "spritesPerLine": 6
         },
         {
           "frame": 455,
           "hash": "7c035ace",
-          "swing": 0.4963,
+          "swing": 0.4807,
           "spritesPerLine": 8
         },
         {
           "frame": 457,
           "hash": "981558dd",
-          "swing": 0.47,
+          "swing": 0.4283,
           "spritesPerLine": 8
         },
         {
           "frame": 462,
           "hash": "6130c302",
-          "swing": 0.4326,
+          "swing": 0.4139,
           "spritesPerLine": 8
         },
         {
           "frame": 487,
           "hash": "5d415232",
-          "swing": 0.5543,
+          "swing": 0.5266,
           "spritesPerLine": 8
         },
         {
           "frame": 493,
           "hash": "65874da9",
-          "swing": 0.3877,
+          "swing": 0.4338,
           "spritesPerLine": 8
         },
         {
           "frame": 496,
           "hash": "3ab9f9dd",
-          "swing": 0.4154,
+          "swing": 0.415,
           "spritesPerLine": 8
         },
         {
           "frame": 498,
           "hash": "8dc72de3",
-          "swing": 0.3947,
+          "swing": 0.3923,
           "spritesPerLine": 8
         },
         {
           "frame": 502,
           "hash": "99b29674",
-          "swing": 0.3939,
+          "swing": 0.3949,
           "spritesPerLine": 8
         },
         {
           "frame": 504,
           "hash": "544df1a1",
-          "swing": 0.3573,
+          "swing": 0.3504,
           "spritesPerLine": 8
         },
         {
           "frame": 508,
           "hash": "bb61c9c8",
-          "swing": 0.4764,
+          "swing": 0.4616,
           "spritesPerLine": 8
         },
         {
           "frame": 510,
           "hash": "c9161e4b",
-          "swing": 0.4701,
+          "swing": 0.4791,
           "spritesPerLine": 8
         },
         {
           "frame": 521,
           "hash": "8eae69e1",
-          "swing": 0.4591,
+          "swing": 0.4882,
           "spritesPerLine": 8
         },
         {
           "frame": 523,
           "hash": "5e8822dc",
-          "swing": 0.5168,
+          "swing": 0.5226,
           "spritesPerLine": 8
         },
         {
           "frame": 527,
           "hash": "855cd725",
-          "swing": 0.5213,
+          "swing": 0.5171,
           "spritesPerLine": 8
         },
         {
           "frame": 529,
           "hash": "a39da56b",
-          "swing": 0.3906,
+          "swing": 0.4029,
           "spritesPerLine": 8
         },
         {
           "frame": 533,
           "hash": "bdfb10c0",
-          "swing": 0.3294,
+          "swing": 0.3654,
           "spritesPerLine": 8
         },
         {
           "frame": 535,
           "hash": "cfb17276",
-          "swing": 0.3136,
+          "swing": 0.3012,
           "spritesPerLine": 8
         },
         {
           "frame": 539,
           "hash": "3e4d5f3d",
-          "swing": 0.4505,
+          "swing": 0.4689,
           "spritesPerLine": 8
         },
         {
           "frame": 541,
           "hash": "3e4d5f3d",
-          "swing": 0.3524,
+          "swing": 0.3579,
           "spritesPerLine": 8
         },
         {
           "frame": 545,
           "hash": "e13f8c04",
-          "swing": 0.4619,
+          "swing": 0.4618,
           "spritesPerLine": 8
         },
         {
           "frame": 547,
           "hash": "8cb063cd",
-          "swing": 0.4964,
+          "swing": 0.4872,
           "spritesPerLine": 8
         },
         {
           "frame": 551,
           "hash": "7f611cc3",
-          "swing": 0.4647,
+          "swing": 0.3639,
           "spritesPerLine": 8
         },
         {
           "frame": 553,
           "hash": "ee1e5f74",
-          "swing": 0.2903,
+          "swing": 0.3127,
           "spritesPerLine": 8
         },
         {
           "frame": 557,
           "hash": "d1a673b7",
-          "swing": 0.3702,
+          "swing": 0.4043,
           "spritesPerLine": 8
         },
         {
           "frame": 559,
           "hash": "1de00a3a",
-          "swing": 0.4259,
+          "swing": 0.4234,
           "spritesPerLine": 8
         },
         {
           "frame": 565,
           "hash": "2cedb260",
-          "swing": 0.376,
+          "swing": 0.3609,
           "spritesPerLine": 8
         },
         {
           "frame": 567,
           "hash": "10a862c4",
-          "swing": 0.487,
+          "swing": 0.4592,
           "spritesPerLine": 8
         },
         {
           "frame": 571,
           "hash": "bc38bb83",
-          "swing": 0.5565,
+          "swing": 0.571,
           "spritesPerLine": 8
         },
         {
           "frame": 573,
           "hash": "6608d4f5",
-          "swing": 0.4067,
+          "swing": 0.4832,
           "spritesPerLine": 8
         },
         {
           "frame": 577,
           "hash": "09d6f2ad",
-          "swing": 0.4576,
+          "swing": 0.4662,
           "spritesPerLine": 8
         },
         {
           "frame": 579,
           "hash": "88ec7b43",
-          "swing": 0.4029,
+          "swing": 0.4517,
           "spritesPerLine": 8
         },
         {
           "frame": 595,
           "hash": "53405a9e",
-          "swing": 0.4492,
+          "swing": 0.4447,
           "spritesPerLine": 8
         },
         {
           "frame": 643,
           "hash": "4fc87a5e",
-          "swing": 0.4642,
+          "swing": 0.4776,
           "spritesPerLine": 8
         },
         {
           "frame": 686,
           "hash": "9795776b",
-          "swing": 0.5464,
+          "swing": 0.5724,
           "spritesPerLine": 6
         },
         {
           "frame": 688,
           "hash": "d3a1defb",
-          "swing": 0.4045,
+          "swing": 0.4376,
           "spritesPerLine": 2
         },
         {
           "frame": 705,
           "hash": "bd05035a",
-          "swing": 0.5148,
+          "swing": 0.5525,
           "spritesPerLine": 4
         },
         {
           "frame": 707,
           "hash": "c38c891c",
-          "swing": 0.2942,
+          "swing": 0.2875,
           "spritesPerLine": 4
         },
         {
           "frame": 710,
           "hash": "6ac4d6fa",
-          "swing": 0.4223,
+          "swing": 0.4138,
           "spritesPerLine": 8
         },
         {
           "frame": 753,
           "hash": "458c7364",
-          "swing": 0.5686,
+          "swing": 0.5525,
           "spritesPerLine": 8
         },
         {
           "frame": 798,
           "hash": "a0a2520e",
-          "swing": 0.5564,
+          "swing": 0.5498,
           "spritesPerLine": 8
         },
         {
           "frame": 933,
           "hash": "fc1f5368",
-          "swing": 0.6062,
+          "swing": 0.5975,
           "spritesPerLine": 8
         },
         {
           "frame": 981,
           "hash": "3b2b9579",
-          "swing": 0.4569,
+          "swing": 0.4681,
           "spritesPerLine": 6
         },
         {
           "frame": 993,
           "hash": "af6ed4e7",
-          "swing": 0.3324,
+          "swing": 0.3387,
           "spritesPerLine": 6
         },
         {
           "frame": 1006,
           "hash": "7da64824",
-          "swing": 0.3255,
+          "swing": 0.3166,
           "spritesPerLine": 6
         },
         {
           "frame": 1008,
           "hash": "7a8ca496",
-          "swing": 0.0662,
+          "swing": 0.0694,
           "spritesPerLine": 6
         },
         {
           "frame": 1010,
           "hash": "d475dd7f",
-          "swing": 0.3268,
+          "swing": 0.3542,
           "spritesPerLine": 8
         },
         {
           "frame": 1012,
           "hash": "7b0804dc",
-          "swing": 0.4486,
+          "swing": 0.4474,
           "spritesPerLine": 8
         },
         {
           "frame": 1014,
           "hash": "db8cbe6a",
-          "swing": 0.3835,
+          "swing": 0.3874,
           "spritesPerLine": 8
         },
         {
           "frame": 1018,
           "hash": "f6b66c88",
-          "swing": 0.4273,
+          "swing": 0.4282,
           "spritesPerLine": 8
         },
         {
@@ -2310,1573 +2643,1573 @@
         {
           "frame": 1024,
           "hash": "e099f588",
-          "swing": 0.418,
+          "swing": 0.407,
           "spritesPerLine": 8
         },
         {
           "frame": 1026,
           "hash": "44bdb56b",
-          "swing": 0.3208,
+          "swing": 0.3207,
           "spritesPerLine": 8
         },
         {
           "frame": 1030,
           "hash": "5e9fabc6",
-          "swing": 0.4442,
+          "swing": 0.4428,
           "spritesPerLine": 8
         },
         {
           "frame": 1032,
           "hash": "12706a63",
-          "swing": 0.4265,
+          "swing": 0.4297,
           "spritesPerLine": 8
         },
         {
           "frame": 1036,
           "hash": "0b5f4400",
-          "swing": 0.4418,
+          "swing": 0.42,
           "spritesPerLine": 8
         },
         {
           "frame": 1038,
           "hash": "c38d6013",
-          "swing": 0.4127,
+          "swing": 0.3896,
           "spritesPerLine": 8
         },
         {
           "frame": 1042,
           "hash": "b9978b89",
-          "swing": 0.3888,
+          "swing": 0.4235,
           "spritesPerLine": 8
         },
         {
           "frame": 1044,
           "hash": "7088b1f4",
-          "swing": 0.3836,
+          "swing": 0.3853,
           "spritesPerLine": 8
         },
         {
           "frame": 1048,
           "hash": "aa5e1da0",
-          "swing": 0.3683,
+          "swing": 0.347,
           "spritesPerLine": 8
         },
         {
           "frame": 1050,
           "hash": "ec3f1827",
-          "swing": 0.1749,
+          "swing": 0.2263,
           "spritesPerLine": 8
         },
         {
           "frame": 1054,
           "hash": "4cc9227e",
-          "swing": 0.3685,
+          "swing": 0.4121,
           "spritesPerLine": 8
         },
         {
           "frame": 1056,
           "hash": "f6b830aa",
-          "swing": 0.358,
+          "swing": 0.3411,
           "spritesPerLine": 8
         },
         {
           "frame": 1060,
           "hash": "01ebdd2a",
-          "swing": 0.3496,
+          "swing": 0.3493,
           "spritesPerLine": 8
         },
         {
           "frame": 1062,
           "hash": "846cbc8a",
-          "swing": 0.2908,
+          "swing": 0.2875,
           "spritesPerLine": 8
         },
         {
           "frame": 1066,
           "hash": "4ed4dc8d",
-          "swing": 0.4693,
+          "swing": 0.4612,
           "spritesPerLine": 8
         },
         {
           "frame": 1068,
           "hash": "27aa8ba1",
-          "swing": 0.3724,
+          "swing": 0.3396,
           "spritesPerLine": 8
         },
         {
           "frame": 1072,
           "hash": "1119b6e7",
-          "swing": 0.3264,
+          "swing": 0.3315,
           "spritesPerLine": 8
         },
         {
           "frame": 1074,
           "hash": "608590c1",
-          "swing": 0.3087,
+          "swing": 0.312,
           "spritesPerLine": 8
         },
         {
           "frame": 1078,
           "hash": "fe851601",
-          "swing": 0.477,
+          "swing": 0.5024,
           "spritesPerLine": 8
         },
         {
           "frame": 1080,
           "hash": "39b8d685",
-          "swing": 0.4008,
+          "swing": 0.4153,
           "spritesPerLine": 8
         },
         {
           "frame": 1084,
           "hash": "89ad6b3d",
-          "swing": 0.5108,
+          "swing": 0.5161,
           "spritesPerLine": 8
         },
         {
           "frame": 1086,
           "hash": "a289f21d",
-          "swing": 0.4947,
+          "swing": 0.5134,
           "spritesPerLine": 8
         },
         {
           "frame": 1090,
           "hash": "e32ed510",
-          "swing": 0.4947,
+          "swing": 0.4773,
           "spritesPerLine": 8
         },
         {
           "frame": 1092,
           "hash": "58b1e3a7",
-          "swing": 0.4307,
+          "swing": 0.4231,
           "spritesPerLine": 8
         },
         {
           "frame": 1096,
           "hash": "caa699ef",
-          "swing": 0.3717,
+          "swing": 0.3826,
           "spritesPerLine": 8
         },
         {
           "frame": 1098,
           "hash": "6b9bbacf",
-          "swing": 0.2963,
+          "swing": 0.2905,
           "spritesPerLine": 8
         },
         {
           "frame": 1114,
           "hash": "6bb220b6",
-          "swing": 0.5048,
+          "swing": 0.5308,
           "spritesPerLine": 8
         },
         {
           "frame": 1116,
           "hash": "c830194a",
-          "swing": 0.4074,
+          "swing": 0.4034,
           "spritesPerLine": 8
         },
         {
           "frame": 1118,
           "hash": "92dd5f13",
-          "swing": 0.3376,
+          "swing": 0.3278,
           "spritesPerLine": 8
         },
         {
           "frame": 1121,
           "hash": "c5a0d323",
-          "swing": 0.4992,
+          "swing": 0.3782,
           "spritesPerLine": 8
         },
         {
           "frame": 1123,
           "hash": "fe6542f9",
-          "swing": 0.4305,
+          "swing": 0.3372,
           "spritesPerLine": 8
         },
         {
           "frame": 1127,
           "hash": "bac68be5",
-          "swing": 0.3859,
+          "swing": 0.4227,
           "spritesPerLine": 8
         },
         {
           "frame": 1129,
           "hash": "1ef344bb",
-          "swing": 0.464,
+          "swing": 0.4345,
           "spritesPerLine": 8
         },
         {
           "frame": 1133,
           "hash": "bae0ee40",
-          "swing": 0.5035,
+          "swing": 0.4963,
           "spritesPerLine": 8
         },
         {
           "frame": 1135,
           "hash": "b7bee263",
-          "swing": 0.3071,
+          "swing": 0.3048,
           "spritesPerLine": 8
         },
         {
           "frame": 1142,
           "hash": "da79b97c",
-          "swing": 0.4902,
+          "swing": 0.4789,
           "spritesPerLine": 8
         },
         {
           "frame": 1144,
           "hash": "1d75bc45",
-          "swing": 0.5096,
+          "swing": 0.5064,
           "spritesPerLine": 8
         },
         {
           "frame": 1148,
           "hash": "85a3cb5d",
-          "swing": 0.2894,
+          "swing": 0.3514,
           "spritesPerLine": 8
         },
         {
           "frame": 1150,
           "hash": "9c25fe51",
-          "swing": 0.2196,
+          "swing": 0.2289,
           "spritesPerLine": 8
         },
         {
           "frame": 1154,
           "hash": "8b77b9f0",
-          "swing": 0.3304,
+          "swing": 0.3346,
           "spritesPerLine": 8
         },
         {
           "frame": 1156,
           "hash": "244479e3",
-          "swing": 0.2957,
+          "swing": 0.3047,
           "spritesPerLine": 8
         },
         {
           "frame": 1160,
           "hash": "44d37134",
-          "swing": 0.4735,
+          "swing": 0.4632,
           "spritesPerLine": 8
         },
         {
           "frame": 1162,
           "hash": "188e6eba",
-          "swing": 0.4091,
+          "swing": 0.4022,
           "spritesPerLine": 8
         },
         {
           "frame": 1174,
           "hash": "2a6ade09",
-          "swing": 0.4329,
+          "swing": 0.4229,
           "spritesPerLine": 8
         },
         {
           "frame": 1176,
           "hash": "e917d9d4",
-          "swing": 0.4633,
+          "swing": 0.4699,
           "spritesPerLine": 8
         },
         {
           "frame": 1178,
           "hash": "f1d674b8",
-          "swing": 0.4746,
+          "swing": 0.4766,
           "spritesPerLine": 8
         },
         {
           "frame": 1182,
           "hash": "b3c5023d",
-          "swing": 0.515,
+          "swing": 0.5173,
           "spritesPerLine": 8
         },
         {
           "frame": 1184,
           "hash": "b8445af1",
-          "swing": 0.4521,
+          "swing": 0.4713,
           "spritesPerLine": 8
         },
         {
           "frame": 1197,
           "hash": "089f6f37",
-          "swing": 0.5201,
+          "swing": 0.5206,
           "spritesPerLine": 8
         },
         {
           "frame": 1242,
           "hash": "6d89cdd3",
-          "swing": 0.5148,
+          "swing": 0.5282,
           "spritesPerLine": 8
         },
         {
           "frame": 1244,
           "hash": "f72fa73a",
-          "swing": 0.2646,
+          "swing": 0.2555,
           "spritesPerLine": 8
         },
         {
           "frame": 1255,
           "hash": "263b3c54",
-          "swing": 0.4344,
+          "swing": 0.4617,
           "spritesPerLine": 8
         },
         {
           "frame": 1258,
           "hash": "f58b2073",
-          "swing": 0.4413,
+          "swing": 0.4546,
           "spritesPerLine": 8
         },
         {
           "frame": 1260,
           "hash": "ddac5852",
-          "swing": 0.387,
+          "swing": 0.3941,
           "spritesPerLine": 8
         },
         {
           "frame": 1262,
           "hash": "c4f6b781",
-          "swing": 0.2104,
+          "swing": 0.1971,
           "spritesPerLine": 8
         },
         {
           "frame": 1264,
           "hash": "fd733b58",
-          "swing": 0.1014,
+          "swing": 0.1102,
           "spritesPerLine": 8
         },
         {
           "frame": 1266,
           "hash": "b4b29fec",
-          "swing": 0.0784,
+          "swing": 0.0859,
           "spritesPerLine": 6
         },
         {
           "frame": 1268,
           "hash": "6eb2d405",
-          "swing": 0.4685,
+          "swing": 0.5386,
           "spritesPerLine": 6
         },
         {
           "frame": 1270,
           "hash": "fbec201f",
-          "swing": 0.3875,
+          "swing": 0.383,
           "spritesPerLine": 6
         },
         {
           "frame": 1272,
           "hash": "22030842",
-          "swing": 0.3242,
+          "swing": 0.2959,
           "spritesPerLine": 6
         },
         {
           "frame": 1274,
           "hash": "7d9e797a",
-          "swing": 0.2777,
+          "swing": 0.3069,
           "spritesPerLine": 6
         },
         {
           "frame": 1278,
           "hash": "8ec0913d",
-          "swing": 0.2761,
+          "swing": 0.2961,
           "spritesPerLine": 6
         },
         {
           "frame": 1281,
           "hash": "21355b2d",
-          "swing": 0.4893,
+          "swing": 0.4764,
           "spritesPerLine": 6
         },
         {
           "frame": 1283,
           "hash": "8aeb4898",
-          "swing": 0.3302,
+          "swing": 0.3264,
           "spritesPerLine": 6
         },
         {
           "frame": 1294,
           "hash": "f4b4887e",
-          "swing": 0.5142,
+          "swing": 0.5222,
           "spritesPerLine": 7
         },
         {
           "frame": 1307,
           "hash": "64ae619a",
-          "swing": 0.4833,
+          "swing": 0.4502,
           "spritesPerLine": 6
         },
         {
           "frame": 1309,
           "hash": "f3980e0d",
-          "swing": 0.3606,
+          "swing": 0.3501,
           "spritesPerLine": 6
         },
         {
           "frame": 1311,
           "hash": "b8316eaa",
-          "swing": 0.1131,
+          "swing": 0.1029,
           "spritesPerLine": 6
         },
         {
           "frame": 1313,
           "hash": "596a79bb",
-          "swing": 0.0869,
+          "swing": 0.0839,
           "spritesPerLine": 6
         },
         {
           "frame": 1315,
           "hash": "5f1cad94",
-          "swing": 0.4818,
+          "swing": 0.4689,
           "spritesPerLine": 6
         },
         {
           "frame": 1318,
           "hash": "378ef00f",
-          "swing": 0.5158,
+          "swing": 0.479,
           "spritesPerLine": 8
         },
         {
           "frame": 1320,
           "hash": "6a980237",
-          "swing": 0.4514,
+          "swing": 0.4872,
           "spritesPerLine": 8
         },
         {
           "frame": 1324,
           "hash": "2a84c4f0",
-          "swing": 0.4792,
+          "swing": 0.4899,
           "spritesPerLine": 8
         },
         {
           "frame": 1326,
           "hash": "bbecdcd8",
-          "swing": 0.4769,
+          "swing": 0.401,
           "spritesPerLine": 8
         },
         {
           "frame": 1330,
           "hash": "372b80dd",
-          "swing": 0.4734,
+          "swing": 0.5084,
           "spritesPerLine": 8
         },
         {
           "frame": 1332,
           "hash": "e62261ce",
-          "swing": 0.4607,
+          "swing": 0.453,
           "spritesPerLine": 8
         },
         {
           "frame": 1336,
           "hash": "ba380e04",
-          "swing": 0.3858,
+          "swing": 0.4288,
           "spritesPerLine": 8
         },
         {
           "frame": 1338,
           "hash": "d0306894",
-          "swing": 0.3987,
+          "swing": 0.4071,
           "spritesPerLine": 8
         },
         {
           "frame": 1342,
           "hash": "a3276c57",
-          "swing": 0.5132,
+          "swing": 0.5365,
           "spritesPerLine": 8
         },
         {
           "frame": 1344,
           "hash": "e60a6883",
-          "swing": 0.4976,
+          "swing": 0.5079,
           "spritesPerLine": 8
         },
         {
           "frame": 1348,
           "hash": "847503b4",
-          "swing": 0.473,
+          "swing": 0.4798,
           "spritesPerLine": 8
         },
         {
           "frame": 1350,
           "hash": "6f024fa8",
-          "swing": 0.4131,
+          "swing": 0.4521,
           "spritesPerLine": 8
         },
         {
           "frame": 1354,
           "hash": "3b2070ee",
-          "swing": 0.465,
+          "swing": 0.4632,
           "spritesPerLine": 8
         },
         {
           "frame": 1356,
           "hash": "453f61a2",
-          "swing": 0.4394,
+          "swing": 0.4406,
           "spritesPerLine": 8
         },
         {
           "frame": 1360,
           "hash": "20f1bf4b",
-          "swing": 0.2329,
+          "swing": 0.2294,
           "spritesPerLine": 8
         },
         {
           "frame": 1362,
           "hash": "87760c56",
-          "swing": 0.3346,
+          "swing": 0.304,
           "spritesPerLine": 8
         },
         {
           "frame": 1366,
           "hash": "82e3ef88",
-          "swing": 0.516,
+          "swing": 0.5297,
           "spritesPerLine": 8
         },
         {
           "frame": 1368,
           "hash": "9573dce4",
-          "swing": 0.3461,
+          "swing": 0.3376,
           "spritesPerLine": 8
         },
         {
           "frame": 1371,
           "hash": "87034e0e",
-          "swing": 0.3644,
+          "swing": 0.3903,
           "spritesPerLine": 8
         },
         {
           "frame": 1394,
           "hash": "82a06737",
-          "swing": 0.512,
+          "swing": 0.5076,
           "spritesPerLine": 8
         },
         {
           "frame": 1404,
           "hash": "244520d8",
-          "swing": 0.4001,
+          "swing": 0.3946,
           "spritesPerLine": 7
         },
         {
           "frame": 1406,
           "hash": "af2b50e6",
-          "swing": 0.1646,
+          "swing": 0.164,
           "spritesPerLine": 7
         },
         {
           "frame": 1410,
           "hash": "ccbdebe4",
-          "swing": 0.4327,
+          "swing": 0.4077,
           "spritesPerLine": 8
         },
         {
           "frame": 1412,
           "hash": "2dded6bb",
-          "swing": 0.5267,
+          "swing": 0.4572,
           "spritesPerLine": 8
         },
         {
           "frame": 1416,
           "hash": "1dfc69f7",
-          "swing": 0.4462,
+          "swing": 0.3936,
           "spritesPerLine": 8
         },
         {
           "frame": 1418,
           "hash": "a0cab2eb",
-          "swing": 0.4293,
+          "swing": 0.4543,
           "spritesPerLine": 8
         },
         {
           "frame": 1422,
           "hash": "1390ed09",
-          "swing": 0.4659,
+          "swing": 0.4406,
           "spritesPerLine": 8
         },
         {
           "frame": 1424,
           "hash": "826580cd",
-          "swing": 0.365,
+          "swing": 0.3338,
           "spritesPerLine": 8
         },
         {
           "frame": 1429,
           "hash": "272c2a1c",
-          "swing": 0.4333,
+          "swing": 0.416,
           "spritesPerLine": 8
         },
         {
           "frame": 1431,
           "hash": "c5eaa19c",
-          "swing": 0.483,
+          "swing": 0.5,
           "spritesPerLine": 8
         },
         {
           "frame": 1435,
           "hash": "daf6ccf2",
-          "swing": 0.513,
+          "swing": 0.5039,
           "spritesPerLine": 8
         },
         {
           "frame": 1437,
           "hash": "4510b69f",
-          "swing": 0.4694,
+          "swing": 0.4724,
           "spritesPerLine": 8
         },
         {
           "frame": 1441,
           "hash": "97cafecb",
-          "swing": 0.3944,
+          "swing": 0.3534,
           "spritesPerLine": 8
         },
         {
           "frame": 1443,
           "hash": "e5166281",
-          "swing": 0.3714,
+          "swing": 0.3849,
           "spritesPerLine": 8
         },
         {
           "frame": 1447,
           "hash": "1c111692",
-          "swing": 0.3946,
+          "swing": 0.4031,
           "spritesPerLine": 8
         },
         {
           "frame": 1449,
           "hash": "1c111692",
-          "swing": 0.3836,
+          "swing": 0.3785,
           "spritesPerLine": 8
         },
         {
           "frame": 1453,
           "hash": "65731511",
-          "swing": 0.368,
+          "swing": 0.3642,
           "spritesPerLine": 8
         },
         {
           "frame": 1455,
           "hash": "f15ed0fa",
-          "swing": 0.3738,
+          "swing": 0.4826,
           "spritesPerLine": 8
         },
         {
           "frame": 1459,
           "hash": "8b4388bf",
-          "swing": 0.3513,
+          "swing": 0.4447,
           "spritesPerLine": 8
         },
         {
           "frame": 1461,
           "hash": "a994f1eb",
-          "swing": 0.3631,
+          "swing": 0.3315,
           "spritesPerLine": 8
         },
         {
           "frame": 1465,
           "hash": "05507088",
-          "swing": 0.3959,
+          "swing": 0.4356,
           "spritesPerLine": 8
         },
         {
           "frame": 1467,
           "hash": "137411ec",
-          "swing": 0.3384,
+          "swing": 0.3613,
           "spritesPerLine": 8
         },
         {
           "frame": 1474,
           "hash": "209eba63",
-          "swing": 0.4709,
+          "swing": 0.4708,
           "spritesPerLine": 8
         },
         {
           "frame": 1476,
           "hash": "ec1fc1d2",
-          "swing": 0.507,
+          "swing": 0.5303,
           "spritesPerLine": 8
         },
         {
           "frame": 1480,
           "hash": "77b2f3b5",
-          "swing": 0.4146,
+          "swing": 0.5064,
           "spritesPerLine": 8
         },
         {
           "frame": 1482,
           "hash": "376d5d50",
-          "swing": 0.3177,
+          "swing": 0.3283,
           "spritesPerLine": 8
         },
         {
           "frame": 1486,
           "hash": "25af1ffd",
-          "swing": 0.2827,
+          "swing": 0.2955,
           "spritesPerLine": 8
         },
         {
           "frame": 1488,
           "hash": "25af1ffd",
-          "swing": 0.1324,
+          "swing": 0.1354,
           "spritesPerLine": 8
         },
         {
           "frame": 1492,
           "hash": "8f223cad",
-          "swing": 0.4136,
+          "swing": 0.4246,
           "spritesPerLine": 8
         },
         {
           "frame": 1494,
           "hash": "6158b781",
-          "swing": 0.3102,
+          "swing": 0.3074,
           "spritesPerLine": 8
         },
         {
           "frame": 1498,
           "hash": "53f1ffbe",
-          "swing": 0.4166,
+          "swing": 0.4442,
           "spritesPerLine": 8
         },
         {
           "frame": 1500,
           "hash": "16117fb7",
-          "swing": 0.4763,
+          "swing": 0.4759,
           "spritesPerLine": 8
         },
         {
           "frame": 1534,
           "hash": "522e403f",
-          "swing": 0.512,
+          "swing": 0.4832,
           "spritesPerLine": 8
         },
         {
           "frame": 1536,
           "hash": "3b7b5e6d",
-          "swing": 0.178,
+          "swing": 0.1808,
           "spritesPerLine": 6
         },
         {
           "frame": 1547,
           "hash": "c990a321",
-          "swing": 0.5452,
+          "swing": 0.5011,
           "spritesPerLine": 8
         },
         {
           "frame": 1572,
           "hash": "9978d209",
-          "swing": 0.4315,
+          "swing": 0.4472,
           "spritesPerLine": 8
         },
         {
           "frame": 1584,
           "hash": "040b78f8",
-          "swing": 0.3646,
+          "swing": 0.3283,
           "spritesPerLine": 8
         },
         {
           "frame": 1586,
           "hash": "68688446",
-          "swing": 0.4303,
+          "swing": 0.4648,
           "spritesPerLine": 8
         },
         {
           "frame": 1590,
           "hash": "9300e0cc",
-          "swing": 0.4412,
+          "swing": 0.4336,
           "spritesPerLine": 8
         },
         {
           "frame": 1592,
           "hash": "6d79be21",
-          "swing": 0.3753,
+          "swing": 0.381,
           "spritesPerLine": 8
         },
         {
           "frame": 1596,
           "hash": "cbccedd1",
-          "swing": 0.3136,
+          "swing": 0.332,
           "spritesPerLine": 8
         },
         {
           "frame": 1598,
           "hash": "f0c9c6d9",
-          "swing": 0.4561,
+          "swing": 0.3817,
           "spritesPerLine": 8
         },
         {
           "frame": 1610,
           "hash": "2c2d74b2",
-          "swing": 0.4987,
+          "swing": 0.4724,
           "spritesPerLine": 8
         },
         {
           "frame": 1612,
           "hash": "27d09f79",
-          "swing": 0.5245,
+          "swing": 0.5174,
           "spritesPerLine": 8
         },
         {
           "frame": 1616,
           "hash": "dd85b224",
-          "swing": 0.3908,
+          "swing": 0.4288,
           "spritesPerLine": 8
         },
         {
           "frame": 1618,
           "hash": "454b41dc",
-          "swing": 0.3358,
+          "swing": 0.3475,
           "spritesPerLine": 8
         },
         {
           "frame": 1622,
           "hash": "536379e4",
-          "swing": 0.3252,
+          "swing": 0.3302,
           "spritesPerLine": 8
         },
         {
           "frame": 1624,
           "hash": "46ff21c4",
-          "swing": 0.2879,
+          "swing": 0.2921,
           "spritesPerLine": 8
         },
         {
           "frame": 1628,
           "hash": "855a431d",
-          "swing": 0.3181,
+          "swing": 0.3565,
           "spritesPerLine": 8
         },
         {
           "frame": 1630,
           "hash": "85830f0f",
-          "swing": 0.1357,
+          "swing": 0.1398,
           "spritesPerLine": 8
         },
         {
           "frame": 1634,
           "hash": "c27551b3",
-          "swing": 0.4655,
+          "swing": 0.472,
           "spritesPerLine": 8
         },
         {
           "frame": 1636,
           "hash": "a100e13b",
-          "swing": 0.4745,
+          "swing": 0.3692,
           "spritesPerLine": 8
         },
         {
           "frame": 1641,
           "hash": "4af8f44e",
-          "swing": 0.397,
+          "swing": 0.4401,
           "spritesPerLine": 8
         },
         {
           "frame": 1643,
           "hash": "48573e18",
-          "swing": 0.4197,
+          "swing": 0.4026,
           "spritesPerLine": 8
         },
         {
           "frame": 1655,
           "hash": "e89a6d22",
-          "swing": 0.5007,
+          "swing": 0.4888,
           "spritesPerLine": 8
         },
         {
           "frame": 1657,
           "hash": "f8a5e50a",
-          "swing": 0.4873,
+          "swing": 0.5011,
           "spritesPerLine": 6
         },
         {
           "frame": 1661,
           "hash": "1867c7aa",
-          "swing": 0.3921,
+          "swing": 0.4229,
           "spritesPerLine": 8
         },
         {
           "frame": 1663,
           "hash": "fd10c71a",
-          "swing": 0.3656,
+          "swing": 0.3551,
           "spritesPerLine": 6
         },
         {
           "frame": 1667,
           "hash": "f9d4bc0f",
-          "swing": 0.3428,
+          "swing": 0.3437,
           "spritesPerLine": 6
         },
         {
           "frame": 1669,
           "hash": "c2e25526",
-          "swing": 0.3329,
+          "swing": 0.3279,
           "spritesPerLine": 6
         },
         {
           "frame": 1673,
           "hash": "c2e25526",
-          "swing": 0.3066,
+          "swing": 0.3052,
           "spritesPerLine": 6
         },
         {
           "frame": 1675,
           "hash": "602f6522",
-          "swing": 0.3496,
+          "swing": 0.3626,
           "spritesPerLine": 6
         },
         {
           "frame": 1679,
           "hash": "2f68662b",
-          "swing": 0.5179,
+          "swing": 0.5024,
           "spritesPerLine": 6
         },
         {
           "frame": 1681,
           "hash": "9a577818",
-          "swing": 0.5162,
+          "swing": 0.475,
           "spritesPerLine": 6
         },
         {
           "frame": 1685,
           "hash": "64ca1d6f",
-          "swing": 0.3771,
+          "swing": 0.3876,
           "spritesPerLine": 6
         },
         {
           "frame": 1687,
           "hash": "62caa801",
-          "swing": 0.2802,
+          "swing": 0.3222,
           "spritesPerLine": 6
         },
         {
           "frame": 1691,
           "hash": "3bf8b0e0",
-          "swing": 0.5117,
+          "swing": 0.531,
           "spritesPerLine": 6
         },
         {
           "frame": 1693,
           "hash": "0d50c5d8",
-          "swing": 0.3415,
+          "swing": 0.3489,
           "spritesPerLine": 6
         },
         {
           "frame": 1699,
           "hash": "3fa1d196",
-          "swing": 0.3371,
+          "swing": 0.3454,
           "spritesPerLine": 6
         },
         {
           "frame": 1701,
           "hash": "ce2dc074",
-          "swing": 0.5324,
+          "swing": 0.5201,
           "spritesPerLine": 6
         },
         {
           "frame": 1705,
           "hash": "81a0ae20",
-          "swing": 0.5311,
+          "swing": 0.5222,
           "spritesPerLine": 6
         },
         {
           "frame": 1707,
           "hash": "6c518e26",
-          "swing": 0.3913,
+          "swing": 0.4089,
           "spritesPerLine": 6
         },
         {
           "frame": 1711,
           "hash": "d2715bd5",
-          "swing": 0.3554,
+          "swing": 0.3628,
           "spritesPerLine": 6
         },
         {
           "frame": 1713,
           "hash": "d2715bd5",
-          "swing": 0.3304,
+          "swing": 0.3265,
           "spritesPerLine": 6
         },
         {
           "frame": 1717,
           "hash": "efc21975",
-          "swing": 0.4264,
+          "swing": 0.4395,
           "spritesPerLine": 6
         },
         {
           "frame": 1719,
           "hash": "efc21975",
-          "swing": 0.3049,
+          "swing": 0.3116,
           "spritesPerLine": 6
         },
         {
           "frame": 1723,
           "hash": "f7382324",
-          "swing": 0.3403,
+          "swing": 0.3015,
           "spritesPerLine": 6
         },
         {
           "frame": 1725,
           "hash": "9f5d5b06",
-          "swing": 0.5495,
+          "swing": 0.3611,
           "spritesPerLine": 6
         },
         {
           "frame": 1729,
           "hash": "e466e56a",
-          "swing": 0.5147,
+          "swing": 0.4386,
           "spritesPerLine": 6
         },
         {
           "frame": 1731,
           "hash": "1f4de338",
-          "swing": 0.356,
+          "swing": 0.3607,
           "spritesPerLine": 6
         },
         {
           "frame": 1735,
           "hash": "93fc49eb",
-          "swing": 0.4956,
+          "swing": 0.4322,
           "spritesPerLine": 6
         },
         {
           "frame": 1737,
           "hash": "77261456",
-          "swing": 0.3597,
+          "swing": 0.3601,
           "spritesPerLine": 6
         },
         {
           "frame": 1745,
           "hash": "e2278d98",
-          "swing": 0.4235,
+          "swing": 0.4236,
           "spritesPerLine": 6
         },
         {
           "frame": 1747,
           "hash": "b7ccffa6",
-          "swing": 0.5571,
+          "swing": 0.5118,
           "spritesPerLine": 6
         },
         {
           "frame": 1751,
           "hash": "5524cacf",
-          "swing": 0.5022,
+          "swing": 0.4508,
           "spritesPerLine": 6
         },
         {
           "frame": 1753,
           "hash": "e14f1f8a",
-          "swing": 0.3553,
+          "swing": 0.3684,
           "spritesPerLine": 6
         },
         {
           "frame": 1757,
           "hash": "6d82e629",
-          "swing": 0.3405,
+          "swing": 0.3382,
           "spritesPerLine": 6
         },
         {
           "frame": 1759,
           "hash": "6d82e629",
-          "swing": 0.3334,
+          "swing": 0.3342,
           "spritesPerLine": 6
         },
         {
           "frame": 1763,
           "hash": "6d82e629",
-          "swing": 0.4626,
+          "swing": 0.4554,
           "spritesPerLine": 6
         },
         {
           "frame": 1765,
           "hash": "fd63f55d",
-          "swing": 0.3374,
+          "swing": 0.3168,
           "spritesPerLine": 6
         },
         {
           "frame": 1769,
           "hash": "26ddfc6f",
-          "swing": 0.3929,
+          "swing": 0.5333,
           "spritesPerLine": 6
         },
         {
           "frame": 1771,
           "hash": "d88cc7d9",
-          "swing": 0.348,
+          "swing": 0.4886,
           "spritesPerLine": 6
         },
         {
           "frame": 1778,
           "hash": "2d7dde28",
-          "swing": 0.515,
+          "swing": 0.4588,
           "spritesPerLine": 8
         },
         {
           "frame": 2001,
           "hash": "da5a69ba",
-          "swing": 0.5799,
+          "swing": 0.5993,
           "spritesPerLine": 8
         },
         {
           "frame": 2049,
           "hash": "8a4becf8",
-          "swing": 0.4823,
+          "swing": 0.482,
           "spritesPerLine": 6
         },
         {
           "frame": 2052,
           "hash": "51ffe171",
-          "swing": 0.306,
+          "swing": 0.3027,
           "spritesPerLine": 6
         },
         {
           "frame": 2061,
           "hash": "0ae1e933",
-          "swing": 0.431,
+          "swing": 0.4387,
           "spritesPerLine": 6
         },
         {
           "frame": 2073,
           "hash": "2411958c",
-          "swing": 0.391,
+          "swing": 0.417,
           "spritesPerLine": 6
         },
         {
           "frame": 2075,
           "hash": "20c15750",
-          "swing": 0.3046,
+          "swing": 0.3353,
           "spritesPerLine": 6
         },
         {
           "frame": 2077,
           "hash": "195562b0",
-          "swing": 0.3198,
+          "swing": 0.3208,
           "spritesPerLine": 6
         },
         {
           "frame": 2081,
           "hash": "5eb1c38d",
-          "swing": 0.4348,
+          "swing": 0.3535,
           "spritesPerLine": 8
         },
         {
           "frame": 2083,
           "hash": "95cabae7",
-          "swing": 0.4593,
+          "swing": 0.4311,
           "spritesPerLine": 8
         },
         {
           "frame": 2087,
           "hash": "023d0ee6",
-          "swing": 0.3969,
+          "swing": 0.3668,
           "spritesPerLine": 8
         },
         {
           "frame": 2089,
           "hash": "3c7fdaba",
-          "swing": 0.4126,
+          "swing": 0.4842,
           "spritesPerLine": 8
         },
         {
           "frame": 2093,
           "hash": "e73ada37",
-          "swing": 0.404,
+          "swing": 0.4526,
           "spritesPerLine": 8
         },
         {
           "frame": 2095,
           "hash": "a876bab7",
-          "swing": 0.3279,
+          "swing": 0.3048,
           "spritesPerLine": 8
         },
         {
           "frame": 2100,
           "hash": "b547e662",
-          "swing": 0.4775,
+          "swing": 0.4904,
           "spritesPerLine": 8
         },
         {
           "frame": 2102,
           "hash": "b9cafc07",
-          "swing": 0.5232,
+          "swing": 0.4819,
           "spritesPerLine": 8
         },
         {
           "frame": 2106,
           "hash": "98431f2d",
-          "swing": 0.4384,
+          "swing": 0.4516,
           "spritesPerLine": 8
         },
         {
           "frame": 2108,
           "hash": "5addcc57",
-          "swing": 0.2006,
+          "swing": 0.2329,
           "spritesPerLine": 8
         },
         {
           "frame": 2112,
           "hash": "9401a4d4",
-          "swing": 0.4274,
+          "swing": 0.4068,
           "spritesPerLine": 8
         },
         {
           "frame": 2114,
           "hash": "de119164",
-          "swing": 0.3336,
+          "swing": 0.3165,
           "spritesPerLine": 8
         },
         {
           "frame": 2118,
           "hash": "e3dda25e",
-          "swing": 0.3626,
+          "swing": 0.3638,
           "spritesPerLine": 8
         },
         {
           "frame": 2120,
           "hash": "2a931827",
-          "swing": 0.4047,
+          "swing": 0.4418,
           "spritesPerLine": 8
         },
         {
           "frame": 2124,
           "hash": "aec61247",
-          "swing": 0.4854,
+          "swing": 0.4455,
           "spritesPerLine": 8
         },
         {
           "frame": 2126,
           "hash": "f8cfdc34",
-          "swing": 0.4617,
+          "swing": 0.3849,
           "spritesPerLine": 8
         },
         {
           "frame": 2130,
           "hash": "5841e863",
-          "swing": 0.4131,
+          "swing": 0.4209,
           "spritesPerLine": 8
         },
         {
           "frame": 2132,
           "hash": "82100ae4",
-          "swing": 0.4109,
+          "swing": 0.4013,
           "spritesPerLine": 8
         },
         {
           "frame": 2136,
           "hash": "1c5bd0b6",
-          "swing": 0.5018,
+          "swing": 0.4259,
           "spritesPerLine": 8
         },
         {
           "frame": 2138,
           "hash": "5d691e4e",
-          "swing": 0.3552,
+          "swing": 0.3238,
           "spritesPerLine": 8
         },
         {
           "frame": 2142,
           "hash": "44ec31da",
-          "swing": 0.3536,
+          "swing": 0.329,
           "spritesPerLine": 8
         },
         {
           "frame": 2144,
           "hash": "79841258",
-          "swing": 0.4934,
+          "swing": 0.4554,
           "spritesPerLine": 7
         },
         {
           "frame": 2148,
           "hash": "7003882f",
-          "swing": 0.5369,
+          "swing": 0.5,
           "spritesPerLine": 8
         },
         {
           "frame": 2150,
           "hash": "ad012258",
-          "swing": 0.5052,
+          "swing": 0.4212,
           "spritesPerLine": 8
         },
         {
           "frame": 2154,
           "hash": "ba26e3e3",
-          "swing": 0.4514,
+          "swing": 0.4585,
           "spritesPerLine": 8
         },
         {
           "frame": 2156,
           "hash": "c823fde8",
-          "swing": 0.4648,
+          "swing": 0.5113,
           "spritesPerLine": 8
         },
         {
           "frame": 2160,
           "hash": "2e4de427",
-          "swing": 0.4617,
+          "swing": 0.4564,
           "spritesPerLine": 8
         },
         {
           "frame": 2162,
           "hash": "763140fb",
-          "swing": 0.2755,
+          "swing": 0.3116,
           "spritesPerLine": 8
         },
         {
           "frame": 2166,
           "hash": "ff65b202",
-          "swing": 0.3281,
+          "swing": 0.3397,
           "spritesPerLine": 8
         },
         {
           "frame": 2168,
           "hash": "bb618f4b",
-          "swing": 0.3858,
+          "swing": 0.4265,
           "spritesPerLine": 8
         },
         {
           "frame": 2172,
           "hash": "0d62f0c1",
-          "swing": 0.3394,
+          "swing": 0.3774,
           "spritesPerLine": 8
         },
         {
           "frame": 2174,
           "hash": "7d53dbff",
-          "swing": 0.2749,
+          "swing": 0.2916,
           "spritesPerLine": 8
         },
         {
           "frame": 2178,
           "hash": "7ead2efc",
-          "swing": 0.5163,
+          "swing": 0.4915,
           "spritesPerLine": 8
         },
         {
           "frame": 2180,
           "hash": "0b5af317",
-          "swing": 0.3869,
+          "swing": 0.5162,
           "spritesPerLine": 8
         },
         {
           "frame": 2184,
           "hash": "6c3429ff",
-          "swing": 0.4294,
+          "swing": 0.3732,
           "spritesPerLine": 8
         },
         {
           "frame": 2186,
           "hash": "17605fa0",
-          "swing": 0.4258,
+          "swing": 0.4029,
           "spritesPerLine": 8
         },
         {
           "frame": 2190,
           "hash": "949529fe",
-          "swing": 0.4859,
+          "swing": 0.5711,
           "spritesPerLine": 8
         },
         {
           "frame": 2192,
           "hash": "68fa0e3d",
-          "swing": 0.4282,
+          "swing": 0.3938,
           "spritesPerLine": 8
         },
         {
           "frame": 2196,
           "hash": "758d0d23",
-          "swing": 0.4925,
+          "swing": 0.4877,
           "spritesPerLine": 8
         },
         {
           "frame": 2198,
           "hash": "306547db",
-          "swing": 0.4594,
+          "swing": 0.452,
           "spritesPerLine": 8
         },
         {
           "frame": 2202,
           "hash": "00b4f777",
-          "swing": 0.4914,
+          "swing": 0.5152,
           "spritesPerLine": 8
         },
         {
           "frame": 2204,
           "hash": "49a890f9",
-          "swing": 0.3215,
+          "swing": 0.2989,
           "spritesPerLine": 8
         },
         {
           "frame": 2206,
           "hash": "267f02ce",
-          "swing": 0.4488,
+          "swing": 0.4387,
           "spritesPerLine": 8
         },
         {
           "frame": 2208,
           "hash": "ec7f8acb",
-          "swing": 0.4348,
+          "swing": 0.4325,
           "spritesPerLine": 8
         },
         {
           "frame": 2210,
           "hash": "e0353645",
-          "swing": 0.4315,
+          "swing": 0.4128,
           "spritesPerLine": 8
         },
         {
           "frame": 2214,
           "hash": "9aa50b9f",
-          "swing": 0.428,
+          "swing": 0.4057,
           "spritesPerLine": 8
         },
         {
           "frame": 2216,
           "hash": "90da8702",
-          "swing": 0.2949,
+          "swing": 0.3167,
           "spritesPerLine": 8
         },
         {
           "frame": 2220,
           "hash": "4cd40a74",
-          "swing": 0.3338,
+          "swing": 0.3315,
           "spritesPerLine": 8
         },
         {
           "frame": 2222,
           "hash": "9269d4e8",
-          "swing": 0.4475,
+          "swing": 0.4811,
           "spritesPerLine": 8
         },
         {
           "frame": 2226,
           "hash": "95a309c7",
-          "swing": 0.3451,
+          "swing": 0.3593,
           "spritesPerLine": 8
         },
         {
           "frame": 2228,
           "hash": "f3957f82",
-          "swing": 0.3828,
+          "swing": 0.3984,
           "spritesPerLine": 8
         },
         {
           "frame": 2232,
           "hash": "e26d301c",
-          "swing": 0.483,
+          "swing": 0.3844,
           "spritesPerLine": 8
         },
         {
           "frame": 2234,
           "hash": "dd3a7606",
-          "swing": 0.4177,
+          "swing": 0.3807,
           "spritesPerLine": 8
         },
         {
           "frame": 2238,
           "hash": "e9da5720",
-          "swing": 0.4889,
+          "swing": 0.4957,
           "spritesPerLine": 8
         },
         {
           "frame": 2240,
           "hash": "7f4fa010",
-          "swing": 0.4908,
+          "swing": 0.4956,
           "spritesPerLine": 8
         },
         {
           "frame": 2244,
           "hash": "2f486d44",
-          "swing": 0.39,
+          "swing": 0.4476,
           "spritesPerLine": 8
         },
         {
           "frame": 2246,
           "hash": "fbe23aad",
-          "swing": 0.484,
+          "swing": 0.5081,
           "spritesPerLine": 8
         },
         {
           "frame": 2250,
           "hash": "178dc980",
-          "swing": 0.5247,
+          "swing": 0.5269,
           "spritesPerLine": 8
         },
         {
           "frame": 2252,
           "hash": "05cdf480",
-          "swing": 0.4141,
+          "swing": 0.4425,
           "spritesPerLine": 8
         },
         {
           "frame": 2256,
           "hash": "5dcb7481",
-          "swing": 0.3521,
+          "swing": 0.4408,
           "spritesPerLine": 8
         },
         {
           "frame": 2258,
           "hash": "bee58d4d",
-          "swing": 0.4049,
+          "swing": 0.3778,
           "spritesPerLine": 8
         },
         {
           "frame": 2262,
           "hash": "e1a07051",
-          "swing": 0.3813,
+          "swing": 0.3896,
           "spritesPerLine": 8
         },
         {
           "frame": 2264,
           "hash": "d3236378",
-          "swing": 0.2911,
+          "swing": 0.3045,
           "spritesPerLine": 8
         },
         {
           "frame": 2278,
           "hash": "1b073118",
-          "swing": 0.4809,
+          "swing": 0.4111,
           "spritesPerLine": 8
         },
         {
           "frame": 2312,
           "hash": "04fabb0f",
-          "swing": 0.5259,
+          "swing": 0.5581,
           "spritesPerLine": 8
         },
         {
           "frame": 2335,
           "hash": "0f91f5f6",
-          "swing": 0.5078,
+          "swing": 0.5351,
           "spritesPerLine": 8
         },
         {
           "frame": 2357,
           "hash": "36fd5eb7",
-          "swing": 0.4899,
+          "swing": 0.4817,
           "spritesPerLine": 8
         },
         {
           "frame": 2391,
           "hash": "c77e9c05",
-          "swing": 0.4714,
+          "swing": 0.4629,
           "spritesPerLine": 8
         },
         {
           "frame": 2412,
           "hash": "852f628f",
-          "swing": 0.5016,
+          "swing": 0.5108,
           "spritesPerLine": 8
         },
         {
           "frame": 2441,
           "hash": "7ab01be6",
-          "swing": 0.5116,
+          "swing": 0.5345,
           "spritesPerLine": 8
         },
         {
           "frame": 2478,
           "hash": "4feb0b31",
-          "swing": 0.4936,
+          "swing": 0.5006,
           "spritesPerLine": 8
         },
         {
           "frame": 2512,
           "hash": "c214c691",
-          "swing": 0.5441,
+          "swing": 0.5833,
           "spritesPerLine": 8
         },
         {
@@ -3888,691 +4221,691 @@
         {
           "frame": 2591,
           "hash": "eeb7f987",
-          "swing": 0.484,
+          "swing": 0.4705,
           "spritesPerLine": 8
         },
         {
           "frame": 2627,
           "hash": "78c7ebdb",
-          "swing": 0.567,
+          "swing": 0.5958,
           "spritesPerLine": 8
         },
         {
           "frame": 2629,
           "hash": "37079b7b",
-          "swing": 0.4088,
+          "swing": 0.4305,
           "spritesPerLine": 8
         },
         {
           "frame": 2634,
           "hash": "a5f65a44",
-          "swing": 0.4489,
+          "swing": 0.4466,
           "spritesPerLine": 8
         },
         {
           "frame": 2636,
           "hash": "eba91969",
-          "swing": 0.3719,
+          "swing": 0.3894,
           "spritesPerLine": 7
         },
         {
           "frame": 2640,
           "hash": "f81c788a",
-          "swing": 0.44,
+          "swing": 0.4139,
           "spritesPerLine": 8
         },
         {
           "frame": 2642,
           "hash": "49a007a2",
-          "swing": 0.4234,
+          "swing": 0.4127,
           "spritesPerLine": 8
         },
         {
           "frame": 2646,
           "hash": "60ad2af9",
-          "swing": 0.3862,
+          "swing": 0.3923,
           "spritesPerLine": 8
         },
         {
           "frame": 2648,
           "hash": "d1e535b2",
-          "swing": 0.4404,
+          "swing": 0.3254,
           "spritesPerLine": 8
         },
         {
           "frame": 2661,
           "hash": "8b25d09c",
-          "swing": 0.4527,
+          "swing": 0.4305,
           "spritesPerLine": 8
         },
         {
           "frame": 2663,
           "hash": "5a2ec3d1",
-          "swing": 0.3735,
+          "swing": 0.3604,
           "spritesPerLine": 8
         },
         {
           "frame": 2679,
           "hash": "89631d4b",
-          "swing": 0.5183,
+          "swing": 0.5133,
           "spritesPerLine": 8
         },
         {
           "frame": 2686,
           "hash": "48988386",
-          "swing": 0.5024,
+          "swing": 0.5514,
           "spritesPerLine": 8
         },
         {
           "frame": 2688,
           "hash": "090cc2b3",
-          "swing": 0.4293,
+          "swing": 0.3888,
           "spritesPerLine": 7
         },
         {
           "frame": 2690,
           "hash": "239007b7",
-          "swing": 0.4195,
+          "swing": 0.4291,
           "spritesPerLine": 7
         },
         {
           "frame": 2692,
           "hash": "ec6e682d",
-          "swing": 0.4039,
+          "swing": 0.4156,
           "spritesPerLine": 7
         },
         {
           "frame": 2694,
           "hash": "33653e4b",
-          "swing": 0.5251,
+          "swing": 0.5119,
           "spritesPerLine": 7
         },
         {
           "frame": 2696,
           "hash": "2cd4fdae",
-          "swing": 0.4702,
+          "swing": 0.4206,
           "spritesPerLine": 7
         },
         {
           "frame": 2698,
           "hash": "6e34bb45",
-          "swing": 0.3615,
+          "swing": 0.336,
           "spritesPerLine": 7
         },
         {
           "frame": 2700,
           "hash": "61f896b7",
-          "swing": 0.4099,
+          "swing": 0.4845,
           "spritesPerLine": 7
         },
         {
           "frame": 2702,
           "hash": "f4daa543",
-          "swing": 0.3848,
+          "swing": 0.4127,
           "spritesPerLine": 7
         },
         {
           "frame": 2704,
           "hash": "dbd837f7",
-          "swing": 0.3079,
+          "swing": 0.2345,
           "spritesPerLine": 7
         },
         {
           "frame": 2706,
           "hash": "240fabbd",
-          "swing": 0.4696,
+          "swing": 0.3945,
           "spritesPerLine": 7
         },
         {
           "frame": 2708,
           "hash": "1858b726",
-          "swing": 0.3794,
+          "swing": 0.3894,
           "spritesPerLine": 7
         },
         {
           "frame": 2710,
           "hash": "76a35d43",
-          "swing": 0.2701,
+          "swing": 0.2792,
           "spritesPerLine": 7
         },
         {
           "frame": 2725,
           "hash": "a3ff7325",
-          "swing": 0.5076,
+          "swing": 0.553,
           "spritesPerLine": 8
         },
         {
           "frame": 2759,
           "hash": "6d8dae1c",
-          "swing": 0.5672,
+          "swing": 0.5307,
           "spritesPerLine": 8
         },
         {
           "frame": 2804,
           "hash": "bb2e8866",
-          "swing": 0.5461,
+          "swing": 0.5435,
           "spritesPerLine": 8
         },
         {
           "frame": 2806,
           "hash": "b6e2289a",
-          "swing": 0.3366,
+          "swing": 0.3701,
           "spritesPerLine": 8
         },
         {
           "frame": 2810,
           "hash": "d3efcdfe",
-          "swing": 0.4551,
+          "swing": 0.4553,
           "spritesPerLine": 6
         },
         {
           "frame": 2812,
           "hash": "72436dce",
-          "swing": 0.3533,
+          "swing": 0.3565,
           "spritesPerLine": 7
         },
         {
           "frame": 2816,
           "hash": "72594e42",
-          "swing": 0.4301,
+          "swing": 0.4201,
           "spritesPerLine": 8
         },
         {
           "frame": 2818,
           "hash": "6d9ddd48",
-          "swing": 0.3972,
+          "swing": 0.3083,
           "spritesPerLine": 8
         },
         {
           "frame": 2822,
           "hash": "0442b152",
-          "swing": 0.3933,
+          "swing": 0.3913,
           "spritesPerLine": 8
         },
         {
           "frame": 2824,
           "hash": "401e4e8a",
-          "swing": 0.3524,
+          "swing": 0.3482,
           "spritesPerLine": 8
         },
         {
           "frame": 2828,
           "hash": "dfffaffe",
-          "swing": 0.3872,
+          "swing": 0.3947,
           "spritesPerLine": 8
         },
         {
           "frame": 2830,
           "hash": "f79fc3d1",
-          "swing": 0.3692,
+          "swing": 0.3667,
           "spritesPerLine": 8
         },
         {
           "frame": 2834,
           "hash": "46999d70",
-          "swing": 0.3962,
+          "swing": 0.3924,
           "spritesPerLine": 8
         },
         {
           "frame": 2836,
           "hash": "796cce43",
-          "swing": 0.456,
+          "swing": 0.4409,
           "spritesPerLine": 8
         },
         {
           "frame": 2840,
           "hash": "a36d8838",
-          "swing": 0.5006,
+          "swing": 0.5096,
           "spritesPerLine": 8
         },
         {
           "frame": 2842,
           "hash": "464fe8b4",
-          "swing": 0.4755,
+          "swing": 0.4697,
           "spritesPerLine": 7
         },
         {
           "frame": 2846,
           "hash": "5a4a60b7",
-          "swing": 0.4157,
+          "swing": 0.3853,
           "spritesPerLine": 7
         },
         {
           "frame": 2848,
           "hash": "0c43ca22",
-          "swing": 0.3112,
+          "swing": 0.3135,
           "spritesPerLine": 7
         },
         {
           "frame": 2852,
           "hash": "92609453",
-          "swing": 0.3901,
+          "swing": 0.3945,
           "spritesPerLine": 8
         },
         {
           "frame": 2854,
           "hash": "63b53e8e",
-          "swing": 0.3584,
+          "swing": 0.3581,
           "spritesPerLine": 8
         },
         {
           "frame": 2858,
           "hash": "1a573303",
-          "swing": 0.3459,
+          "swing": 0.346,
           "spritesPerLine": 8
         },
         {
           "frame": 2860,
           "hash": "f8ef1983",
-          "swing": 0.5054,
+          "swing": 0.3325,
           "spritesPerLine": 8
         },
         {
           "frame": 2864,
           "hash": "02c5a50f",
-          "swing": 0.4373,
+          "swing": 0.4206,
           "spritesPerLine": 8
         },
         {
           "frame": 2866,
           "hash": "2774fd98",
-          "swing": 0.4863,
+          "swing": 0.4452,
           "spritesPerLine": 8
         },
         {
           "frame": 2877,
           "hash": "9a0c9ab3",
-          "swing": 0.485,
+          "swing": 0.4799,
           "spritesPerLine": 8
         },
         {
           "frame": 2879,
           "hash": "f877adaf",
-          "swing": 0.4433,
+          "swing": 0.4352,
           "spritesPerLine": 8
         },
         {
           "frame": 2883,
           "hash": "b716313c",
-          "swing": 0.4175,
+          "swing": 0.4163,
           "spritesPerLine": 8
         },
         {
           "frame": 2885,
           "hash": "1f441ada",
-          "swing": 0.3802,
+          "swing": 0.3871,
           "spritesPerLine": 8
         },
         {
           "frame": 2894,
           "hash": "d06e532f",
-          "swing": 0.403,
+          "swing": 0.4113,
           "spritesPerLine": 8
         },
         {
           "frame": 2896,
           "hash": "ccc75ed3",
-          "swing": 0.3722,
+          "swing": 0.3781,
           "spritesPerLine": 8
         },
         {
           "frame": 2900,
           "hash": "f1e7e78c",
-          "swing": 0.367,
+          "swing": 0.3741,
           "spritesPerLine": 8
         },
         {
           "frame": 2902,
           "hash": "47c8044c",
-          "swing": 0.3581,
+          "swing": 0.3546,
           "spritesPerLine": 8
         },
         {
           "frame": 2906,
           "hash": "785fe5c9",
-          "swing": 0.3857,
+          "swing": 0.3968,
           "spritesPerLine": 8
         },
         {
           "frame": 2908,
           "hash": "c735297e",
-          "swing": 0.471,
+          "swing": 0.4563,
           "spritesPerLine": 8
         },
         {
           "frame": 2912,
           "hash": "afb55db6",
-          "swing": 0.4684,
+          "swing": 0.4526,
           "spritesPerLine": 8
         },
         {
           "frame": 2914,
           "hash": "fb878b94",
-          "swing": 0.3734,
+          "swing": 0.3488,
           "spritesPerLine": 8
         },
         {
           "frame": 2918,
           "hash": "55288e92",
-          "swing": 0.2247,
+          "swing": 0.2504,
           "spritesPerLine": 8
         },
         {
           "frame": 2920,
           "hash": "0dd31608",
-          "swing": 0.3453,
+          "swing": 0.3459,
           "spritesPerLine": 8
         },
         {
           "frame": 2923,
           "hash": "469f5efd",
-          "swing": 0.3195,
+          "swing": 0.3165,
           "spritesPerLine": 8
         },
         {
           "frame": 2957,
           "hash": "618031de",
-          "swing": 0.5302,
+          "swing": 0.5117,
           "spritesPerLine": 8
         },
         {
           "frame": 2993,
           "hash": "dea6b41a",
-          "swing": 0.524,
+          "swing": 0.5283,
           "spritesPerLine": 8
         },
         {
           "frame": 3005,
           "hash": "84a25365",
-          "swing": 0.489,
+          "swing": 0.4702,
           "spritesPerLine": 8
         },
         {
           "frame": 3036,
           "hash": "4a86d121",
-          "swing": 0.4401,
+          "swing": 0.4528,
           "spritesPerLine": 8
         },
         {
           "frame": 3038,
           "hash": "b38a945f",
-          "swing": 0.2976,
+          "swing": 0.2829,
           "spritesPerLine": 5
         },
         {
           "frame": 3040,
           "hash": "39a31de7",
-          "swing": 0.2201,
+          "swing": 0.2475,
           "spritesPerLine": 2
         },
         {
           "frame": 3042,
           "hash": "b7101473",
-          "swing": 0.1016,
+          "swing": 0.107,
           "spritesPerLine": 7
         },
         {
           "frame": 3044,
           "hash": "f18dae19",
-          "swing": 0.5053,
+          "swing": 0.513,
           "spritesPerLine": 5
         },
         {
           "frame": 3046,
           "hash": "dd03bc83",
-          "swing": 0.3882,
+          "swing": 0.431,
           "spritesPerLine": 8
         },
         {
           "frame": 3049,
           "hash": "e4a90369",
-          "swing": 0.3349,
+          "swing": 0.38,
           "spritesPerLine": 8
         },
         {
           "frame": 3051,
           "hash": "ebbb5daa",
-          "swing": 0.3108,
+          "swing": 0.3451,
           "spritesPerLine": 8
         },
         {
           "frame": 3056,
           "hash": "9152101c",
-          "swing": 0.3314,
+          "swing": 0.3463,
           "spritesPerLine": 8
         },
         {
           "frame": 3058,
           "hash": "930d1e85",
-          "swing": 0.2992,
+          "swing": 0.3037,
           "spritesPerLine": 6
         },
         {
           "frame": 3091,
           "hash": "49d09819",
-          "swing": 0.5833,
+          "swing": 0.5357,
           "spritesPerLine": 7
         },
         {
           "frame": 3136,
           "hash": "d5453094",
-          "swing": 0.5094,
+          "swing": 0.5385,
           "spritesPerLine": 8
         },
         {
           "frame": 3170,
           "hash": "c7bcb2e9",
-          "swing": 0.4552,
+          "swing": 0.4602,
           "spritesPerLine": 8
         },
         {
           "frame": 3236,
           "hash": "f64a739c",
-          "swing": 0.5089,
+          "swing": 0.5195,
           "spritesPerLine": 8
         },
         {
           "frame": 3238,
           "hash": "482749e7",
-          "swing": 0.3238,
+          "swing": 0.3305,
           "spritesPerLine": 5
         },
         {
           "frame": 3240,
           "hash": "588ac641",
-          "swing": 0.2868,
+          "swing": 0.3181,
           "spritesPerLine": 2
         },
         {
           "frame": 3242,
           "hash": "aea72029",
-          "swing": 0.3142,
+          "swing": 0.2915,
           "spritesPerLine": 7
         },
         {
           "frame": 3244,
           "hash": "102a9fe8",
-          "swing": 0.425,
+          "swing": 0.4419,
           "spritesPerLine": 5
         },
         {
           "frame": 3246,
           "hash": "a114e594",
-          "swing": 0.3371,
+          "swing": 0.3362,
           "spritesPerLine": 8
         },
         {
           "frame": 3249,
           "hash": "d1ba9349",
-          "swing": 0.3164,
+          "swing": 0.305,
           "spritesPerLine": 8
         },
         {
           "frame": 3251,
           "hash": "11e408e3",
-          "swing": 0.3327,
+          "swing": 0.3237,
           "spritesPerLine": 8
         },
         {
           "frame": 3254,
           "hash": "dcaf8144",
-          "swing": 0.3128,
+          "swing": 0.3079,
           "spritesPerLine": 8
         },
         {
           "frame": 3256,
           "hash": "22e5069d",
-          "swing": 0.5178,
+          "swing": 0.5158,
           "spritesPerLine": 8
         },
         {
           "frame": 3258,
           "hash": "cca287db",
-          "swing": 0.4819,
+          "swing": 0.4534,
           "spritesPerLine": 8
         },
         {
           "frame": 3291,
           "hash": "ff7f697e",
-          "swing": 0.5172,
+          "swing": 0.5031,
           "spritesPerLine": 8
         },
         {
           "frame": 3336,
           "hash": "3cc76137",
-          "swing": 0.5152,
+          "swing": 0.5456,
           "spritesPerLine": 8
         },
         {
           "frame": 3370,
           "hash": "1942e550",
-          "swing": 0.4685,
+          "swing": 0.4498,
           "spritesPerLine": 8
         },
         {
           "frame": 3406,
           "hash": "d05675df",
-          "swing": 0.5363,
+          "swing": 0.5194,
           "spritesPerLine": 8
         },
         {
           "frame": 3449,
           "hash": "0f81a9fe",
-          "swing": 0.4468,
+          "swing": 0.4876,
           "spritesPerLine": 8
         },
         {
           "frame": 3457,
           "hash": "0258ec50",
-          "swing": 0.402,
+          "swing": 0.4301,
           "spritesPerLine": 5
         },
         {
           "frame": 3491,
           "hash": "934c295a",
-          "swing": 0.5145,
+          "swing": 0.545,
           "spritesPerLine": 7
         },
         {
           "frame": 3514,
           "hash": "6dadffb7",
-          "swing": 0.5634,
+          "swing": 0.533,
           "spritesPerLine": 8
         },
         {
           "frame": 3536,
           "hash": "2bd20114",
-          "swing": 0.4884,
+          "swing": 0.4733,
           "spritesPerLine": 8
         },
         {
           "frame": 3570,
           "hash": "d34c73d4",
-          "swing": 0.4769,
+          "swing": 0.491,
           "spritesPerLine": 8
         },
         {
           "frame": 3606,
           "hash": "1738b5ad",
-          "swing": 0.5297,
+          "swing": 0.601,
           "spritesPerLine": 8
         },
         {
           "frame": 3634,
           "hash": "d33f6e7d",
-          "swing": 0.4522,
+          "swing": 0.505,
           "spritesPerLine": 8
         },
         {
           "frame": 3755,
           "hash": "a94193e9",
-          "swing": 0.5914,
+          "swing": 0.63,
           "spritesPerLine": 8
         },
         {
           "frame": 3789,
           "hash": "ac3d1a95",
-          "swing": 0.5527,
+          "swing": 0.5242,
           "spritesPerLine": 7
         },
         {
           "frame": 3808,
           "hash": "c5f043da",
-          "swing": 0.51,
+          "swing": 0.5067,
           "spritesPerLine": 8
         },
         {
           "frame": 3838,
           "hash": "d99a5f07",
-          "swing": 0.5048,
+          "swing": 0.4991,
           "spritesPerLine": 8
         },
         {
           "frame": 4004,
           "hash": "6fbe624a",
-          "swing": 0.6043,
+          "swing": 0.5969,
           "spritesPerLine": 8
         },
         {
           "frame": 4154,
           "hash": "9f4db7a4",
-          "swing": 0.6036,
+          "swing": 0.6613,
           "spritesPerLine": 3
         },
         {
           "frame": 4232,
           "hash": "fbca01a3",
-          "swing": 0.588,
+          "swing": 0.6136,
           "spritesPerLine": 3
         },
         {
           "frame": 4234,
           "hash": "173eddc5",
-          "swing": 0.1896,
+          "swing": 0.1695,
           "spritesPerLine": 3
         },
         {
           "frame": 4326,
           "hash": "7dd609a0",
-          "swing": 0.5214,
+          "swing": 0.4558,
           "spritesPerLine": 6
         },
         {
           "frame": 4334,
           "hash": "9ae5dcb0",
-          "swing": 0.3322,
+          "swing": 0.3254,
           "spritesPerLine": 6
         },
         {
           "frame": 4338,
           "hash": "c65dae40",
-          "swing": 0.2853,
+          "swing": 0.2897,
           "spritesPerLine": 6
         },
         {
           "frame": 4343,
           "hash": "2a6b8323",
-          "swing": 0.2706,
+          "swing": 0.2738,
           "spritesPerLine": 6
         }
       ],
@@ -4638,206 +4971,355 @@
           "code": 2
         }
       ],
-      "rumbles": [
+      "rumbles": [],
+      "haptics": [
+        {
+          "frame": 153,
+          "code": 1
+        },
+        {
+          "frame": 160,
+          "code": 1
+        },
+        {
+          "frame": 196,
+          "code": 1
+        },
+        {
+          "frame": 205,
+          "code": 1
+        },
         {
           "frame": 218,
-          "frames": 6
+          "code": 2
+        },
+        {
+          "frame": 250,
+          "code": 1
         },
         {
           "frame": 267,
-          "frames": 6
+          "code": 2
         },
         {
-          "frame": 319,
-          "frames": 6
+          "frame": 300,
+          "code": 1
+        },
+        {
+          "frame": 359,
+          "code": 1
+        },
+        {
+          "frame": 366,
+          "code": 1
+        },
+        {
+          "frame": 404,
+          "code": 1
+        },
+        {
+          "frame": 413,
+          "code": 1
+        },
+        {
+          "frame": 453,
+          "code": 1
         },
         {
           "frame": 460,
-          "frames": 6
+          "code": 4
         },
         {
-          "frame": 460,
-          "frames": 10
+          "frame": 499,
+          "code": 1
+        },
+        {
+          "frame": 507,
+          "code": 1
+        },
+        {
+          "frame": 545,
+          "code": 1
+        },
+        {
+          "frame": 552,
+          "code": 1
         },
         {
           "frame": 567,
-          "frames": 6
+          "code": 2
         },
         {
           "frame": 707,
-          "frames": 6
+          "code": 4
         },
         {
-          "frame": 707,
-          "frames": 10
+          "frame": 767,
+          "code": 8
         },
         {
-          "frame": 1008,
-          "frames": 6
+          "frame": 1017,
+          "code": 1
         },
         {
           "frame": 1029,
-          "frames": 6
+          "code": 2
+        },
+        {
+          "frame": 1062,
+          "code": 1
+        },
+        {
+          "frame": 1118,
+          "code": 1
+        },
+        {
+          "frame": 1127,
+          "code": 1
         },
         {
           "frame": 1315,
-          "frames": 6
+          "code": 1
+        },
+        {
+          "frame": 1324,
+          "code": 1
         },
         {
           "frame": 1336,
-          "frames": 6
+          "code": 2
         },
         {
           "frame": 1369,
-          "frames": 6
+          "code": 4
         },
         {
-          "frame": 1369,
-          "frames": 10
+          "frame": 1407,
+          "code": 1
+        },
+        {
+          "frame": 1415,
+          "code": 1
+        },
+        {
+          "frame": 1453,
+          "code": 1
+        },
+        {
+          "frame": 1460,
+          "code": 1
         },
         {
           "frame": 1498,
-          "frames": 6
+          "code": 4
         },
         {
-          "frame": 1498,
-          "frames": 10
+          "frame": 1587,
+          "code": 1
+        },
+        {
+          "frame": 1595,
+          "code": 1
+        },
+        {
+          "frame": 1631,
+          "code": 1
+        },
+        {
+          "frame": 1640,
+          "code": 1
+        },
+        {
+          "frame": 1677,
+          "code": 1
+        },
+        {
+          "frame": 1685,
+          "code": 1
+        },
+        {
+          "frame": 1723,
+          "code": 1
+        },
+        {
+          "frame": 1730,
+          "code": 1
+        },
+        {
+          "frame": 1767,
+          "code": 1
         },
         {
           "frame": 1775,
-          "frames": 6
+          "code": 4
         },
         {
-          "frame": 1775,
-          "frames": 10
+          "frame": 1835,
+          "code": 8
+        },
+        {
+          "frame": 1958,
+          "code": 5
+        },
+        {
+          "frame": 2078,
+          "code": 1
+        },
+        {
+          "frame": 2086,
+          "code": 1
+        },
+        {
+          "frame": 2122,
+          "code": 1
+        },
+        {
+          "frame": 2131,
+          "code": 1
         },
         {
           "frame": 2144,
-          "frames": 6
+          "code": 2
+        },
+        {
+          "frame": 2176,
+          "code": 1
         },
         {
           "frame": 2193,
-          "frames": 6
+          "code": 2
+        },
+        {
+          "frame": 2226,
+          "code": 1
         },
         {
           "frame": 2329,
-          "frames": 12
-        },
-        {
-          "frame": 2329,
-          "frames": 6
+          "code": 3
         },
         {
           "frame": 2408,
-          "frames": 12
+          "code": 4
         },
         {
-          "frame": 2408,
-          "frames": 6
-        },
-        {
-          "frame": 2408,
-          "frames": 10
+          "frame": 2480,
+          "code": 1
         },
         {
           "frame": 2529,
-          "frames": 12
-        },
-        {
-          "frame": 2529,
-          "frames": 6
+          "code": 3
         },
         {
           "frame": 2608,
-          "frames": 12
+          "code": 3
         },
         {
-          "frame": 2714,
-          "frames": 6
+          "frame": 2637,
+          "code": 1
+        },
+        {
+          "frame": 2645,
+          "code": 1
+        },
+        {
+          "frame": 2710,
+          "code": 1
         },
         {
           "frame": 2776,
-          "frames": 12
+          "code": 3
         },
         {
-          "frame": 2776,
-          "frames": 6
+          "frame": 2814,
+          "code": 1
         },
         {
           "frame": 2824,
-          "frames": 6
+          "code": 2
+        },
+        {
+          "frame": 2857,
+          "code": 1
         },
         {
           "frame": 2861,
-          "frames": 6
+          "code": 4
         },
         {
-          "frame": 2861,
-          "frames": 10
-        },
-        {
-          "frame": 2877,
-          "frames": 6
+          "frame": 2880,
+          "code": 1
         },
         {
           "frame": 2895,
-          "frames": 6
+          "code": 2
+        },
+        {
+          "frame": 2925,
+          "code": 1
         },
         {
           "frame": 2974,
-          "frames": 12
+          "code": 3
+        },
+        {
+          "frame": 3060,
+          "code": 1
         },
         {
           "frame": 3108,
-          "frames": 12
-        },
-        {
-          "frame": 3108,
-          "frames": 6
+          "code": 3
         },
         {
           "frame": 3187,
-          "frames": 12
+          "code": 3
+        },
+        {
+          "frame": 3260,
+          "code": 1
         },
         {
           "frame": 3308,
-          "frames": 12
-        },
-        {
-          "frame": 3308,
-          "frames": 6
+          "code": 3
         },
         {
           "frame": 3387,
-          "frames": 12
+          "code": 3
+        },
+        {
+          "frame": 3459,
+          "code": 1
         },
         {
           "frame": 3508,
-          "frames": 12
-        },
-        {
-          "frame": 3508,
-          "frames": 6
+          "code": 3
         },
         {
           "frame": 3587,
-          "frames": 12
+          "code": 3
+        },
+        {
+          "frame": 3648,
+          "code": 7
+        },
+        {
+          "frame": 3659,
+          "code": 7
         },
         {
           "frame": 3673,
-          "frames": 6
+          "code": 7
         },
         {
           "frame": 3806,
-          "frames": 12
+          "code": 4
         },
         {
-          "frame": 3806,
-          "frames": 6
+          "frame": 3866,
+          "code": 8
         },
         {
-          "frame": 3806,
-          "frames": 10
+          "frame": 3986,
+          "code": 8
         }
       ],
       "shots": [
@@ -4866,36 +5348,37 @@
     },
     {
       "name": "pause",
+      "cheats": [],
       "crashed": null,
       "steps": [
         {
           "frame": 30,
           "hash": "705fd6af",
-          "swing": 0.4739,
+          "swing": 0.4438,
           "spritesPerLine": 0
         },
         {
           "frame": 32,
           "hash": "173eddc5",
-          "swing": 0.2244,
+          "swing": 0.2186,
           "spritesPerLine": 0
         },
         {
           "frame": 182,
           "hash": "87ece5d7",
-          "swing": 0.4729,
+          "swing": 0.4573,
           "spritesPerLine": 6
         },
         {
           "frame": 184,
           "hash": "0ceb6e5a",
-          "swing": 0.3984,
+          "swing": 0.4081,
           "spritesPerLine": 6
         },
         {
           "frame": 196,
           "hash": "0ceb6e5a",
-          "swing": 0.3947,
+          "swing": 0.4002,
           "spritesPerLine": 6
         },
         {
@@ -4913,13 +5396,13 @@
         {
           "frame": 276,
           "hash": "87ece5d7",
-          "swing": 0.2185,
+          "swing": 0.2248,
           "spritesPerLine": 6
         },
         {
           "frame": 336,
           "hash": "25ab9f5d",
-          "swing": 0.5681,
+          "swing": 0.625,
           "spritesPerLine": 6
         }
       ],
@@ -4934,6 +5417,7 @@
         }
       ],
       "rumbles": [],
+      "haptics": [],
       "shots": [
         "pause-fight.png",
         "pause-paused.png",
@@ -4942,18 +5426,19 @@
     },
     {
       "name": "soak",
+      "cheats": [],
       "crashed": null,
       "steps": [
         {
           "frame": 30,
           "hash": "705fd6af",
-          "swing": 0.4739,
+          "swing": 0.4438,
           "spritesPerLine": 0
         },
         {
           "frame": 7230,
           "hash": "9f3e60e0",
-          "swing": 0.7103,
+          "swing": 0.7351,
           "spritesPerLine": 8
         }
       ],
@@ -4983,105 +5468,608 @@
           "code": 16
         }
       ],
-      "rumbles": [
+      "rumbles": [],
+      "haptics": [
         {
-          "frame": 977,
-          "frames": 12
+          "frame": 456,
+          "code": 1
         },
         {
           "frame": 977,
-          "frames": 6
-        },
-        {
-          "frame": 977,
-          "frames": 6
+          "code": 3
         },
         {
           "frame": 1366,
-          "frames": 6
+          "code": 2
         },
         {
           "frame": 1654,
-          "frames": 6
+          "code": 7
         },
         {
           "frame": 1737,
-          "frames": 6
+          "code": 2
+        },
+        {
+          "frame": 2143,
+          "code": 1
+        },
+        {
+          "frame": 2389,
+          "code": 7
+        },
+        {
+          "frame": 2631,
+          "code": 1
         },
         {
           "frame": 2883,
-          "frames": 6
+          "code": 7
         },
         {
           "frame": 3153,
-          "frames": 6
+          "code": 2
         },
         {
           "frame": 3442,
-          "frames": 6
+          "code": 2
+        },
+        {
+          "frame": 3512,
+          "code": 1
         },
         {
           "frame": 3522,
-          "frames": 6
-        },
-        {
-          "frame": 3522,
-          "frames": 10
+          "code": 4
         },
         {
           "frame": 3556,
-          "frames": 6
+          "code": 4
         },
         {
-          "frame": 3556,
-          "frames": 10
+          "frame": 3616,
+          "code": 8
         },
         {
           "frame": 3959,
-          "frames": 6
+          "code": 2
         },
         {
           "frame": 4132,
-          "frames": 6
+          "code": 2
+        },
+        {
+          "frame": 4247,
+          "code": 1
+        },
+        {
+          "frame": 4277,
+          "code": 1
         },
         {
           "frame": 4290,
-          "frames": 6
+          "code": 2
         },
         {
           "frame": 5107,
-          "frames": 6
-        },
-        {
-          "frame": 5110,
-          "frames": 6
+          "code": 2
         },
         {
           "frame": 5214,
-          "frames": 6
-        },
-        {
-          "frame": 5214,
-          "frames": 10
+          "code": 4
         },
         {
           "frame": 5378,
-          "frames": 12
-        },
-        {
-          "frame": 5378,
-          "frames": 6
+          "code": 3
         },
         {
           "frame": 6136,
-          "frames": 6
+          "code": 2
+        },
+        {
+          "frame": 6322,
+          "code": 1
+        },
+        {
+          "frame": 6338,
+          "code": 1
         },
         {
           "frame": 6365,
-          "frames": 6
+          "code": 2
+        },
+        {
+          "frame": 6443,
+          "code": 1
+        },
+        {
+          "frame": 6530,
+          "code": 1
+        },
+        {
+          "frame": 6954,
+          "code": 1
+        },
+        {
+          "frame": 6987,
+          "code": 1
         }
       ],
       "shots": []
+    },
+    {
+      "name": "bun",
+      "cheats": [],
+      "crashed": null,
+      "steps": [
+        {
+          "frame": 30,
+          "hash": "705fd6af",
+          "swing": 0.4438,
+          "spritesPerLine": 0
+        },
+        {
+          "frame": 32,
+          "hash": "173eddc5",
+          "swing": 0.2186,
+          "spritesPerLine": 0
+        },
+        {
+          "frame": 124,
+          "hash": "2a0f909c",
+          "swing": 0.4573,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 152,
+          "hash": "3dc3253f",
+          "swing": 0.3184,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 173,
+          "hash": "6819de44",
+          "swing": 0.3796,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 175,
+          "hash": "8df4d175",
+          "swing": 0.2872,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 205,
+          "hash": "ea34c2e3",
+          "swing": 0.4289,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 245,
+          "hash": "7dff52ce",
+          "swing": 0.5628,
+          "spritesPerLine": 6
+        }
+      ],
+      "events": [
+        {
+          "frame": 5,
+          "code": 1
+        },
+        {
+          "frame": 30,
+          "code": 2
+        }
+      ],
+      "rumbles": [],
+      "haptics": [
+        {
+          "frame": 233,
+          "code": 6
+        }
+      ],
+      "shots": [
+        "bun-dropped.png",
+        "bun-eaten.png"
+      ]
+    },
+    {
+      "name": "cheat-iron-bao",
+      "cheats": [
+        {
+          "id": "iron-bao",
+          "code": [
+            "03F8:01"
+          ]
+        }
+      ],
+      "crashed": null,
+      "steps": [
+        {
+          "frame": 30,
+          "hash": "705fd6af",
+          "swing": 0.4438,
+          "spritesPerLine": 0
+        },
+        {
+          "frame": 32,
+          "hash": "173eddc5",
+          "swing": 0.2186,
+          "spritesPerLine": 0
+        },
+        {
+          "frame": 4319,
+          "hash": "b045f80f",
+          "swing": 0.7064,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 4347,
+          "hash": "d0ef43b2",
+          "swing": 0.5425,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 4422,
+          "hash": "e91124b5",
+          "swing": 0.6187,
+          "spritesPerLine": 7
+        }
+      ],
+      "events": [
+        {
+          "frame": 5,
+          "code": 1
+        },
+        {
+          "frame": 30,
+          "code": 2
+        }
+      ],
+      "rumbles": [],
+      "haptics": [
+        {
+          "frame": 420,
+          "code": 7
+        },
+        {
+          "frame": 574,
+          "code": 7
+        },
+        {
+          "frame": 724,
+          "code": 7
+        },
+        {
+          "frame": 874,
+          "code": 7
+        },
+        {
+          "frame": 1466,
+          "code": 7
+        },
+        {
+          "frame": 1622,
+          "code": 7
+        },
+        {
+          "frame": 1772,
+          "code": 7
+        },
+        {
+          "frame": 1922,
+          "code": 7
+        },
+        {
+          "frame": 2072,
+          "code": 7
+        },
+        {
+          "frame": 2802,
+          "code": 7
+        },
+        {
+          "frame": 3871,
+          "code": 7
+        },
+        {
+          "frame": 4318,
+          "code": 7
+        }
+      ],
+      "shots": [
+        "cheat-iron-bao-still-standing.png",
+        "cheat-iron-bao-still-fighting.png"
+      ]
+    },
+    {
+      "name": "cheat-one-punch",
+      "cheats": [
+        {
+          "id": "one-punch",
+          "code": [
+            "03F9:01"
+          ]
+        }
+      ],
+      "crashed": null,
+      "steps": [
+        {
+          "frame": 30,
+          "hash": "705fd6af",
+          "swing": 0.4438,
+          "spritesPerLine": 0
+        },
+        {
+          "frame": 32,
+          "hash": "173eddc5",
+          "swing": 0.2186,
+          "spritesPerLine": 0
+        },
+        {
+          "frame": 124,
+          "hash": "2a0f909c",
+          "swing": 0.4573,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 137,
+          "hash": "176de68d",
+          "swing": 0.3184,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 142,
+          "hash": "1d6e1487",
+          "swing": 0.263,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 144,
+          "hash": "502e6bc9",
+          "swing": 0.2493,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 152,
+          "hash": "abf10172",
+          "swing": 0.2996,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 155,
+          "hash": "f9032452",
+          "swing": 0.3598,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 157,
+          "hash": "0ff5b350",
+          "swing": 0.2708,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 160,
+          "hash": "b3a9353b",
+          "swing": 0.3974,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 220,
+          "hash": "f5efd0d6",
+          "swing": 0.4911,
+          "spritesPerLine": 8
+        }
+      ],
+      "events": [
+        {
+          "frame": 5,
+          "code": 1
+        },
+        {
+          "frame": 30,
+          "code": 2
+        },
+        {
+          "frame": 157,
+          "code": 16
+        }
+      ],
+      "rumbles": [],
+      "haptics": [
+        {
+          "frame": 157,
+          "code": 4
+        }
+      ],
+      "shots": [
+        "cheat-one-punch-one-jab-ko.png",
+        "cheat-one-punch-out-cold.png"
+      ]
+    },
+    {
+      "name": "cheat-boss-now",
+      "cheats": [
+        {
+          "id": "boss-now",
+          "code": [
+            "03FA:01"
+          ]
+        },
+        {
+          "id": "one-punch",
+          "code": [
+            "03F9:01"
+          ]
+        }
+      ],
+      "crashed": null,
+      "steps": [
+        {
+          "frame": 30,
+          "hash": "705fd6af",
+          "swing": 0.4438,
+          "spritesPerLine": 0
+        },
+        {
+          "frame": 32,
+          "hash": "173eddc5",
+          "swing": 0.2186,
+          "spritesPerLine": 0
+        },
+        {
+          "frame": 72,
+          "hash": "4c2b8704",
+          "swing": 0.5193,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 124,
+          "hash": "eb95ddd0",
+          "swing": 0.4767,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 136,
+          "hash": "fe16f791",
+          "swing": 0.4289,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 149,
+          "hash": "1810d99a",
+          "swing": 0.4308,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 151,
+          "hash": "f6a3339c",
+          "swing": 0.3707,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 176,
+          "hash": "e81ffc2f",
+          "swing": 0.5434,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 189,
+          "hash": "87c6e8e7",
+          "swing": 0.4526,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 207,
+          "hash": "8d317c7e",
+          "swing": 0.5302,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 209,
+          "hash": "0eadbe78",
+          "swing": 0.0998,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 215,
+          "hash": "67aa0b4d",
+          "swing": 0.4951,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 316,
+          "hash": "eb4b246e",
+          "swing": 0.5627,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 328,
+          "hash": "a654e344",
+          "swing": 0.5197,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 355,
+          "hash": "fa20429b",
+          "swing": 0.6056,
+          "spritesPerLine": 8
+        },
+        {
+          "frame": 357,
+          "hash": "cb5051b6",
+          "swing": 0.3684,
+          "spritesPerLine": 6
+        },
+        {
+          "frame": 600,
+          "hash": "ee554197",
+          "swing": 0.574,
+          "spritesPerLine": 8
+        }
+      ],
+      "events": [
+        {
+          "frame": 5,
+          "code": 1
+        },
+        {
+          "frame": 30,
+          "code": 2
+        },
+        {
+          "frame": 153,
+          "code": 16
+        },
+        {
+          "frame": 210,
+          "code": 16
+        },
+        {
+          "frame": 358,
+          "code": 16
+        },
+        {
+          "frame": 418,
+          "code": 17
+        },
+        {
+          "frame": 538,
+          "code": 3
+        }
+      ],
+      "rumbles": [],
+      "haptics": [
+        {
+          "frame": 33,
+          "code": 5
+        },
+        {
+          "frame": 153,
+          "code": 4
+        },
+        {
+          "frame": 210,
+          "code": 4
+        },
+        {
+          "frame": 358,
+          "code": 4
+        },
+        {
+          "frame": 418,
+          "code": 8
+        },
+        {
+          "frame": 538,
+          "code": 8
+        }
+      ],
+      "shots": [
+        "cheat-boss-now-boss-first.png",
+        "cheat-boss-now-wok-ko.png",
+        "cheat-boss-now-you-win.png"
+      ]
     }
   ]
 }

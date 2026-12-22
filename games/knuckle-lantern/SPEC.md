@@ -56,7 +56,7 @@ These are the tuning numbers to start from; the agent may tune them, and records
 | Damage popup | Small digits rise 16 px from the victim over 20 frames |
 | Combo counter | "3 HITS!" on the HUD from 2 hits up, held 60 frames after the last hit |
 | Sound | Whoosh on every swing (bigger for heavies), thud on light hit, crack on heavy, boom on launch, thump on bounce and land, crash plus jingle on KO, deep rumble on slam |
-| Rumble (Link) | Heavy hit or launch 6 frames, slam 12, enemy KO 10, Bao KO 30. Only through `pc_rumble()` |
+| Vibration (Link) | Haptic cues through `pc_haptic()`, section 16. (Version 1.0 used `pc_rumble()`: heavy hit or launch 6 frames, slam 12, enemy KO 10, Bao KO 30) |
 | Input buffer | Attack and jump presses are kept 8 frames and fire at the first frame they are allowed (combo cancel window or end of recovery) |
 | Generous boxes | Attack boxes reach 4 px past the drawn fist or foot; depth tolerance ±10 px |
 | KO moment | Final hit of a round: 22-frame hitstop, screen flashes, victim launched high with a spin, "K.O.!" banner |
@@ -285,3 +285,47 @@ void __fastcall__ snd_pause(unsigned char on);    /* on: total silence until off
 ```
 
 The game never calls `pc_beep()` once the sound engine is in.
+
+## 16. Version 1.1.0: haptic cues and cheats, 2026-12-23
+
+The fight does not change. Without cheats the same button presses give the same fight as 1.0, so the recorded runs of 1.0 still play and their event lists stay as they were.
+
+### 16.1 Haptic cues
+
+The game says what happened, and `game.json` says how it feels, so patterns can be tuned without touching the ROM.
+
+| Cue | Moment |
+|---|---|
+| `HAPTIC_LIGHT` | A light hit by Bao lands |
+| `HAPTIC_HEAVY` | A heavy, launching or knockdown hit by Bao lands |
+| `HAPTIC_SLAM` | The Lantern Slam hits the deck, whether or not it hits anyone |
+| `HAPTIC_KO` | An enemy is knocked out, by anything |
+| `HAPTIC_BOSS` | Round 3 comes on screen with Wok walking in |
+| `HAPTIC_PICKUP` | Bao eats the bun |
+| `HAPTIC_HURT` | Bao takes a hit and stays up |
+| `HAPTIC_WIN` | A round is cleared; "YOU WIN!" |
+| `$10` `HAPTIC_BAO_DOWN` | Bao is knocked out |
+
+- Bao's side sends at most one cue a frame. One kick can hit two enemies and one slam can launch both, so `fight.c` keeps the strongest cue of the frame and sends it once. The standard codes 1 to 4 already rise in strength, so the larger code wins.
+- Crates and flying enemies that hit someone send nothing by themselves; Bao's own blow was already felt.
+
+### 16.2 Cheats
+
+| Switch | Cheat | Rule |
+|---|---|---|
+| 0 | `iron-bao` | A hit on Bao does 0 damage; hitstop, flinching and knockdowns stay. "Damage taken" on the results card counts what he really lost |
+| 1 | `one-punch` | Any hit on an enemy empties its health. The damage number still shows the move's own damage |
+| 2 | `boss-now` | A new game starts at round 3 |
+
+**Why switches and not codes that poke the game's variables.** A code that holds Bao's health at 96 would name an address that moves with the next build, and would fight the game's own writes. The runtime's cheat switches have fixed addresses (`$03F8` to `$03FF`) and the game reads them where the rule belongs. They fall back to 0 within a frame, so a cheat can go off in the middle of a fight and leaves nothing behind.
+
+`boss-now` is read only in `game_start`: changing the round during a fight would mean tearing the fight down.
+
+### 16.3 Runs added
+
+| Run | What it proves |
+|---|---|
+| `bun` | A crate drops the bun, Bao eats it, one pickup cue |
+| `cheat-iron-bao` | The presses of `lose`, past the moment Bao is knocked out there: no lose event |
+| `cheat-one-punch` | The first jab of `moves` is a knockout, at frame 153; `moves` has no knockout at all |
+| `cheat-boss-now` | Start, three knockouts with no round cleared before them, then the win |

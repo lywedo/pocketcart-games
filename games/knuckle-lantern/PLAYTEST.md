@@ -16,7 +16,14 @@ Three notes:
 
 Fun below 4 means another round on the design, not on the polish.
 
-## Agent playtest, 2026-12-23
+### New in 1.1.0, for the same playtest
+
+The fight itself is unchanged, so nothing above needs a second look. Two things are new and need a hand on a phone:
+
+- **Vibration**, on an Android phone in PocketCart: is a jab a tick and a knockout a thump, can you tell the slam from a heavy hit, and is a long jab combo pleasant or a buzz? The patterns were chosen by numbers and nobody has felt them. They live in `game.json`, so tuning them does not change the ROM.
+- **Cheats**: are they funny for more than a minute, and does switching one on and off from the pause menu feel right?
+
+## Agent playtest of 1.0, 2026-12-23
 
 This is not a substitute for the playtest above. An agent cannot hold a controller, hear sound or feel timing. It played the game only through scripted button presses, and looked at still pictures.
 

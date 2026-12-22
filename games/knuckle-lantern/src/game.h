@@ -26,6 +26,12 @@
 #define EV_KO 0x10
 #define EV_CLEAR 0x11
 
+#define HAPTIC_BAO_DOWN 0x10
+
+#define SW_IRON_BAO 0
+#define SW_ONE_PUNCH 1
+#define SW_BOSS_NOW 2
+
 enum { T_BAO, T_SKEWER, T_TOFU, T_WOK };
 enum {
   S_IDLE, S_WALK, S_RUN, S_TAUNT, S_ATK, S_JUMP, S_CHARGE, S_SLAM, S_HURT, S_AIR, S_DOWN, S_GETUP, S_KO,

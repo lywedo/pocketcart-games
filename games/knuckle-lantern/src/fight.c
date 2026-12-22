@@ -31,7 +31,7 @@ static unsigned char wave_n, wave_c, slam_x, slam_y;
 static unsigned char tok_cool, tok_last, reinf, rbase;
 static unsigned char cr_fx[2], cr_bun, bun_fx, bun_y, glow_fx;
 static unsigned char buf_a, buf_b, buf_j, b_hold, a_age, b_age, tap_dir, tap_t, running, charged, air_used;
-static unsigned char hk, hd, hy, hdir, bao_src, w, vend, tol;
+static unsigned char hk, hd, hy, hdir, bao_src, w, vend, tol, cue;
 
 #pragma bss-name (push, "ZEROPAGE")
 unsigned char fi;
@@ -421,15 +421,33 @@ void popup(void) {
 void apply_hit(void) {
   hold_jobs = 1;
   u = f_hp[vic];
+  if (vic) {
+    if (pc_switch[SW_ONE_PUNCH]) {
+      u = 0;
+    }
+  } else if (pc_switch[SW_IRON_BAO]) {
+    hd = 0;
+  }
   u = u > hd ? u - hd : 0;
   f_hp[vic] = u;
   if (!vic) {
+    pc_haptic(u ? HAPTIC_HURT : HAPTIC_BAO_DOWN);
     jobs |= J_BAR0 | J_COMBO;
     dmg_taken += hd;
     combo = 0;
     combo_t = 0;
     glow_off();
   } else {
+    d = 0;
+    if (!u) {
+      d = HAPTIC_KO;
+    } else if (!att) {
+      d = hk == K_LIGHT ? HAPTIC_LIGHT : HAPTIC_HEAVY;
+    }
+    /* One blow can hit two enemies: the frame sends only its strongest cue, and the codes rise in strength. */
+    if (d > cue) {
+      cue = d;
+    }
     jobs |= vic == 1 ? J_BAR1 : J_BAR2;
     if (bao_src) {
       ++combo;
@@ -495,9 +513,6 @@ void apply_hit(void) {
     if (f_hp[vic] && hk != K_SLAM) {
       sfx_play(hk == K_HEAVY ? SFX_HIT_HEAVY : SFX_LAUNCH);
     }
-    if (!vic || bao_src) {
-      pc_rumble(6);
-    }
   }
   popup();
   shake(k_shake[hk], 4);
@@ -518,7 +533,6 @@ void apply_hit(void) {
     u = 36;
     sfx_play(SFX_KO);
     if (vic) {
-      pc_rumble(10);
       pc_event(EV_KO);
       hype = 60;
       if (!--left_in_round) {
@@ -528,7 +542,6 @@ void apply_hit(void) {
         shake(2, 6);
       }
     } else {
-      pc_rumble(30);
       shake(3, 7);
     }
   } else if (f_z[vic] || f_st[vic] == S_AIR) {
@@ -777,7 +790,7 @@ void slam_hit(void) {
     flash_t = 3;
   }
   shake(4, 4);
-  pc_rumble(12);
+  cue = HAPTIC_SLAM;
   att = 0;
   bao_src = 1;
   hk = K_SLAM;
@@ -1357,6 +1370,7 @@ void attach(void) {
       f_hp[0] = u > 96 ? 96 : u;
       jobs |= J_BAR0;
       sfx_play(SFX_PICKUP);
+      pc_haptic(HAPTIC_PICKUP);
     }
   }
 }
@@ -1508,6 +1522,10 @@ void fight_update(void) {
   if (combo_t && !--combo_t) {
     combo = 0;
     jobs |= J_COMBO;
+  }
+  if (cue) {
+    pc_haptic(cue);
+    cue = 0;
   }
   attrs();
 }
