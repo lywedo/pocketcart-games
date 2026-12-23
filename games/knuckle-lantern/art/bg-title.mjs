@@ -4,16 +4,16 @@
 import { Pic, WIDE } from "./bg-lib.mjs";
 import { logoBoard, logoLetter } from "./bg-logo.mjs";
 import { portrait } from "./bg-portrait.mjs";
-import { SEPARATORS, STAGE_BANDS, STAGE_CYCLES, STAGE_PALS, paintBackdrop } from "./bg-stage.mjs";
+import { scene as roofs } from "./scene-roofs.mjs";
 
 export const TITLE_FRAMES = 8;
-export const TITLE_PALS = [...STAGE_PALS.slice(0, 3), [0x0f, 0x16, 0x27, 0x37]];
-export const TITLE_CYCLES = STAGE_CYCLES;
+export const TITLE_PALS = [...roofs.pals.slice(0, 3), [0x0f, 0x16, 0x27, 0x37]];
+export const TITLE_CYCLES = roofs.cycles;
 export const PROMPT = { col: 15, row: 22, linkCol: 2, linkRow: 28, link: "RUMBLE WITH POCKETCART LINK" };
 const CONTROLS = [[24, "B PUNCH  A KICK"], [25, "A+B JUMP, B: WHIRL"], [26, "CHAIN HITS = SKILLS"]];
 
 const stageBand = (bank) => {
-  const { frames, rate } = STAGE_BANDS.find((b) => b.bank === bank);
+  const { frames, rate } = roofs.bands.find((b) => b.bank === bank);
   return { bank, frames, rate };
 };
 const still = { bank: null, frames: 1, rate: 1 };
@@ -29,7 +29,7 @@ export const TITLE_BANDS = [
 const DOWN = 2;
 const PANEL_TOP = 21;
 const SEPS = {
-  ...Object.fromEntries(Object.entries(SEPARATORS).map(([r, v]) => [Number(r) + DOWN, v])),
+  ...Object.fromEntries(Object.entries(roofs.separators).map(([r, v]) => [Number(r) + DOWN, v])),
   [PANEL_TOP]: "00211000",
 };
 export const titleCommon = (row) => row in SEPS;
@@ -49,9 +49,24 @@ function reflections(pic, y0, high, period, long, f) {
   }
 }
 
+// The first 256 px of the rooftop's backdrop, twice, so that every layer wraps round. The title's fourth palette is
+// the panel's, so the street glow and the parapet take the warm and the neon one.
+function backdrop(f) {
+  const pic = new Pic();
+  roofs.paint(pic, f);
+  pic.each(256, 48, 256, 72, (x, y) => pic.get(x - 256, y));
+  for (let r = 3; r < 8; r++) {
+    for (let c = 0; c < 32; c++) pic.pal[r][c] = [0, 1, 2, r === 4 ? 1 : 2][pic.pal[r][c & 15]];
+  }
+  for (const [row, lines] of Object.entries(roofs.separators)) {
+    [...lines].forEach((v, y) => pic.rect(0, row * 8 + y, WIDE, 1, Number(v)));
+  }
+  return pic;
+}
+
 export function paintTitle(f) {
   const pic = new Pic();
-  const drop = paintBackdrop(f, WIDE);
+  const drop = backdrop(f);
   for (let y = 40; y < 128; y++) for (let x = 0; x < WIDE; x++) pic.set(x, y + DOWN * 8, drop.get(x, y));
   for (let r = 3; r < 8; r++) pic.pal[r + 1].set(drop.pal[r]);
 

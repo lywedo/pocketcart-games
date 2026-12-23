@@ -88,21 +88,29 @@ export class FrameBank {
     this.name = name;
     this.frames = frames;
     this.tiles = [];
+    this.lit = [];
     this.map = new Map();
     this.wanted = 0;
   }
 
-  add(seq) {
+  // lit: the same cell's frames during the festival. Two cells share a number only if both pictures agree,
+  // so the festival bank never needs two pictures for one number.
+  add(seq, lit = null) {
     if (seq.length !== this.frames) throw new Error(`${this.name}: a tile needs ${this.frames} frames`);
-    const k = seq.map(key).join("|");
+    const plain = seq.map(key).join("|");
+    const k = lit ? `${plain}#${lit.map(key).join("|")}` : plain;
     if (!this.map.has(k) && this.near) {
-      const close = this.tiles.findIndex((have) => seq.every((t, f) => apart(t, have[f]) <= this.near));
+      const alike = (a, b) => a.every((t, f) => apart(t, b[f]) <= this.near);
+      const close = this.tiles.findIndex((have, i) => (
+        alike(seq, have) && (!lit || (this.lit[i] && alike(lit, this.lit[i])))));
       if (close >= 0) this.map.set(k, close);
     }
     if (!this.map.has(k)) {
       this.map.set(k, this.wanted++);
       this.tiles.push(seq);
+      this.lit.push(lit);
     }
+    if (!this.map.has(plain)) this.map.set(plain, this.map.get(k));
     return BANK_BASE + this.map.get(k);
   }
 
@@ -127,11 +135,15 @@ export const bandAt = (bands, row) => bands.findLast((b) => b.line <= row * 8);
 
 // Turns painted frames into tile numbers. Rows named in `common` may use only the common bank.
 // texts are written in the small font; blank, if given, is the common tile for cells that stay empty.
-export function layout({ name, pics, bands, common, banks, commonBank, cols = COLS, texts = [], blank = null }) {
+// colsAt(band) is how many columns can come on screen; the rest repeat the last one and cost no tiles.
+export function layout({
+  name, pics, litPics = null, bands, common, banks, commonBank, colsAt = () => COLS, texts = [], blank = null,
+}) {
   const nt = new Array(COLS * ROWS).fill(0);
   const pal = pics[0].pal.map((r) => [...r]);
   for (let row = 0; row < ROWS; row++) {
     const band = bandAt(bands, row);
+    const cols = colsAt(band);
     for (let col = 0; col < COLS; col++) {
       const from = col < cols ? col : cols - 1;
       if (from !== col && !(row & 1) && !(col & 1)) pal[row >> 1][col >> 1] = pal[row >> 1][from >> 1];
@@ -142,7 +154,8 @@ export function layout({ name, pics, bands, common, banks, commonBank, cols = CO
       const bank = banks[band.bank];
       const seq = Array.from({ length: bank.frames }, (_, f) => pics[f % pics.length].tile(from, row));
       const empty = blank !== null && seq.every((t) => t.every((v) => v === 0));
-      nt[row * COLS + col] = empty ? blank : bank.add(seq);
+      const lit = litPics && !band.strip ? litPics.map((p) => p.tile(from, row)) : null;
+      nt[row * COLS + col] = empty ? blank : bank.add(seq, lit);
     }
   }
   for (const { row, col, text } of texts) [...text].forEach((ch, i) => (nt[row * COLS + col + i] = ch.charCodeAt(0)));

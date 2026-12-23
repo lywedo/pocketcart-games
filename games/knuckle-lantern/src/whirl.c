@@ -9,7 +9,6 @@
 #define DODGE_TIME 40
 
 static unsigned char land, ring;
-static const unsigned char dodge_p[3] = { 0, 64, 115 };
 
 static void whirl_hit(void) {
   sfx_play(SFX_WHIRL);
@@ -79,9 +78,10 @@ void whirl_start(void) {
   f_vz[0] = f_z[0] < 16 ? 30 : 14;
   start_move(M_WHIRL);
   sfx_play(SFX_WHIRL);
-  if (round_no) {
+  if (stage) {
     for (k = 1; k < NF; ++k) {
-      if (f_on[k] && f_st[k] <= S_TAUNT && f_type[k] != T_WOK && rnd8() < dodge_p[round_no]) {
+      d = leg_dodge[leg];
+      if (f_on[k] && f_st[k] <= S_TAUNT && f_type[k] != T_WOK && rnd8() < d) {
         f_dodge[k] = DODGE_TIME;
       }
     }

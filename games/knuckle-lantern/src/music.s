@@ -1387,7 +1387,17 @@ fx_boom_p:
     n D3,5
     END
 
-NSFX = 27
+fx_go_p:
+    INS I_PING2
+    n B5,4, E6,4, Gs6,4, B6,12, Gs6,4, B6,18
+    END
+
+fx_go_t:
+    INS I_PING_T
+    n B4,4, E5,4, Gs5,4, B5,12, Gs5,4, B5,18
+    END
+
+NSFX = 28
 HOLDS = $80
 SFX 0,  1,          fx_whoosh_p,  0,           fx_whoosh_n
 SFX 1,  2,          fx_whoosh2_p, 0,           fx_whoosh2_n
@@ -1416,6 +1426,7 @@ SFX 23, 7,          fx_burst_p,   fx_burst_t,  fx_burst_n
 SFX 24, 7,          fx_steam_p,   fx_steam_t,  fx_steam_n
 SFX 25, 7,          fx_fest_p,    fx_fest_t,   fx_fest_n
 SFX 26, 7,          fx_boom_p,    fx_boom_t,   fx_boom_n
+SFX 27, 6,          fx_go_p,      fx_go_t,     0
 
 .segment "RODATA"
 

@@ -6,60 +6,87 @@
 
 #include "chr.h"
 
-#define GFX_BAND_BYTES         5
-#define GFX_STAGE_BANDS        9
-#define GFX_TITLE_BANDS        7
-#define GFX_STAGE_ABOVE_DECK   4
-#define GFX_BANK_COMMON        CHR_BG_COMMON
-#define GFX_BANK_RUSH          CHR_BG_RUSH
-#define GFX_RUSH_FRAMES        2
-#define GFX_BANK_STEAM         CHR_BG_STEAM
-#define GFX_STEAM_FRAMES       2
-#define GFX_BANK_FEST_SKY      CHR_BG_FEST_SKY
-#define GFX_BANK_FEST_MARKET   CHR_BG_FEST_MARKET
-#define GFX_FEST_FRAMES        8
-#define GFX_NT_FAR_BANK        0
-#define GFX_STAGE_CYCLES       2
-#define GFX_TITLE_CYCLES       2
-#define GFX_WORLD_X0           32
-#define GFX_DECK_LINE0         120
-#define GFX_DECK_W0            96
-#define GFX_T_BAR0             0x01
-#define GFX_T_BAR1             0x02
-#define GFX_T_BAR2             0x03
-#define GFX_T_BAR3             0x04
-#define GFX_T_BAR4             0x05
-#define GFX_T_BAR_L            0x06
-#define GFX_T_BAR_R            0x07
-#define GFX_T_BLANK            0x20
-#define GFX_T_CRATE_TL         0x80
-#define GFX_T_CRATE_TR         0x81
-#define GFX_T_CRATE_BL         0x82
-#define GFX_T_CRATE_BR         0x83
-#define GFX_BANNER_ROW         6
-#define GFX_BANNER_COL         12
-#define GFX_TITLE_PROMPT_COL   15
-#define GFX_TITLE_PROMPT_ROW   22
-#define GFX_TITLE_LINK_COL     2
-#define GFX_TITLE_LINK_ROW     28
-#define GFX_FLOOR_COL0         0
-#define GFX_FLOOR_COL1         31
-#define GFX_FLOOR_ROW0         16
-#define GFX_FLOOR_ROW1         27
+#define GFX_BAND_BYTES           5
+#define GFX_SCENES               4
+#define GFX_TRAVEL               256
+#define GFX_SC_BANDS             0
+#define GFX_SC_ABOVE             1
+#define GFX_SC_CYCLES            2
+#define GFX_SC_BANNER_COL        3
+#define GFX_SC_RUSH_BANK         4
+#define GFX_SC_RUSH_FRAMES       5
+#define GFX_SC_STEAM_FRAMES      6
+#define GFX_SC_STEAM_HOLD        7
+#define GFX_SC_FEST_FRAMES       8
+#define GFX_SC_FEST_HOLD         9
+#define GFX_SC_STEAM_BANKS       10
+#define GFX_SC_FEST_BANKS        13
+#define GFX_SC_BAND_TABLE        16
+#define GFX_SC_CYCLE_TABLE       66
+#define GFX_SC_PAL_STAGE         186
+#define GFX_SC_PAL_STEAM         218
+#define GFX_SC_PAL_FEST          234
+#define GFX_SC_BANNER_RESTORE    250
+#define GFX_SC_FLOOR_PAT         314
+#define GFX_SC_FLOOR_BOX         330
+#define GFX_SC_SIZE              714
+#define GFX_CYCLE_BYTES          40
+#define GFX_CARDS                12
+#define GFX_CARD_BYTES           88
+#define GFX_CARDS_FAR_BANK       2
+#define GFX_STAGE_BANDS          9
+#define GFX_TITLE_BANDS          7
+#define GFX_STAGE_ABOVE_DECK     4
+#define GFX_BANK_COMMON          CHR_BG_COMMON
+#define GFX_RUSH_FRAMES          2
+#define GFX_STEAM_FRAMES         2
+#define GFX_FEST_FRAMES          4
+#define GFX_NT_FAR_BANK          0
+#define GFX_STAGE_CYCLES         2
+#define GFX_TITLE_CYCLES         2
+#define GFX_WORLD_X0             32
+#define GFX_DECK_LINE0           120
+#define GFX_DECK_W0              96
+#define GFX_T_BAR0               0x01
+#define GFX_T_BAR1               0x02
+#define GFX_T_BAR2               0x03
+#define GFX_T_BAR3               0x04
+#define GFX_T_BAR4               0x05
+#define GFX_T_BAR_L              0x06
+#define GFX_T_BAR_R              0x07
+#define GFX_T_BLANK              0x20
+#define GFX_T_CRATE_TL           0x80
+#define GFX_T_CRATE_TR           0x81
+#define GFX_T_CRATE_BL           0x82
+#define GFX_T_CRATE_BR           0x83
+#define GFX_BANNER_ROW           6
+#define GFX_BANNER_COL           12
+#define GFX_TITLE_PROMPT_COL     15
+#define GFX_TITLE_PROMPT_ROW     22
+#define GFX_TITLE_LINK_COL       2
+#define GFX_TITLE_LINK_ROW       28
+#define GFX_FLOOR_COL0           0
+#define GFX_FLOOR_COL1           31
+#define GFX_FLOOR_ROW0           16
+#define GFX_FLOOR_ROW1           27
+
+/* One a scene, in play order: its block of GFX_SC_SIZE bytes, its two packed screens, and their far banks. */
+struct gfx_scene {
+  const unsigned char *block, *left, *right;
+  unsigned char block_bank, screen_bank;
+};
+extern const struct gfx_scene gfx_scenes[GFX_SCENES];
+/* GFX_CARDS records of GFX_CARD_BYTES in far bank GFX_CARDS_FAR_BANK, in this order:
+   intro-1 intro-2 intro-3 stage-1 stage-2 stage-3 stage-4 beat-chili beat-mochi beat-noodle end-1 end-2 */
+extern const unsigned char gfx_cards[];
 
 /* line, move, bank, frames, rate. move: a camera weight on the stage, 1/16 px a frame on the title. */
-extern const unsigned char gfx_stage_bands[], gfx_title_bands[];
+extern const unsigned char gfx_title_bands[];
 /* Packed screens in far bank GFX_NT_FAR_BANK: 960 tiles and 64 attribute bytes each. */
-extern const unsigned char gfx_nt_stage_a[], gfx_nt_stage_b[], gfx_nt_title_a[], gfx_nt_title_b[];
-extern const unsigned char gfx_pal_title[32], gfx_pal_stage[32];
+extern const unsigned char gfx_nt_title_a[], gfx_nt_title_b[];
+extern const unsigned char gfx_pal_title[32];
 /* Each cycle: palette, steps, frames per step, then three colours a step. */
-extern const unsigned char * const gfx_stage_cycles[], * const gfx_title_cycles[];
+extern const unsigned char * const gfx_title_cycles[];
 extern const unsigned char gfx_big_top[64], gfx_big_bot[64];
-extern const unsigned char gfx_banner_restore[64];
-extern const unsigned char gfx_floor_pat[16];
-/* The floor's own tiles, 32 a row from GFX_FLOOR_ROW0: the exact tiles to put back under a crate. */
-extern const unsigned char gfx_floor_box[];
-/* The four background palettes while the steam or the festival shows. */
-extern const unsigned char gfx_pal_steam[16], gfx_pal_fest[16];
 
 #endif

@@ -12,14 +12,15 @@ enum {
   FR_UPPER_WIND, FR_UPPER, FR_KICK, FR_SPIN_WIND, FR_SPIN_KICK, FR_JUMP, FR_FALL, FR_AIR_KICK, FR_RUSH_PUNCH,
   FR_SLIDE, FR_CHARGE0, FR_CHARGE1, FR_SLAM_UP, FR_SLAM_DOWN, FR_HURT_HIGH, FR_HURT_LOW, FR_LAUNCHED,
   FR_TUMBLE, FR_DOWN, FR_GETUP, FR_WIN0, FR_WIN1, FR_TAUNT, FR_WHIRL0, FR_WHIRL1, FR_SWING_WIND, FR_SWING,
-  FR_THROW, FR_COUNT
+  FR_THROW, FR_POSE_CHILI, FR_POSE_MOCHI, FR_POSE_NOODLE, FR_COUNT
 };
 /* Body frame: head_dx, head_dy, mood (0 normal, 1 hurt, 2 knocked out, $FF no head), then n and parts. */
 extern const unsigned char * const gfx_body[FR_COUNT];
 extern const unsigned char * const gfx_body_big[FR_COUNT];
 
 enum {
-  HEAD_BAO, HEAD_SKEWER, HEAD_TOFU, HEAD_WOK, HEAD_COUNT
+  HEAD_BAO, HEAD_SKEWER, HEAD_TOFU, HEAD_WOK, HEAD_CHILI, HEAD_MOCHI, HEAD_NOODLE, HEAD_BAO_CHEER,
+  HEAD_COUNT
 };
 /* gfx_head[head * 3 + mood]: n and parts, relative to the head anchor (bottom centre of the neck). */
 extern const unsigned char * const gfx_head[HEAD_COUNT * 3];
@@ -29,12 +30,13 @@ enum {
   FX_DIZZY0, FX_DIZZY1, FX_SHOCK0, FX_SHOCK1, FX_SHOCK2, FX_SHADOW, FX_CRATE, FX_SPLINTER, FX_BUN, FX_GLOW,
   FX_DIGIT0, FX_DIGIT1, FX_DIGIT2, FX_DIGIT3, FX_DIGIT4, FX_DIGIT5, FX_DIGIT6, FX_DIGIT7, FX_DIGIT8,
   FX_DIGIT9, FX_BURST0, FX_BURST1, FX_BURST2, FX_RING0, FX_RING1, FX_STREAK, FX_ICON_PIN, FX_ICON_PAN,
-  FX_LBOMB0, FX_LBOMB1, FX_FLAME, FX_PUFF, FX_COUNT
+  FX_LBOMB0, FX_LBOMB1, FX_FLAME, FX_PUFF, FX_GO0, FX_GO1, FX_EMBER, FX_WISP, FX_COUNT
 };
 extern const unsigned char * const gfx_fx[FX_COUNT];
 
 enum {
-  COL_BAO, COL_SKEWER, COL_TOFU, COL_WOK, COL_SKEWER2, COL_TOFU2, COL_COUNT
+  COL_BAO, COL_SKEWER, COL_TOFU, COL_WOK, COL_SKEWER2, COL_TOFU2, COL_CHILI, COL_MOCHI, COL_NOODLE,
+  COL_SKEWER3, COL_TOFU3, COL_COUNT
 };
 extern const unsigned char gfx_fighter_cols[COL_COUNT][3];
 
@@ -54,7 +56,10 @@ extern const unsigned char * const gfx_weapon[W_COUNT * WP_COUNT];
 extern const signed char gfx_hand[FR_COUNT][3];
 extern const signed char gfx_hand_big[FR_COUNT][3];
 
-/* The 1 KB bank for each sprite slot: [0] title, [1..3] rounds 1 to 3. */
-extern const unsigned char gfx_spr_slots[4][4];
+/* The 1 KB bank for each sprite slot: [0] title, [1..4] stages 1 to 4. The heads of Chili, Mochi, Noodle and
+   Wok, and the FR_POSE_ frames, are only in the banks of stages 1, 2, 3 and 4; the rest is in all of them. */
+extern const unsigned char gfx_spr_slots[5][4];
+/* The sprite half of the palette, same rows: Bao, the stage's Skewer, the stage's Tofu, effects. */
+extern const unsigned char gfx_spr_pal[5][16];
 
 #endif

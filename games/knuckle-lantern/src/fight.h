@@ -53,6 +53,25 @@ void ai_move(void);
 void dizzy_off(void);
 extern const unsigned char bit_tab[3];
 
+void fight_clear(void);
+void tok_reset(void);
+void __fastcall__ spawn(unsigned char from_right);
+/* Set by stage.c for a part: the next in the enemy list and how many more are to come. */
+extern unsigned char rbase, reinf;
+extern unsigned char cr_fx[2], cr_bun, bun_fx;
+enum { CR_NONE, CR_STANDS, CR_FLIES, CR_BROKEN, CR_BREAKS, CR_DROPS, CR_SETTLES };
+
+/* stage.c. Tables with one entry a leg; leg is stage * 2 + part. */
+#define LEGS 8
+#define ARM_PIN 1
+#define ARM_PAN 2
+#define ARM_CRATE_PIN 4
+extern unsigned char leg, part;
+extern const unsigned char leg_react[LEGS], leg_cool[LEGS], leg_back[LEGS], leg_fetch[LEGS], leg_dodge[LEGS];
+extern const unsigned char leg_arms[LEGS];
+/* Leaves an enemy's type in u and his colours in k. */
+void __fastcall__ enemy_pick(unsigned char at);
+
 /* chain.c */
 void chain_hit(void);
 void chain_end(void);
@@ -88,7 +107,9 @@ extern unsigned char f_wpn[NF], f_dodge[NF];
 #pragma zpsym ("w_vz")
 #pragma zpsym ("f_wpn")
 #pragma zpsym ("f_dodge")
-void wpn_round(void);
+void wpn_stage(void);
+/* Puts a new rolling pin in fi's hand if there is a place for one. */
+void wpn_pull(void);
 void wpn_update(void);
 void __fastcall__ wpn_new(unsigned char kind);
 void wpn_crate(void);

@@ -24,7 +24,7 @@ APU_STATUS   = $4015
 
 NCH       = 7
 FX_FIRST  = 4
-SFX_COUNT = 27
+SFX_COUNT = 28
 SFX_TICK  = 22
 HOLD      = 10
 NOT_READ  = $FF

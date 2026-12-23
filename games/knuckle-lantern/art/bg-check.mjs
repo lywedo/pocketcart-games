@@ -3,8 +3,14 @@
 
 import { packScreen, unpackScreen } from "./lib.mjs";
 import { BANK_BASE, BANK_TILES, COLS, ROWS, bandAt } from "./bg-lib.mjs";
+import {
+  BANNER_COL, BANNER_ROW, CAMERA, HUD_ROWS, STRIPS, TRAVEL, WORLD_X, columnsOf, shiftOf,
+} from "./bg-scene.mjs";
 
-export const RULES = { maxBands: 10, separatorRows: 1, seamAbove: 1, seamBelow: 1, minBandLines: 16, hudRows: 5 };
+export const RULES = {
+  maxBands: 10, bands: 9, separatorRows: 1, seamAbove: 1, seamBelow: 1, minBandLines: 16, hudRows: HUD_ROWS,
+  skyMove: 32, cycles: 3, cycleSteps: 12,
+};
 
 const zeroLine = (t, y) => t.slice(y * 8, y * 8 + 8).every((v) => v === 0);
 export const flatRows = (t) => {
@@ -106,64 +112,138 @@ export function checkScreen(screen, { common, banks, rules = RULES, wrap = false
   return bad;
 }
 
-export function checkStage(screen, { common, cycles, bannerRow, crate, floorPat, rules = RULES }) {
-  const bad = [];
-  for (let i = 0; i < rules.hudRows * COLS; i++) {
-    if (screen.nt[i] >= BANK_BASE) bad.push(`stage: HUD row ${Math.floor(i / COLS)} uses a switched tile`);
-    if (i >= COLS && common.slots[screen.nt[i]].some((v) => v)) {
-      bad.push(`stage: HUD row ${Math.floor(i / COLS)} is not empty at column ${i % COLS}`);
+const TEXT_WHITE = 0x30;
+
+function checkPalettes(name, pals, fail) {
+  if (pals.length !== 4 || pals.some((p) => p.length !== 4)) {
+    fail(`${name}: needs four palettes of four colours`);
+    return;
+  }
+  if (pals.some((p) => p[0] !== pals[0][0])) fail(`${name}: the first colour of all four palettes must be the same`);
+  const [, empty, full, white] = pals[0];
+  if (white !== TEXT_WHITE) fail(`${name}: palette 0's third colour is the text's and must be 30`);
+  if (empty >> 4 > 1) fail(`${name}: palette 0's first colour is an empty health bar and must be dark (0x or 1x)`);
+  if (full >> 4 < 2) fail(`${name}: palette 0's second colour is a full health bar and must be light (2x or 3x)`);
+  for (const p of pals.flat()) {
+    if (p > 0x3f || (p & 15) > 13 && p !== 0x0f || p === 0x0d) fail(`${name}: ${p.toString(16)} is not a safe colour`);
+  }
+}
+
+// What the floor shows at scroll `at`, as colours: tiles and attributes together.
+function floorPixels({ screen, banks }, strip, at) {
+  const out = [];
+  for (let y = strip.top; y < strip.end; y++) {
+    for (let x = 0; x < 256; x++) {
+      const wx = (x + at) & 511;
+      const id = screen.nt[(y >> 3) * COLS + (wx >> 3)];
+      const v = banks.floor.tiles[id - BANK_BASE][0][(y & 7) * 8 + (wx & 7)];
+      out.push(v ? v + screen.pal[y >> 4][wx >> 4] * 4 : 0);
     }
   }
-  const cycled = new Set(cycles.map((c) => c.pal));
-  for (let c = 12; c < 28; c++) {
-    const p = screen.pal[bannerRow >> 1][c >> 1];
-    if (cycled.has(p) || p !== 0) bad.push(`stage: banner column ${c} is in palette ${p}`);
+  return out.join();
+}
+
+function checkTravel(built, rules, fail) {
+  const { scene, screen } = built;
+  const share = scene.floor.share ?? 1;
+  for (const [i, s] of STRIPS.entries()) {
+    if (s.weight % share || (s.weight / share) % 8) {
+      fail(`floor strip ${i + 1}: ${share} periods do not fit its ${s.weight} px in whole tiles`);
+      continue;
+    }
+    for (const cam of [-CAMERA, 0, CAMERA]) {
+      const at = WORLD_X + shiftOf(s.weight, cam);
+      if (floorPixels(built, s, at) !== floorPixels(built, s, at + s.weight)) {
+        fail(`floor strip ${i + 1}: after a travel it does not look as it did at rest`);
+        break;
+      }
+    }
   }
-  if (bannerRow & 1) bad.push("stage: the banner must start on an even row");
-  if (bandAt(screen.bands, bannerRow) !== bandAt(screen.bands, bannerRow + 1)) {
-    bad.push("stage: the banner crosses a split");
-  }
-  for (const [name, frames] of Object.entries(crate)) {
-    if (frames.some((t) => !zeroLine(t, 0) || !zeroLine(t, 7))) bad.push(`stage: ${name} breaks the seam rule`);
-  }
-  floorPat.forEach((frames, i) => {
-    const edge = i & 4 ? 7 : 0;
-    if (!frames || frames.some((t) => !zeroLine(t, edge))) bad.push(`stage: floor pattern ${i} breaks the seam rule`);
+  const above = screen.bands.slice(1, scene.bands.length + 1);
+  above.forEach((b, i) => {
+    const far = WORLD_X + shiftOf(b.move, TRAVEL + CAMERA) + 4 + 255;
+    if (far > 511) fail(`band ${i + 1} moves by ${b.move}: it needs ${far + 1} px of picture, the screens hold 512`);
+    if (i && b.move <= above[i - 1].move) fail(`band ${i + 1} must move faster than the band above it`);
   });
-  for (const b of screen.bands) {
-    if (b.deck && !b.bank && (b.line >> 3) & 1) bad.push(`stage: a deck seam at line ${b.line} would cut a crate`);
+  const slowest = STRIPS[0].weight;
+  if (above.at(-1).move >= slowest) fail(`the last band above the floor must move slower than ${slowest}`);
+  if (above[0].move > rules.skyMove) fail(`the banner's band moves by ${above[0].move}, at most ${rules.skyMove}`);
+}
+
+export function checkScene(built, { common, rules = RULES }) {
+  const { scene, screen, banks, lit, steam, crate } = built;
+  const bad = [];
+  const fail = (text) => bad.push(`${scene.name}: ${text}`);
+  const above = scene.bands.length;
+  const wanted = rules.bands - STRIPS.length - 1;
+  if (above !== wanted) fail(`${above} bands above the floor, not ${wanted}`);
+  if (scene.bands[0].line !== rules.hudRows * 8) fail(`the first band must start at line ${rules.hudRows * 8}`);
+  if (!scene.bands[0].bank) fail("the first band needs a bank of its own");
+  for (let i = 0; i < rules.hudRows * COLS; i++) {
+    if (screen.nt[i] >= BANK_BASE || common.slots[screen.nt[i]].some((v) => v)) {
+      fail(`HUD row ${Math.floor(i / COLS)} is not empty at column ${i % COLS}`);
+      break;
+    }
   }
-  if (common.slots.slice(BANK_TILES).some((t) => t)) bad.push("common bank: a tile is above $7F");
+  for (let c = BANNER_COL; c < 32; c++) {
+    const p = screen.pal[BANNER_ROW >> 1][c >> 1];
+    if (p) fail(`the banner's cells must be in palette 0: column ${c} of row ${BANNER_ROW} is in palette ${p}`);
+  }
+  if (bandAt(screen.bands, BANNER_ROW) !== bandAt(screen.bands, BANNER_ROW + 1)) fail("the banner crosses a split");
+  for (const [name, frames] of Object.entries(crate)) {
+    if (frames.some((t) => !zeroLine(t, 0) || !zeroLine(t, 7))) fail(`${name} breaks the seam rule`);
+  }
+  if (scene.cycles.length > rules.cycles) fail(`${scene.cycles.length} palette cycles, at most ${rules.cycles}`);
+  for (const [i, c] of scene.cycles.entries()) {
+    if (!c.pal) fail(`cycle ${i} changes palette 0, which the HUD uses`);
+    const steps = c.colours.length;
+    if (steps > rules.cycleSteps) fail(`cycle ${i} has ${steps} steps, at most ${rules.cycleSteps}`);
+    if (c.rate < 1 || c.colours.some((s) => s.length !== 3)) {
+      fail(`cycle ${i}: a rate of 1 or more and three colours a step`);
+    }
+  }
+  checkPalettes("palettes", scene.pals, fail);
+  checkPalettes("steam palettes", built.steamPals, fail);
+  checkPalettes("festival palettes", scene.festival.pals, fail);
+
+  const full = [...Object.values(banks), ...Object.values(lit)].filter((b) => b.used > BANK_TILES);
+  for (const b of full) fail(`bank ${b.name}: ${b.used} tiles of ${BANK_TILES}`);
+  for (const b of [...Object.values(banks), ...Object.values(lit)]) {
+    if (![1, 2, 4, 8].includes(b.frames)) fail(`bank ${b.name}: ${b.frames} frames, not 1, 2, 4 or 8`);
+  }
+  if (steam.tiles.some((t) => t.length !== steam.frames)) fail("the steam bank misses a frame");
+  bad.push(...checkScreen(screen, { common, banks, rules }));
+  if (full.length) return bad;
+  const bands = screen.bands.map((b) => (b.bank in lit ? { ...b, frames: scene.festival.frames } : b));
+  const festive = { ...screen, name: `${scene.name}, festival`, bands };
+  bad.push(...checkScreen(festive, { common, banks: { ...banks, ...lit }, rules }));
+  checkTravel(built, rules, fail);
   return bad;
 }
 
-// The festival banks stand in for the stage's own under the same tile numbers and the same splits.
-export function checkFestival(screen, { common, banks, sky, market, frames, rules = RULES }) {
-  const bad = [];
-  for (const [fest, own] of [[sky, banks.sky], [market, banks.market]]) {
-    if (fest.frames !== frames) bad.push(`bank ${fest.name}: ${fest.frames} frames, not ${frames}`);
-    if (fest.tiles.length !== own.tiles.length) {
-      bad.push(`bank ${fest.name}: ${fest.tiles.length} tiles where ${own.name} has ${own.tiles.length}`);
-    }
-    for (const { row, col, id, hidden } of fest.torn) {
-      if (hidden) continue;
-      bad.push(`bank ${fest.name}: tile ${id + BANK_BASE} needs a second picture at column ${col}, row ${row}`);
+// Not errors: places above the floor where one flat colour fills 24 x 16 pixels, which reads as an empty scene.
+export function plainAreas({ scene, screen, pics }) {
+  const found = [];
+  for (const [i, b] of screen.bands.slice(1, scene.bands.length + 1).entries()) {
+    const top = b.bank ? b.line + 8 : b.line;
+    const end = screen.bands[i + 2].line;
+    for (let y = top; y + 16 <= end; y += 8) {
+      for (let x = 0; x + 24 <= columnsOf(b.move) * 8; x += 8) {
+        const v = pics[0].get(x, y);
+        let flat = true;
+        for (let n = 0; n < 24 * 16 && flat; n++) flat = pics[0].get(x + (n % 24), y + Math.floor(n / 24)) === v;
+        if (flat) found.push(`${x},${y}`);
+      }
     }
   }
-  const bands = screen.bands.map((b) => (b.bank === "sky" || b.bank === "market" ? { ...b, frames } : b));
-  const swapped = { ...screen, name: "festival stage", bands };
-  return [...bad, ...checkScreen(swapped, { common, banks: { ...banks, sky, market }, rules })];
+  return found;
 }
 
-export function checkBackdrop(bank, frames) {
-  const full = bank.tiles.length === BANK_TILES && bank.tiles.every((t) => t.length === frames);
-  return full && bank.frames === frames ? [] : [`bank ${bank.name}: needs all ${BANK_TILES} tiles in ${frames} frames`];
-}
-
-export function checkBanks(banks) {
-  const bad = [];
+export function checkTitle(screen, { common, banks, rules = RULES }) {
+  const bad = checkScreen(screen, { common, banks, rules, wrap: true });
   for (const b of Object.values(banks)) {
     if (b.used > BANK_TILES) bad.push(`bank ${b.name}: ${b.used} tiles of ${BANK_TILES}`);
   }
+  if (common.slots.slice(BANK_TILES).some((t) => t)) bad.push("common bank: a tile is above $7F");
   return bad;
 }

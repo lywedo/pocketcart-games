@@ -10,15 +10,19 @@ import { NO_WEAPON, POSE_NAMES, WEAPON_NAMES } from "./weapons.mjs";
 const FX_COLS = [0x0f, ...FX_PAL];
 const DECK = 0x07;
 const SKY = 0x0c;
-const CAST = [["BAO", "BAO"], ["SKEWER", "SKEWER"], ["TOFU", "TOFU"], ["WOK", "WOK"]];
-const NEW_FRAMES = ["WHIRL0", "WHIRL1", "SWING_WIND", "SWING", "THROW"];
+const CAST = [
+  ["BAO", "BAO"], ["SKEWER", "SKEWER"], ["TOFU", "TOFU"], ["WOK", "WOK"],
+  ["CHILI", "CHILI"], ["MOCHI", "MOCHI"], ["NOODLE", "NOODLE"],
+];
+const LINE_UP = [4, 1, 0, 2, 5, 6, 3].map((i) => CAST[i]);
+const POSES = { CHILI: "POSE_CHILI", MOCHI: "POSE_MOCHI", NOODLE: "POSE_NOODLE" };
 const HELD = [
   "IDLE0", "IDLE1", "WALK0", "WALK1", "WALK2", "WALK3", "RUN0", "RUN1", "RUN2", "JUMP", "FALL", "HURT_HIGH",
   "HURT_LOW", "SWING_WIND", "SWING", "THROW", "KICK", "SPIN_WIND", "SPIN_KICK", "AIR_KICK", "SLIDE", "CHARGE0",
   "SLAM_UP", "SLAM_DOWN", "GETUP", "TAUNT", "UPPER_WIND", "UPPER", "WIN0", "WIN1", "WHIRL0", "WHIRL1",
 ];
 
-export function writeSpritePreviews(out, { tiles, heads, body, fx, weapons, hands }) {
+export function writeSpritePreviews(out, { tiles, tilesFor, heads, body, fx, weapons, hands }) {
   mkdirSync(out, { recursive: true });
   const frame = Object.fromEntries(body.map((f, i) => [f.name, { ...f, hand: hands[i] }]));
   const effect = Object.fromEntries(fx.map((e) => [e.name, e.parts]));
@@ -29,13 +33,14 @@ export function writeSpritePreviews(out, { tiles, heads, body, fx, weapons, hand
 
   function fighter(c, name, [head, col], x, y, left, weapon = null) {
     const f = frame[name];
+    const own = tilesFor(head);
     if (weapon !== null && f.hand.pose !== NO_WEAPON) {
       const gx = left ? x - f.hand.dx : x + f.hand.dx;
       c.sprite(weapons[weapon][f.hand.pose], tiles, gx, y + f.hand.dy, left, pals(col));
     }
-    c.sprite(f.parts, tiles, x, y, left, pals(col));
+    c.sprite(f.parts, own, x, y, left, pals(col));
     if (f.mood !== 0xff) {
-      c.sprite(heads[head][f.mood], tiles, left ? x - f.head[0] : x + f.head[0], y + f.head[1], left, pals(col));
+      c.sprite(heads[head][f.mood], own, left ? x - f.head[0] : x + f.head[0], y + f.head[1], left, pals(col));
     }
   }
 
@@ -57,14 +62,35 @@ export function writeSpritePreviews(out, { tiles, heads, body, fx, weapons, hand
   }
 
   for (const cast of CAST) {
-    const cells = body.map((f) => ({ label: f.name, draw: (c, x, y) => fighter(c, f.name, cast, x, y, false) }));
-    sheet(`all-${cast[0].toLowerCase()}.png`, cells, { w: 48, h: 60, perRow: 10, scale: 3 });
+    const shown = body.filter((f) => !f.name.startsWith("POSE_") || POSES[cast[0]] === f.name);
+    const cells = shown.map((f) => ({ label: f.name, draw: (c, x, y) => fighter(c, f.name, cast, x, y, false) }));
+    sheet(`all-${cast[0].toLowerCase()}.png`, cells, { w: 48, h: 68, perRow: 10, scale: 3 });
   }
 
-  sheet("new-frames.png", CAST.flatMap((cast) => NEW_FRAMES.flatMap((n) => [false, true].map((left) => ({
-    label: `${n.slice(0, 10)}${left ? "<" : ""}`,
-    draw: (c, x, y) => fighter(c, n, cast, x, y, left),
-  })))), { w: 48, h: 60, perRow: 10, scale: 4 });
+  const STATES = [["", "IDLE0"], ["HURT", "HURT_HIGH"], ["KO", "DOWN"], ["POSE", "TAUNT"]];
+  sheet("line-up.png", STATES.flatMap(([state, n]) => LINE_UP.map((cast) => ({
+    label: `${cast[0]} ${state}`,
+    draw: (c, x, y) => {
+      const name = state !== "POSE" ? n : cast[0] === "BAO" ? "WIN1" : POSES[cast[0]] ?? n;
+      const shown = state === "POSE" && cast[0] === "BAO" ? ["BAO_CHEER", "BAO"] : cast;
+      fighter(c, name, shown, x, y, cast[0] !== "BAO", cast[0] === "NOODLE" ? "PIN" : null);
+    },
+  }))), { w: 46, h: 72, perRow: 7, scale: 4 });
+
+  const RIVAL_STATES = [["", "IDLE0"], ["HURT", "HURT_HIGH"], ["KO", "DOWN"], ["POSE", null]];
+  sheet("rivals.png", CAST.slice(4).flatMap((cast) => RIVAL_STATES.map(([state, n]) => ({
+    label: `${cast[0]} ${state}`,
+    draw: (c, x, y) => fighter(c, n ?? POSES[cast[0]], cast, x, y, false, cast[0] === "NOODLE" ? "PIN" : null),
+  }))), { w: 48, h: 72, perRow: 4, scale: 7 });
+
+  const BACKS =[["DARK", 0x0f], ["BRIGHT", 0x28], ["RED", 0x16], ["WHITE", 0x30], ["NIGHT", 0x01], ["PINK", 0x25]];
+  const arrows = new Canvas(BACKS.length * 40, 48);
+  BACKS.forEach(([, colour], i) => {
+    arrows.rect(i * 40, 0, 40, 48, colour);
+    arrows.sprite(effect.GO0, tiles, i * 40 + 20, 12, false, pals("BAO"));
+    arrows.sprite(effect.GO1, tiles, i * 40 + 20, 36, false, pals("BAO"));
+  });
+  arrows.scaled(5).write(join(out, "go.png"));
 
   const TURN = [["WHIRL0", false], ["WHIRL1", false], ["WHIRL0", true], ["WHIRL1", true]];
   const whirl = (cast, lift) => TURN.concat(TURN).map(([n, left], i) => ({

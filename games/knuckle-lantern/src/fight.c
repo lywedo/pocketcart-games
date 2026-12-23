@@ -27,8 +27,9 @@ unsigned char ex, ey, ev, efl, evx, evy;
 
 static unsigned char shake_step, shake_cnt, fclk;
 static unsigned char wave_n, wave_c, slam_x, slam_y;
-static unsigned char tok_cool, tok_last, reinf, rbase;
-static unsigned char cr_fx[2], cr_bun, bun_fx, bun_y, glow_fx;
+static unsigned char tok_cool, tok_last;
+unsigned char reinf, rbase, cr_fx[2], cr_bun, bun_fx;
+static unsigned char bun_y, glow_fx;
 static unsigned char b_hold, a_age, b_age, tap_dir, tap_t, running, charged;
 unsigned char buf_a, buf_b, buf_j, air_used;
 unsigned char hdir, bao_src, hs, hc, jug_max;
@@ -39,17 +40,25 @@ unsigned char fi;
 unsigned char u, d, e, t, st, mv, k, ci, att, vic, wi, w, tol, hk, hd, hy, cue;
 #pragma bss-name (pop)
 
-/*                                  -  IMP SPK DST SWT DIZ SHK SPL DIG GLW BUN CRT BIG BLS BST RNG STK FLM PUF BMB */
-const unsigned char fxt_life[]  = { 0, 12,  8, 12, 20,  0, 12, 26, 22,  0,  0,  0,  8,  6, 12,  8,  6, 14, 24, 20 };
+/* - IMP SPK DST SWT DIZ SHK SPL DIG GLW BUN CRT BIG BLS BST RNG STK FLM PUF BMB GO MOT */
+const unsigned char fxt_life[]  = {
+  0, 12,  8, 12, 20,  0, 12, 26, 22,  0,  0,  0,  8,  6, 12,  8,  6, 14, 24, 20, 0, 62
+};
 const unsigned char fxt_base[]  = { 0, FX_IMPACT0, FX_SPARK0, FX_DUST0, FX_SWEAT, FX_DIZZY0, FX_SHOCK0,
                                     FX_SPLINTER, FX_DIGIT0, FX_GLOW, FX_BUN, FX_CRATE, FX_IMPACT1, FX_IMPACT1,
-                                    FX_BURST0, FX_RING0, FX_STREAK, FX_FLAME, FX_PUFF, FX_LBOMB0 };
-const unsigned char fxt_shift[] = { 0,  2,  2,  2,  7,  3,  2,  7,  7,  7,  7,  7,  2,  2,  2,  2,  7,  7,  7,  2 };
-const unsigned char fxt_mask[]  = { 0,  3,  1,  3,  0,  1,  3,  0,  0,  0,  0,  0,  1,  1,  3,  1,  0,  0,  0,  1 };
-const unsigned char fxt_grav[]  = { 0,  0,  0,  0,  3,  0,  0,  4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0 };
+                                    FX_BURST0, FX_RING0, FX_STREAK, FX_FLAME, FX_PUFF, FX_LBOMB0, FX_GO0, FX_EMBER };
+const unsigned char fxt_shift[] = {
+  0,  2,  2,  2,  7,  3,  2,  7,  7,  7,  7,  7,  2,  2,  2,  2,  7,  7,  7,  2, 7,  7
+};
+const unsigned char fxt_mask[]  = {
+  0,  3,  1,  3,  0,  1,  3,  0,  0,  0,  0,  0,  1,  1,  3,  1,  0,  0,  0,  1, 0,  0
+};
+const unsigned char fxt_grav[]  = {
+  0,  0,  0,  0,  3,  0,  0,  4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 0,  0
+};
 const unsigned char fxt_fl[] = {
   0, 3, 3, 3 | FL_LOW, 3 | FL_LOW, 3 | FL_LOW, 3 | FL_LOW, 3 | FL_LOW, 3, 3, 3, 3, 3, 3 | FL_LOW,
-  3, 3, 3 | FL_LOW, 3, 3, 3
+  3, 3, 3 | FL_LOW, 3, 3, 3, 3, 3 | FL_LOW
 };
 static const unsigned char cue_code[] = {
   0, HAPTIC_PICKUP, HAPTIC_LIGHT, HAPTIC_WHIRL, HAPTIC_PAN, HAPTIC_HEAVY, HAPTIC_SLAM, HAPTIC_KO,
@@ -127,26 +136,22 @@ static const unsigned char k_stun[]  = { 14, 20 };
 static const unsigned char k_kb[]    = { 16, 40, 24, 24, 16, 20, 0xfc, 44 };
 static const unsigned char k_vz[]    = { 0, 0, 56, 36, 28, 72, 30, 56 };
 
-/*                                      BAO SKW TOFU WOK */
-const unsigned char ty_hp[]           = { 96, 58, 46, 180 };
-static const unsigned char ty_speed[] = { 24, 12, 22, 16 };
-static const unsigned char ty_range[] = { 0, 34, 26, 32 };
-static const unsigned char ty_head[]  = { HEAD_BAO * 3, HEAD_SKEWER * 3, HEAD_TOFU * 3, HEAD_WOK * 3 };
-
-static const unsigned char rd_t[12] = {
-  T_SKEWER, T_SKEWER, T_SKEWER, 0, T_TOFU, T_SKEWER, T_TOFU, T_SKEWER, T_WOK, T_SKEWER, T_TOFU, T_TOFU
+#pragma rodata-name (push, "XDATA")
+/*                                       BAO SKW TOFU WOK CHI MOC NOO */
+static const unsigned char ty_hp[]    = { HP_BAO, 58, 46, 180, 84, 80, 96 };
+static const unsigned char ty_speed[] = { 24, 12, 22, 16, 18, 24, 15 };
+static const unsigned char ty_range[] = { 0, 34, 26, 32, 34, 26, 34 };
+static const unsigned char ty_head[]  = {
+  HEAD_BAO * 3, HEAD_SKEWER * 3, HEAD_TOFU * 3, HEAD_WOK * 3, HEAD_CHILI * 3, HEAD_MOCHI * 3, HEAD_NOODLE * 3
 };
-static const unsigned char rd_c[12] = {
-  COL_SKEWER * 3, COL_SKEWER2 * 3, COL_SKEWER * 3, 0, COL_TOFU * 3, COL_SKEWER * 3, COL_TOFU2 * 3, COL_SKEWER2 * 3,
-  COL_WOK * 3, COL_SKEWER * 3, COL_TOFU * 3, COL_TOFU2 * 3
+static const unsigned char ty_pose[]  = {
+  FR_WIN0, FR_TAUNT, FR_TAUNT, FR_TAUNT, FR_POSE_CHILI, FR_POSE_MOCHI, FR_POSE_NOODLE
 };
-static const unsigned char rd_n[3] = { 3, 4, 4 };
-static const unsigned char rd_react[3] = { 22, 15, 10 };
-static const unsigned char rd_cool[3] = { 64, 22, 12 };
-static const unsigned char rd_back[3] = { 40, 32, 26 };
+/* The move a fighter opens with from a few steps away, and how often in 256. */
+static const unsigned char ty_open[]  = { 0, 0, M_TWH, 0, M_TOR, M_TWH, 0 };
+static const unsigned char ty_opens[] = { 0, 0, 90, 0, 150, 160, 0 };
+#pragma rodata-name (pop)
 #define COOL_HIT 22
-static const unsigned char rd_crc[6] = { 6, 24, 4, 26, 8, 22 };
-static const unsigned char rd_crr[6] = { 18, 24, 22, 18, 24, 20 };
 static const unsigned char run_tab[4] = { FR_RUN0, FR_RUN1, FR_RUN2, FR_RUN1 };
 const unsigned char bit_tab[3] = { 1, 2, 4 };
 
@@ -677,7 +682,7 @@ void crate_break(void) {
     ex = (cr_col[ci] << 3) + 8;
     ey = (cr_row[ci] << 3) + 8;
   }
-  cr_st[ci] = 3;
+  cr_st[ci] = CR_BROKEN;
   for (d = 0; d < 4; ++d) {
     evx = (d & 1) ? 20 + d : -20 - d;
     evy = -40 + (d << 3);
@@ -697,7 +702,7 @@ void crate_break(void) {
 
 void crate_scan(void) {
   for (ci = 0; ci < 2; ++ci) {
-    if (cr_st[ci] != 1) {
+    if (cr_st[ci] != CR_STANDS) {
       continue;
     }
     u = 8 << ci;
@@ -716,7 +721,7 @@ void crate_scan(void) {
       continue;
     }
     f_hitm[0] |= 8 << ci;
-    cr_st[ci] = 2;
+    cr_st[ci] = CR_FLIES;
     cr_job[ci] = 2;
     jobs2 |= J2_CRATE;
     ey = u - 8;
@@ -733,21 +738,51 @@ void crate_scan(void) {
 void crates(void) {
   for (ci = 0; ci < 2; ++ci) {
     u = cr_st[ci];
-    if (u == 4) {
-      crate_break();
-      continue;
-    }
-    if (u != 2) {
+    if (u == CR_BREAKS) {
+      /* Not on the frame of a hit or of its number: together they are too much for one frame. */
+      if (!hold_jobs && fx_hint == NFX - 1) {
+        crate_break();
+      }
       continue;
     }
     k = cr_fx[ci];
+    if (u == CR_DROPS) {
+      d = (cr_row[ci] << 3) + 8;
+      if (k >= NFX || fx_y[k] >= d) {
+        ex = (cr_col[ci] << 3) + 8;
+        ey = d + 6;
+        fx_spawn(E_DUST);
+        sfx_play(SFX_BOUNCE);
+        shake(1, 4);
+        if (k < NFX) {
+          fx_y[k] = d;
+          fx_vy[k] = 0;
+        }
+        cr_st[ci] = CR_SETTLES;
+        cr_job[ci] = 1;
+        jobs2 |= J2_CRATE;
+      }
+      continue;
+    }
+    if (u == CR_SETTLES) {
+      if (!cr_job[ci]) {
+        if (k < NFX) {
+          fx_t[k] = 0;
+        }
+        cr_st[ci] = CR_STANDS;
+      }
+      continue;
+    }
+    if (u != CR_FLIES) {
+      continue;
+    }
     if (k >= NFX) {
-      crate_break();
+      cr_st[ci] = CR_BREAKS;
       continue;
     }
     u = fx_x[k];
     if (fx_t[k] != E_CRATE || u < X_MIN || u > X_MAX) {
-      crate_break();
+      cr_st[ci] = CR_BREAKS;
       continue;
     }
     for (vic = 1; vic < NF; ++vic) {
@@ -771,7 +806,7 @@ void crates(void) {
       hy = 14;
       hdir = fx_vx[k] >> 7;
       apply_hit();
-      cr_st[ci] = 4;
+      cr_st[ci] = CR_BREAKS;
       break;
     }
   }
@@ -1054,7 +1089,7 @@ void ai_move(void) {
   if (f_vx[fi]) {
     d = 1;
   }
-  if (f_type[fi] == T_TOFU || (fclk & 1)) {
+  if (f_type[fi] == T_TOFU || f_type[fi] == T_MOCHI || (fclk & 1)) {
     u = f_aty[fi];
     if (f_y[fi] < u) {
       ++f_y[fi];
@@ -1103,9 +1138,11 @@ void ai_strike(void) {
   d = f_type[fi];
   if (f_wpn[fi]) {
     start_move(w_kind[f_wpn[fi] - 1] ? M_EPAN : M_EPIN);
-  } else if (d == T_SKEWER) {
+  } else if (d == T_CHILI && u < 140) {
+    start_move(M_TOR);
+  } else if (d == T_SKEWER || d == T_CHILI || d == T_NOODLE) {
     start_move((u & 1) ? M_SKK : M_SKP);
-  } else if (d == T_TOFU) {
+  } else if (d == T_TOFU || d == T_MOCHI) {
     start_move(u < 90 ? M_TOR : M_TOJ);
   } else {
     start_move(u < 80 ? M_WKH : M_WK1);
@@ -1136,7 +1173,7 @@ void ai_dodge(void) {
     if (f_wpn[fi]) {
       ai_strike();
     } else {
-      start_move(f_type[fi] == T_TOFU ? M_TOR : M_SKK);
+      start_move(f_type[fi] == T_TOFU || f_type[fi] == T_MOCHI ? M_TOR : M_SKK);
     }
     return;
   }
@@ -1186,12 +1223,14 @@ void ai_ctl(void) {
       u -= f_tx[fi];
       if ((unsigned char)(u + 4) <= 8) {
         f_ai[fi] = AI_READY;
-        f_ait[fi] = rd_react[round_no];
+        f_ait[fi] = leg_react[leg];
         f_vx[fi] = 0;
         set_st(S_IDLE);
         return;
       }
-      if (tok_roll < 90 && round_no && f_type[fi] == T_TOFU && !f_wpn[fi]) {
+      k = f_type[fi];
+      d = ty_opens[k];
+      if (tok_roll < d && !f_wpn[fi] && (k > T_WOK || stage)) {
         u = f_x[fi];
         u -= f_x[0];
         if (NEG(u)) {
@@ -1199,7 +1238,7 @@ void ai_ctl(void) {
         }
         if ((unsigned char)(u - 40) < 20) {
           f_ai[fi] = AI_STRUCK;
-          start_move(M_TWH);
+          start_move(ty_open[k]);
         }
       }
     } else if (u == AI_READY) {
@@ -1219,7 +1258,13 @@ void ai_ctl(void) {
       }
     } else if (u == AI_STRUCK) {
       f_ai[fi] = AI_BACK;
-      f_ait[fi] = rd_back[round_no];
+      f_ait[fi] = leg_back[leg];
+      if (f_type[fi] == T_MOCHI) {
+        set_st(S_JUMP);
+        f_vz[fi] = 54;
+        f_vx[fi] = f_face[fi] ? 30 : -30;
+        sfx_play(SFX_WHOOSH);
+      }
     } else {
       w = 64;
       ai_target();
@@ -1229,7 +1274,7 @@ void ai_ctl(void) {
       f_ait[fi] = e;
       if (!e) {
         tok = NONE;
-        tok_cool = rd_cool[round_no];
+        tok_cool = leg_cool[leg];
         f_ai[fi] = AI_CLOSE;
       }
     }
@@ -1246,6 +1291,12 @@ void ai_ctl(void) {
       return;
     }
     u = rnd8();
+    if (f_type[fi] == T_NOODLE && !f_wpn[fi] && u < 128) {
+      wpn_pull();
+      set_st(S_TAUNT);
+      f_vx[fi] = 0;
+      return;
+    }
     f_ait[fi] = (u & 31) + 40;
     d = f_y[0] - 16;
     d += u >> 3;
@@ -1343,8 +1394,7 @@ void tok_update(void) {
 }
 
 void __fastcall__ spawn(unsigned char from_right) {
-  u = rd_t[rbase];
-  k = rd_c[rbase];
+  enemy_pick(rbase);
   ++rbase;
   f_on[fi] = 1;
   f_type[fi] = u;
@@ -1361,11 +1411,22 @@ void __fastcall__ spawn(unsigned char from_right) {
   fighter_clear();
   set_st(S_ENTER);
   d = (fi << 2) + 17;
-  pc_pal[d] = gfx_fighter_cols[0][k];
-  pc_pal[d + 1] = gfx_fighter_cols[0][k + 1];
-  pc_pal[d + 2] = gfx_fighter_cols[0][k + 2];
+  pc_pal[d] = gfx_fighter_cols[k][0];
+  pc_pal[d + 1] = gfx_fighter_cols[k][1];
+  pc_pal[d + 2] = gfx_fighter_cols[k][2];
   pc_pal_dirty = 1;
   jobs |= J_NAMES | (fi == 1 ? J_BAR1 : J_BAR2);
+  k = f_type[fi];
+  if (k >= T_WOK) {
+    banner(names[k]);
+    ban_t = 60;
+    if (k == T_WOK) {
+      pc_haptic(HAPTIC_BOSS);
+      music_play(SONG_BOSS);
+    } else if (k == T_NOODLE) {
+      wpn_pull();
+    }
+  }
 }
 
 void fstep(void) {
@@ -1416,7 +1477,7 @@ void fstep(void) {
         dizzy_off();
         set_st(S_GETUP);
       }
-    } else if (fi && t >= 100) {
+    } else if (fi && (t >= 100 || (go && t >= 60))) {
       dizzy_off();
       f_on[fi] = 0;
       jobs |= J_NAMES | (fi == 1 ? J_BAR1 : J_BAR2);
@@ -1437,7 +1498,7 @@ void fstep(void) {
     tol = 3;
     walk_to();
     if (!f_vx[fi]) {
-      set_st(S_IDLE);
+      set_st(f_type[fi] >= T_WOK ? S_TAUNT : S_IDLE);
     }
     phys();
   } else if (st == S_CHARGE) {
@@ -1462,7 +1523,7 @@ void fstep(void) {
       set_st(S_IDLE);
     }
   } else if (st == S_TAUNT) {
-    f_frame[fi] = FR_TAUNT;
+    f_frame[fi] = ty_pose[f_type[fi]];
     if (t > 40) {
       set_st(S_IDLE);
     }
@@ -1496,7 +1557,7 @@ void attach(void) {
       fx_t[u] = 0;
       bun_fx = NONE;
       u = f_hp[0] + 24;
-      f_hp[0] = u > 96 ? 96 : u;
+      f_hp[0] = u > HP_BAO ? HP_BAO : u;
       jobs |= J_BAR0;
       sfx_play(SFX_PICKUP);
       if (!cue) {
@@ -1542,21 +1603,24 @@ void attrs(void) {
 }
 
 void fight_reset(void) {
-  f_hp[0] = 96;
   best_combo = 0;
   dmg_taken = 0;
 }
 
-void fight_round(void) {
+void tok_reset(void) {
+  tok = NONE;
+  tok_cool = 60;
+  tok_last = 2;
+}
+
+/* Everything as a stage begins, with Bao about to walk in from the left. */
+void fight_clear(void) {
   for (k = 0; k < NFX; ++k) {
     fx_t[k] = 0;
   }
   for (k = 0; k < NF; ++k) {
     pend[k] = 0;
   }
-  tok = NONE;
-  tok_cool = 60;
-  tok_last = 2;
   fclk = 0;
   wave_n = 4;
   final_ko = 0;
@@ -1573,39 +1637,33 @@ void fight_round(void) {
   f_type[0] = T_BAO;
   f_head[0] = HEAD_BAO * 3;
   f_pal[0] = 0;
-  f_x[0] = 104;
+  f_hp[0] = HP_BAO;
+  f_x[0] = 8;
+  f_tx[0] = 104;
   f_y[0] = 176;
   f_face[0] = 0;
   fighter_clear();
-  set_st(S_IDLE);
+  set_st(S_ENTER);
   pc_pal[17] = gfx_fighter_cols[COL_BAO][0];
   pc_pal[18] = gfx_fighter_cols[COL_BAO][1];
   pc_pal[19] = gfx_fighter_cols[COL_BAO][2];
   jug_max = 3;
-  rbase = round_no << 2;
-  fi = 1;
-  spawn(1);
-  fi = 2;
-  spawn(0);
-  reinf = rd_n[round_no] - 2;
-  left_in_round = rd_n[round_no];
-  cr_bun = rnd8() & 1;
-  k = round_no << 1;
-  for (ci = 0; ci < 2; ++ci) {
-    cr_st[ci] = 1;
-    cr_col[ci] = rd_crc[k];
-    cr_row[ci] = rd_crr[k];
-    cr_job[ci] = 1;
-    ++k;
-  }
-  wpn_round();
   jobs |= J_BAR0;
-  jobs2 |= J2_CRATE;
+}
+
+/* Bao walks out of the picture on the right. */
+void fight_leave(void) {
+  fi = 0;
+  f_face[0] = 0;
+  f_tx[0] = 252;
+  set_st(S_ENTER);
+  glow_off();
 }
 
 void fight_win_pose(void) {
   fi = 0;
   set_st(S_WIN);
+  f_head[0] = HEAD_BAO_CHEER * 3;
   f_vx[0] = 0;
   glow_off();
 }
@@ -1647,9 +1705,12 @@ void fight_update(void) {
   }
   if (fight_on) {
     hit_scan();
-    bodies();
     crates();
-    tok_update();
+    /* A frame with a hit is full: these can wait for the next. */
+    if (!hold_jobs) {
+      bodies();
+      tok_update();
+    }
   }
   wpn_update();
   if (wave_n < 4 && !--wave_c) {

@@ -237,37 +237,38 @@ export class Canvas {
   }
 }
 
-// Screen data: $01-$7F n literal bytes follow; $80+k-1, count (0 = 256), k bytes repeated; $00 ends.
+// Screen data: $01-$7F n literal bytes follow; $80+k-1, count (0 = 256), k bytes repeated, k at most 32;
+// $A0+n-1, one byte: n bytes counting up from it; $00 ends.
 export function packScreen(bytes) {
-  const out = [];
-  let lit = [];
-  const flush = () => {
-    while (lit.length) {
-      const n = Math.min(127, lit.length);
-      out.push(n, ...lit.slice(0, n));
-      lit = lit.slice(n);
+  const end = bytes.length;
+  const cost = new Array(end + 1).fill(Infinity);
+  const token = new Array(end);
+  cost[end] = 1;
+  for (let at = end - 1; at >= 0; at--) {
+    const left = end - at;
+    const offer = (count, head, k) => {
+      const size = cost[at + count] + head.length + k;
+      if (size < cost[at]) {
+        cost[at] = size;
+        token[at] = { count, head, k };
+      }
+    };
+    for (let n = 1; n <= Math.min(left, 127); n++) offer(n, [n], n);
+    for (let n = 1; n <= Math.min(left, 96); n++) {
+      if (bytes[at + n - 1] !== ((bytes[at] + n - 1) & 0xff)) break;
+      offer(n, [0xa0 + n - 1], 1);
     }
-  };
-  let i = 0;
-  while (i < bytes.length) {
-    let best = null;
-    for (const k of [1, 2, 3, 4, 6, 8, 16, 32]) {
-      if (i + k > bytes.length) break;
-      let n = k;
-      while (i + n < bytes.length && n < 256 && bytes[i + n] === bytes[i + (n % k)]) n++;
-      const gain = n - (k + 2);
-      if (gain > 1 && (!best || gain > best.gain)) best = { k, n, gain };
-    }
-    if (best) {
-      flush();
-      out.push(0x80 + best.k - 1, best.n & 0xff, ...bytes.slice(i, i + best.k));
-      i += best.n;
-    } else {
-      lit.push(bytes[i]);
-      i++;
+    for (let k = 1; k <= Math.min(left, 32); k++) {
+      for (let n = k; n <= Math.min(left, 256); n++) {
+        if (bytes[at + n - 1] !== bytes[at + ((n - 1) % k)]) break;
+        offer(n, [0x80 + k - 1, n & 0xff], k);
+      }
     }
   }
-  flush();
+  const out = [];
+  for (let at = 0; at < end; at += token[at].count) {
+    out.push(...token[at].head, ...bytes.slice(at, at + token[at].k));
+  }
   out.push(0);
   return out;
 }
@@ -280,6 +281,9 @@ export function unpackScreen(data) {
     if (t === 0) return out;
     if (t < 0x80) {
       for (let n = 0; n < t; n++) out.push(data[i++]);
+    } else if (t >= 0xa0) {
+      for (let n = 0; n <= t - 0xa0; n++) out.push((data[i] + n) & 0xff);
+      i++;
     } else {
       const k = (t & 0x7f) + 1;
       const n = data[i++] || 256;

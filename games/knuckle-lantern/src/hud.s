@@ -5,7 +5,9 @@
 
 .export _banner, _banner_off, _ban_row, _hud_put, _hud_text, _hud_bar
 .exportzp _hud_at, _hud_n
-.import _gfx_big_top, _gfx_big_bot, _gfx_banner_restore
+.include "gfx_bg.inc"
+.import _gfx_big_top, _gfx_big_bot
+.import scn_shift, _scn_block
 .import _pc_vbuf, _jobs, _ban_t, _tb, _bar_tile
 .importzp _pc_vbuf_len, ptr1, tmp1, tmp2
 
@@ -22,10 +24,11 @@ RESTORE  = $ff
 _hud_at: .res 1                 ; row * 32 + column
 _hud_n:  .res 1
 
-.segment "BSS"
+.segment "XBSS"
 text:   .res 2
 from:   .res 1                  ; the first cell the text fills, or RESTORE for the sky
 past:   .res 1
+column: .res 1
 
 .segment "CODE"
 
@@ -137,6 +140,12 @@ _banner:
     clc
     adc tmp1
     sta past
+    ldx #COL
+    lda scn_shift+1             ; a walk leaves the sky moved: write where it now shows in the middle
+    beq @rest
+    ldx _scn_block+GFX_SC_BANNER_COL
+@rest:
+    stx column
 show:
     lda #$00
     sta _ban_t
@@ -157,7 +166,8 @@ _ban_row:
     ror a
     ror a
     ror a
-    ora #ROW * 32 + COL
+    ora #ROW * 32
+    ora column
     sta _hud_at
     jsr start
     lda from
@@ -199,17 +209,20 @@ _ban_row:
     jmp finish
 
 @sky:
-    ldy #COL
+    ldy column
     lda tmp1
-    beq @tile
-    ldy #COL + 32
+    beq @upper
+    tya
+    ora #32
+    tay
+@upper:
+    lda #WIDTH
+    sta tmp2
 @tile:
-    lda _gfx_banner_restore,y
+    lda _scn_block+GFX_SC_BANNER_RESTORE,y
     sta _pc_vbuf,x
     inx
     iny
-    tya
-    and #$1f
-    cmp #COL + WIDTH
+    dec tmp2
     bne @tile
     beq @end

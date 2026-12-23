@@ -1,112 +1,156 @@
 #!/usr/bin/env node
 // Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
-// Draws every background of the game and writes assets/chr/bg-*.png, src/gfx_bg.s and src/gfx_bg.h.
-// Options: --preview <folder>, --draft (writes no outputs), --floor 07,17,27/0c,04,27 (floor palettes to compare),
-// --rules '{"seamBelow":2}' checks against stricter split rules (see RULES in bg-check.mjs).
+// Draws every background and writes assets/chr/bg-*.png, src/gfx_bg.s, src/gfx_bg.h and src/gfx_bg.inc.
+// Options: --preview <folder>; --draft (writes no outputs); --scene <name> or --card <name> (that one alone, a draft).
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeIndexed } from "../tools/pngio.mjs";
-import { cut, packScreen } from "./lib.mjs";
+import { key, packScreen } from "./lib.mjs";
 import { BANK_BASE, BANK_TILES, COLS, FrameBank, layout } from "./bg-lib.mjs";
 import { BLANK, addBig, commonBank } from "./bg-common.mjs";
 import {
-  BANNER_ROW, CRATE, DECK_LINE, FLOOR_BOX, STAGE_BANDS, STAGE_COLS, STAGE_CYCLES, STAGE_FRAMES, STAGE_PALS,
-  FLOOR_PATCH, paintStage, stageCommon,
-} from "./bg-stage.mjs";
+  BANNER_COL, BANNER_ROW, FLOOR_BOX, FLOOR_LINE, STRIPS, TRAVEL, WORLD_X, bankNames, buildScene, floorPattern, shiftOf,
+} from "./bg-scene.mjs";
 import {
   PROMPT, TITLE_BANDS, TITLE_CYCLES, TITLE_FRAMES, TITLE_PALS, paintTitle, titleCommon, titleText,
 } from "./bg-title.mjs";
 import { RUSH_FRAMES, rushBank } from "./bg-rush.mjs";
-import { STEAM_FRAMES, STEAM_PALS, steamBank } from "./bg-steam.mjs";
-import { FEST_FRAMES, FEST_PALS, festivalBank } from "./bg-festival.mjs";
 import { SKILL_BIG } from "./bg-letters.mjs";
-import { RULES, checkBackdrop, checkBanks, checkFestival, checkScreen, checkStage, flatRows } from "./bg-check.mjs";
+import { RULES, checkScene, checkTitle, plainAreas } from "./bg-check.mjs";
+import { CARD, CARD_ORDER, buildCard, orderCards, writeCards } from "./bg-cards.mjs";
+import { cards } from "./cards.mjs";
+import { scene as street } from "./scene-street.mjs";
+import { scene as roofs } from "./scene-roofs.mjs";
+import { scene as bridge } from "./scene-bridge.mjs";
+import { scene as gate } from "./scene-gate.mjs";
+
+const SCENES = [street, roofs, bridge, gate];
+const SCENE_KB = 44;
+const CARDS_KB = 32;
+const CHR_KB = 256;
+const FAR_BYTES = 8192;
+// FAR1 is the music's; the linker stops the build if a longer score eats into what is taken here.
+const FAR1_ROOM = 4608;
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
-const previewAt = args.includes("--preview") ? resolve(args[args.indexOf("--preview") + 1]) : null;
-const draft = args.includes("--draft");
-const rules = { ...RULES, ...(args.includes("--rules") ? JSON.parse(args[args.indexOf("--rules") + 1]) : {}) };
-const floorTries = args.includes("--floor")
-  ? args[args.indexOf("--floor") + 1].split("/").map((set) => set.split(",").map((v) => parseInt(v, 16)))
-  : [];
-const SPR_DEFAULT = [0x0f, 0x0f, 0x37, 0x16, 0x0f, 0x0f, 0x36, 0x1a, 0x0f, 0x0f, 0x37, 0x14, 0x0f, 0x16, 0x28, 0x30];
+const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
+const previewAt = option("--preview") ? resolve(option("--preview")) : null;
+const onlyScene = option("--scene");
+const onlyCard = option("--card");
+const whole = onlyScene === null && onlyCard === null;
+const draft = args.includes("--draft") || !whole;
+if (onlyScene !== null && !SCENES.some((s) => s.name === onlyScene)) {
+  console.error(`no scene is called ${onlyScene}: ${SCENES.map((s) => s.name).join(", ")}`);
+  process.exit(2);
+}
+if (onlyCard !== null && !CARD_ORDER.includes(onlyCard)) {
+  console.error(`no card is called ${onlyCard}: ${CARD_ORDER.join(", ")}`);
+  process.exit(2);
+}
+const SPR_SLOTS = ["CHR_SPR_FIGHT+0", "CHR_SPR_FIGHT+1", "CHR_SPR_FIGHT+2", "CHR_SPR_STAGE+0"];
+// The title's sprite palettes and then each stage's, from the table the sprite generator writes.
+const SPR_PALS = readFileSync(join(ROOT, "src", "gfx_spr.s"), "utf8").split("_gfx_spr_pal:")[1].trim().split("\n")
+  .slice(0, SCENES.length + 1).map((row) => row.match(/\$[0-9a-f]{2}/g).map((v) => parseInt(v.slice(1), 16)));
+if (SPR_PALS.some((p) => p.length !== 16)) throw new Error("src/gfx_spr.s has no sprite palettes for every stage");
+const SPR_DEFAULT = SPR_PALS[0];
 
 const common = commonBank();
-const banks = { rush: rushBank() };
-for (const b of [...STAGE_BANDS, ...TITLE_BANDS]) if (b.bank) banks[b.bank] = new FrameBank(b.bank, b.frames, b.near);
+const rush = rushBank();
+const roofsFirst = [...SCENES].sort((a, b) => (b === roofs) - (a === roofs));
+const byScene = new Map();
+for (const s of roofsFirst) if (whole || s.name === onlyScene) byScene.set(s, buildScene(s, common));
+const built = SCENES.filter((s) => byScene.has(s)).map((s) => byScene.get(s));
 
-const crateIds = {};
-const crateTiles = {};
-const crateRows = CRATE.map((r) => [...r].map(Number));
-[["TL", 0, 0], ["TR", 8, 0], ["BL", 0, 8], ["BR", 8, 8]].forEach(([k, x, y]) => {
-  const seq = new Array(banks.deck.frames).fill(cut(crateRows, x, y));
-  crateTiles[`crate ${k}`] = seq;
-  crateIds[`GFX_T_CRATE_${k}`] = banks.deck.add(seq);
-});
-const spread = (bands) => bands.map((b, i) => (
-  { ...b, bank: b.bank ?? bands.slice(0, i).findLast((o) => o.bank)?.bank }));
-const stage = layout({
-  name: "stage", pics: Array.from({ length: STAGE_FRAMES }, (_, f) => paintStage(f)), bands: spread(STAGE_BANDS),
-  common: stageCommon, banks, commonBank: common.bank, cols: STAGE_COLS,
-});
-stage.bands = STAGE_BANDS;
-// Cleared here and not in the painting: without these stars there, every later common tile would change its number.
-for (let i = COLS; i < RULES.hudRows * COLS; i++) {
-  stage.nt[i] = BLANK;
-  stage.bytes[(i >> 5) & 1][(i >> 6) * 32 + (i & 31)] = BLANK;
+let title = null;
+const titleBanks = {};
+if (whole) {
+  const { banks } = byScene.get(roofs);
+  for (const b of TITLE_BANDS) {
+    if (b.bank) titleBanks[b.bank] = banks[b.bank] ?? new FrameBank(b.bank, b.frames, b.near);
+  }
+  title = layout({
+    name: "title", pics: Array.from({ length: TITLE_FRAMES }, (_, f) => paintTitle(f)),
+    bands: TITLE_BANDS.map((b, i) => ({ ...b, bank: b.bank ?? TITLE_BANDS.slice(0, i).findLast((o) => o.bank)?.bank })),
+    common: titleCommon, banks: titleBanks, commonBank: common.bank, texts: titleText(), blank: BLANK,
+  });
+  title.bands = TITLE_BANDS;
+  // The title may have added tiles to the rooftop's banks; its festival banks grow with them.
+  for (const [name, lit] of Object.entries(byScene.get(roofs).lit)) {
+    for (let i = lit.tiles.length; i < banks[name].tiles.length; i++) {
+      lit.tiles.push(Array.from({ length: lit.frames }, (_, f) => banks[name].tiles[i][f % banks[name].frames]));
+    }
+    lit.wanted = banks[name].used;
+  }
 }
-const title = layout({
-  name: "title", pics: Array.from({ length: TITLE_FRAMES }, (_, f) => paintTitle(f)), bands: spread(TITLE_BANDS),
-  common: titleCommon, banks, commonBank: common.bank, texts: titleText(), blank: BLANK,
-});
-title.bands = TITLE_BANDS;
-
-banks.steam = steamBank(stage);
-const festSky = festivalBank("fest-sky", stage, banks.sky, [6, 7, 8]);
-const festMarket = festivalBank("fest-market", stage, banks.market, [10, 11, 12, 13, 14]);
-const covered = [...festSky.torn, ...festMarket.torn].filter((t) => t.hidden);
 addBig(common, SKILL_BIG);
+const builtCards = orderCards(cards).filter((c) => whole || c.name === onlyCard).map((c) => buildCard(c, common));
 
-const deckTile = (id) => banks.deck.tiles[id - BANK_BASE];
-function plank(row, tone) {
-  const ids = stage.nt.slice(row * COLS, row * COLS + 32);
-  return ids.find((id) => flatRows(deckTile(id)[0]) && Math.max(...deckTile(id)[0]) === tone);
+// Each sheet once: a bank with the same tiles as one already named takes its name.
+const sheets = new Map();
+const sheetByTiles = new Map();
+function sheet(name, bank) {
+  const content = `${bank.frames}:${bank.tiles.map((t) => t.map((one) => (one ? key(one) : "-")).join("|")).join("/")}`;
+  if (!sheetByTiles.has(content)) {
+    sheetByTiles.set(content, name);
+    sheets.set(name, { bank, kb: bank.frames * 2 });
+  }
+  return sheetByTiles.get(content);
 }
-const floorPat = Array.from({ length: 16 }, (_, i) => {
-  const [row, col] = [i >> 2, i & 3];
-  return plank(FLOOR_PATCH[row >> 1][row & 1], ((row >> 1) ^ (col >> 1)) + 1);
-});
-const patTiles = floorPat.map(deckTile);
+sheet("common", { frames: 1, tiles: common.bank.slots.slice(0, BANK_TILES).map((t) => [t]) });
+const rushSheet = sheet("rush", rush);
+for (const s of roofsFirst) {
+  const b = byScene.get(s);
+  if (!b) continue;
+  const before = new Set(sheets.keys());
+  const named = (banks, more) => Object.fromEntries(
+    Object.entries(banks).map(([name, bank]) => [name, sheet(`${s.sheets}${more}${name}`, bank)]));
+  b.sheets = named(b.banks, "");
+  b.litSheets = named(b.lit, "fest-");
+  b.steamSheet = sheet(`${s.sheets}steam`, b.steam);
+  b.kb = [...sheets].filter(([name]) => !before.has(name)).reduce((n, [, one]) => n + one.kb, 0);
+}
+if (title) for (const [name, bank] of Object.entries(titleBanks)) sheet(name, bank);
+let cardKb = 0;
+for (const b of builtCards) {
+  b.strips.forEach((s, i) => {
+    const name = `card-${b.card.name}-${i + 1}`;
+    s.sheet = s.used ? sheet(name, { frames: s.frames, tiles: s.slots.map((t) => t ?? new Array(s.frames).fill(null)) })
+      : "common";
+    if (s.sheet === name) cardKb += s.frames * 2;
+  });
+}
 
-const problems = [
-  ...checkBanks(banks),
-  ...checkScreen(stage, { common: common.bank, banks, rules }),
-  ...checkStage(stage, {
-    common: common.bank, cycles: STAGE_CYCLES, bannerRow: BANNER_ROW, crate: crateTiles, floorPat: patTiles, rules,
-  }),
-  ...checkScreen(title, { common: common.bank, banks, rules, wrap: true }),
-  ...checkBackdrop(banks.rush, RUSH_FRAMES),
-  ...checkBackdrop(banks.steam, STEAM_FRAMES),
-  ...checkFestival(stage, {
-    common: common.bank, banks, sky: festSky, market: festMarket, frames: FEST_FRAMES, rules,
-  }),
-];
-Object.assign(banks, { "fest-sky": festSky, "fest-market": festMarket });
-const cells = covered.map((t) => `${t.col},${t.row}`).join(" ");
-if (cells) console.log(`festival cells that show another cell's picture, all behind the banner: ${cells}`);
+const problems = built.flatMap((b) => checkScene(b, { common: common.bank }));
+problems.push(...builtCards.flatMap((b) => b.problems));
+if (cardKb > CARDS_KB) problems.push(`the cards: ${cardKb} KB of tiles, their share is ${CARDS_KB} KB`);
+if (title) problems.push(...checkTitle(title, { common: common.bank, banks: titleBanks }));
 
+const tilesOf = (bank) => `${bank.used} of ${BANK_TILES} tiles, ${bank.frames} frames`;
 console.log(`common bank: ${common.bank.used} of ${BANK_TILES} tiles`);
-for (const { name, used, frames } of Object.values(banks)) {
-  console.log(`${name} bank: ${used} of ${BANK_TILES} tiles, ${frames} frames`);
+for (const b of built) {
+  const { name } = b.scene;
+  const share = b.scene.kb ?? SCENE_KB;
+  console.log(`scene ${name}: ${b.kb} KB of its own, its share is ${share} KB`);
+  for (const [k, bank] of Object.entries(b.banks)) console.log(`  ${k}: ${tilesOf(bank)}`);
+  if (b.kb > share) problems.push(`${name}: ${b.kb} KB of tiles, its share is ${share} KB`);
+  const plain = plainAreas(b);
+  const some = plain.slice(0, 12).join(" ");
+  if (plain.length) console.log(`  plain areas of 24 x 16 above the floor: ${plain.length}, at ${some}`);
 }
-const packed = Object.fromEntries([stage, title].flatMap((s) => (
-  s.bytes.map((raw, i) => [`${s.name}_${"ab"[i]}`, packScreen(raw)]))));
-const packedSize = Object.values(packed).reduce((n, p) => n + p.length, 0);
-console.log(`packed screens: ${packedSize} bytes`);
-if (packedSize > 8192) problems.push(`packed screens take ${packedSize} bytes, more than a far bank`);
+for (const { card, strips } of builtCards) {
+  if (card.missing) continue;
+  const each = strips.map((s) => `${s.used} tiles${s.copies ? ` (${s.copies} for the seam above)` : ""} x ${s.frames}`);
+  console.log(`card ${card.name}: ${each.join(", ")}`);
+}
+const missing = builtCards.filter((b) => b.card.missing).map((b) => b.card.name);
+if (builtCards.length) console.log(`cards: ${cardKb} of ${CARDS_KB} KB; not drawn: ${missing.join(" ") || "none"}`);
+const packed = {};
+const sceneScreens = roofsFirst.filter((s) => byScene.has(s)).map((s) => byScene.get(s).screen);
+const screens = [...(title ? [title] : []), ...sceneScreens];
+for (const s of screens) packed[s.name] = s.bytes.map((raw) => packScreen(raw));
 
 if (problems.length) {
   for (const p of problems.slice(0, 40)) console.error(`BROKEN: ${p}`);
@@ -114,17 +158,32 @@ if (problems.length) {
 }
 
 if (previewAt) {
-  const { writeAll } = await import("./bg-previews.mjs");
-  writeAll(previewAt, {
-    stage, title, common, banks, crateIds, bannerRow: BANNER_ROW, prompt: PROMPT, floorTries,
-    steamPals: STEAM_PALS, festPals: FEST_PALS,
-    stageLook: { pals: STAGE_PALS, cycles: STAGE_CYCLES }, titleLook: { pals: TITLE_PALS, cycles: TITLE_CYCLES },
-  });
+  const { sheetOf, writeScenes, writeTitle } = await import("./bg-previews.mjs");
+  if (built.length) writeScenes(previewAt, { built, common, rush });
+  writeCards(previewAt, builtCards, common, sheetOf);
+  if (title) {
+    writeTitle(previewAt, {
+      title, common, prompt: PROMPT, look: { banks: titleBanks, pals: TITLE_PALS, cycles: TITLE_CYCLES },
+    });
+  }
 }
+const seen = new Map();
+for (const b of builtCards) {
+  const halves = packScreen(b.bytes);
+  const content = halves.join();
+  if (!seen.has(content)) {
+    seen.set(content, `card_${b.card.name.replaceAll("-", "_")}`);
+    packed[seen.get(content)] = [halves];
+  }
+  b.screenName = seen.get(content);
+}
+const sizes = Object.entries(packed).map(([name, halves]) => [name, halves.reduce((n, p) => n + p.length, 0)]);
+console.log(`packed screens: ${sizes.map(([name, size]) => `${name} ${size}`).join(", ")}`);
 if (draft) process.exit(0);
 
+const CHR = join(ROOT, "assets", "chr");
+mkdirSync(CHR, { recursive: true });
 const GREYS = [[0, 0, 0], [85, 85, 85], [170, 170, 170], [255, 255, 255]];
-mkdirSync(join(ROOT, "assets", "chr"), { recursive: true });
 function writeSheet(name, frames) {
   const rows = Array.from({ length: frames.length * 64 }, () => new Uint8Array(128));
   frames.forEach((tiles, f) => tiles.slice(0, BANK_TILES).forEach((t, i) => {
@@ -132,85 +191,206 @@ function writeSheet(name, frames) {
     const [x0, y0] = [(i % 16) * 8, f * 64 + (i >> 4) * 8];
     for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) rows[y0 + y][x0 + x] = t[y * 8 + x];
   }));
-  writeIndexed(join(ROOT, "assets", "chr", `bg-${name}.png`), rows, GREYS);
+  writeIndexed(join(CHR, `bg-${name}.png`), rows, GREYS);
 }
-writeSheet("common", [common.bank.slots.slice(0, BANK_TILES)]);
-for (const { name, tiles, frames } of Object.values(banks)) {
-  writeSheet(name, Array.from({ length: frames }, (_, f) => tiles.map((t) => t[f])));
+for (const file of readdirSync(CHR)) {
+  if (/^bg-.*\.png$/.test(file) && !sheets.has(file.slice(3, -4))) rmSync(join(CHR, file));
 }
+for (const [name, { bank }] of sheets) {
+  writeSheet(name, Array.from({ length: bank.frames }, (_, f) => bank.tiles.map((t) => t[f])));
+}
+const sprKb = readdirSync(CHR).filter((f) => /^spr-.*\.png$/.test(f))
+  .reduce((n, f) => n + readFileSync(join(CHR, f)).readUInt32BE(20) / 32, 0);
+const bgKb = [...sheets.values()].reduce((n, s) => n + s.kb, 0);
+const owed = SCENES.reduce((n, s) => n + Math.max(0, SCENE_KB - byScene.get(s).kb), 0);
+const cardsOwed = CARDS_KB - cardKb;
+console.log(`tile ROM: backgrounds ${bgKb} KB, sprites ${sprKb} KB, of ${CHR_KB} KB; still promised: ` +
+  `scenes ${owed} KB, cards ${cardsOwed} KB; free after that ${CHR_KB - bgKb - sprKb - owed - cardsOwed} KB`);
 
+const symbol = (name) => `CHR_BG_${name.toUpperCase().replaceAll("-", "_")}`;
 const hex = (v) => `$${(v & 0xff).toString(16).padStart(2, "0")}`;
 const bytes = (list) => {
   const out = [];
   for (let i = 0; i < list.length; i += 16) out.push(`    .byte ${list.slice(i, i + 16).map(hex).join(",")}`);
   return out;
 };
-const bandRows = (bands) => bands.map((b) => (
-  `    .byte ${b.line}, ${b.move}, ${b.bank ? `CHR_BG_${b.bank.toUpperCase()}` : "$ff"}, ${b.frames}, ${b.rate}`));
+const bandRows = (bands, sheetOf) => bands.map((b) => (
+  `    .byte ${b.line}, ${b.move}, ${b.bank ? symbol(sheetOf[b.bank] ?? b.bank) : "$ff"}, ${b.frames}, ${b.rate}`));
+const cycleBytes = (c) => [c.pal, c.colours.length, c.rate, ...c.colours.flat()];
 const cycleRows = (name, cycles) => [
-  ...cycles.flatMap((c, i) => [
-    `${name}_cycle${i}:`, `    .byte ${c.pal}, ${c.colours.length}, ${c.rate}`, ...bytes(c.colours.flat()),
-  ]),
+  ...cycles.flatMap((c, i) => [`${name}_cycle${i}:`, ...bytes(cycleBytes(c))]),
   `_gfx_${name}_cycles:`, ...cycles.map((_, i) => `    .addr ${name}_cycle${i}`),
 ];
-const restore = Array.from({ length: 64 }, (_, i) => stage.nt[(BANNER_ROW + (i >> 5)) * COLS + (i & 31)]);
-const box = [];
-for (let r = FLOOR_BOX.row0; r <= FLOOR_BOX.row1; r++) box.push(...stage.nt.slice(r * COLS, r * COLS + 32));
+const restore = ({ nt }) => Array.from({ length: 64 }, (_, i) => nt[(BANNER_ROW + (i >> 5)) * COLS + (i & 31)]);
+const floorBox = ({ nt }) => {
+  const box = [];
+  for (let r = FLOOR_BOX.row0; r <= FLOOR_BOX.row1; r++) box.push(...nt.slice(r * COLS, r * COLS + 32));
+  return box;
+};
 
+const ABOVE = RULES.bands - STRIPS.length - 1;
+const CYCLE_BYTES = 3 + 3 * RULES.cycleSteps + 1;
+const BLOCK = [
+  ["BANDS", 1], ["ABOVE", 1], ["CYCLES", 1], ["BANNER_COL", 1],
+  ["RUSH_BANK", 1], ["RUSH_FRAMES", 1], ["STEAM_FRAMES", 1], ["STEAM_HOLD", 1], ["FEST_FRAMES", 1], ["FEST_HOLD", 1],
+  ["STEAM_BANKS", ABOVE], ["FEST_BANKS", ABOVE],
+  ["BAND_TABLE", RULES.maxBands * 5], ["CYCLE_TABLE", RULES.cycles * CYCLE_BYTES],
+  ["PAL_STAGE", 32], ["PAL_STEAM", 16], ["PAL_FEST", 16],
+  ["BANNER_RESTORE", 64], ["FLOOR_PAT", 16], ["FLOOR_BOX", 384],
+];
+const offsets = {};
+let blockSize = 0;
+for (const [name, size] of BLOCK) {
+  offsets[name] = blockSize;
+  blockSize += size;
+}
+
+function blockRows(b) {
+  const { scene, screen } = b;
+  const rows = {
+    BANDS: bytes([screen.bands.length]),
+    ABOVE: bytes([ABOVE + 1]),
+    CYCLES: bytes([scene.cycles.length]),
+    BANNER_COL: bytes([BANNER_COL + Math.round(shiftOf(scene.bands[0].move, TRAVEL) / 8)]),
+    RUSH_BANK: [`    .byte ${symbol(rushSheet)}`],
+    RUSH_FRAMES: bytes([RUSH_FRAMES]),
+    STEAM_FRAMES: bytes([b.steamFrames]),
+    STEAM_HOLD: bytes([scene.steam?.hold ?? 4]),
+    FEST_FRAMES: bytes([scene.festival.frames]),
+    FEST_HOLD: bytes([scene.festival.hold ?? 3]),
+    STEAM_BANKS: [`    .byte ${bankNames(scene).map(() => symbol(b.steamSheet)).join(", ")}`],
+    FEST_BANKS: [`    .byte ${bankNames(scene).map((n) => symbol(b.litSheets[n])).join(", ")}`],
+    BAND_TABLE: [...bandRows(screen.bands, b.sheets), `    .res ${(RULES.maxBands - screen.bands.length) * 5}, 0`],
+    CYCLE_TABLE: Array.from({ length: RULES.cycles }, (_, i) => {
+      const c = scene.cycles[i] ? cycleBytes(scene.cycles[i]) : [];
+      return bytes([...c, ...new Array(CYCLE_BYTES - c.length).fill(0)]);
+    }).flat(),
+    PAL_STAGE: bytes([...scene.pals.flat(), ...(scene.sprPals?.flat() ?? SPR_PALS[SCENES.indexOf(scene) + 1])]),
+    PAL_STEAM: bytes(b.steamPals.flat()),
+    PAL_FEST: bytes(scene.festival.pals.flat()),
+    BANNER_RESTORE: bytes(restore(screen)),
+    FLOOR_PAT: bytes(floorPattern(b)),
+    FLOOR_BOX: bytes(floorBox(screen)),
+  };
+  const label = `block_${scene.name}`;
+  return [
+    `${label}:`,
+    ...BLOCK.flatMap(([name]) => [
+      `    .assert * - ${label} = GFX_SC_${name}, error, "the scene block has moved"`, ...rows[name],
+    ]),
+    `    .assert * - ${label} = GFX_SC_SIZE, error, "the scene block has the wrong size"`,
+  ];
+}
+
+const far = [
+  { bank: 0, room: FAR_BYTES, used: 0, rows: [] },
+  {
+    bank: 2, room: FAR_BYTES, used: blockSize * SCENES.length + CARD.bytes * builtCards.length,
+    rows: SCENES.flatMap((s) => blockRows(byScene.get(s))),
+  },
+  { bank: 1, room: FAR1_ROOM, used: 0, rows: [] },
+];
+const CARDS_FAR = 2;
+const screenBank = {};
+for (const [name, halves] of Object.entries(packed)) {
+  const size = halves.reduce((n, p) => n + p.length, 0);
+  const at = far.find((b) => b.used + size <= b.room);
+  if (!at) throw new Error(`no far bank has room for the ${size} bytes of the ${name} screens`);
+  at.used += size;
+  at.rows.push(...halves.flatMap((p, i) => [`nt_${name}_${"ab"[i]}:`, ...bytes(p)]));
+  screenBank[name] = at.bank;
+}
+
+// The engine reads a card's screen and its sprite list from one far bank.
+function cardRows(b) {
+  const { card, strips, sprites, screenName } = b;
+  const label = `card_${card.name.replaceAll("-", "_")}`;
+  const home = far.find((f) => f.bank === screenBank[screenName]);
+  if (sprites.list.length) {
+    home.used += sprites.list.length * 4;
+    home.rows.push(`spr_${label}:`, ...bytes(sprites.list.flatMap((s) => [s.y - 1, s.tile, s.attr ?? 0, s.x])));
+  }
+  const slots = SPR_SLOTS.map((usual, i) => sprites.banks[i] ?? usual);
+  const { cycle } = card;
+  const turn = cycle ? [cycle.pal, cycle.colours.length, cycle.rate, ...cycle.colours.flat()] : [];
+  return [
+    `${label}:`,
+    `    .addr nt_${screenName}_a`, `    .byte ${home.bank}, CHR_BG_COMMON, ${card.text.col}, ${card.text.row}`,
+    ...strips.map((s) => `    .byte ${s.line}, ${symbol(s.sheet)}, ${s.frames}, ${s.rate}`),
+    ...Array.from({ length: CARD.strips - strips.length }, () => "    .byte $ff, 0, 1, 1"),
+    `    .byte ${slots.join(", ")}`,
+    `    .addr ${sprites.list.length ? `spr_${label}` : "0"}`, `    .byte ${sprites.list.length}`,
+    ...bytes([...card.pals.flat(), ...(card.sprPals?.flat() ?? SPR_DEFAULT)]),
+    ...bytes([...turn, ...new Array(CARD.cycleBytes - turn.length).fill(0)]),
+    `    .assert * - ${label} = ${CARD.bytes}, error, "a card record has the wrong size"`,
+  ];
+}
+const records = builtCards.flatMap(cardRows);
+far.find((f) => f.bank === CARDS_FAR).rows.push("_gfx_cards:", ...records);
+if (far.some((f) => f.used > f.room)) throw new Error("a far bank is over full");
+if (screenBank.title) throw new Error("the title's screens must be in FAR0");
+for (const { bank, used, room } of far) {
+  console.log(`FAR${bank}: ${used} of ${room} bytes${bank === 1 ? " beside the music" : ""}`);
+}
+
+const main = byScene.get(roofs);
 const asm = [
   "; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.",
   "; Generated by art/make-bg.mjs.",
   "",
   '.include "chr.inc"',
+  '.include "gfx_bg.inc"',
   "",
-  ".export _gfx_stage_bands, _gfx_title_bands, _gfx_stage_cycles, _gfx_title_cycles",
-  ".export _gfx_nt_stage_a, _gfx_nt_stage_b, _gfx_nt_title_a, _gfx_nt_title_b",
-  ".export _gfx_pal_title, _gfx_pal_stage, _gfx_big_top, _gfx_big_bot",
-  ".export _gfx_banner_restore, _gfx_floor_pat, _gfx_floor_box, _gfx_pal_steam, _gfx_pal_fest",
+  ".export _gfx_scenes, _gfx_cards",
+  ".export _gfx_title_bands, _gfx_title_cycles, _gfx_nt_title_a, _gfx_nt_title_b",
+  ".export _gfx_pal_title, _gfx_big_top, _gfx_big_bot",
+  "",
+  "_gfx_nt_title_a = nt_title_a",
+  "_gfx_nt_title_b = nt_title_b",
   "",
   '.segment "RODATA"',
   "",
-  "_gfx_stage_bands:", ...bandRows(STAGE_BANDS),
-  "_gfx_title_bands:", ...bandRows(TITLE_BANDS),
-  ...cycleRows("stage", STAGE_CYCLES), ...cycleRows("title", TITLE_CYCLES),
+  "_gfx_scenes:",
+  ...SCENES.flatMap(({ name }) => [
+    `    .addr block_${name}, nt_${name}_a, nt_${name}_b`, `    .byte 2, ${screenBank[name]}`,
+  ]),
+  "_gfx_title_bands:", ...bandRows(TITLE_BANDS, main.sheets),
+  ...cycleRows("title", TITLE_CYCLES),
   "_gfx_pal_title:", ...bytes([...TITLE_PALS.flat(), ...SPR_DEFAULT]),
-  "_gfx_pal_stage:", ...bytes([...STAGE_PALS.flat(), ...SPR_DEFAULT]),
   "_gfx_big_top:", ...bytes(common.bigTop), "_gfx_big_bot:", ...bytes(common.bigBot),
-  "_gfx_banner_restore:", ...bytes(restore),
-  "_gfx_floor_pat:", ...bytes(floorPat),
-  "_gfx_floor_box:", ...bytes(box),
-  "_gfx_pal_steam:", ...bytes(STEAM_PALS.flat()),
-  "_gfx_pal_fest:", ...bytes(FEST_PALS.flat()),
-  "",
-  '.segment "FAR0"',
-  "",
-  ...Object.entries(packed).flatMap(([k, p]) => [`_gfx_nt_${k}:`, ...bytes(p)]),
+  ...far.filter((b) => b.rows.length).flatMap((b) => ["", `.segment "FAR${b.bank}"`, "", ...b.rows]),
 ];
 writeFileSync(join(ROOT, "src", "gfx_bg.s"), `${asm.join("\n")}\n`);
 
 const c8 = (v) => `0x${v.toString(16).padStart(2, "0")}`;
+const layoutNames = Object.fromEntries([
+  ...BLOCK.map(([name]) => [`GFX_SC_${name}`, offsets[name]]),
+  ["GFX_SC_SIZE", blockSize], ["GFX_CYCLE_BYTES", CYCLE_BYTES],
+]);
 const defines = {
   GFX_BAND_BYTES: 5,
-  GFX_STAGE_BANDS: STAGE_BANDS.length,
+  GFX_SCENES: SCENES.length,
+  GFX_TRAVEL: TRAVEL,
+  ...layoutNames,
+  GFX_CARDS: CARD_ORDER.length,
+  GFX_CARD_BYTES: CARD.bytes,
+  GFX_CARDS_FAR_BANK: CARDS_FAR,
+  GFX_STAGE_BANDS: main.screen.bands.length,
   GFX_TITLE_BANDS: TITLE_BANDS.length,
-  GFX_STAGE_ABOVE_DECK: STAGE_BANDS.findIndex((b) => b.line === DECK_LINE),
+  GFX_STAGE_ABOVE_DECK: ABOVE + 1,
   GFX_BANK_COMMON: "CHR_BG_COMMON",
-  GFX_BANK_RUSH: "CHR_BG_RUSH",
   GFX_RUSH_FRAMES: RUSH_FRAMES,
-  GFX_BANK_STEAM: "CHR_BG_STEAM",
-  GFX_STEAM_FRAMES: STEAM_FRAMES,
-  GFX_BANK_FEST_SKY: "CHR_BG_FEST_SKY",
-  GFX_BANK_FEST_MARKET: "CHR_BG_FEST_MARKET",
-  GFX_FEST_FRAMES: FEST_FRAMES,
+  GFX_STEAM_FRAMES: main.steamFrames,
+  GFX_FEST_FRAMES: roofs.festival.frames,
   GFX_NT_FAR_BANK: 0,
-  GFX_STAGE_CYCLES: STAGE_CYCLES.length,
+  GFX_STAGE_CYCLES: roofs.cycles.length,
   GFX_TITLE_CYCLES: TITLE_CYCLES.length,
-  GFX_WORLD_X0: 32,
-  GFX_DECK_LINE0: DECK_LINE,
-  GFX_DECK_W0: 96,
-  ...Object.fromEntries(Object.entries({ ...common.ids, ...crateIds }).map(([k, v]) => [k, c8(v)])),
+  GFX_WORLD_X0: WORLD_X,
+  GFX_DECK_LINE0: FLOOR_LINE,
+  GFX_DECK_W0: STRIPS[0].weight,
+  ...Object.fromEntries(Object.entries({ ...common.ids, ...main.crateIds }).map(([k, v]) => [k, c8(v)])),
   GFX_BANNER_ROW: BANNER_ROW,
-  GFX_BANNER_COL: 12,
+  GFX_BANNER_COL: BANNER_COL,
   GFX_TITLE_PROMPT_COL: PROMPT.col,
   GFX_TITLE_PROMPT_ROW: PROMPT.row,
   GFX_TITLE_LINK_COL: PROMPT.linkCol,
@@ -229,24 +409,35 @@ const h = [
   "",
   '#include "chr.h"',
   "",
-  ...Object.entries(defines).map(([k, v]) => `#define ${k.padEnd(22)} ${v}`),
+  ...Object.entries(defines).map(([k, v]) => `#define ${k.padEnd(24)} ${v}`),
+  "",
+  "/* One a scene, in play order: its block of GFX_SC_SIZE bytes, its two packed screens, and their far banks. */",
+  "struct gfx_scene {",
+  "  const unsigned char *block, *left, *right;",
+  "  unsigned char block_bank, screen_bank;",
+  "};",
+  "extern const struct gfx_scene gfx_scenes[GFX_SCENES];",
+  "/* GFX_CARDS records of GFX_CARD_BYTES in far bank GFX_CARDS_FAR_BANK, in this order:",
+  `   ${CARD_ORDER.join(" ")} */`,
+  "extern const unsigned char gfx_cards[];",
   "",
   "/* line, move, bank, frames, rate. move: a camera weight on the stage, 1/16 px a frame on the title. */",
-  "extern const unsigned char gfx_stage_bands[], gfx_title_bands[];",
+  "extern const unsigned char gfx_title_bands[];",
   "/* Packed screens in far bank GFX_NT_FAR_BANK: 960 tiles and 64 attribute bytes each. */",
-  "extern const unsigned char gfx_nt_stage_a[], gfx_nt_stage_b[], gfx_nt_title_a[], gfx_nt_title_b[];",
-  "extern const unsigned char gfx_pal_title[32], gfx_pal_stage[32];",
+  "extern const unsigned char gfx_nt_title_a[], gfx_nt_title_b[];",
+  "extern const unsigned char gfx_pal_title[32];",
   "/* Each cycle: palette, steps, frames per step, then three colours a step. */",
-  "extern const unsigned char * const gfx_stage_cycles[], * const gfx_title_cycles[];",
+  "extern const unsigned char * const gfx_title_cycles[];",
   "extern const unsigned char gfx_big_top[64], gfx_big_bot[64];",
-  "extern const unsigned char gfx_banner_restore[64];",
-  "extern const unsigned char gfx_floor_pat[16];",
-  "/* The floor's own tiles, 32 a row from GFX_FLOOR_ROW0: the exact tiles to put back under a crate. */",
-  "extern const unsigned char gfx_floor_box[];",
-  "/* The four background palettes while the steam or the festival shows. */",
-  "extern const unsigned char gfx_pal_steam[16], gfx_pal_fest[16];",
   "",
   "#endif",
 ];
 writeFileSync(join(ROOT, "src", "gfx_bg.h"), `${h.join("\n")}\n`);
-if (floorPat.some((id) => id < BANK_BASE)) throw new Error("the floor pattern must come from the deck bank");
+const inc = [
+  "; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.",
+  "; Generated by art/make-bg.mjs. The scene block's layout and the travel, as in gfx_bg.h.",
+  "",
+  ...Object.entries({ GFX_TRAVEL: TRAVEL, GFX_BAND_BYTES: 5, ...layoutNames })
+    .map(([k, v]) => `${k.padEnd(22)} = ${v}`),
+];
+writeFileSync(join(ROOT, "src", "gfx_bg.inc"), `${inc.join("\n")}\n`);

@@ -124,6 +124,34 @@ export const PAGODA = art(`
   .......000000000033330000000000000....
   .......000000000033330000000000000....`);
 
+// The rooftop's row of signs. Units of 16 px: L a lantern, B S N four-unit neon signs, k n b one-unit signs.
+export const STREET = "LB...LkLS...LnLN...LB...LnLS...k";
+
+const TOWERS = [
+  [0, 58, 14], [14, 64, 12], [26, 60, 10], [36, 65, 20], [56, 61, 12], [68, 55, 14], [82, 63, 12], [94, 59, 12],
+  [106, 65, 14], [120, 61, 10], [130, 66, 14], [178, 65, 14], [192, 60, 12], [204, 53, 14], [218, 63, 12],
+  [230, 58, 16], [246, 65, 12], [258, 61, 22], [280, 64, 10], [290, 56, 12], [302, 62, 18],
+];
+
+export function towers(pic, f) {
+  for (const [x, top, w] of [[8, 57, 18], [46, 56, 18], [88, 60, 22], [110, 57, 14], [184, 55, 16], [214, 59, 26],
+    [242, 55, 12], [272, 57, 16], [296, 60, 22]]) {
+    pic.each(x, top - 2, w, 74 - top, (px, py) => ((px + py) & 1 ? 0 : 1));
+  }
+  TOWERS.forEach(([x, top, w], n) => {
+    pic.rect(x, top, w, 72 - top, 0);
+    if (n % 3 === 0) pic.rect(x + 3, top - 5, 1, 5, 0);
+    if (n % 6 === 0) pic.set(x + 3, top - 6, f < 4 ? 2 : 3);
+    if (n % 3 === 1) pic.rect(x + 3, top - 2, w - 6, 2, 0);
+    for (let y = top + 3; y < 71; y += 3) {
+      for (let i = x + 2; i < x + w - 2; i += 3) {
+        const roll = (i * 31 + y * 17 + n * 11) % 13;
+        if (roll < 6 && !(roll === 0 && f > 3)) pic.rect(i, y, 1, 2, roll === 5 ? 3 : 2);
+      }
+    }
+  });
+}
+
 // One firework: a spark climbs, opens and falls apart over eight steps.
 export function burst(pic, cx, cy, step) {
   const s = step & 7;

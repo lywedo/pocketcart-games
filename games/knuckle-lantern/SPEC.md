@@ -733,3 +733,203 @@ All three skills were reached in plain scripted play, with no cheat: `combo-burs
 ### 18.12 Originality
 
 Section 14a still holds. A hit counter that rewards a long chain is common to the genre. This game's own: skills that fire by themselves at fixed counts, their night-market shapes (the lantern, the steamers, the festival), their names, pictures and sounds.
+
+## 19. Version 3.0.0: four stages, a walk to the right and a story, 2026-12-23
+
+lywedo's words after 2.1.0: "美术还是太简单了，细节不够，场景不够华丽，人物往右走要到下一个场景，最好增加点故事情节". So: richer art, a game that moves to the right through different places, and a small story. The fighting of 2.1.0 does not change: moves, whirl, weapons, chain skills, cheats and cues all carry over. Numbers here are where tuning starts; 19.14 will record where they end.
+
+### 19.1 The story
+
+Lantern Festival night. One paper lantern has hung over Bao's bun stall for three generations, and the rule of the street is: no lantern, no stall. Boss Wok wants every stall under his Golden Wok sign, and tonight his crew ran off with the lantern. Bao goes after it, to the right: down the market street, over the rooftops, across the temple-fair bridge, to the gate of the Golden Wok. Each place has a rival who passes the lantern on. Wok loses, admits the buns were better anyway, and the lantern goes back over the stall; the buns are on the house, even for Wok's crew.
+
+| | Name | 中文 | Who |
+|---|---|---|---|
+| Hero | Bao | 阿包 | The bun cook |
+| Stage 1 rival | Chili | 小辣椒 | Grill captain of the market street: hot-headed, rushes in |
+| Stage 2 rival | Mochi | 麻薯 | Rooftop acrobat: bouncy, jumps and whirls |
+| Stage 3 rival | Noodle | 面条 | Keeper of the bridge: tall, always swings a rolling pin |
+| Boss | Wok | 铁锅 | Owner of the Golden Wok (金锅) |
+
+Skewer and Tofu stay as the crew's rank and file. The story is this game's own; no name, plot or character comes from another game.
+
+**Text in the ROM** (small font, capitals, at most 4 lines of 28 to a page). Chinese is in the package text and the README; the ROM has no Chinese font beyond a few hand-drawn characters (19.6).
+
+| Page | Text |
+|---|---|
+| Intro 1 | `LANTERN FESTIVAL NIGHT.` / `ONE PAPER LANTERN HAS HUNG` / `OVER BAO'S BUN STALL FOR` / `THREE GENERATIONS.` |
+| Intro 2 | `BOSS WOK WANTS EVERY STALL` / `UNDER HIS GOLDEN WOK SIGN.` / `TONIGHT HIS CREW RAN OFF` / `WITH THE LANTERN.` |
+| Intro 3 | `NO LANTERN, NO STALL.` / `THAT IS THE RULE OF THE` / `STREET. BAO ROLLS UP HIS` / `SLEEVES.` |
+| Stage 1 card | `STAGE 1` `MARKET STREET` / `CHILI:` / `FRESH OFF THE GRILL!` |
+| After stage 1 | `CHILI:` / `OW, OW! THE LANTERN? MOCHI` / `TOOK IT UP OVER THE ROOFS!` |
+| Stage 2 card | `STAGE 2` `THE ROOFTOPS` / `MOCHI:` / `CATCH ME IF YOU CAN,` / `BUN BOY!` |
+| After stage 2 | `MOCHI:` / `FINE, FINE! NOODLE HAS IT,` / `DOWN AT THE TEMPLE BRIDGE.` |
+| Stage 3 card | `STAGE 3` `TEMPLE BRIDGE` / `NOODLE:` / `NOBODY CROSSES MY BRIDGE.` |
+| After stage 3 | `NOODLE:` / `TOO LATE. WOK IS HANGING` / `IT OVER HIS OWN GATE.` |
+| Stage 4 card | `STAGE 4` `THE GOLDEN WOK` / `WOK:` / `ONE STREET. ONE SIGN.` / `ONE WOK.` |
+| Ending 1 | `WOK:` / `...YOUR BUNS WERE ALWAYS` / `BETTER THAN MINE ANYWAY.` |
+| Ending 2 | `THE LANTERN IS BACK OVER` / `BAO'S STALL. TONIGHT THE` / `BUNS ARE ON THE HOUSE,` / `EVEN FOR WOK'S CREW.` then `THE END` |
+
+### 19.2 Four stages
+
+| Stage | Place | Look | Enemies (start of tuning) |
+|---|---|---|---|
+| 1 | Market Street 夜市 | Street level between two rows of stalls: awnings, steamers and grills throwing steam, strings of lanterns overhead, a crowd of shoppers, wet paving that picks up the neon. Magenta and warm orange | Part 1: 2. Part 2: 2, then Chili |
+| 2 | The Rooftops 屋顶 | The rooftop of 2.0.0, redrawn richer: water tanks, aerials, washing lines, billboards, a skyline dense with lit windows, the moon. Deep blue and purple | Part 1: 3. Part 2: 2, then Mochi |
+| 3 | Temple Bridge 庙会 | A bridge over a canal at the temple fair: floating lanterns on the water, a temple gate, a drum tower, a dragon dance in the crowd, fireworks. Red, gold and teal | Part 1: 3. Part 2: 2, then Noodle |
+| 4 | The Golden Wok 金锅 | The courtyard before Wok's restaurant: a huge gate with the stolen lantern hung on it, red pillars, a giant wok sign, kitchen fires, banners. Fire red, gold and jade | Part 1: 2. Part 2: Wok and his helpers, as round 3 has them today |
+
+Two enemies at a time, as now. A rival is an existing body with a head, colours and name of his own, more health than a thug, and one habit: Chili rush-punches more, Mochi jumps and whirls more, Noodle always carries a rolling pin and picks it up again. Bao's health comes back in full at the start of a stage and in part at the start of a part.
+
+### 19.3 Walking to the right
+
+- A stage has two parts. When the last enemy of part 1 falls, crates left on the floor break, a `GO` arrow blinks at the right edge and a chime plays.
+- **Travel.** While the arrow is up, walking right past the middle of the screen moves the world, not Bao: every band scrolls by its own weight, so the whole stage slides past in depth, the floor fastest and the skyline slowest. Running makes it faster; standing still stops it. After `GFX_TRAVEL` pixels of floor the world stops, the arrow goes, and part 2's enemies walk in. Nothing else is on the floor during travel.
+- **Stage clear.** When the rival falls: the knockout as today, then `STAGE CLEAR!` on the banner, Bao's pose, the jingle, cue `$08` and event `$11`. Then the arrow again; Bao walks off the right edge, the picture fades, and the story cards come (19.4).
+- **Checkpoints.** A knockout of Bao gives `TRY AGAIN?` as now; Start begins the stage he fell in again, from its part 1, with full health and no cards. The results screen shows the time of the whole run.
+- The cheat `boss-now` now starts a new game at stage 4.
+
+### 19.4 Story cards
+
+A card is a full screen: a picture in the upper part, up to four lines of text below, typed out quickly, and `A:NEXT  START:SKIP` at the bottom. A or B shows the whole page at once, then goes to the next page; Start leaves the whole sequence; a page left alone goes on by itself after 8 seconds, so nobody is ever stuck.
+
+| When | Cards |
+|---|---|
+| Start on the title | Intro 1, 2, 3, then the stage 1 card |
+| After stages 1, 2, 3 | The beaten rival's page, then the next stage's card with the next rival's portrait and line |
+| After Wok falls | Ending 1, ending 2 with `THE END`, then the results screen |
+| Try again | No cards |
+
+The title music plays over the intro; the fight and boss music are as now unless a new tune is added.
+
+### 19.5 Art direction: busy and alive at a glance
+
+The complaint to answer is "too simple, not enough detail, not gorgeous". A screenshot of any stage must look crowded with things to look at before anyone moves. Rules for every scene:
+
+- **No empty bands.** Above the floor, every 32 by 32 pixels holds at least one thing with a shape of its own. The night sky is graded in steps or dither with stars, cloud, moon or fireworks; no flat fill larger than 24 by 16 pixels anywhere but the HUD.
+- **Layers.** At least four distinct depths above the floor (far skyline or hills, mid buildings or stalls, near signs and lanterns, crowd or railing), each moving at its own speed, plus the floor.
+- **Things, not patterns.** Stalls have awnings, counters, food and a cook; signs differ in shape, size and script; lantern strings sag between poles; windows are lit in irregular patterns; the crowd has different heads, hats and things in hand.
+- **Light.** Lanterns and signs have a glow around them and throw pools of light or reflections onto the floor; shadows under awnings; rim light on roof edges.
+- **Life.** Every band above the floor has something that moves by tile frames or a palette cycle: steam, swaying lanterns, flickering neon, a bobbing crowd, water, flames, fireworks.
+- **The floor** is a surface, not a grid: paving, planks or tiles with wear, puddles, painted marks, light pools, and it still reads as running into the distance.
+- **Colour.** Each stage has its own palette set and is told from the others at thumbnail size.
+- **Fighters stay readable.** The floor behind the fighters stays darker and calmer than the bands above.
+
+Characters: the rivals' heads and colours, a walk for Bao that holds up while he is on screen walking for seconds at a time, and whatever polish the tile room allows.
+
+### 19.6 Scene contract (art and code)
+
+- **Scenes** are numbered in play order: 0 street, 1 roofs, 2 bridge, 3 gate. Each is two packed screens (a picture 512 pixels wide), its tile banks, and one **scene block**: the tables one scene needs, in one fixed layout (bands, background palettes, sprite palettes, the steam and festival palettes, palette cycles, banner restore, floor pattern, floor box, and the bank numbers and frame counts of its rush, steam and festival backdrops). `gfx_bg.h` gives the layout as constants; `gfx_scenes[4]` says where each block and its screens are (far bank, address). The code copies the current scene's block into memory when a stage loads, and everything reads it there under the names used today.
+- **Bands.** Nine, as today. The floor starts at line 120 in every scene, its strips at the same lines, and crates use the same rows. Lines and weights above the floor are the scene's own. HUD rows 0 to 4 stay empty; the banner rows, the separator rows and the seam rules of 17.1 hold in every scene, and `bg-check.mjs` checks each.
+- **Travel.** `GFX_TRAVEL` (256) is the floor distance of one travel. Floor strips have weights and pattern periods chosen together, so that at any moment all strips have moved by the same share of their own period (the floor's lines stay joined while it slides) and after a whole travel each strip has moved by a whole number of periods: the code then puts the floor back to its resting scroll and nobody sees it. Bands above the floor do not snap back; they keep what a travel added. Their pictures hold enough width for the resting view, one travel and the camera's 24 pixels each way with no wrap.
+- **Skill backdrops.** Rush, steam and festival work in every scene, made for each scene by the generator; a scene may have fewer frames than the rooftop has today.
+- **Palette 0** is shared by the HUD and the first sky row: its third colour stays white (`30`) for text, and its first two stay readable as an empty and a full health bar.
+- **Cards.** `gfx_cards[]`: for each card picture its packed screen (far), tile banks and palettes, plus the screen position of the text box. Pictures: intro 1 to 3, four stage cards (place vignette, the rival's portrait, the stage's name; the two hand-drawn Chinese characters of the place if they come out legible), ending 1 and 2.
+- **Sprites.** Heads and colours for Chili, Mochi and Noodle; `gfx_spr_slots` and the sprite palettes become per stage (title and four stages); `FX_GO`, a 16 by 16 arrow; the walk.
+- **Tile room.** The cartridge's tile ROM grows from 128 KB to 256 KB (the template pads to a power of two); the ROM file becomes 327,696 bytes, the largest PocketCart's test tool accepts.
+
+### 19.7 Engine: more memory and far data
+
+2.1.0 ended with 14 bytes of memory and 1.8 KB of program free. The `nes-mmc3` template gains, for every game that uses it:
+
+- **Work RAM** at `$6000` to `$7FFF` (8 KB, no battery), switched on at reset. A segment for plain variables there, and one for tables that are stored in a far bank and copied there before `main` runs, so a table can leave the 32 KB home program by changing its segment line.
+- **`pc_far_copy`**: copy bytes from a far bank into memory, for data that is wanted only some of the time (a scene block, a page of text).
+- The ROM still plays in any emulator. A real cartridge would need a board with work RAM; the game has never been on one.
+
+### 19.8 Balance and length
+
+- A full run by a scripted player that uses every move: 3 to 4 minutes on the clock, cards skipped. Each stage under a minute and a half.
+- A scripted beginner (jab, kick, jump kick only) gets through stage 1 and, with the checkpoints, can finish the game in a few tries. An idle player still loses in stage 1.
+- Chain skills stay as 2.1.0 has them. They must still go off in plain play and must not empty a part by themselves: measured again per stage.
+- To be written in 19.14: time per stage and for the run, damage taken, skills per stage, for each script.
+
+### 19.9 Package
+
+Version 3.0.0. The description and controls in English and Chinese tell the story in two lines and say that the game runs to the right through four stages. A new cover with the lantern and the road to the Golden Wok. The five cheats and the cues keep their codes; `boss-now` is "start at stage 4". No new cheat unless one falls out naturally.
+
+### 19.10 Limits
+
+Unchanged: zero late frames in every run, worst frame at most 28,500 of 29,780 cycles, at most 8 sprites on a line, the build identical twice over, `cfg/`, `tools/` and the runtime equal to the template. A stage loads with the picture off, in well under a second.
+
+### 19.11 Runs for 3.0.0
+
+Every run is recorded again. Kept in meaning: `boot`, `title`, `moves`, `camera`, `lose`, `pause`, `soak`, `bun`, `whirl`, `weapon`, `enemy-weapons`, the six chain runs, the five cheat runs. New or changed, each with screenshots:
+
+| Run | What it proves |
+|---|---|
+| `intro` | The three intro pages and the stage 1 card, page by page; a second pass skipped with Start |
+| `stage-1` to `stage-4` | Each stage from its card to its clear: part 1, the arrow, the world mid-travel and at rest, the rival or Wok, `STAGE CLEAR!`, the walk off |
+| `between` | A beaten rival's page and the next stage's card |
+| `win` | The whole game without cheats: every stage, the ending pages, the results |
+| `checkpoint` | Bao falls in stage 2; Start begins stage 2 again |
+| `cheat-boss-now` | A new game starts at stage 4 |
+
+### 19.12 Who owns what
+
+| Owner | Files |
+|---|---|
+| Engine | In the game maker: the `nes-mmc3` template, its docs, checks and self-tests. In the game: `src/story.c`, `src/story.h` and what they need (cards and text), built in a scratch copy |
+| Scene art (lead) | `art/make-bg.mjs`, `bg-lib.mjs`, `bg-check.mjs`, the scene framework, the rooftop scene, `src/gfx_bg.*`, integration of the other scenes |
+| Scene artists | One module each: `art/scene-street.mjs`, `art/scene-bridge.mjs`, `art/scene-gate.mjs`, `art/cards.mjs` |
+| Sprite art | `art/make-spr.mjs` and the sprite modules, `assets/chr/spr-*.png`, `src/gfx_spr.*` |
+| Gameplay | Everything else in `src/`, `test/gates.json`, `test/out/` |
+| Lead | `SPEC.md`, `game.json`, `README.md`, `PROVENANCE.md`, `PLAYTEST.md`, the cover's brief, release |
+
+### 19.13 Originality
+
+Section 14a still holds. Common to the genre: stages that scroll to the right, a `GO` prompt, a rival at the end of each, cards between stages. This game's own: the story of the lantern, the four places, the rivals and their names, every picture and line of text.
+
+### 19.14 As built
+
+The ROM is 327,696 bytes (64 KB of program, 256 KB of tiles), sha256 `5158f613b225ab67ee170e7b1b2a769c0f38fdfce67b010eacec901570b118a4`, the same from two builds out of an empty folder.
+
+| What | As built |
+|---|---|
+| Gates on PocketCart | 523 of 523 in 31 runs, 230 screenshots, 100,855 frames, no late frame, never more than 8 sprites on a line |
+| Runs in Mesen, Link absent | 31 of 31 |
+| Busiest frame | 27,823 cycles in the gate runs (`stage-3`); 28,181 in any scripted game while tuning; limit 28,500 |
+| Program free | 3,934 bytes at home, 377 in its fixed part; the four far banks 1,001, 3,878, 4,280 and 2,475 |
+| Memory free | 190 bytes of variables, 26 of zero page, 1,282 of work RAM |
+| Tiles | 249 KB of 256 KB: street 44, rooftop 44, bridge 40, gate 44, cards 32, title and common 38, sprites 7 |
+| Shared background bank | 125 of 128 tiles |
+
+**Stages.** `STAGES 4`, `LEGS 8`, `GFX_TRAVEL 256`, the arrow at x 222, y 128.
+
+| Fight | Enemies, in order | Wait before a blow | Between turns | Goes for a weapon | Steps out of a whirl | Weapons |
+|---|---|---|---|---|---|---|
+| 1-1 | Skewer, Skewer | 24 | 70 | 16% | 0% | A pin on the floor |
+| 1-2 | Skewer, Skewer, Chili | 22 | 60 | 20% | 0% | A crate drops a pan |
+| 2-1 | Tofu, Skewer, Tofu | 19 | 44 | 31% | 20% | A pan on the floor; a crate drops a pin |
+| 2-2 | Skewer, Tofu, Mochi | 18 | 36 | 40% | 25% | A crate drops a pan |
+| 3-1 | Skewer, Tofu, Skewer | 16 | 28 | 45% | 31% | A pin on the floor |
+| 3-2 | Tofu, Skewer, Noodle | 14 | 22 | 50% | 35% | A crate drops a pin; Noodle brings his own |
+| 4-1 | Tofu, Skewer | 14 | 22 | 55% | 39% | A pin and a pan on the floor |
+| 4-2 | Wok, then Skewer, Tofu, Tofu one at a time | 12 | 18 | 60% | 45% | A crate drops a pan |
+
+Health: Bao 96, Skewer 58, Tofu 46, Chili 84, Mochi 80, Noodle 96, Wok 180. Bao is filled up at each stage and gets 32 back at a stage's second fight. Every fight has two crates, on rows 18 to 25 only, clear of the foreground: one holds the bun, the other the weapon in the table; in a stage's second fight they drop in from above.
+
+**Balance**, on the clock, cards skipped:
+
+| Script | Time | Falls | Notes |
+|---|---|---|---|
+| The recorded `win` run | 3:23: stages 0:37, 0:53, 1:00, 0:54 | 0 | 146 damage taken (12, 63, 37, 34); best chain 24; Bursts 2, 2, 2, 3; Blasts 2, 0, 1, 0; no Festival |
+| Every move, other seeds | 3:23 to 4:44 | 0 to 1 | The fall is in stage 4 |
+| Punch and kick | 3:10, 3:20 | 0 | |
+| Beginner: jab, kick, jump kick | 3:09, 3:11, 3:29 | 0 | |
+| Idle | knocked out at 1:10, stage 1 | | |
+
+Across the full runs a stage saw 2 to 5 Bursts, 0 to 3 Blasts and 0 or 1 Festival, and no skill emptied a fight by itself (read from logs; no gate).
+
+**Where the build differs from the sections above.**
+
+- 19.8 wanted a beginner who needs a few tries. The scripted beginner wins without falling, so the game is easier than planned. No person has played it; the numbers were left for a playtest to judge.
+- 19.11 gained two runs: `story-cards` (every card between stages and the ending, with a cheat to get there quickly) and `skills-every-stage` (the Blast and the Festival in stages 2 to 4).
+- 19.4: a stage card types only the rival's line; the stage number, its name and the place's two characters are in the picture. The ending is two pages and `THE END` is in the second picture. The card pictures also carry `GOLDEN WOK`, `OUCH!`, `OOPS!` and `TOO LATE!`.
+- 19.6: a rival's card and his beaten card share their tiles, so the cards take 32 KB and not 28. The street and the bridge use three tile banks above the floor, the rooftop and the gate two. The scene block is 714 bytes. Bands have 4 animation frames (the gate's sky 8, the bridge's deck 2) and the skill backdrops up to 4. The names the rooftop's tables had in 2.x are gone from the generator.
+- 19.3: `GO!` also shows on the banner. A beaten enemy lying on the floor disappears about a second after the arrow is due, so nothing is on the floor during the walk. After stage 4 there is no walk: the ending follows `YOU WIN!`.
+- 19.5: "at least four depths above the floor" became three bands above the floor plus a foreground strip in front of the fighters, in the floor's last strip. The flat-fill rule is kept by `bg-check.mjs` for the bands; the HUD, the banner rows and the separator lines are exempt.
+- 19.7: the template also gained a "count up" token in packed screens and a packer that picks the shortest encoding (38% smaller on these screens). Screens load faster with it, so every recorded run was recorded again. `story.c` runs from work RAM.
+- On the busiest frames the scene's own animation and some HUD updates wait up to three frames, and a crate's break waits for the hits in progress, to keep the frame under the limit.
+- Sound: one new effect, the arrow's chime (`SFX_GO`); no new song.
+- No new cheat. `boss-now` starts at stage 4's card.
+
+**Not done.** Fighters are not drawn smaller in the distance. The rivals share the common body. The game's own text is English only. The cards' fireworks and steam do not move. Checkpoints are per stage, not per fight.

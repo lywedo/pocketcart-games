@@ -29,6 +29,14 @@ export class SlideBank {
     this.free = new Map();
   }
 
+  copy() {
+    const c = new SlideBank();
+    c.tiles = [...this.tiles];
+    c.across = new Map(this.across);
+    c.free = new Map(this.free);
+    return c;
+  }
+
   add(t, freeY = false) {
     const { left, top } = bounds(t);
     const map = freeY ? this.free : this.across;

@@ -56,8 +56,8 @@ hitp:   .res 1                  ; the next free HIT slot: a weapon that swings c
 NBK     = 131
 EDGE    = 32                    ; no part may start further than this from its object's anchor
 
-.segment "BSS"
-bk:     .res NBK
+.segment "XBSS"
+bk:    .res NBK
 ord:    .res NF
 nord:   .res 1
 oi:     .res 1
@@ -723,18 +723,15 @@ _fx_step:
     lda _fxt_mask,y
     beq @next
     sta tmp
-    lda _fx_age,x
-    pha
-    lda _fxt_shift,y
+    lda _fxt_shift,y            ; at least 2 wherever the mask is not 0
     tay
-    pla
-    cpy #0
-    beq @shifted
+    lda _fx_age,x
+    lsr a
+    dey
 @sh:
     lsr a
     dey
     bne @sh
-@shifted:
     and tmp
     ldy _fx_t,x
     clc

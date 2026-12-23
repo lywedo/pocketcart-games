@@ -105,29 +105,29 @@ export const FX = {
   },
   DUST0: {
     cx: 8, cy: 6,
-    art: `
-      ................
-      ................
-      ................
-      ......yy........
-      .....ywwy.......
-      ....ywwwwy.yy...
-      ...ywwwwwwywwy..
-      ...yyyyyyyyyyy..
-    `,
+    art: mirrorH(`
+      ........
+      ........
+      ........
+      ....yy..
+      ...ywwy.
+      ..ywwwwy
+      .ywwwwww
+      .yyyyyyy
+    `),
   },
   DUST1: {
     cx: 8, cy: 6,
-    art: `
-      ................
-      ......ww........
-      ....ywwwwy......
-      ...ywwyywwy.ww..
-      ..ywwy..ywwywwy.
-      .ywwy....ywwwwy.
-      .ywwwyyyywwwwy..
-      ..yyyy..yyyyy...
-    `,
+    art: mirrorH(`
+      ........
+      ....ww..
+      ..ywwwwy
+      .ywwyyww
+      ywwy..yy
+      ywy.....
+      ywwyyy..
+      .yyyyyy.
+    `),
   },
   DUST2: {
     cx: 8, cy: 6,

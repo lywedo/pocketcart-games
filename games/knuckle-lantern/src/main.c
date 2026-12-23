@@ -1,18 +1,17 @@
 /* Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE. */
 
 #include <string.h>
-#include "game.h"
-#include "scene.h"
+#include "fight.h"
+#include "story.h"
 
 #define WORLD_COL (GFX_WORLD_X0 / 8)
 #define RUSH_KO 24
 #define NAME_ROW 1
 #define BAR_ROW 2
 
-unsigned char gs, gt, round_no, fight_on;
+unsigned char gs, gt, fight_on;
 unsigned char jobs, jobs2;
 
-extern const unsigned char ty_hp[];
 void shake_tick(void);
 
 unsigned char tb[32];
@@ -24,14 +23,22 @@ static const char *msg_text;
 static const struct scene title_scene = {
   gfx_title_bands, gfx_title_cycles, GFX_TITLE_BANDS, GFX_TITLE_CYCLES, 1, SCENE_TITLE
 };
+static const unsigned char * const stage_cycles[3] = {
+  scn_block + GFX_SC_CYCLE_TABLE, scn_block + GFX_SC_CYCLE_TABLE + GFX_CYCLE_BYTES,
+  scn_block + GFX_SC_CYCLE_TABLE + 2 * GFX_CYCLE_BYTES
+};
 static const struct scene stage_scene = {
-  gfx_stage_bands, gfx_stage_cycles, GFX_STAGE_BANDS, GFX_STAGE_CYCLES, GFX_STAGE_ABOVE_DECK, SCENE_STAGE
+  scn_block + GFX_SC_BAND_TABLE, stage_cycles, GFX_STAGE_BANDS, 0, GFX_STAGE_ABOVE_DECK, SCENE_STAGE
 };
 
-static const char * const names[4] = { "BAO", "SKEWER", "TOFU", "WOK" };
+const char * const names[T_COUNT] = { "BAO", "SKEWER", "TOFU", "WOK", "CHILI", "MOCHI", "NOODLE" };
 const unsigned char bar_tile[5] = { GFX_T_BAR0, GFX_T_BAR1, GFX_T_BAR2, GFX_T_BAR3, GFX_T_BAR4 };
-static const unsigned char bar_scale[4] = { 0, 71, 90, 23 };
-static const char round_txt[3][8] = { "ROUND 1", "ROUND 2", "ROUND 3" };
+/* 4096 / full health, rounded up. */
+static const unsigned char bar_scale[T_COUNT] = { 0, 71, 90, 23, 49, 52, 43 };
+static char stage_txt[] = "STAGE 1";
+
+/* Work RAM runs code as fast as the home program does, which has no room to spare. */
+#pragma code-name (push, "XDATA")
 
 void bar(unsigned char slot) {
   if (!slot) {
@@ -74,7 +81,7 @@ void crate_tiles(void) {
       tb[0] = lower ? GFX_T_CRATE_BL : GFX_T_CRATE_TL;
       tb[1] = lower ? GFX_T_CRATE_BR : GFX_T_CRATE_TR;
     } else {
-      floor = gfx_floor_box + ((unsigned int)(n - GFX_FLOOR_ROW0) << 5) + c;
+      floor = scn_block + GFX_SC_FLOOR_BOX + ((unsigned int)(n - GFX_FLOOR_ROW0) << 5) + c;
       tb[0] = floor[0];
       tb[1] = floor[1];
     }
@@ -147,13 +154,31 @@ void ambient(void) {
   if (flash_t && !--flash_t) {
     pal_backdrop(scn_dark);
   }
+  /* Two at most drift about, and none start during a chain, whose effects need the slots. */
+  if (!((unsigned char)pc_frames & 31) && !combo && !hold_jobs) {
+    ex = rnd8();
+    ey = 96 + (rnd8() & 63);
+    ev = stage > 1 ? 0 : FX_WISP - FX_EMBER;
+    evx = (ex & 7) - 4;
+    evy = -9;
+    fx_hint = NFX - 1;
+    fx_spawn(E_MOTE);
+  }
 }
 
-static void load_scene(const unsigned char *left, const unsigned char *right, unsigned char look) {
-  pc_far_screen(left, GFX_NT_FAR_BANK, 0x20);
-  pc_far_screen(right, GFX_NT_FAR_BANK, 0x24);
+static void __fastcall__ load_banks(unsigned char look) {
   pc_chr(0, GFX_BANK_COMMON);
   memcpy(pc_chr_slot + 2, gfx_spr_slots[look], 4);
+}
+
+static void load_stage(void) {
+  static const struct gfx_scene *s;
+  s = gfx_scenes + stage;
+  pc_far_screen(s->left, s->screen_bank, 0x20);
+  pc_far_screen(s->right, s->screen_bank, 0x24);
+  pc_far_copy(scn_block, s->block, GFX_SC_SIZE, s->block_bank);
+  pc_palette(scn_block + GFX_SC_PAL_STAGE);
+  load_banks(stage + 1);
 }
 
 void clear_sprites(void) {
@@ -172,7 +197,9 @@ void clear_sprites(void) {
 void title_enter(void) {
   pc_screen_off();
   pc_palette(gfx_pal_title);
-  load_scene(gfx_nt_title_a, gfx_nt_title_b, 0);
+  pc_far_screen(gfx_nt_title_a, GFX_NT_FAR_BANK, 0x20);
+  pc_far_screen(gfx_nt_title_b, GFX_NT_FAR_BANK, 0x24);
+  load_banks(0);
   if (pc_link >= 2) {
     pc_text(GFX_TITLE_LINK_COL, GFX_TITLE_LINK_ROW, "RUMBLE WITH POCKETCART LINK");
   }
@@ -187,19 +214,21 @@ void title_enter(void) {
   gt = 0;
 }
 
-void round_enter(void) {
+void stage_enter(void) {
   pc_screen_off();
-  pc_palette(gfx_pal_stage);
-  load_scene(gfx_nt_stage_a, gfx_nt_stage_b, round_no + 1);
+  load_stage();
   pc_text(2, NAME_ROW, "BAO");
   jobs = 0;
   jobs2 = 0;
-  fight_round();
+  scene_open(&stage_scene);
+  stage_start();
   if (again) {
+    f_x[0] = 60;
     banner("FIGHT!");
     sfx_play(SFX_FIGHT);
   } else {
-    banner(round_txt[round_no]);
+    stage_txt[6] = '1' + stage;
+    banner(stage_txt);
   }
   fight_on = 0;
   posed = 0;
@@ -207,30 +236,33 @@ void round_enter(void) {
   hype = 0;
   fight_update();
   shake_tick();
-  scene_open(&stage_scene);
   rnd_draw();
   pc_screen_on();
-  if (round_no == 2) {
-    pc_haptic(HAPTIC_BOSS);
-    music_play(SONG_BOSS);
-  } else {
-    music_play(SONG_FIGHT);
-  }
+  music_play(SONG_FIGHT);
   gs = G_CARD;
   gt = 0;
 }
 
+/* A retry goes back to the start of the stage Bao fell in; the clock and the counts of the run go on. */
 void game_start(unsigned char retry) {
-  rng = 0xA5C3;
-  fight_reset();
-  round_no = pc_switch[SW_BOSS_NOW] ? 2 : 0;
-  tm_f = 0;
-  tm_s = 0;
-  tm_m = 0;
-  again = retry;
   sfx_play(SFX_START);
   pc_event(EV_START);
-  round_enter();
+  if (!retry) {
+    fight_reset();
+    stage = pc_switch[SW_BOSS_NOW] ? STAGES - 1 : 0;
+    tm_f = 0;
+    tm_s = 0;
+    tm_m = 0;
+    music_play(SONG_TITLE);
+    if (stage) {
+      story_stage_card(stage);
+    } else {
+      story_intro();
+    }
+  }
+  rng = 0xA5C3;
+  again = retry;
+  stage_enter();
 }
 
 void card_tick(void) {
@@ -274,7 +306,11 @@ void fight_tick(void) {
       ++tm_m;
     }
   }
-  if (final_ko) {
+  if (go) {
+    go_tick();
+  } else if (final_ko && !part) {
+    part_clear();
+  } else if (final_ko) {
     fight_on = 0;
     gs = G_CLEAR;
     gt = 0;
@@ -302,24 +338,50 @@ void clear_tick(void) {
   if (!posed && gt >= 60 && f_z[0] == 0 && f_st[0] != S_AIR) {
     posed = gt;
     fight_win_pose();
+    banner("STAGE CLEAR!");
     pc_event(EV_CLEAR);
     pc_haptic(HAPTIC_WIN);
     music_play(SONG_CLEAR);
   }
   if (posed && gt == (unsigned char)(posed + 120)) {
-    if (round_no == 2) {
+    gt = 0;
+    if (stage == STAGES - 1) {
       gs = G_WINBAN;
-      gt = 0;
       banner("YOU WIN!");
       pc_event(EV_WIN);
       pc_haptic(HAPTIC_WIN);
       music_play(SONG_WIN);
     } else {
-      ++round_no;
-      n = f_hp[0] + 24;
-      f_hp[0] = n > ty_hp[0] ? ty_hp[0] : n;
-      round_enter();
+      gs = G_LEAVE;
+      fight_on = 1;
+      fi = 0;
+      set_st(S_IDLE);
+      f_head[0] = HEAD_BAO * 3;
+      banner_off();
+      go_arrow();
     }
+  }
+}
+
+void leave_tick(void) {
+  fight_update();
+  go_blink();
+  if (f_x[0] >= X_MAX - 2 && f_st[0] <= S_RUN && (pc_pad & PAD_RIGHT)) {
+    fight_on = 0;
+    fight_leave();
+    gs = G_GONE;
+  }
+}
+
+void gone_tick(void) {
+  fight_update();
+  go_blink();
+  if (f_x[0] >= 246) {
+    ++stage;
+    music_play(SONG_TITLE);
+    story_between(stage);
+    again = 0;
+    stage_enter();
   }
 }
 
@@ -341,6 +403,9 @@ void put_num(unsigned char x, unsigned char y, unsigned int v) {
 void results_enter(void) {
   pc_screen_off();
   pc_fill(' ');
+  pc_palette(scn_block + GFX_SC_PAL_STAGE);
+  load_banks(stage + 1);
+  scene_close();
   banner("YOU WIN!");
   ban_row(0);
   ban_row(1);
@@ -378,7 +443,6 @@ void results_enter(void) {
   f_y[0] = 172;
   shake_amp = 0;
   shake_tick();
-  scene_close();
   rnd_draw();
   pc_screen_on();
   gs = G_RESULTS;
@@ -442,9 +506,16 @@ void main(void) {
     case G_CLEAR:
       clear_tick();
       break;
+    case G_LEAVE:
+      leave_tick();
+      break;
+    case G_GONE:
+      gone_tick();
+      break;
     case G_WINBAN:
       fight_update();
       if (gt == 150) {
+        story_ending();
         results_enter();
       }
       break;
@@ -478,11 +549,17 @@ void main(void) {
     }
     shake_tick();
     ambient();
-    scene_tick();
-    /* A hit frame is the heaviest one; its bar and text updates can wait a frame. */
+    /* A hit frame is the heaviest one; its bar and text updates can wait a frame. On the others the picture's own
+       motion waits for those updates, though never for more than three frames. */
+    scn_calm = CALM_NONE;
     if (hold_jobs) {
       hold_jobs = 0;
-    } else {
+      scn_calm = CALM_ALL;
+    } else if ((jobs | jobs2) && ((unsigned char)pc_frames & 3)) {
+      scn_calm = CALM_MOTION;
+    }
+    scene_tick();
+    if (scn_calm == CALM_MOTION) {
       ppu_jobs();
     }
     rnd_draw();

@@ -10,7 +10,7 @@ import { writeIndexed } from "../tools/pngio.mjs";
 import { grid, layer } from "./lib.mjs";
 import { SlideBank, mostOnLine, sliceParts } from "./spr-lib.mjs";
 import { BODY_MAP, FIGHTER_COLS, FRAMES, FRAME_NAMES, HEADS, HEAD_NAMES, SMEAR_MAP } from "./fighters.mjs";
-import { FX, FX_MAP, FX_NAMES } from "./effects.mjs";
+import { FX, FX_MAP, FX_NAMES, FX_PAL } from "./effects.mjs";
 import { NEW_FX, NEW_FX_NAMES } from "./bursts.mjs";
 import {
   HANDS, NO_WEAPON, OWNER_COLOURS, POSE_NAMES, WEAPON_NAMES, WEAPON_POSES, WEAPON_TILES,
@@ -20,12 +20,21 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const previewAt = args[0] === "--preview" ? resolve(args[1]) : null;
 
-const SHEET = "spr-fight";
+const COMMON_SHEET = "spr-fight";
+const STAGE_SHEET = "spr-stage";
 const BANK_TILES = 64;
 const SLOTS = 4;
-const SCREENS = ["title", "round 1", "round 2", "round 3"];
-const SLOT_BANKS = SCREENS.map(() => [0, 1, 2, 3]);
+const COMMON_TILES = (SLOTS - 1) * BANK_TILES;
 const FX_PALETTE = 3;
+
+// What only one stage loads, and the colours its two rank-and-file fighters wear there.
+const STAGES = [
+  { name: "stage 1", head: "CHILI", pose: "POSE_CHILI", thugs: ["SKEWER", "TOFU"] },
+  { name: "stage 2", head: "MOCHI", pose: "POSE_MOCHI", thugs: ["SKEWER3", "TOFU3"] },
+  { name: "stage 3", head: "NOODLE", pose: "POSE_NOODLE", thugs: ["SKEWER", "TOFU"] },
+  { name: "stage 4", head: "WOK", thugs: ["SKEWER2", "TOFU"] },
+];
+const SCREENS = [{ name: "title", stage: 0 }, ...STAGES.map((s, i) => ({ name: s.name, stage: i }))];
 
 const problems = [];
 const check = (ok, message) => {
@@ -39,29 +48,32 @@ const clean = (lines, what) => {
   return lines;
 };
 
+const drawHead = (name, into) => HEADS[name].map((text) => {
+  const px = layer(clean(grid(text), `head ${name}`), BODY_MAP);
+  check(px.length % 8 === 0, `head ${name} must be a multiple of 8 rows tall`);
+  check(px.every((r) => r.length === px[0].length), `head ${name} has rows of different widths`);
+  return sliceParts(px, { ax: px[0].length / 2, oy: px.length, bandRow: px.length, pal: 0, bank: into });
+});
+const stageHeads = STAGES.map((s) => s.head);
 const heads = {};
-for (const name of HEAD_NAMES) {
-  heads[name] = HEADS[name].map((text) => {
-    const px = layer(clean(grid(text), `head ${name}`), BODY_MAP);
-    check(px.length % 8 === 0, `head ${name} must be a multiple of 8 rows tall`);
-    return sliceParts(px, { ax: px[0].length / 2, oy: px.length, bandRow: px.length, pal: 0, bank });
-  });
-}
+for (const name of HEAD_NAMES.filter((n) => !stageHeads.includes(n))) heads[name] = drawHead(name, bank);
 const headTiles = bank.tiles.length;
 
-const body = FRAME_NAMES.map((name) => {
+const drawBody = (name, into) => {
   const f = FRAMES[name];
   if (!f) throw new Error(`body frame ${name} is not drawn`);
   const oy = f.rows.length;
   const noHead = f.mood === 0xff;
-  const opts = { ax: f.ax, oy, bandRow: noHead ? oy : oy + f.head[1], bank };
+  const opts = { ax: f.ax, oy, bandRow: noHead ? oy : oy + f.head[1], bank: into };
   clean(f.rows, name);
   const parts = [
     ...sliceParts(layer(f.rows, BODY_MAP), { ...opts, pal: 0 }),
     ...sliceParts(layer(f.rows, SMEAR_MAP), { ...opts, pal: FX_PALETTE }),
   ];
   return { name, head: noHead ? [0, 0] : f.head, mood: f.mood, parts };
-});
+};
+const stagePoses = STAGES.map((s) => s.pose);
+const body = FRAME_NAMES.map((name) => (stagePoses.includes(name) ? null : drawBody(name, bank)));
 const bodyTiles = bank.tiles.length;
 
 const weaponTile = {};
@@ -115,6 +127,22 @@ function effect(name) {
 const fxNames = [...FX_NAMES, ...NEW_FX_NAMES];
 const fx = fxNames.map((name) => ({ name, parts: effect(name) }));
 
+const used = new Set([
+  ...Object.values(heads).flat(2), ...body.filter(Boolean).flatMap((f) => f.parts),
+  ...Object.values(weapons).flat(2), ...fx.flatMap((e) => e.parts),
+].map((p) => p.tile));
+check(used.size === bank.tiles.length, "some tiles are drawn and never used");
+
+const stageTiles = STAGES.map((s) => {
+  const own = bank.copy();
+  heads[s.head] = drawHead(s.head, own);
+  if (s.pose) body[FRAME_NAMES.indexOf(s.pose)] = drawBody(s.pose, own);
+  const n = own.tiles.length;
+  check(n <= SLOTS * BANK_TILES, `${s.name} needs ${n} sprite tiles; the table holds 256`);
+  return own.tiles;
+});
+const tilesFor = (head) => (stageHeads.includes(head) ? stageTiles[stageHeads.indexOf(head)] : bank.tiles);
+
 const hands = body.map((f) => {
   check(f.name in HANDS, `body frame ${f.name} has no hand entry`);
   const h = HANDS[f.name];
@@ -125,25 +153,11 @@ const hands = body.map((f) => {
   return { name: f.name, dx: h[0], dy: h[1], pose };
 });
 
-const used = new Set([
-  ...Object.values(heads).flat(2), ...body.flatMap((f) => f.parts),
-  ...Object.values(weapons).flat(2), ...fx.flatMap((e) => e.parts),
-].map((p) => p.tile));
-check(used.size === bank.tiles.length, "some tiles are drawn and never used");
-const banks = Math.ceil(bank.tiles.length / BANK_TILES);
-check(bank.tiles.length <= SLOTS * BANK_TILES, `${bank.tiles.length} sprite tiles; the table holds 256`);
-const perBank = Array.from({ length: SLOTS }, (_, i) => Math.max(0, Math.min(64, bank.tiles.length - i * 64)));
-SLOT_BANKS.forEach((row, i) => {
-  check(row.length === SLOTS && row.every((b) => b < Math.max(banks, SLOTS)), `${SCREENS[i]} has a wrong slot list`);
-  const total = row.reduce((n, b) => n + perBank[b], 0);
-  check(total <= 256, `${SCREENS[i]} maps ${total} tiles`);
-});
-
 const withHead = (f, name) => [
   ...(f.mood === 0xff ? [] : heads[name][f.mood].map((p) => ({ ...p, dx: p.dx + f.head[0], dy: p.dy + f.head[1] }))),
   ...f.parts,
 ];
-const ARMED_HEADS = ["BAO", "SKEWER", "TOFU"];
+const ARMED_HEADS = HEAD_NAMES.filter((n) => n !== "WOK");
 const LYING = new Set(["LAUNCHED", "TUMBLE", "DOWN"]);
 const lineReport = body.map((f, i) => {
   const plain = Math.max(...HEAD_NAMES.map((n) => mostOnLine(withHead(f, n))));
@@ -177,7 +191,9 @@ for (const e of fx) {
   if (e.name.startsWith("LBOMB")) {
     check(lines <= 2 && e.parts.length === 4, `effect ${e.name} must be 16x16 with at most 2 sprites on a line`);
   }
-  if (e.name === "FLAME" || e.name === "PUFF") check(e.parts.length === 1, `effect ${e.name} must be one sprite`);
+  if (e.name.startsWith("GO")) check(lines <= 3, `effect ${e.name} puts ${lines} sprites on a line`);
+  const single = ["FLAME", "PUFF", "EMBER", "WISP"].includes(e.name);
+  if (single) check(e.parts.length === 1, `effect ${e.name} must be one sprite`);
   if (e.name.startsWith("RING")) {
     check(lines <= 3, `effect ${e.name} puts ${lines} sprites on a line; the ring must be thin`);
     for (const f of body.filter((b) => b.name.startsWith("WHIRL"))) {
@@ -189,21 +205,31 @@ for (const e of fx) {
 
 const usage = `heads ${headTiles}, bodies ${bodyTiles - headTiles}, weapons ${weaponTiles - bodyTiles}, ` +
   `effects ${bank.tiles.length - weaponTiles}`;
-console.log(`sprite tiles: ${bank.tiles.length} used, ${256 - bank.tiles.length} free (${usage})`);
+console.log(`sprite tiles in every stage: ${bank.tiles.length} (${usage})`);
+STAGES.forEach((s, i) => {
+  const n = stageTiles[i].length;
+  console.log(`  ${s.name}: ${n - bank.tiles.length} for ${s.head}, ${n} in all, ${256 - n} free`);
+});
 if (problems.length) {
   for (const p of problems) console.error(`make-spr: ${p}`);
   process.exit(1);
 }
 
 const GREYS = [[0, 0, 0], [85, 85, 85], [170, 170, 170], [255, 255, 255]];
-const pixels = Array.from({ length: SLOTS * 32 }, () => new Uint8Array(128));
-bank.tiles.forEach((t, i) => {
-  const x0 = (i % 16) * 8;
-  const y0 = Math.floor(i / 16) * 8;
-  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) pixels[y0 + y][x0 + x] = t[y * 8 + x];
-});
+const blank = new Uint8Array(64);
+const fullBank = (tiles) => Array.from({ length: BANK_TILES }, (_, i) => tiles[i] ?? blank);
+function writeSheet(name, tiles) {
+  const pixels = Array.from({ length: tiles.length / 2 }, () => new Uint8Array(128));
+  tiles.forEach((t, i) => {
+    const x0 = (i % 16) * 8;
+    const y0 = Math.floor(i / 16) * 8;
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) pixels[y0 + y][x0 + x] = t[y * 8 + x];
+  });
+  writeIndexed(join(ROOT, "assets", "chr", `${name}.png`), pixels, GREYS);
+}
 mkdirSync(join(ROOT, "assets", "chr"), { recursive: true });
-writeIndexed(join(ROOT, "assets", "chr", `${SHEET}.png`), pixels, GREYS);
+writeSheet(COMMON_SHEET, stageTiles[0].slice(0, COMMON_TILES));
+writeSheet(STAGE_SHEET, stageTiles.flatMap((tiles) => fullBank(tiles.slice(COMMON_TILES))));
 
 const hex = (v) => `$${(v & 0xff).toString(16).padStart(2, "0")}`;
 const bytes = (list) => {
@@ -220,7 +246,7 @@ const asm = [
   '.include "chr.inc"',
   "",
   ".export _gfx_body, _gfx_body_big, _gfx_head, _gfx_fx, _gfx_fighter_cols",
-  ".export _gfx_weapon, _gfx_hand, _gfx_hand_big, _gfx_spr_slots",
+  ".export _gfx_weapon, _gfx_hand, _gfx_hand_big, _gfx_spr_slots, _gfx_spr_pal",
   "",
   '.segment "RODATA"',
   "",
@@ -260,12 +286,20 @@ pointers(["_gfx_weapon"], WEAPON_NAMES.flatMap((w) => weapons[w].map((parts, i) 
 asm.push("_gfx_hand:", "_gfx_hand_big:");
 for (const h of hands) asm.push(`${sizeOf([h.dx, h.dy, h.pose])[0].padEnd(24)}; ${h.name}`);
 
-const COL_NAMES = ["BAO", "SKEWER", "TOFU", "WOK", "SKEWER2", "TOFU2"];
+const COL_NAMES = ["BAO", "SKEWER", "TOFU", "WOK", "SKEWER2", "TOFU2", "CHILI", "MOCHI", "NOODLE", "SKEWER3", "TOFU3"];
 asm.push("_gfx_fighter_cols:", ...sizeOf(COL_NAMES.flatMap((c) => FIGHTER_COLS[c])));
-const symbol = `CHR_${SHEET.toUpperCase().replace(/-/g, "_")}`;
+const symbol = (sheet) => `CHR_${sheet.toUpperCase().replace(/-/g, "_")}`;
 asm.push("_gfx_spr_slots:");
-SLOT_BANKS.forEach((row, i) => asm.push(`    .byte ${row.map((b) => `${symbol}+${b}`).join(", ")} ; ${SCREENS[i]}`));
-size += SLOT_BANKS.length * SLOTS;
+for (const { name, stage } of SCREENS) {
+  const row = [0, 1, 2].map((b) => `${symbol(COMMON_SHEET)}+${b}`);
+  asm.push(`    .byte ${[...row, `${symbol(STAGE_SHEET)}+${stage}`].join(", ")} ; ${name}`);
+}
+size += SCREENS.length * SLOTS;
+asm.push("_gfx_spr_pal:");
+for (const { name, stage } of SCREENS) {
+  const row = [...["BAO", ...STAGES[stage].thugs].map((c) => FIGHTER_COLS[c]), FX_PAL];
+  asm.push(`${sizeOf(row.flatMap((c) => [0x0f, ...c]))[0]} ; ${name}`);
+}
 writeFileSync(join(ROOT, "src", "gfx_spr.s"), `${asm.join("\n")}\n`);
 
 const enumList = (prefix, names, last) => {
@@ -319,14 +353,16 @@ const h = [
   "extern const signed char gfx_hand[FR_COUNT][3];",
   "extern const signed char gfx_hand_big[FR_COUNT][3];",
   "",
-  "/* The 1 KB bank for each sprite slot: [0] title, [1..3] rounds 1 to 3. */",
-  "extern const unsigned char gfx_spr_slots[4][4];",
+  "/* The 1 KB bank for each sprite slot: [0] title, [1..4] stages 1 to 4. The heads of Chili, Mochi, Noodle and",
+  "   Wok, and the FR_POSE_ frames, are only in the banks of stages 1, 2, 3 and 4; the rest is in all of them. */",
+  "extern const unsigned char gfx_spr_slots[5][4];",
+  "/* The sprite half of the palette, same rows: Bao, the stage's Skewer, the stage's Tofu, effects. */",
+  "extern const unsigned char gfx_spr_pal[5][16];",
   "",
   "#endif",
 ];
 writeFileSync(join(ROOT, "src", "gfx_spr.h"), `${h.join("\n")}\n`);
 
-console.log(`tiles per slot: ${perBank.join(", ")}; every screen maps the same ${bank.tiles.length}`);
 console.log(`sprite tables: ${size} bytes`);
 for (const r of lineReport) {
   if (r.plain > 3 || r.armed > 3) {
@@ -340,7 +376,4 @@ for (const e of fx) {
 
 if (previewAt) {
   const { writeSpritePreviews } = await import("./spr-previews.mjs");
-  writeSpritePreviews(previewAt, { tiles: bank.tiles, heads, body, fx, weapons, hands });
-  const { writeSkillPreviews } = await import("./skill-previews.mjs");
-  writeSkillPreviews(previewAt, ROOT, { tiles: bank.tiles, heads, body, fx });
-}
+  writeSpritePreviews(previewAt, { tiles: bank.tiles, tilesFor, heads, body, fx, weapons, hands });}

@@ -3,7 +3,6 @@
 // The stage repeats its tile numbers mostly four columns apart, so a pattern four tiles wide joins up in them.
 
 import { BANK_BASE, BANK_TILES, COLS, FrameBank } from "./bg-lib.mjs";
-import { STAGE_COLS } from "./bg-stage.mjs";
 
 export const STEAM_FRAMES = 2;
 export const STEAM_PALS = [
@@ -69,10 +68,17 @@ export function steamBank(stage) {
   const plain = Array.from({ length: STEAM_FRAMES }, () => new Uint8Array(64).fill(3));
   const bank = new FrameBank("steam", STEAM_FRAMES);
   bank.tiles = Array.from({ length: BANK_TILES }, () => plain);
-  for (let row = 14; row >= 10; row--) {
-    for (let col = STAGE_COLS - 1; col >= 3; col--) {
-      bank.tiles[stage.nt[row * COLS + col] - BANK_BASE] = pics.map((p) => (
-        Uint8Array.from({ length: 64 }, (_, i) => p[(row - 10) * 8 + (i >> 3)][(col & 3) * 8 + (i & 7)])));
+  const [, , second] = stage.bands;
+  const lower = second.strip ? stage.bands[1] : second;
+  const first = (lower.line >> 3) + (lower.bank ? 1 : 0);
+  // The sky's rows go first, so that where bands share a number the lower rows, which show more of it, win.
+  for (let row = 6; row < 15; row++) {
+    for (let col = COLS - 1; col >= 0; col--) {
+      const id = stage.nt[row * COLS + col] - BANK_BASE;
+      if (id < 0 || id >= BANK_TILES) continue;
+      const part = row === 14 ? 4 : (row - first + 40) % 4;
+      bank.tiles[id] = pics.map((p) => (
+        Uint8Array.from({ length: 64 }, (_, i) => p[part * 8 + (i >> 3)][(col & 3) * 8 + (i & 7)])));
     }
   }
   bank.wanted = BANK_TILES;

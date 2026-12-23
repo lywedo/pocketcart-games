@@ -9,7 +9,6 @@ const unsigned char wpn_icons[W_COUNT] = { FX_ICON_PIN, FX_ICON_PAN };
 const unsigned char wpn_digits = FX_DIGIT0;
 
 static const unsigned char wear[W_COUNT] = { 5, 3 };
-static const unsigned char fetch_p[3] = { 51, 102, 153 };
 
 #pragma bss-name (push, "ZEROPAGE")
 unsigned char w_st[NW], w_kind[NW], w_hits[NW], w_own[NW], w_t[NW];
@@ -73,20 +72,32 @@ static void cheat_pan(void) {
   }
 }
 
-void wpn_round(void) {
+void wpn_stage(void) {
   wpn_clear();
   if (pc_switch[SW_PAN]) {
     cheat_pan();
   }
-  if (round_no != 1) {
+  n = leg_arms[leg];
+  if (n & ARM_PIN) {
     ex = 148;
     ey = 196;
     wpn_new(W_PIN);
   }
-  if (round_no) {
+  if (n & ARM_PAN) {
     ex = 76;
     ey = 156;
     wpn_new(W_PAN);
+  }
+}
+
+void wpn_pull(void) {
+  for (wi = 0; wi < NW; ++wi) {
+    if (w_st[wi] <= W_GROUND && w_hits[wi] != FOREVER) {
+      w_kind[wi] = W_PIN;
+      w_hits[wi] = wear[W_PIN];
+      take(fi);
+      return;
+    }
   }
 }
 
@@ -96,7 +107,7 @@ void wpn_crate(void) {
   } else if (ex > X_MAX) {
     ex = X_MAX;
   }
-  wpn_new(round_no == 1 ? W_PIN : W_PAN);
+  wpn_new((leg_arms[leg] & ARM_CRATE_PIN) ? W_PIN : W_PAN);
   if (wi < NW) {
     w_st[wi] = W_FALL;
     w_z[wi] = 8;
@@ -342,7 +353,8 @@ unsigned char wpn_seek(void) {
   if (f_type[fi] == T_WOK || f_wpn[fi] || !seek()) {
     return 0;
   }
-  return rnd8() < fetch_p[round_no];
+  d = leg_fetch[leg];
+  return f_type[fi] == T_NOODLE || rnd8() < d;
 }
 
 void wpn_fetch(void) {

@@ -46,6 +46,41 @@ Chain skills are new; the moves, enemies and rounds are those of 2.0.0. A person
 - **Vibration:** three new patterns (Burst, Blast, Festival), chosen by numbers. **Sound:** a tick that climbs with the count and three skill sounds, never heard by anyone.
 - **The cheat** Endless Combo: fun, or does it make every fight the same?
 
+### New in 3.0.0, for the same playtest
+
+The moves, weapons and skills are those of 2.1.0. The game around them is new: a story, four stages with a walk to the right in each, three rivals, and all new scenery. A person should judge:
+
+- **Does it look rich now?** Every stage has a new scene with a foreground in front of the fighters. Is each one busy and alive at a glance, and can you still see the fighters at once on every floor (Bao's red on the wine-coloured street and on the red carpets is the weakest pairing)? Which stage looks best, and which is still plain?
+- **The walk to the right.** When a fight is won, `GO` blinks and the world slides past as Bao walks. Is it clear what to do, does it feel like going somewhere, and is one walk a stage enough?
+- **The story.** Twelve cards with a few typed lines each. Charming, or in the way? Is skipping with Start obvious, and is the typing speed right? The words are in English only in the game; the Chinese is on the game's page.
+- **The rivals.** Chili rushes, Mochi whirls and hops away, Noodle always has a rolling pin. Do they feel different to fight, or only look different?
+- **Length and difficulty.** Scripted players finish in 3:10 to 3:30 with the cards skipped, and even the scripted beginner now wins without falling, so the game may be too easy. Falling sends you back to the start of the stage, not the game: fair, or too kind?
+- **Stage 4** varies most between runs: is the first fight at the Golden Wok harder than Wok himself?
+- **Sound:** one new chime, when `GO` appears. The stages share the fight tune and the cards have no tune of their own: does that feel thin?
+
+## Agent playtest of 3.0, 2026-12-23
+
+No substitute for a person, as before. Thirty-one scripted runs, on the live PocketCart and again in Mesen, for the release bytes (sha256 `5158f613…70b118a4`). No frame was late; the busiest took 27,823 of 29,780 cycles.
+
+**What the 230 screenshots show.**
+
+- Four places that look nothing alike: a wine-dark market street with stalls, cooks and a painted 夜市 (`stage-1-chili.png`), an indigo rooftop under neon boards (`stage-2-mochi-fight.png`), a bridge over a canal with a dragon dance on the far bank (`win-s3-fight.png`), and the Golden Wok's front with its sign, kitchens and jade lions (`win-s4-wok.png`).
+- The stolen lantern hangs in the gate, glowing, all through the fight with Wok (`stage-4-wok-and-lantern.png`).
+- `GO!` on the banner and the arrow at the right edge; the scenery has moved on by the second fight (`stage-1-travel.png`, `stage-1-travel-end.png`).
+- Each rival arrives with his or her own head, colours and pose (`stage-1-chili-arrives.png`, `stage-2-mochi-arrives.png`, `stage-3-noodle-arrives.png`).
+- The cards: the stall and its lantern (`intro-intro-1.png`), a portrait and a view of the place for each stage (`story-cards-stage-3-card.png`), the rivals' beaten faces (`story-cards-beaten-1.png`), Wok on his steps with a bun (`win-ending-1.png`), everyone eating under the lantern (`win-ending-2.png`).
+- The three skills in the new scenes (`win-s2-burst.png`, `skills-every-stage-s3-steam.png`, `skills-every-stage-s3-festival.png`).
+
+**What looks weak.**
+
+1. The scenery above the floor is 72 lines in three bands, and the bands are divided by flat lines right across the screen, so every scene reads a little as stacked ribbons. That is the price of bands that scroll at different speeds.
+2. The banner (`GO!`, `STAGE CLEAR!`, a skill's name) blanks the middle of the top band while it shows.
+3. All fighters share one body; a rival is a head, three colours and a habit.
+4. The rooftop's floor is the least finished of the four, and stage 1's festival changes little beyond the top band and the colours.
+5. A walk moves the far scenery by only 14 to 95 pixels while the floor moves 256, so the second fight of a stage is "further along", not a new view.
+6. The cards' fireworks and steam stand still: a card has one colour cycle, and the lantern's glow uses it.
+7. Balance was tuned against scripted players only, and they find the game easy.
+
 ## Agent playtest of 2.1, 2026-12-23
 
 No substitute for a person, as before. Twenty-two scripted runs, on the live PocketCart and again in Mesen, for the release bytes (sha256 `f573e2e4…c0da7c1d`): 35,768 frames, about ten minutes of game time for each pass. No frame was late; the busiest took 28,195 of 29,780 cycles.

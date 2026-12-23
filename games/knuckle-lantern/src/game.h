@@ -40,14 +40,17 @@
 #define SW_PAN 3
 #define SW_ENDLESS 4
 
-enum { T_BAO, T_SKEWER, T_TOFU, T_WOK };
+#define HP_BAO 96
+
+/* From T_WOK on: the ones who end a stage. */
+enum { T_BAO, T_SKEWER, T_TOFU, T_WOK, T_CHILI, T_MOCHI, T_NOODLE, T_COUNT };
 enum {
   S_IDLE, S_WALK, S_RUN, S_TAUNT, S_ATK, S_JUMP, S_CHARGE, S_SLAM, S_HURT, S_AIR, S_DOWN, S_GETUP, S_KO,
   S_WIN, S_ENTER
 };
 enum {
   E_NONE, E_IMPACT, E_SPARK, E_DUST, E_SWEAT, E_DIZZY, E_SHOCK, E_SPLINTER, E_DIGIT, E_GLOW, E_BUN, E_CRATE, E_BIG,
-  E_BLAST, E_BURST, E_RING, E_STREAK, E_FLAME, E_PUFF, E_BOMB
+  E_BLAST, E_BURST, E_RING, E_STREAK, E_FLAME, E_PUFF, E_BOMB, E_GO, E_MOTE
 };
 enum { K_LIGHT, K_HEAVY, K_LAUNCH, K_DOWN, K_TRIP, K_SLAM, K_WHIRL, K_FLING };
 enum {
@@ -55,7 +58,7 @@ enum {
   M_SKP, M_SKK, M_TOJ, M_TOR, M_WK1, M_WK2, M_WK3, M_WKH,
   M_WHIRL, M_TWH, M_WLAND, M_THROW, M_PIN1, M_PIN2, M_PAN, M_EPIN, M_EPAN, M_COUNT
 };
-enum { G_TITLE, G_CARD, G_FIGHT, G_PAUSE, G_CLEAR, G_WINBAN, G_RESULTS, G_LOSE, G_TRY };
+enum { G_TITLE, G_CARD, G_FIGHT, G_PAUSE, G_CLEAR, G_WINBAN, G_RESULTS, G_LOSE, G_TRY, G_LEAVE, G_GONE };
 
 extern unsigned char f_on[NF], f_type[NF], f_x[NF], f_xs[NF], f_y[NF], f_z[NF], f_zs[NF];
 extern unsigned char f_vx[NF], f_vz[NF], f_jit[NF];
@@ -71,7 +74,7 @@ extern unsigned char fx_vx[NFX], fx_vy[NFX];
 extern unsigned char rnd_shake;
 extern unsigned int rng;
 
-extern unsigned char gs, gt, round_no, fight_on, left_in_round, tok;
+extern unsigned char gs, gt, fight_on, left_in_round, tok;
 extern unsigned char combo, combo_t, best_combo;
 extern unsigned int dmg_taken;
 extern unsigned char jobs, jobs2;
@@ -95,10 +98,20 @@ void __fastcall__ phys_move(unsigned char i);
 void fx_step(void);
 unsigned char rnd8(void);
 
+/* stage.c */
+#define STAGES 4
+enum { GO_NONE, GO_WAIT, GO_ARROW };
+extern unsigned char stage, part, go;
+void stage_start(void);
+void part_clear(void);
+void go_arrow(void);
+void go_blink(void);
+void go_tick(void);
+
 /* fight.c */
 void fight_reset(void);
-void fight_round(void);
 void fight_update(void);
+void fight_leave(void);
 void fight_win_pose(void);
 void shake(unsigned char amp, unsigned char step);
 void shake_tick(void);
@@ -144,6 +157,7 @@ void __fastcall__ hud_text(const char *text);
 void __fastcall__ hud_bar(unsigned char level);
 
 /* main.c */
+extern const char * const names[T_COUNT];
 extern const unsigned char bar_tile[5];
 extern unsigned char tb[32];
 void __fastcall__ pal_backdrop(unsigned char col);

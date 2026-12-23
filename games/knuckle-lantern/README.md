@@ -1,18 +1,18 @@
 # Knuckle Lantern (灯笼擂台)
 
-An original one-screen brawler. Bao, a steamed-bun cook, defends a night-market rooftop under neon signs and paper lanterns against rival food-stall gangs: three rounds, two enemies at a time, a boss at the end. Punch, kick, launch them into the air, spin through them with the Lantern Whirl, swing a rolling pin or a frying pan, and pound the deck with the Lantern Slam. Keep the hits coming and skills go off by themselves: the Lantern Burst, the Steam Blast, the Lantern Festival.
+An original brawler with a story. On Lantern Festival night Boss Wok's crew steals the paper lantern that has hung over Bao's bun stall for three generations, and Bao, a steamed-bun cook, chases it to the right through four stages of a night market: Market Street, the Rooftops, Temple Bridge and the Golden Wok. Two enemies at a time, a rival at the end of each stage, the boss at the last. Punch, kick, launch them into the air, spin through them with the Lantern Whirl, swing a rolling pin or a frying pan, and pound the floor with the Lantern Slam. Keep the hits coming and skills go off by themselves: the Lantern Burst, the Steam Blast, the Lantern Festival.
 
-> 原创单屏格斗清版游戏。包子铺的小厨师阿包在霓虹闪烁、灯笼高挂的夜市屋顶迎战对手摊档的打手：三回合，每次两名敌人，最后是大Boss。出拳、踢腿、把对手打上天，跳起来用“灯笼旋风”连踢，捡起擀面杖和平底锅抡过去，再用“灯笼重锤”震裂甲板。连击不断，大招自己放：8 下“灯笼爆”，16 下“蒸笼爆”，24 下“灯会”。
+> 原创剧情格斗清版游戏。元宵灯会之夜，大厨“铁锅”的手下偷走了阿包包子铺挂了三代的纸灯笼。小厨师阿包一路向右追过夜市四关：夜市、屋顶、庙会桥、金锅酒楼。每次两名敌人，每关最后有一名对手拦路，最后一关是大 Boss。出拳、踢腿、把对手打上天，跳起来用“灯笼旋风”连踢，捡起擀面杖和平底锅抡过去，再用“灯笼重锤”震地。连击不断，大招自己放：8 下“灯笼爆”，16 下“蒸笼爆”，24 下“灯会”。
 
-The ROM is a standard 196,624-byte file in the NES format (mapper 4, MMC3: 64 KB of program, 128 KB of tiles, no battery), so it plays in any emulator. On [PocketCart](https://game.lywedo.com/) it also vibrates the phone with every hit and offers five cheats; see [Package](#package).
+The ROM is a standard 327,696-byte file in the NES format (mapper 4, MMC3: 64 KB of program, 256 KB of tiles, 8 KB of work RAM, no battery), so it plays in any emulator. On [PocketCart](https://game.lywedo.com/) it also vibrates the phone with every hit and offers five cheats; see [Package](#package).
 
-Version 2.1.0. New: [chain skills](#chain-skills). Hits in a row now set off three skills, with a bigger counter that says what comes next. Everything of 2.0.0 is still there: the rooftop with depth ([The stage](#the-stage) says how it is done), the Lantern Whirl, the two weapons.
+Version 3.0.0. New: [the story](#the-story), [four stages](#the-stages) with a walk to the right in each, three rivals, and all new scenery ([How the scenes are drawn](#how-the-scenes-are-drawn)). The fighting is that of 2.1.0: the moves, the weapons and the [chain skills](#chain-skills).
 
 ## Controls
 
 | Button | What it does |
 |---|---|
-| D-pad | Walk; up and down move along the deck |
+| D-pad | Walk; up and down move nearer and farther |
 | Left or right twice | Run |
 | B | Punch: jab, cross, then a rising uppercut that launches |
 | A | Kick: snap kick, then a spinning heel kick |
@@ -21,77 +21,143 @@ Version 2.1.0. New: [chain skills](#chain-skills). Hits in a row now set off thr
 | B in the air | Lantern Whirl: a spin of four kicks; the last one sends them flying |
 | Run, then B | Rush punch (launches) |
 | Run, then A | Sliding tackle (trips) |
-| Hold B, release | With empty hands, the Lantern Slam: a shockwave along the deck that launches everyone near |
+| Hold B, release | With empty hands, the Lantern Slam: a shockwave along the floor that launches everyone near |
 | Walk over a weapon | Pick it up, if Bao's hands are empty |
 | B with a weapon | Swing it: the rolling pin hits twice, the frying pan once and launches |
 | Hold B with a weapon | Bao swings, then winds up; let go to throw it |
 | Hits in a row | Nothing to press: skills fire by themselves at 8, 16 and 24 hits |
-| Start | Start, pause, play again |
+| `GO` arrow | Walk right: to the next fight, and after `STAGE CLEAR!` off the right edge to the next stage |
+| A or B on a story card | The first press shows the whole page, the next turns it |
+| Start | Start; skip the story; pause; after a fall, try the stage again |
 
-Press Start on the title and you are fighting within two seconds. When Bao is knocked out, Start tries again at once. Crates break into splinters; some hold a steamed bun that gives back health, some a weapon.
+Every fight has two crates. They break into splinters: one holds a steamed bun that gives back health, the other a weapon. When Bao is knocked out, Start begins the stage he fell in again, from its first fight, with full health and no story cards; B goes back to the title.
+
+## The story
+
+Twelve cards: a picture, and a few lines typed out below it. A page left alone turns by itself after 8 seconds, and Start leaves the story at any moment. The game's own text is in English; the Chinese is given here and on the game's page.
+
+| When | In the game | 中文 |
+|---|---|---|
+| Start on the title | Lantern Festival night. One paper lantern has hung over Bao's bun stall for three generations. | 元宵灯会之夜。阿包的包子铺上头，一盏纸灯笼已经挂了三代人。 |
+| | Boss Wok wants every stall under his Golden Wok sign. Tonight his crew ran off with the lantern. | 大厨铁锅想让整条街的摊子都挂上他的“金锅”招牌。今晚，他的手下抢了灯笼就跑。 |
+| | No lantern, no stall. That is the rule of the street. Bao rolls up his sleeves. | 没了灯笼，就没了铺子，这是街上的规矩。阿包卷起了袖子。 |
+| Stage 1, Market Street | Chili: Fresh off the grill! | 第一关 夜市。小辣椒：“刚出炉的，趁热！” |
+| Chili beaten | Chili: Ow, ow! The lantern? Mochi took it up over the roofs! | 小辣椒：“哎哟哎哟！灯笼？麻薯带着它上屋顶了！” |
+| Stage 2, the Rooftops | Mochi: Catch me if you can, bun boy! | 第二关 屋顶。麻薯：“追得上我再说，包子小子！” |
+| Mochi beaten | Mochi: Fine, fine! Noodle has it, down at the temple bridge. | 麻薯：“好啦好啦！在面条手里，庙会桥那边。” |
+| Stage 3, Temple Bridge | Noodle: Nobody crosses my bridge. | 第三关 庙会桥。面条：“谁也别想过我的桥。” |
+| Noodle beaten | Noodle: Too late. Wok is hanging it over his own gate. | 面条：“晚了。铁锅正把它往自家大门上挂呢。” |
+| Stage 4, the Golden Wok | Wok: One street. One sign. One wok. | 第四关 金锅酒楼。铁锅：“一条街，一块招牌，一口锅。” |
+| Wok beaten | Wok: ...Your buns were always better than mine anyway. | 铁锅：“……反正你的包子一直比我的好吃。” |
+| | The lantern is back over Bao's stall. Tonight the buns are on the house, even for Wok's crew. THE END | 灯笼回到了阿包的铺子上。今晚包子请客，铁锅的手下也有份。剧终 |
+
+## The stages
+
+Each stage is two fights with a walk between them. When the first fight is won, crates left on the floor break, a chime plays and `GO` blinks at the right: walking right past the middle of the screen slides the whole scene by in depth, running is faster, stopping stops it. After 256 pixels of floor the second fight starts, and its last enemy is the stage's rival. After `STAGE CLEAR!` the arrow returns and Bao walks off the right edge to the next story card.
+
+| Stage | Place | What is there | First fight | Second fight |
+|---|---|---|---|---|
+| 1 | Market Street 夜市 | Bao's own stall with the empty lantern hook, a grill hung with ducks, a noodle cook, a tea stall, masks; flats with lit windows above; shoppers, a cat, a bicycle; wet wine-dark paving with 夜市 painted on it; the backs of spectators' heads in front | Skewer, Skewer | Skewer, Skewer, then **Chili** |
+| 2 | The Rooftops 屋顶 | A skyline with a pagoda and the moon, neon TEA and DUMPLING boards, neighbours at the railing; indigo slabs with lit skylights; a parapet with cats, pigeons and plant pots in front | Tofu, Skewer, Tofu | Skewer, Tofu, then **Mochi** |
+| 3 | Temple Bridge 庙会 | Sky lanterns over the hills; on the far bank a drum tower, a tea stall, a dragon dance, the 庙会 board and the temple gate; a canal with a lit boat and lotus lamps; a stone deck with a red runner; the near railing with its lantern posts in front | Skewer, Tofu, Skewer | Tofu, Skewer, then **Noodle** |
+| 4 | The Golden Wok 金锅 | The great sign with its chasing bulbs, the crew watching from a balcony, kitchens with a cook tossing a flaming wok, jade lions, and the gate where the stolen lantern hangs glowing; jade slabs and a carpet; rope posts and a brazier in front | Tofu, Skewer | **Wok**, with Skewer, Tofu and Tofu coming one at a time |
+
+| Rival | Health | Habit |
+|---|---|---|
+| Chili 小辣椒 | 84 | Rushes in and favours the running punch |
+| Mochi 麻薯 | 80 | Whirls a lot, hops back after a strike, and steps out of Bao's whirl |
+| Noodle 面条 | 96 | Always arrives with a rolling pin, goes for weapons, and pulls out a new pin after a taunt |
+| Wok 铁锅 | 180 | The boss: shrugs off light hits after two in a row, takes half damage from skills |
+
+Skewer (58) and Tofu (46) are the rank and file. Enemies get quicker from fight to fight:
+
+| Fight | Wait before a blow, frames | Between turns, frames | Goes for a weapon | Steps out of a whirl |
+|---|---|---|---|---|
+| 1-1 | 24 | 70 | 16% | never |
+| 1-2 | 22 | 60 | 20% | never |
+| 2-1 | 19 | 44 | 31% | 20% |
+| 2-2 | 18 | 36 | 40% | 25% |
+| 3-1 | 16 | 28 | 45% | 31% |
+| 3-2 | 14 | 22 | 50% | 35% |
+| 4-1 | 14 | 22 | 55% | 39% |
+| 4-2 | 12 | 18 | 60% | 45% |
+
+Bao has 96 health, filled up at the start of every stage; he gets 32 back at the start of a stage's second fight and 24 from a bun.
+
+Measured with scripted players, on the clock the results screen shows, story skipped:
+
+| Player | Whole game | Falls |
+|---|---|---|
+| The recorded `win` run (every move) | 3:23: stage 1 in 0:37, stage 2 in 0:53, stage 3 in 1:00, stage 4 in 0:54 | 0 |
+| Every move, other seeds | 3:23 to 4:44 | 0, and 1 in stage 4 in the longest |
+| Punch and kick only | 3:10 and 3:20 | 0 |
+| Beginner: jab, kick, jump kick | 3:09, 3:11, 3:29 | 0 |
+| Does nothing | knocked out in stage 1 after 1:10 | |
+
+In the recorded run Bao takes 146 damage (12, 63, 37, 34 by stage) and the best chain is 24. Its skills by stage: stage 1 two Bursts and two Blasts, stage 2 two Bursts, stage 3 two Bursts and a Blast, stage 4 three Bursts; no Festival. Other full runs see 2 to 5 Bursts, 0 to 3 Blasts and 0 or 1 Festival a stage. In the logs a skill sometimes finished the last weakened enemy, and never emptied a fight by itself. The scripted beginner now wins without falling, so the game is on the easy side.
 
 ## Chain skills
 
 Every enemy one of Bao's blows strikes adds one to the chain: punches, kicks, the slam, each hit of the whirl, weapons swung or thrown, and a crate or a body he sent flying into someone. A blow that strikes two enemies adds two. From two hits the HUD shows the count in tall digits, the next skill and how many hits it takes (`>8 BURST`, `>16 STEAM`, `>24 FEST`), and a bar that drains as the chain runs out of time.
 
-The chain ends when Bao takes a hit that hurts him, when 128 frames (about 2 seconds) pass without a hit, when a round starts, and after a Lantern Festival.
+The chain ends when Bao takes a hit that hurts him, when 128 frames (about 2 seconds) pass without a hit, when a fight starts or is won, and after a Lantern Festival.
 
 | Hits | Skill | What happens | Damage | Bao cannot be hurt for |
 |---|---|---|---|---|
 | 8 | Lantern Burst 灯笼爆 | A flash on Bao, then a ring of flame runs out from him; enemies within 72 pixels to either side are knocked back and down. Speed-line backdrop | 8 | about 40 frames |
-| 16 | Steam Blast 蒸笼爆 | Every steamer in the market blows: the backdrop turns to steam and every enemy on screen is launched high and drops what he holds | 14 | about 60 frames |
-| 24 | Lantern Festival 灯会 | The sky fills with lanterns and fireworks, and lantern bombs rain on the deck in four volleys, 24 frames apart; the last one launches everyone | 7 a volley, 28 in all | the whole skill and 10 frames after, about 2 seconds |
+| 16 | Steam Blast 蒸笼爆 | The scene behind turns to steam and every enemy on screen is launched high and drops what he holds | 14 | about 60 frames |
+| 24 | Lantern Festival 灯会 | The sky fills with lanterns and fireworks, and lantern bombs rain on the floor in four volleys, 24 frames apart; the last one launches everyone | 7 a volley, 28 in all | the whole skill and 10 frames after, about 2 seconds |
 
 - A skill starts the frame after the hit that reaches its count, whatever Bao is doing, and he keeps full control while it plays. Its name goes up on the banner for 50 frames.
 - Wok takes half damage from all three and is knocked down only by the Festival's last volley.
 - What a skill does adds nothing to the chain, so one skill cannot feed the next; the Burst and the Blast give the chain its full time back. Each skill fires once per chain.
-- A skill can land the knockout. When the last enemy of a round falls, a skill under way stops.
+- A skill can land the knockout. When the last enemy of a fight falls, a skill under way stops.
 - Enemies have no chain and gain nothing.
 - Each hit plays a tick over the hit sound, and its pitch climbs with the count.
+- Every stage has its own steam and festival pictures, in its own colours.
 
-In scripted play the Burst goes off about twice a round and the Blast two to four times a match. The Festival goes off once or twice a match for a player who only punches and kicks, and not at all for the script that uses every move: whirls and weapons knock enemies away, and the chain runs out before the next hit.
+## How the scenes are drawn
 
-## The stage
+Every scene is one flat background layer, as on any game for this console. The depth comes from changing the picture part-way down the screen, eight times a frame, with the cartridge's scanline counter.
 
-The rooftop is one flat background layer, as on any game for this console. The depth comes from changing the picture part-way down the screen, eight times a frame, with the cartridge's scanline counter:
-
-- **Bands that slide.** The screen is cut into nine bands: HUD, sky, market signs, crowd, and five strips of floor. A camera follows the fight by up to 24 pixels each way, and each band scrolls by its own share of that: the skyline barely moves, the signs a little, the nearest strip of floor almost all the way. The floor's lines are drawn converging on one point, so the strips shearing against each other read as a floor running into the distance.
+- **Bands that slide.** The screen is cut into nine bands: the HUD, three bands of scenery, and five strips of floor. A camera follows the fight by up to 24 pixels each way, and each band scrolls by its own share of that: the far band barely moves, the nearest strip of floor almost all the way.
+- **A set of tiles for each band.** A band can bring its own 128 tiles, so nearly every 8 by 8 cell of scenery is its own drawing: the street and the bridge use three sets above the floor, the rooftop and the gate two, and the floor has one more. Each set has up to 8 frames, swapped by switching tile banks and not by redrawing: steam rises, lanterns sway, a cook fans his grill, the dragon dances, bulbs chase round the sign.
+- **A foreground.** The floor's last strip, which nobody can stand on, holds things in front of the fight: spectators' heads, a parapet with cats, a railing with lantern posts, rope posts and a brazier. It moves fastest, which gives the scene most of its depth.
+- **The walk.** During a walk to the right every band slides by its own amount, from 14 pixels for the far sky to 95 for the nearest scenery, while the floor moves 256. Each floor strip is one piece of paving that repeats exactly as often as the strip slides, so at the end the game can put the floor back where it began and nobody sees it.
+- **Colour cycles.** Two a scene, costing no tiles: lanterns glow, neon flickers, water glints, the wok fires pulse on the slabs.
 - **Fighters stay planted.** Every sprite is shifted by the share of the band its feet are in, so nobody slides against the floor. Crates are background tiles and move with their strip.
-- **Tiles that move.** A band can also swap its set of 128 tiles: lanterns sway, the crowd bobs, fireworks go off, in up to 8 frames, by switching tile banks and not by redrawing the picture. Two palette cycles make the lanterns glow and the neon flicker.
-- **The rush.** On a knockout, a slam or the last hit of a whirl, everything above the deck swaps to speed lines for a few frames.
-- **The title** scrolls the same layers past at different speeds behind a logo that stays still.
+- **In the air.** Up to two wisps of steam (street, rooftop) or embers (bridge, gate) drift across when there is sprite room; none start during a chain.
+- **The rush.** On a knockout, a slam or the last hit of a whirl, everything above the floor swaps to speed lines for a few frames.
+- **Story cards** are full screens cut into up to three strips with a tile set each. A rival's card and his beaten card share their tiles: both hold both faces, one of them hidden in black. A colour cycle makes the lantern glow.
+- **The title** scrolls the rooftop's layers past at different speeds behind a logo that stays still.
 
-A split costs 79 processor cycles and spoils one scanline, the one just above the band it starts. The art keeps that line one flat colour everywhere, so nothing tears. Fighters are not drawn smaller when they stand further back: there is no tile room for a second size of every frame.
+A scene is two packed screens (a picture 512 pixels wide), its tile banks and one block of 714 bytes: bands, palettes, cycles, the banks and frame counts of its backdrops. The blocks and screens live in data banks; the game copies the current scene's block into the cartridge's work RAM when a stage loads.
+
+A split costs 79 processor cycles and spoils one scanline, the one just above the band it starts. The art keeps that line one flat colour everywhere, so nothing tears; it is also why the bands are divided by flat lines right across the screen. Fighters are not drawn smaller when they stand further back: there is no tile room for a second size of every frame.
 
 ## Hit feel
 
-Every connecting blow freezes both fighters for a few frames (hitstop), flashes the victim, shakes the screen by the strength of the hit, throws out an impact star or spark, pops up the damage, and counts the combo on the screen. Launched enemies fly, bounce off the deck and the screen edges, and can be juggled. Presses are buffered, so mashing always comes out as a clean combo.
+Every connecting blow freezes both fighters for a few frames (hitstop), flashes the victim, shakes the screen by the strength of the hit, throws out an impact star or spark, pops up the damage, and counts the combo on the screen. Launched enemies fly, bounce off the floor and the screen edges, and can be juggled. Presses are buffered, so mashing always comes out as a clean combo.
 
 | What | Value |
 |---|---|
-| Hitstop, in frames | light 4, heavy 7, launch 9, knockdown 7, KO 14, last KO of a round 22 |
+| Hitstop, in frames | light 4, heavy 7, launch 9, knockdown 7, KO 14, last KO of a fight 22 |
 | Screen shake, in pixels | light 1, heavy and launch 2, crate 2, slam 4, last KO 3 |
 | Knockback, in 1/16 pixel per frame | light 16, heavy 40; launch 24 forward and 56 up; gravity 4 |
 | Heavy hits | a two-stage impact burst for 8 frames plus three sparks thrown outwards; launchers and knockouts also flash the backdrop for 1 frame |
-| Lantern Slam | 12 damage to everyone within 88 pixels across and 18 in depth, launched at 72 up; a 2-frame backdrop flash, and pairs of bursts racing outwards along the deck to about 90 pixels |
+| Lantern Slam | 12 damage to everyone within 88 pixels across and 18 in depth, launched at 72 up; a 2-frame backdrop flash, and pairs of bursts racing outwards along the floor to about 90 pixels |
 | Walls | standing fighters stay between x 24 and 232, flying ones between 32 and 224; a body that hits a wall bounces back at half speed |
 | Juggling | up to 3 hits in the air |
 | Lantern Whirl | up to 28 frames of spin with extra hang time for the first 16; hits on frames 3, 10, 17 and 24 within 28 pixels each side: 3, 3, 3, then 8 with a fling and the rush backdrop for 8 frames; 12 frames of recovery on landing; it breaks crates |
 | Rolling pin | two swings, 7 then 9 damage, reach 46 pixels; thrown 12 and a knockdown; breaks after 5 hits |
 | Frying pan | one swing after 10 frames of wind-up, 14 damage and a launch, reach 44 pixels; thrown 16, launches and bounces on towards the other enemy; breaks after 3 hits |
-| Weapons on the roof | a pin lies on the deck in rounds 1 and 3, a pan in rounds 2 and 3; a crate drops a pan in rounds 1 and 3 and a pin in round 2, unless two weapons are already out; a heavy hit, a launch or a knockdown makes the holder drop it |
-| Rush backdrop | 8 frames on the whirl's last hit, 10 on a slam, 14 on a knockout, 24 on the last knockout of a round |
-| Crowd | the crowd, lanterns and fireworks move at double speed for 60 frames after a knockout, 90 after a slam, 150 after the last knockout |
+| Weapons | a rolling pin lies on the floor at the start of fights 1-1, 3-1 and 4-1, a frying pan in 2-1 and 4-1; one of a fight's two crates drops a pan, or a pin in 2-1 and 3-2; a heavy hit, a launch or a knockdown makes the holder drop what he has |
+| Rush backdrop | 8 frames on the whirl's last hit, 10 on a slam, 14 on a knockout, 24 on the last knockout of a fight |
 | Input | 8-frame buffer; A and B within 2 frames jump; a double tap within 14 frames runs; hold B 14 frames to charge, 30 for a full charge; armed, 14 frames of holding winds up the throw |
-| Bao | 96 HP, plus 24 each round and 24 for a bun |
-| Enemies | Skewer 58 HP, Tofu 46 HP, Wok 180 HP (Wok shrugs off light hits after two in a row). Three in round 1, four in rounds 2 and 3, two at a time |
-| Enemy reactions | 22, 15 and 10 frames in rounds 1, 2 and 3; only one enemy attacks at a time, and the one waiting keeps 16 pixels of depth away |
-| Enemies and the whirl | from round 2, Skewer and Tofu sometimes step out of a whirl and hit Bao as he lands; Tofu has a short whirl of his own |
-| Enemies and weapons | an unarmed Skewer or Tofu within 80 pixels of a free weapon may fetch it; its swing is announced by 14 frames of flashing: 10 damage with the pin, 14 and a knockdown with the pan. Wok never takes one |
+| Enemies | two at a time; only one attacks at a time, and the one waiting keeps 16 pixels of depth away |
+| Enemies and weapons | an unarmed enemy within 80 pixels of a free weapon may fetch it; its swing is announced by 14 frames of flashing: 10 damage with the pin, 14 and a knockdown with the pan. Wok never takes one |
 
-A scripted player that uses every move clears the game in 1:26 (1:34 before the skills); one that does nothing is knocked out after a minute, as before. No enemy number changed in 2.1.0. Three slower scripts that lost in 2.0.0 now win, so the skills make the game easier for a steady player.
-
-Known limits: enemies start each game from the same random seed, so the same button presses always give the same fight; three colours per fighter; when three fighters line up in depth the sprite budget drops a limb, a weapon, half of the whirl's ring or some of the Burst's flames for a frame rather than flicker; a rolling pin lying on the deck is small; the skill banner is in English only (there is no tile room for Chinese characters in every backdrop it has to sit on); after the last knockout of a round the count stays on screen until the round's end card.
+Known limits: enemies start each game from the same random seed, so the same button presses always give the same fight; three colours per fighter, and all fighters share one body, so a rival is a head, three colours and a habit; when three fighters line up in depth the sprite budget drops a limb, a weapon, half of the whirl's ring or some of the Burst's flames for a frame rather than flicker; a rolling pin lying on the floor is small; the banner and the story are in English only (Chinese appears only as hand-drawn signs); the banner blanks the middle of the top band while it shows; on the busiest frames the scene's own animation and some HUD updates wait up to three frames.
 
 ## PocketCart Link
 
@@ -100,11 +166,11 @@ Away from PocketCart the game plays the same and simply skips these.
 | Code | When |
 |---|---|
 | `$01` | The title is on screen |
-| `$02` | A fight starts (Start on the title, play again, try again) |
+| `$02` | A game starts (Start on the title, play again, try again) |
 | `$03` | "YOU WIN!" |
 | `$04` | "TRY AGAIN?" |
 | `$10` | An enemy is knocked out |
-| `$11` | A round is cleared |
+| `$11` | "STAGE CLEAR!" |
 
 For vibration the game sends haptic cues (Link version 2), listed in the next section. It no longer sends the plain rumble of version 1.0, so a host that speaks only Link version 1 gets the events and no vibration. The title shows the line "RUMBLE WITH POCKETCART LINK" only when the host takes cues.
 
@@ -120,9 +186,9 @@ Switch them on from the game's page or the pause menu. In any other emulator the
 |---|---|---|
 | Iron Bao | `03F8:01` | Bao's health never drops. He still flinches and gets knocked about, but cannot be knocked out; the damage number that pops up is 0 |
 | One Hit and Goodnight | `03F9:01` | Any hit from Bao knocks an enemy out, Wok included. Crates and flying enemies that hit someone count too |
-| Straight to Wok | `03FA:01` | A new game starts at round 3. Checked only when a game starts (Start on the title, play again, try again) |
+| Straight to Wok | `03FA:01` | A new game skips the intro, shows the stage 4 card and starts at the Golden Wok. Checked only when a new game starts |
 | Pan for Life | `03FB:01` | Bao always holds a frying pan that never breaks; thrown or dropped, it comes straight back. The Lantern Slam needs empty hands, so it is out while this is on |
-| Endless Combo | `03FC:01` | The chain never runs out of time and never ends when Bao is hit. It still starts again after a Lantern Festival and at the start of a round |
+| Endless Combo | `03FC:01` | The chain never runs out of time and never ends when Bao is hit. It still starts again after a Lantern Festival and when a fight starts or is won |
 
 All but Straight to Wok can be switched on or off in the middle of a fight. With all five off, nothing in the game changes.
 
@@ -132,12 +198,12 @@ All but Straight to Wok can be switched on or off in the middle of a fight. With
 |---|---|---|---|
 | `$01` | Light hit | Bao's jab, cross or snap kick lands | 12 |
 | `$02` | Heavy hit | Bao's uppercut, spinning kick, flying kick, rush punch or slide lands | 32 |
-| `$03` | Slam | The Lantern Slam hits the deck | 20, 25, 55 |
+| `$03` | Slam | The Lantern Slam hits the floor | 20, 25, 55 |
 | `$04` | Knockout | An enemy is knocked out | 45, 35, 110 |
-| `$05` | Boss | Wok walks in at the start of round 3 | 40, 60, 40, 60, 180 |
+| `$05` | Boss | Wok walks in | 40, 60, 40, 60, 180 |
 | `$06` | Pickup | Bao eats the bun | 10, 30, 10 |
 | `$07` | Hurt | Bao takes a hit | 45 |
-| `$08` | Win | A round is cleared, and again at "YOU WIN!" | 30, 40, 30, 40, 160 |
+| `$08` | Win | "STAGE CLEAR!", and again at "YOU WIN!" | 30, 40, 30, 40, 160 |
 | `$10` | Bao is down | Bao is knocked out; this game's own cue | 70, 40, 70, 40, 300 |
 | `$11` | Whirl | One of the first three hits of the Lantern Whirl lands; the last one is a heavy hit | 18, 20, 18 |
 | `$12` | Pan | Bao's frying pan lands, swung or thrown | 60, 30, 90 |
@@ -155,44 +221,53 @@ Measured on this version, on the live PocketCart; the cycle counts come from Mes
 
 | What | Value |
 |---|---|
-| Gates on PocketCart | 341 of 341 |
-| Runs in Mesen, with Link absent | 22 of 22 |
-| Busiest frame in the test runs | 28,195 of the 29,780 processor cycles in a frame; no late frames |
+| Gates on PocketCart | 523 of 523 |
+| Runs in Mesen, with Link absent | 31 of 31 |
+| Busiest frame in the test runs | 27,823 of the 29,780 processor cycles in a frame; no late frames. The worst seen in any scripted game while tuning was 28,181 |
 | Sprites on one line | never more than 8 |
-| Program | 1,813 bytes free in the 32 KB of code, 444 in its fixed part; the music sits in a data bank of its own with 5 KB free, the packed screens in another with 6 KB free |
-| Tiles | 106 KB of the 128 KB used: 51 background banks of 2 KB and one sprite set of 254 tiles |
-| Variables | 14 bytes free below the C stack, 25 in zero page |
+| Program | 3,934 bytes free in the 32 KB of code, 377 in its fixed part. The four data banks of 8 KB have 1,001, 3,878, 4,280 and 2,475 bytes free: packed screens, music and the story's words, scene blocks and card records, and the code and tables that run from work RAM |
+| Tiles | 249 KB of the 256 KB used: 44 KB each for the street, the rooftop and the gate, 40 for the bridge, 32 for the story cards, 38 for the title, logo, fonts and speed lines, 7 for sprites |
+| Variables | 190 bytes free below the C stack, 26 in zero page, 1,282 of the 8,192 in work RAM |
 
 | Run | Frames | Gates | Events | Haptic cues, code × count | Cheats |
 |---|---|---|---|---|---|
 | `boot` | 60 | 10 | `01` | none | |
 | `title` | 300 | 10 | `01` | none | |
-| `moves` | 886 | 29 | `01 02` | 1 × 3, 2 × 5, 3 × 1 | |
-| `camera` | 431 | 11 | `01 02` | none | |
-| `lose` | 4,016 | 16 | `01 02 04 02` | 7 × 11, 16 × 1 | |
-| `win` | 6,524 | 32 | `01 02 10 10 10 11 10 10 10 10 11 10 10 10 10 11 03 02` | 1 × 51, 2 × 16, 3 × 12, 4 × 11, 5 × 1, 6 × 7, 7 × 12, 8 × 4, 17 × 12, 18 × 5, 19 × 7, 20 × 2 | |
-| `combo-burst` | 360 | 15 | `01 02` | 1 × 9, 2 × 1, 19 × 1 | |
-| `combo-steam` | 700 | 15 | `01 02 10 10` | 1 × 12, 2 × 2, 4 × 2, 6 × 1, 19 × 1, 20 × 1 | |
-| `combo-festival` | 4,440 | 19 | `01 02 10 10 10 11 10 10 10 10 11 10 10` | 1 × 66, 2 × 21, 3 × 6, 4 × 9, 5 × 1, 6 × 2, 7 × 4, 8 × 2, 19 × 5, 20 × 2, 21 × 2 | |
-| `combo-reset-hit` | 580 | 12 | `01 02` | 1 × 10, 2 × 1, 6 × 1, 7 × 1, 19 × 1 | |
-| `combo-reset-timeout` | 380 | 11 | `01 02` | 1 × 2, 2 × 1, 6 × 1 | |
-| `cheat-endless-combo` | 712 | 14 | `01 02` | 1 × 2, 2 × 1, 7 × 1 | Endless Combo |
-| `pause` | 336 | 15 | `01 02` | none | |
-| `soak` | 7,230 | 8 | `01 02 10 10 10 11` | 1 × 10, 2 × 11, 3 × 1, 4 × 3, 6 × 3, 7 × 2, 8 × 1, 17 × 3, 18 × 3, 19 × 1 | |
-| `bun` | 300 | 11 | `01 02` | 6 × 1 | |
-| `whirl` | 400 | 18 | `01 02` | 2 × 2, 7 × 1, 17 × 5 | |
-| `weapon` | 719 | 23 | `01 02` | 1 × 1, 2 × 2, 6 × 2, 18 × 3 | |
-| `enemy-weapons` | 1,760 | 14 | `01 02` | 5 × 1, 7 × 7 | Iron Bao, Straight to Wok |
-| `cheat-iron-bao` | 3,852 | 12 | `01 02` | 7 × 12 | Iron Bao |
-| `cheat-one-punch` | 218 | 12 | `01 02 10` | 4 × 1 | One Hit and Goodnight |
-| `cheat-boss-now` | 904 | 13 | `01 02 10 10 10 10 11 03` | 4 × 4, 5 × 1, 6 × 1, 7 × 2, 8 × 2 | Straight to Wok, One Hit and Goodnight |
-| `cheat-pan-in-hand` | 660 | 16 | `01 02` | 7 × 1, 18 × 5 | Pan for Life |
+| `intro` | 5,700 | 18 | `01 02 04 01 02` | 7 × 11, 16 × 1 | |
+| `stage-1` | 2,720 | 27 | `01 02 10 10 10 10 10 11` | 1 × 37, 2 × 12, 4 × 5, 6 × 3, 7 × 1, 8 × 1, 18 × 1, 19 × 3, 20 × 1, 21 × 1 | |
+| `stage-2` | 5,670 | 22 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11` | 1 × 77, 2 × 25, 4 × 11, 6 × 4, 7 × 5, 8 × 2, 18 × 1, 19 × 7, 20 × 3, 21 × 1 | |
+| `stage-3` | 9,530 | 22 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11` | 1 × 119, 2 × 32, 4 × 17, 6 × 11, 7 × 14, 8 × 3, 17 × 7, 18 × 5, 19 × 8, 20 × 3, 21 × 1 | |
+| `stage-4` | 4,960 | 25 | `01 02 10 10 10 10 10 10 11 03 02` | 1 × 19, 2 × 5, 3 × 14, 4 × 6, 5 × 1, 6 × 9, 7 × 14, 8 × 2, 17 × 3, 18 × 4, 19 × 2 | Straight to Wok |
+| `between` | 3,060 | 13 | `01 02 10 10 10 10 10 11` | 1 × 28, 2 × 5, 4 × 5, 6 × 4, 7 × 2, 8 × 1, 17 × 6, 18 × 3, 19 × 2, 20 × 2 | |
+| `story-cards` | 6,118 | 19 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11 03` | 4 × 23, 5 × 1, 6 × 8, 7 × 3, 8 × 5 | One Hit and Goodnight |
+| `checkpoint` | 7,600 | 15 | `01 02 10 10 10 10 10 11 04 02 10 10 10` | 1 × 43, 2 × 7, 4 × 8, 6 × 8, 7 × 17, 8 × 1, 16 × 1, 17 × 6, 18 × 6, 19 × 2, 20 × 2 | |
+| `win` | 14,404 | 34 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11 03 02` | 1 × 112, 2 × 35, 3 × 13, 4 × 23, 5 × 1, 6 × 15, 7 × 25, 8 × 5, 17 × 19, 18 × 14, 19 × 9, 20 × 3 | |
+| `moves` | 966 | 29 | `01 02` | 1 × 3, 2 × 5, 3 × 1, 7 × 2 | |
+| `camera` | 481 | 11 | `01 02` | none | |
+| `lose` | 4,640 | 16 | `01 02 04 02` | 7 × 11, 16 × 1 | |
+| `combo-burst` | 480 | 15 | `01 02` | 1 × 7, 2 × 1, 19 × 1 | |
+| `combo-steam` | 2,020 | 15 | `01 02 10 10 10 10` | 1 × 28, 2 × 6, 4 × 4, 6 × 3, 7 × 1, 18 × 1, 19 × 3, 20 × 1 | |
+| `combo-festival` | 2,440 | 19 | `01 02 10 10 10 10` | 1 × 35, 2 × 12, 4 × 4, 6 × 3, 7 × 1, 18 × 1, 19 × 3, 20 × 1, 21 × 1 | |
+| `combo-reset-hit` | 760 | 12 | `01 02` | 1 × 15, 2 × 2, 7 × 1, 19 × 1 | |
+| `combo-reset-timeout` | 420 | 11 | `01 02` | 1 × 2, 2 × 1, 6 × 1 | |
+| `cheat-endless-combo` | 768 | 14 | `01 02` | 1 × 2, 2 × 1, 7 × 1 | Endless Combo |
+| `skills-every-stage` | 10,780 | 19 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10` | 1 × 101, 2 × 39, 3 × 8, 4 × 21, 5 × 1, 6 × 14, 7 × 8, 8 × 3, 17 × 12, 18 × 6, 19 × 8, 20 × 8, 21 × 5 | Endless Combo |
+| `pause` | 354 | 13 | `01 02` | none | |
+| `soak` | 7,230 | 8 | `01 02 10 10` | 1 × 13, 2 × 9, 3 × 1, 4 × 2, 6 × 1, 7 × 3 | |
+| `bun` | 356 | 11 | `01 02` | 6 × 1 | |
+| `whirl` | 459 | 18 | `01 02` | 2 × 2, 7 × 1, 17 × 5 | |
+| `weapon` | 957 | 23 | `01 02` | 1 × 1, 2 × 2, 6 × 2, 18 × 3 | |
+| `enemy-weapons` | 760 | 14 | `01 02` | 7 × 3 | Iron Bao, Straight to Wok |
+| `cheat-iron-bao` | 4,460 | 12 | `01 02` | 7 × 12 | Iron Bao |
+| `cheat-one-punch` | 273 | 12 | `01 02 10` | 4 × 1 | One Hit and Goodnight |
+| `cheat-boss-now` | 1,360 | 15 | `01 02 10 10 10 10 10 10 11 03` | 4 × 6, 5 × 1, 6 × 3, 7 × 3, 8 × 2 | Straight to Wok, One Hit and Goodnight |
+| `cheat-pan-in-hand` | 769 | 16 | `01 02` | 7 × 1, 18 × 5 | Pan for Life |
 
-The other 5 gates check the ROM file. Cue codes are decimal here, as in `game.json`; 16 is `$10`, 17 is `$11`, 18 is `$12`, 19 to 21 are `$13` to `$15`.
+The other 5 gates check the ROM file. Cue codes are decimal here, as in `game.json`; 16 is `$10`, 17 is `$11`, 18 is `$12`, 19 to 21 are `$13` to `$15`. Together the runs are 100,855 frames, about 28 minutes of game time.
 
-All three skills are reached in plain scripted play, with no cheat: `combo-burst`, `combo-steam` and `combo-festival` are cut from one game of a script that only punches, kicks and slams. `combo-reset-hit` shows a chain of 11 lost to a hit; `combo-reset-timeout` three jabs and a walk away; `cheat-endless-combo` a chain that outlives a hit and a long wait.
+What the runs show: `intro` the three intro pages and the stage 1 card, a fight lost by standing still, then the story skipped with Start; `stage-1` to `stage-4` each stage from its start to its clear with the arrow, the walk and the rival; `between` and `story-cards` the cards between stages, the ending and the results; `checkpoint` a fall in stage 2 and the stage begun again; `win` the whole game with no cheat; `skills-every-stage` the Blast and the Festival in stages 2 to 4. The events and cues a run expects were written down from a recorded run of this build, so those gates catch a later change; they do not prove by themselves that the counts are right.
 
-No run or screenshot covers an enemy stepping out of a whirl and punishing the landing, a skill landing the last knockout of a round, or a Festival cut short by it; those were seen only in scripted play while tuning. No person has played this version, and the game has not been run on a real console.
+No gate checks that a chain ends when it should, that Wok takes half damage from skills, that a skill never empties a fight, that the stolen lantern or any other piece of scenery is where the story needs it, or how a card reads; those rest on the screenshots and the code. No run covers an enemy stepping out of a whirl and punishing the landing, or a fall in stages 1, 3 or 4. No person has played this version, and the game has not been run on a real console; a real cartridge would need an MMC3 board with work RAM.
 
 ## Build
 
@@ -203,20 +278,23 @@ From a checkout of [pocketcart-game-maker](https://github.com/lywedo/pocketcart-
 ./pcart node tools/pcart-check.mjs ../pocketcart-games/games/knuckle-lantern     # the scripted test runs on PocketCart
 ```
 
-Without the container you need Node.js 22 and cc65 2.19. The art is drawn as text in `art/`. `node art/make-bg.mjs` redraws `assets/chr/bg-*.png`, `src/gfx_bg.s` and `src/gfx_bg.h` from it, and checks the stage against the split rules; `node art/make-spr.mjs` redraws `assets/chr/spr-fight.png`, `src/gfx_spr.s` and `src/gfx_spr.h`. Both give the same bytes every time.
+Without the container you need Node.js 22 and cc65 2.19. The art is drawn as text in `art/`; [`art/README.md`](art/README.md) explains how a scene and a card are made. `node art/make-spr.mjs` redraws `assets/chr/spr-*.png` and `src/gfx_spr.*`; then `node art/make-bg.mjs` redraws `assets/chr/bg-*.png` and `src/gfx_bg.*` and checks every scene and card against the split rules; `node art/make-cover.mjs` redraws the cover. All give the same bytes every time.
 
 ## Files
 
 | Path | What |
 |---|---|
-| `src/main.c` | Screens and flow: title, round cards, pause, results, try again |
-| `src/fight.c`, `src/fight.h`, `src/game.h`, `src/hit.s` | Fighters, moves, hits, enemy behaviour, crates, HUD |
+| `src/main.c` | Screens and flow: title, stage cards, pause, stage clear, results, try again |
+| `src/stage.c` | The four stages: who comes in which fight, the rivals' habits, crates, the `GO` arrow and the walk |
+| `src/story.c`, `src/story.h` | The story cards and their words |
+| `src/fight.c`, `src/fight.h`, `src/game.h`, `src/hit.s` | Fighters, moves, hits, enemy behaviour, HUD |
 | `src/whirl.c`, `src/weapon.c`, `src/wdraw.s` | The Lantern Whirl; weapons and how they are drawn |
 | `src/chain.c`, `src/hud.s` | The chain, its three skills and its place on the HUD; fast text and bars for the HUD and the banner |
-| `src/scene.s`, `src/scene.h` | The stage's camera, bands, tile frames, palette cycles, shake, and the rush, steam and festival backdrops |
+| `src/scene.s`, `src/scene.h` | A scene's camera, bands, tile frames, palette cycles, shake, the walk, and the rush, steam and festival backdrops |
 | `src/render.s`, `src/hot.s` | Sprite drawing with a budget of 8 sprites per line, physics, effects |
 | `src/sound.s`, `src/music.s`, `src/sound.h` | The sound engine, songs and sound effects |
 | `src/gfx_bg.*`, `src/gfx_spr.*`, `src/gfx.h`, `assets/chr/` | Graphics tables and tile sheets, written by `art/make-bg.mjs` and `art/make-spr.mjs` |
+| `art/scene-*.mjs`, `art/cards.mjs` | The four scenes and the twelve story cards |
 | `game.json`, `assets/cover.png` | The package: text in English and Chinese, controls, cheats, vibration patterns; the cover, drawn by `art/make-cover.mjs` |
 | `src/runtime.s`, `src/far.s`, `src/pcart.c`, `src/pcart.h`, `src/chr.s`, `cfg/`, `tools/` | From the pocketcart-game-maker `nes-mmc3` template, unchanged |
 | `test/gates.json`, `test/out/` | The scripted test runs and the report of the run this release was built from |
@@ -225,7 +303,7 @@ Without the container you need Node.js 22 and cc65 2.19. The art is drawn as tex
 
 ## Sound
 
-The template has no music, so this game has its own small engine, written for it in assembly: four channels (two pulse, triangle, noise, no samples), byte-code streams with loops and calls, instruments with volume, pitch and arpeggio envelopes, a music clock with a fractional frame step, and three effect slots with priorities that borrow a channel and hand it back. It was written rather than taken from an existing engine so that everything builds from text inside the container, stays small (about 1.8 KB of code), and carries no third-party licence. The songs (title, fight, boss and three jingles) and all sound effects were composed here as note data. Since 2.1.0 that data lives in a far bank, and the build fails if the player that reads it ever links below `$A000`, where the bank is mapped.
+The template has no music, so this game has its own small engine, written for it in assembly: four channels (two pulse, triangle, noise, no samples), byte-code streams with loops and calls, instruments with volume, pitch and arpeggio envelopes, a music clock with a fractional frame step, and three effect slots with priorities that borrow a channel and hand it back. It was written rather than taken from an existing engine so that everything builds from text inside the container, stays small (about 1.8 KB of code), and carries no third-party licence. The songs (title, fight, boss and three jingles) and all sound effects were composed here as note data, which lives in a data bank; the build fails if the player that reads it ever links below `$A000`, where the bank is mapped. Version 3 adds one chime, for the `GO` arrow, and no new song: the four stages share the fight tune, Wok has the boss tune, and the title tune plays over the intro.
 
 ## Licence
 

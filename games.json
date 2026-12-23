@@ -8,27 +8,27 @@
       "author": "lywedo",
       "year": "2026",
       "file": "games/knuckle-lantern/release/knuckle-lantern.nes",
-      "size": 196624,
-      "sha256": "f573e2e401087c5b1dabb10f1aa28f3ea31937de65294fac20f83ce1c0da7c1d",
-      "crc32": "8FCD0FFF",
+      "size": 327696,
+      "sha256": "5158f613b225ab67ee170e7b1b2a769c0f38fdfce67b010eacec901570b118a4",
+      "crc32": "69EC3756",
       "mapper": 4,
       "battery": false,
       "shellColor": "#D9432B",
       "package": {
         "v": 1,
-        "version": "2.1.0",
+        "version": "3.0.0",
         "license": "GPL-3.0-only",
         "title": {
           "en": "Knuckle Lantern",
           "zh": "灯笼擂台"
         },
         "tagline": {
-          "en": "Brainless rooftop brawling under neon. Keep hitting and the skills fire.",
-          "zh": "霓虹灯笼底下，屋顶开打。连击不断，大招自己放！"
+          "en": "Chase the stolen lantern across four neon stages. Keep hitting, skills fire.",
+          "zh": "追着被偷的灯笼，一路向右打穿四关。连击不断，大招自己放！"
         },
         "description": {
-          "en": "Festival night, and the rival food stalls want your rooftop. You are Bao, a bun cook with very fast fists.\nNothing to memorise: chain punches and kicks, launch thugs into the night sky and juggle them. Jump and press B for the Lantern Whirl. Grab a rolling pin or a frying pan. The thugs grab them too.\nKeep hitting and skills go off by themselves: Lantern Burst at 8 in a row, Steam Blast at 16, Lantern Festival at 24. Get hit or stop too long and the count is gone.\nThree rounds, then Wok: tall hat, big moustache, and light jabs barely bother him.\nOn phones that can vibrate, you feel every hit.",
-          "zh": "庙会之夜，灯笼高挂，对手摊档的打手盯上了你的屋顶。你是包子铺的小厨师阿包，拳头比刚出笼的包子还烫。\n不用背招式，放开了打就行：连拳连脚，把人挑上天，空中追打。跳起来按 B 就是“灯笼旋风”。地上的擀面杖和平底锅捡起来就能抡、能扔，不过小心，打手们也会抢。\n连击不断，大招自己放：连中 8 下“灯笼爆”，16 下“蒸笼爆”，24 下“灯会”，满天灯笼砸下来。挨了打，或者停手太久，连击就清零。\n三回合打到底，压轴的是大厨“铁锅”：帽子高，胡子翘，轻拳轻脚他根本不放在眼里。\n手机支持震动的话，每一拳都有手感。"
+          "en": "Lantern Festival night. Boss Wok's crew stole the paper lantern that hung over your bun stall for three generations, and no lantern means no stall. You are Bao, a bun cook with very fast fists.\nChase it right through four stages: Market Street, the Rooftops, Temple Bridge and the Golden Wok. Win a fight, follow the GO arrow, and get past Chili, Mochi and Noodle to reach Wok. A short story plays in between.\nNothing to memorise: punch, kick, juggle, whirl, swing a pin or a pan. Keep hitting and skills fire by themselves at 8, 16 and 24 in a row.\nOn phones that can vibrate, you feel every hit.",
+          "zh": "元宵灯会之夜，大厨“铁锅”的手下偷走了包子铺挂了三代的纸灯笼。街上的规矩：没了灯笼，就没了铺子。你是小厨师阿包，拳头比刚出笼的包子还烫。\n一路向右追过四关：夜市、屋顶、庙会桥、金锅酒楼。打完一波，跟着 GO 箭头往右走；小辣椒、麻薯、面条挨个拦路，最后是铁锅。关卡之间有小故事，可以跳过。\n不用背招式：拳、脚、空中追打、灯笼旋风，擀面杖和平底锅捡起来就抡。连击不断，连中 8、16、24 下，大招自己放。\n手机支持震动的话，每一拳都有手感。"
         },
         "controls": [
           {
@@ -47,7 +47,7 @@
               "zh": "方向键"
             },
             "action": {
-              "en": "Walk; up and down move along the deck",
+              "en": "Walk; up and down move nearer and farther",
               "zh": "走动，上下可前后走位"
             }
           },
@@ -59,6 +59,16 @@
             "action": {
               "en": "Run",
               "zh": "奔跑"
+            }
+          },
+          {
+            "input": {
+              "en": "GO arrow",
+              "zh": "GO 箭头"
+            },
+            "action": {
+              "en": "Walk right to the next fight; after a stage, off the edge",
+              "zh": "往右走进入下一场；过关后走出右边，前往下一关"
             }
           },
           {
@@ -113,22 +123,12 @@
           },
           {
             "input": {
-              "en": "Run, then B",
-              "zh": "奔跑中按 B"
+              "en": "Run, then B or A",
+              "zh": "奔跑中按 B 或 A"
             },
             "action": {
-              "en": "Rush punch (launches)",
-              "zh": "冲刺拳，把人打飞"
-            }
-          },
-          {
-            "input": {
-              "en": "Run, then A",
-              "zh": "奔跑中按 A"
-            },
-            "action": {
-              "en": "Sliding tackle (trips)",
-              "zh": "滑铲，把人绊倒"
+              "en": "Rush punch (launches) or sliding tackle (trips)",
+              "zh": "冲刺拳把人打飞，或滑铲把人绊倒"
             }
           },
           {
@@ -173,22 +173,22 @@
           },
           {
             "input": {
-              "en": "Start",
-              "zh": "Start"
+              "en": "A or B in the story",
+              "zh": "故事画面按 A 或 B"
             },
             "action": {
-              "en": "Start, pause, play again",
-              "zh": "开始、暂停、再来一局"
+              "en": "Show the whole page, then turn it; Start skips the story",
+              "zh": "显示整页，再按翻页；按 Start 跳过故事"
             }
           },
           {
             "input": {
-              "en": "B after a game",
-              "zh": "一局结束后按 B"
+              "en": "Start",
+              "zh": "Start"
             },
             "action": {
-              "en": "Back to the title",
-              "zh": "返回标题画面"
+              "en": "Start, pause; after a fall, retry the stage (B: title)",
+              "zh": "开始、暂停；倒下后从本关重来（按 B 回标题）"
             }
           }
         ],
@@ -231,8 +231,8 @@
               "zh": "直面铁锅"
             },
             "description": {
-              "en": "Skip to round 3 and face Wok at once. Only checked when a game starts, so switch it on before you press Start.",
-              "zh": "跳过前两回合，开局就和铁锅正面较量。只在新一局开始时生效，请先打开再按 Start。"
+              "en": "Skip to the last stage, the Golden Wok, and face Wok at his own gate. Only checked when a game starts, so switch it on before you press Start.",
+              "zh": "跳过前三关，开局直接杀到金锅酒楼门前会会铁锅。只在新一局开始时生效，请先打开再按 Start。"
             },
             "code": [
               "03FA:01"
@@ -259,8 +259,8 @@
               "zh": "连击不断"
             },
             "description": {
-              "en": "The hit count never runs out and never drops when Bao is hit. It starts again only after a Lantern Festival or a new round.",
-              "zh": "连击数不会超时清零，阿包挨打也不会断。只有放完“灯会”或新回合开始，才重新计数。"
+              "en": "The hit count never runs out and never drops when Bao is hit. It starts again only after a Lantern Festival or when a fight is won.",
+              "zh": "连击数不会超时清零，阿包挨打也不会断。只有放完“灯会”或打赢一场，才重新计数。"
             },
             "code": [
               "03FC:01"
@@ -347,37 +347,37 @@
         },
         "cover": {
           "file": "cover.png",
-          "size": 26699,
-          "sha256": "fd8cef8b8e6b338a9a87096e810c6020d0a05b2444dd573754a3b76ef09b73d9",
+          "size": 31066,
+          "sha256": "3157f117e1884c120b649a2d86e79d68dba8f1514150b4d23d980679d710e4a2",
           "width": 960,
           "height": 512
         },
         "screenshots": [
           {
             "file": "shot-1.png",
-            "size": 14751,
-            "sha256": "51a7ec0bff4ec623d46bd0ba31ac3c6691e4d6f43610336d9050420a30d665ba",
+            "size": 15762,
+            "sha256": "640c3b9a552f95dd38a898a9b595de825e3dcbbefe1ccdbfb43891984c248d5e",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-2.png",
-            "size": 14245,
-            "sha256": "4015ec7b7f48a23d772e2424dee2319be8d25008d7c8da15d4813e9bacd99dfc",
+            "size": 12196,
+            "sha256": "57752ac21b8bd45aa1d3851748e5124788299f76500eb31f39b260f358629abe",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-3.png",
-            "size": 13797,
-            "sha256": "dbc60776032fa2420d4d426100ee8c322190e4a863260e2256e6bf7287ab533c",
+            "size": 15727,
+            "sha256": "354782cdb2b9255a1d3f3d577343bed6eb631ab09817b4c4b9a4861c1a9dc2d4",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-4.png",
-            "size": 13725,
-            "sha256": "f5790191dfe57f08e05454b45894ce06c4378ecc00ea5f67d169d1b2071eea6c",
+            "size": 18315,
+            "sha256": "e24b0ac76959696661131ed8567a346d4575ffc9efa1dad216a4eb02856bceb7",
             "width": 256,
             "height": 240
           }
