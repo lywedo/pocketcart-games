@@ -2,14 +2,15 @@
 
 .include "chr.inc"
 
-.export _scene_open, _scene_close, _scene_tick, _scene_rush
+.export _scene_open, _scene_close, _scene_tick, _scene_rush, _scene_look
 .export scn_row
-.exportzp scn_off
+.exportzp scn_off, _scn_left, _scn_dark
 
 .import _pc_split_begin, pc_split_add, pc_split_copy, pc_split_reuse, pc_band_x, pc_band_bank
 .import _pc_chr_slot, _pc_pal
 .importzp pc_split_xlo, pc_split_xhi, pc_split_bank, _pc_scroll_x, _pc_pal_dirty
 .import _f_on, _f_ko, _f_x, _rnd_shake, _hold_jobs, _hype
+.import _gfx_pal_stage, _gfx_pal_steam, _gfx_pal_fest
 .importzp ptr1, tmp1, tmp2
 
 NF         = 3
@@ -25,6 +26,9 @@ CAM_MID    = 32
 CAM_REACH  = 24
 HALF       = $80
 RUSH_LEAD  = 2                  ; the band above the deck whose scroll the others take during a rush
+LOOK_FEST  = 2                  ; as in scene.h
+FEST_FRAMES = 8
+FEST_HOLD   = 3                 ; the loop lasts as long as the gap between two volleys
 
 B_LINE  = 0
 B_MOVE  = 1
@@ -52,7 +56,12 @@ an_at:    .res ANIMS
 anims:    .res 1
 cy_left:  .res CYCLES
 cy_step:  .res CYCLES
-rush:     .res 1
+_scn_left:
+rush:     .res 1                ; frames left of the backdrop that look names; look 0 means speed lines
+look:     .res 1
+_scn_dark: .res 1
+fest_at:  .res 1                ; twice the festival's frame
+fest_left: .res 1
 dirty:    .res 1
 shaken:   .res 1
 which:    .res 1
@@ -63,10 +72,45 @@ weight:   .res BANDS
 
 .segment "CODE"
 
+.segment "RODATA"
+
+pal_lo:   .lobytes _gfx_pal_stage, _gfx_pal_steam, _gfx_pal_fest
+pal_hi:   .hibytes _gfx_pal_stage, _gfx_pal_steam, _gfx_pal_fest
+
+.segment "CODE"
+
 _scene_rush:
+    ldx look
+    bne @skill
     clc
     adc #$01
     sta rush
+@skill:
+    rts
+
+_scene_look:
+    sta look
+    tax
+    lda pal_lo,x
+    sta ptr1
+    lda pal_hi,x
+    sta ptr1+1
+    ldy #$0f
+@colour:
+    lda (ptr1),y
+    sta _pc_pal,y
+    dey
+    bpl @colour
+    sta _scn_dark
+    sta _pc_pal+$10             ; the console keeps one backdrop colour for both halves of the palette
+    sta _pc_pal+$14
+    sta _pc_pal+$18
+    sta _pc_pal+$1c
+    lda #$01
+    sta _pc_pal_dirty
+    sta fest_left
+    lda #2 * FEST_FRAMES - 2
+    sta fest_at
     rts
 
 _scene_close:
@@ -92,7 +136,10 @@ _scene_open:
     lda #$00
     sta _pc_scroll_x
     sta rush
+    sta look
     sta anims
+    lda _pc_pal
+    sta _scn_dark
     lda _rnd_shake
     sta shaken
     lda #CAM_MID
@@ -288,12 +335,19 @@ _scene_tick:
     beq @slow
     jsr animate
 @slow:
+    lda look                    ; the palette cycles would paint over a skill's colours
+    bne @calm
     jsr recolour
 @calm:
     lda rush
     beq @steady
-    dec rush
     inc dirty
+    dec rush
+    bne @steady
+    lda look
+    beq @steady
+    lda #$00
+    jsr _scene_look
 @steady:
     lda _rnd_shake
     cmp shaken
@@ -351,9 +405,18 @@ place:
     lda rush
     beq @done
     lsr a
+    ldx look
+    beq @lines
+    cpx #LOOK_FEST
+    beq @fest
+    and #$02
+    adc #CHR_BG_STEAM
+    bne @bank
+@lines:
     and #$01
     asl a
     adc #CHR_BG_RUSH
+@bank:
     sta tmp1
     lda pc_band_x+RUSH_LEAD,y
     sta tmp2
@@ -368,6 +431,28 @@ place:
     dex
     bne @fast
 @done:
+    rts
+
+; The festival keeps every band's scroll: its banks hold the same picture, lit up.
+@fest:
+    lda fest_at
+    dec fest_left
+    bne @held
+    ldx #FEST_HOLD
+    stx fest_left
+    clc
+    adc #$02
+    and #2 * FEST_FRAMES - 1
+    sta fest_at
+@held:
+    clc
+    adc #CHR_BG_FEST_SKY
+    sta pc_band_bank+1,y
+    lda fest_at
+    clc
+    adc #CHR_BG_FEST_MARKET
+    sta pc_band_bank+2,y
+    sta pc_band_bank+3,y
     rts
 
 ; One pixel towards the mean of the fighters' x, at a quarter of its distance from the middle.

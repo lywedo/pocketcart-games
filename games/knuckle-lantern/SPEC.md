@@ -567,3 +567,169 @@ No person has played this balance yet; `PLAYTEST.md` is where that verdict goes.
 ### 17.14 Originality of the additions
 
 Section 14a still holds. What version 2 takes from the genre and the console: weapons that lie on the floor and can be swung, thrown and knocked out of a hand; a spinning attack in the air; bands of the screen that scroll at different speeds. What is this game's own: the rolling pin and the frying pan as a cook's weapons, every frame of the whirl, the swings and the bursts, the rooftop with its ring, signs, crowd and skyline, the title screen and the cover. No name, sprite, sound, screen layout or number comes from another game.
+
+## 18. Version 2.1.0: chain skills, 2026-12-23
+
+Hits in a row on enemies now pay out. The counter that was a small line of text becomes the centre of the fight: at 8, 16 and 24 hits a skill goes off by itself, each bigger than the last. No new button, and the moves, rounds, enemies and weapons of 2.0.0 stay as they are. Numbers below are where tuning starts; 18.11 will record where they end.
+
+### 18.1 The chain
+
+- **What counts.** Each enemy struck by a blow that Bao caused adds one: punches, kicks, the Lantern Slam, every hit of the Lantern Whirl, weapon swings, a thrown weapon, a crate or an enemy that Bao sent into another enemy. One blow that strikes two enemies adds two. A blow on an enemy who is already out adds nothing.
+- **What does not count.** Damage done by a skill adds nothing, so one skill cannot feed the next; it restarts the window instead. Enemies hitting each other add nothing.
+- **The window.** 90 frames (1.5 s) from the last counted hit. It does not run during hitstop or while a skill is playing.
+- **What ends it.** Bao takes a hit that hurts him (a hit while he is invulnerable does not count); the window runs out; a round starts; the Lantern Festival ends (the chain is spent and starts again from nothing).
+- **Skills.** Each threshold fires once per chain. Reaching it is the trigger: the skill starts on the next frame, whatever Bao is doing, and he keeps full control while it plays.
+- Enemies have no chain and gain nothing.
+
+### 18.2 The three skills
+
+| | 8 hits | 16 hits | 24 hits |
+|---|---|---|---|
+| Name | LANTERN BURST 灯笼爆 | STEAM BLAST 蒸笼爆 | LANTERN FESTIVAL 灯会 |
+| What happens | Bao's lantern bursts: a ring of flame runs out from him | Every steamer in the market blows at once: the backdrop turns to steam | The sky fills with lanterns and fireworks and lantern bombs rain on the deck in four volleys, 24 frames apart |
+| Who is hit | Enemies within 72 px to either side, on any floor strip | Every enemy on screen | Every enemy on screen, every volley |
+| Damage | 10 | 16 | 8 a volley, 32 in all |
+| Reaction | Knocked back and down, away from Bao | Launched high; a held weapon drops | Staggered by volleys 1 to 3, launched by the last |
+| Wok | Half damage (5), staggered, not knocked down | Half damage (8), staggered, not knocked down | Half damage (4 a volley), knocked down only by the last volley |
+| Bao cannot be hurt for | 40 frames | 60 frames | The whole skill and 10 frames after (about 110) |
+| Hitstop, shake | 8 frames, 10 frames | 12 frames, 16 frames | 4 frames a volley, 14 on the last; a shake on each |
+| Backdrop | Rush backdrop 10 frames, backdrop flash | Steam backdrop 30 frames, white flash | Festival sky and market for the whole skill, a flash on each volley |
+| Sprites | The flame ring, from the hit-effect sprites | Steam puffs over each enemy | Lantern bombs: at most 6 in the air, staggered so no line holds more than 8 sprites |
+| Sound | `SFX_BURST` | `SFX_STEAM` | `SFX_FEST`, and a boom on each volley |
+| Cue | `$13` | `$14` | `$15`, and the heavy cue `$02` on volleys 2 to 4 |
+| Banner | `LANTERN BURST!` | `STEAM BLAST!` | `LANTERN FESTIVAL` |
+
+- A skill may land the blow that knocks an enemy out, the Wok included. A knockout by a skill still sends event `$10` and plays the knockout as 2.0.0 does.
+- A skill hits an enemy who is lying down (he bounces) but not one who is already out.
+- Hits Bao lands during the Burst and the Blast still count. During the Festival the counter is held, and when the last volley has landed the chain goes back to nothing.
+- A skill that is due while another is still playing waits for it to finish.
+
+### 18.3 The counter on screen
+
+The player's name and health bars move up one row (names row 1, bars row 2), which frees rows 3 and 4 for the chain. From two hits it shows:
+
+- the count in the big font, two rows tall;
+- `HITS` and, beside it, the next threshold and its skill (`>8 BURST`, `>16 STEAM`, `>24 FEST`), so the screen itself says what the chain is for;
+- a bar that drains as the window runs out and is full again on every hit.
+
+Every counted hit pops a spark on the count; from 8 hits the spark is the larger burst. Reaching a threshold flashes the backdrop and puts the skill's name on the banner (18.2), in the big font, for about 50 frames, then clears so the backdrop shows. If the scene art delivers the hanzi block (18.6), the banner is the short English name and the Chinese name together: `BURST 灯笼爆`, `STEAM 蒸笼爆`, `FESTIVAL 灯会`; without it the banner is English and the Chinese names live in the package text. One HUD job a frame, as before; the count is drawn first.
+
+The results screen keeps its best chain.
+
+### 18.4 Sound and cues
+
+- Every counted hit from the second plays a short tick over the hit sound. Its pitch climbs a five-note scale with the count and stops climbing at 24.
+- Three skill sounds, each its own shape: a whoosh into a boom (Burst), a rising hiss into a thump (Blast), a whistle and a spread of booms (Festival).
+- Cues: `$13` Burst `[25, 20, 60]`, `$14` Blast `[30, 25, 30, 25, 90]`, `$15` Festival `[40, 30, 40, 30, 40, 30, 200]`. A skill's cue beats every other cue of its frame.
+- Events do not change.
+
+### 18.5 The fifth cheat
+
+Switch 4, `endless-combo` (`03FC:01`), "Endless Combo" / 连击不断: the chain never ends by time and never ends when Bao is hit. It still starts again after a Lantern Festival and at the start of a round.
+
+### 18.6 Graphics contract for 2.1.0
+
+Nothing that exists moves: no tile index, table or constant of 2.0.0 changes.
+
+**Scene art** adds to `src/gfx_bg.h` and its banks:
+
+| Name | What it is |
+|---|---|
+| `GFX_BANK_STEAM`, `GFX_STEAM_FRAMES` (2) | A steam backdrop used exactly as the rush backdrop is: on the sky, market and crowd bands, all on the market band's scroll. White and pale billows rising, readable as steam at a glance |
+| `GFX_BANK_FEST_SKY`, `GFX_BANK_FEST_MARKET`, `GFX_FEST_FRAMES` | The sky and market banks redrawn for the festival, tile for tile in the same places: a sky full of rising lanterns and bursting fireworks, a market with every lantern and sign at full glow. At least 2 frames each |
+| `gfx_pal_fest[16]`, `gfx_pal_steam[16]` | The four stage background palettes while each backdrop shows. The deck palette may change too if that sells the light |
+| `GFX_HANZI_BASE`, `GFX_HANZI_COUNT` | Optional. Five 16x16 glyphs, four tiles each, in the order 灯 笼 爆 蒸 会, at the same tile indices in every bank the sky band can show (sky frames, rush, steam, festival sky). Leave both names out if any of those banks lacks the room |
+| Title | One line that fits the screen: `CHAIN HITS FOR SKILLS` |
+
+**Sprite art** adds to the end of the `FX_` list in `src/gfx_spr.h`, inside the 11 free sprite tiles:
+
+| Name | What it is |
+|---|---|
+| `FX_LBOMB0`, `FX_LBOMB1` | A falling lantern bomb, 16x16, two frames (lit fuse, swing). At most 8 tiles |
+| `FX_FLAME` | One flame tongue for the Burst ring, 8x8, drawn so that flipping it gives the other three directions |
+| `FX_PUFF` | One steam puff, 8x8 |
+
+### 18.7 Balance
+
+- The skills are a reward on top of 2.0.0. No enemy number changes unless the all-moves script wins more than 15% faster than its 1:34; then thresholds or skill damage move first.
+- Target: a script that plays every move sets off the Burst in most rounds, the Blast once or twice a match and the Festival no more than about once a match. A script with only jab, kick and jump kick sets off the Burst at least once a match.
+- To be measured again and written in 18.11: the all-moves win time and damage taken, the beginner script's result, the time an idle player lasts (the skills cannot help him, so 60.3 s should hold), and how often each skill fires in each script's match.
+
+### 18.8 Room
+
+The home program had 788 bytes free and the game's memory 26 bytes. The gameplay build makes room first, without touching `cfg/`, `tools/` or the runtime (they stay equal to the template):
+
+- The music data (about 3.2 KB) moves to a far bank. Whatever reads it must sit at `$A000` or above, or go through a short routine in the fixed block; the link fails if that ever stops being true.
+- Memory comes from packing what is there. The stack size and the linker file do not change without the lead's word.
+
+### 18.9 Limits
+
+Unchanged from 17.8: zero late frames in every run, worst frame at most 28,500 of 29,780 cycles, at most 8 sprites on a line in every recorded frame, the build identical twice over. The frame a skill starts on is the heaviest new frame: its work is spread over the frames that follow (one enemy's damage a frame is fine) rather than done at once.
+
+### 18.10 Runs for 2.1.0
+
+Every run is recorded again (the HUD moved). Added, each with screenshots:
+
+| Run | What it proves |
+|---|---|
+| `combo-burst` | A chain of 8: the count, the tag and the bar on screen, then the Burst: ring, banner, enemies down, cue `$13` |
+| `combo-steam` | A chain of 16: the Blast with its backdrop, cue `$14` |
+| `combo-festival` | A chain of 24: the Festival with its sky, the bombs in the air, the last volley, cue `$15`; the chain is back to nothing after it; no late frame anywhere in the skill |
+| `combo-reset-hit` | A chain of at least 3, Bao is hit, the count is gone |
+| `combo-reset-timeout` | A chain of at least 3, nobody is touched for longer than the window, the count is gone |
+| `cheat-endless-combo` | With the switch on, the chain outlives both a hit on Bao and a long wait |
+
+A run that needs a cheat switch to reach its chain says so in its name or its note; the report says which skills were reached in plain play.
+
+### 18.11 As built: where the numbers ended
+
+| | Burst | Blast | Festival |
+|---|---|---|---|
+| Hits in a row | 8 | 16 | 24 |
+| Damage (Wok takes half) | 8 | 14 | 7 a volley, 28 in all |
+| Hitstop, in frames | 8 | 12 | 4 a volley, 14 on the last |
+| Bao cannot be hurt for | about 40 frames | about 60 | the skill and 10 frames after, about 118 |
+
+- **Window:** 128 frames (2.1 s), up from the 90 this section started with: at 90 no script reached the Festival in plain play. The bar loses a quarter of a tile every 4 frames.
+- **Several enemies:** each enemy a blow strikes adds one. A body thrown by a skill adds nothing.
+- **A skill's damage** lands on one enemy a frame, over two frames, to keep the frame it starts on inside the time limit.
+- **Banner:** English, 50 frames. No hanzi: the rush bank is full, and the banner's tiles must be in every bank the sky band can show.
+- **Changed from the plan:** Bao flashes during a skill; during a Burst the victims' own impact sparks are left out so the hit-effect sprites can carry the flames, and the ring flies about 8 frames after the flash on Bao; a skill under way stops when the last enemy of a round falls, so a Festival can be cut short; after the last knockout the count stays on screen until the round's end card.
+- **Sprites:** the ring, the puffs and the bombs use the 14 hit-effect sprites. When fighters stand on one line the 8-sprite limit thins the ring.
+
+**Scripted players, 2.0.0 against 2.1.0.** The number in a name is the frames between attacks ("all" uses 5); "v1" has no whirl or weapons, "beg" has no slam either.
+
+| Script | 2.0.0 | 2.1.0 | Damage taken in 2.1.0 | Burst / Blast / Festival in the match |
+|---|---|---|---|---|
+| all | won 94.1 s | won 86.4 s | 78 | 7 / 2 / 0 |
+| all-6 | won 90.1 s | won 91.6 s | 108 | 6 / 1 / 0 |
+| all-7 | lost 109.6 s | won 76.6 s | 14 | 6 / 3 / 0 |
+| all-8 | lost 88.8 s | won 88.9 s | 37 | 5 / 2 / 0 |
+| v1 | won 95.1 s | won 80.7 s | 35 | 5 / 2 / 1 |
+| v1-7 | won 99.9 s | won 86.6 s | 101 | 6 / 2 / 2 |
+| beg-12 | lost 73.6 s | won 75.5 s | 75 | 7 / 3 / 1 |
+| beg-14 | lost 94.0 s | lost 61.0 s | 103 | 5 / 3 / 1 |
+| beg-16 | lost 82.1 s | lost 84.0 s | 152 | 6 / 4 / 1 |
+| beg-18 | lost 79.8 s | lost 81.1 s | 153 | 7 / 3 / 1 |
+| idle | out at 60.3 s | out at 60.3 s | 97 | 0 / 0 / 0 |
+
+- The all-moves win is 8% faster than in 2.0.0, inside the 15% of 18.7, so no enemy number changed.
+- The Burst fires about twice a round, more often than the "most rounds" of 18.7; the Blast two to four times a match; the Festival not at all for the all-moves scripts (whirls and weapons knock enemies away and break the chain; their best was 23) and once or twice for punch-and-kick play.
+- Three scripts that lost in 2.0.0 now win. If a person finds the game too easy, the window is the first number to shorten.
+
+| Limit | 2.1.0 |
+|---|---|
+| Gates on PocketCart | 341 of 341 over 22 runs, no late frame, at most 8 sprites on a line |
+| Runs in Mesen, Link absent | 22 of 22 |
+| Worst frame | 28,195 of 29,780 cycles in the recorded runs (`combo-steam` and `combo-festival`, frame 460); 28,241 in unrecorded script games |
+| Home program | 1,813 bytes free (the music's 3.2 KB moved to far bank 1, which has 5,114 free) |
+| Fixed block, far bank 0 | 444 and 6,242 bytes free |
+| Memory | 14 bytes free below the C stack, 25 in zero page |
+| Tiles | 106 KB of 128 KB: steam 4 KB, festival sky and market 16 KB each |
+| ROM | 196,624 bytes, sha256 `f573e2e401087c5b1dabb10f1aa28f3ea31937de65294fac20f83ce1c0da7c1d`, identical over three builds |
+
+All three skills were reached in plain scripted play, with no cheat: `combo-burst`, `combo-steam` and `combo-festival` are cut from one game of the v1-7 script. `combo-reset-hit` is plain play (a chain of 11 lost to a hit); `combo-reset-timeout` is scripted (three jabs, then walking away); `cheat-endless-combo` needs its switch. No person has played this version.
+
+### 18.12 Originality
+
+Section 14a still holds. A hit counter that rewards a long chain is common to the genre. This game's own: skills that fire by themselves at fixed counts, their night-market shapes (the lantern, the steamers, the festival), their names, pictures and sounds.

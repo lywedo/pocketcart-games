@@ -5,6 +5,7 @@ import { WEAPON_POSES } from "./weapons.mjs";
 
 export const NEW_FX_NAMES = [
   "BURST0", "BURST1", "BURST2", "RING0", "RING1", "STREAK", "ICON_PIN", "ICON_PAN",
+  "LBOMB0", "LBOMB1", "FLAME", "PUFF",
 ];
 
 const CRESCENT = `
@@ -98,4 +99,72 @@ export const NEW_FX = {
   },
   ICON_PIN: { weapon: WEAPON_POSES.PIN.GROUND, cx: 0, cy: -4 },
   ICON_PAN: { weapon: WEAPON_POSES.PAN.GROUND, cx: 0, cy: -4 },
+  LBOMB0: {
+    cx: 8, cy: 8,
+    art: `
+      ......w.w.......
+      .......ww.w.....
+      .......yw.......
+      ....yyyyyyyy....
+      ...rrryrryrrr...
+      ..rrryrrrryrrr..
+      .rrryrryyrryrrr.
+      .rrryrywwyryrrr.
+      .rrryrywwyryrrr.
+      .rrryrywwyryrrr.
+      ..rrryryyryrrr..
+      ...rrryrryrrr...
+      ....yyyyyyyy....
+      .......yy.......
+      ......ryyr......
+      ......ryyr......
+    `,
+  },
+  LBOMB1: {
+    cx: 8, cy: 8,
+    art: `
+      ........w..w....
+      .......w.ww.....
+      .........yw.w...
+      ......yyyyyyyy..
+      ....rrryrryrrr..
+      ...rrryryyryrrr.
+      ..rrryrywwyryrrr
+      ..rrryrywwyryrrr
+      .rrryrywwyryrrr.
+      .rrryrywwyryrrr.
+      .rrryryyryrrr...
+      ..rrryrryrrr....
+      ..yyyyyyyy......
+      ....yy..........
+      ..ryyr..........
+      .ryyr...........
+    `,
+  },
+  FLAME: {
+    cx: 4, cy: 4,
+    art: `
+      .....r.r
+      ..r.ryyr
+      .ryrryyr
+      .ryyywyr
+      ryywwwyr
+      ryywwwyr
+      .ryyyyr.
+      ..rrrr..
+    `,
+  },
+  PUFF: {
+    cx: 4, cy: 4,
+    art: `
+      ...www..
+      .wwwwww.
+      wwwww.ww
+      wwwwww.w
+      wwwwww.w
+      .www..ww
+      wwwwwww.
+      .ww.ww..
+    `,
+  },
 };

@@ -20,6 +20,9 @@ extern unsigned char u, d, e, t, st, mv, k, ci, att, vic, wi;
 #pragma zpsym ("vic")
 #pragma zpsym ("wi")
 
+/* Who caused a blow: an enemy, Bao, or one of his skills, which adds nothing to the chain. */
+enum { SRC_ENEMY, SRC_BAO, SRC_SKILL };
+
 /* The hit apply_hit() deals. hs and hc replace its sound and its cue when they are not 0. */
 extern unsigned char hk, hd, hy, hdir, bao_src, hs, hc;
 extern unsigned char w, tol, jug_max;
@@ -34,7 +37,7 @@ extern unsigned char buf_a, buf_b, buf_j, air_used;
 #define NEG(v) ((v) & 0x80)
 
 /* Cue strengths, weakest first. */
-enum { Q_NONE, Q_PICKUP, Q_LIGHT, Q_WHIRL, Q_PAN, Q_HEAVY, Q_SLAM, Q_KO };
+enum { Q_NONE, Q_PICKUP, Q_LIGHT, Q_WHIRL, Q_PAN, Q_HEAVY, Q_SLAM, Q_KO, Q_BURST, Q_STEAM, Q_FEST };
 extern unsigned char cue;
 #pragma zpsym ("cue")
 
@@ -47,6 +50,13 @@ void __fastcall__ start_move(unsigned char m);
 void apply_hit(void);
 void crate_scan(void);
 void ai_move(void);
+void dizzy_off(void);
+extern const unsigned char bit_tab[3];
+
+/* chain.c */
+void chain_hit(void);
+void chain_end(void);
+void chain_tick(void);
 
 /* hit.s: can_hit() asks about vic; hit_scan() calls hit_land() for each blow that reaches somebody. */
 unsigned char can_hit(void);

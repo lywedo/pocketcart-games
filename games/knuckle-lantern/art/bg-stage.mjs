@@ -60,7 +60,7 @@ const TOWERS = [
   [230, 58, 16], [246, 65, 12], [258, 61, 22], [280, 64, 10], [290, 56, 12], [302, 62, 18],
 ];
 
-function towers(pic, f) {
+export function towers(pic, f) {
   for (const [x, top, w] of [[8, 57, 18], [46, 56, 18], [88, 60, 22], [110, 57, 14], [184, 55, 16], [214, 59, 26],
     [242, 55, 12], [272, 57, 16], [296, 60, 22]]) {
     pic.each(x, top - 2, w, 74 - top, (px, py) => ((px + py) & 1 ? 0 : 1));
@@ -95,7 +95,7 @@ function sky(pic, f) {
 }
 
 // Units of 16 px: L a lantern, B S N four-unit neon signs, k n b one-unit signs. The title shows all 32.
-const STREET = "LB...LkLS...LnLN...LB...LnLS...k";
+export const STREET ="LB...LkLS...LnLN...LB...LnLS...k";
 
 function market(pic, f, width) {
   const lean = [0, 1, 0, -1][f % 4];

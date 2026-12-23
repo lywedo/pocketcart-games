@@ -9,28 +9,38 @@
       "year": "2026",
       "file": "games/knuckle-lantern/release/knuckle-lantern.nes",
       "size": 196624,
-      "sha256": "643959c6cc2d03aca1831fa77edd842af6b0b8717f4adae9bdd0c7ffcde5994b",
-      "crc32": "BD16F0E0",
+      "sha256": "f573e2e401087c5b1dabb10f1aa28f3ea31937de65294fac20f83ce1c0da7c1d",
+      "crc32": "8FCD0FFF",
       "mapper": 4,
       "battery": false,
       "shellColor": "#D9432B",
       "package": {
         "v": 1,
-        "version": "2.0.0",
+        "version": "2.1.0",
         "license": "GPL-3.0-only",
         "title": {
           "en": "Knuckle Lantern",
           "zh": "灯笼擂台"
         },
         "tagline": {
-          "en": "Brainless rooftop brawling under neon. Spin kicks, frying pans, one big boss.",
-          "zh": "霓虹灯笼底下，屋顶开打。旋风腿、平底锅，拳拳到肉！"
+          "en": "Brainless rooftop brawling under neon. Keep hitting and the skills fire.",
+          "zh": "霓虹灯笼底下，屋顶开打。连击不断，大招自己放！"
         },
         "description": {
-          "en": "Festival night, and the rival food stalls want your rooftop. You are Bao, a bun cook with very fast fists.\nNothing to memorise: chain punches and kicks, launch thugs into the night sky, juggle them and kick crates at their friends. Jump and press B for the Lantern Whirl. Grab a rolling pin or a frying pan, swing it, throw it. The thugs grab them too.\nThe roof runs off towards the skyline, and the neon signs, lanterns and crowd slide past as the fight moves.\nThree rounds, then Wok: tall hat, big moustache, and light jabs barely bother him.\nOn phones that can vibrate, you feel every hit.",
-          "zh": "庙会之夜，灯笼高挂，对手摊档的打手盯上了你的屋顶。你是包子铺的小厨师阿包，拳头比刚出笼的包子还烫。\n不用背招式，放开了打就行：连拳连脚，把人挑上天，空中追打，还能把木箱踹到他们脸上。跳起来按 B 就是“灯笼旋风”，转着圈连踢四下。地上的擀面杖和平底锅捡起来就能抡、能扔，不过小心，打手们也会抢。\n屋顶一路伸向远处的天际线，霓虹招牌、灯笼和看热闹的人群随着打斗左右滑动。\n三回合打到底，压轴的是大厨“铁锅”：帽子高，胡子翘，轻拳轻脚他根本不放在眼里。\n手机支持震动的话，每一拳都有手感。"
+          "en": "Festival night, and the rival food stalls want your rooftop. You are Bao, a bun cook with very fast fists.\nNothing to memorise: chain punches and kicks, launch thugs into the night sky and juggle them. Jump and press B for the Lantern Whirl. Grab a rolling pin or a frying pan. The thugs grab them too.\nKeep hitting and skills go off by themselves: Lantern Burst at 8 in a row, Steam Blast at 16, Lantern Festival at 24. Get hit or stop too long and the count is gone.\nThree rounds, then Wok: tall hat, big moustache, and light jabs barely bother him.\nOn phones that can vibrate, you feel every hit.",
+          "zh": "庙会之夜，灯笼高挂，对手摊档的打手盯上了你的屋顶。你是包子铺的小厨师阿包，拳头比刚出笼的包子还烫。\n不用背招式，放开了打就行：连拳连脚，把人挑上天，空中追打。跳起来按 B 就是“灯笼旋风”。地上的擀面杖和平底锅捡起来就能抡、能扔，不过小心，打手们也会抢。\n连击不断，大招自己放：连中 8 下“灯笼爆”，16 下“蒸笼爆”，24 下“灯会”，满天灯笼砸下来。挨了打，或者停手太久，连击就清零。\n三回合打到底，压轴的是大厨“铁锅”：帽子高，胡子翘，轻拳轻脚他根本不放在眼里。\n手机支持震动的话，每一拳都有手感。"
         },
         "controls": [
+          {
+            "input": {
+              "en": "Hits in a row",
+              "zh": "连续击中"
+            },
+            "action": {
+              "en": "Skills fire by themselves at 8, 16 and 24 hits",
+              "zh": "连中 8、16、24 下，自动放出大招"
+            }
+          },
           {
             "input": {
               "en": "D-pad",
@@ -241,6 +251,20 @@
             "code": [
               "03FB:01"
             ]
+          },
+          {
+            "id": "endless-combo",
+            "name": {
+              "en": "Endless Combo",
+              "zh": "连击不断"
+            },
+            "description": {
+              "en": "The hit count never runs out and never drops when Bao is hit. It starts again only after a Lantern Festival or a new round.",
+              "zh": "连击数不会超时清零，阿包挨打也不会断。只有放完“灯会”或新回合开始，才重新计数。"
+            },
+            "code": [
+              "03FC:01"
+            ]
           }
         ],
         "haptics": {
@@ -298,6 +322,27 @@
             60,
             30,
             90
+          ],
+          "19": [
+            25,
+            20,
+            60
+          ],
+          "20": [
+            30,
+            25,
+            30,
+            25,
+            90
+          ],
+          "21": [
+            40,
+            30,
+            40,
+            30,
+            40,
+            30,
+            200
           ]
         },
         "cover": {
@@ -310,29 +355,29 @@
         "screenshots": [
           {
             "file": "shot-1.png",
-            "size": 14241,
-            "sha256": "fb43dc81b6b627ac8e3f39ac4063359dcc1c56b152986e2a174cdd7c9dd4f582",
+            "size": 14751,
+            "sha256": "51a7ec0bff4ec623d46bd0ba31ac3c6691e4d6f43610336d9050420a30d665ba",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-2.png",
-            "size": 16178,
-            "sha256": "e4d87bc1c5f6c05badf583c19fe557ed8c9d58b7c67a9a88aac928538b79c0f7",
+            "size": 14245,
+            "sha256": "4015ec7b7f48a23d772e2424dee2319be8d25008d7c8da15d4813e9bacd99dfc",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-3.png",
-            "size": 13468,
-            "sha256": "6d101d131d1ce3b4568efed1895533ed7825e519bb415e430d157695fbef4b07",
+            "size": 13797,
+            "sha256": "dbc60776032fa2420d4d426100ee8c322190e4a863260e2256e6bf7287ab533c",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-4.png",
-            "size": 13137,
-            "sha256": "00bbfc509cf6ac824e20fa3068b2652da5f1745d8482d29c13478bf3cb3efbec",
+            "size": 13725,
+            "sha256": "f5790191dfe57f08e05454b45894ce06c4378ecc00ea5f67d169d1b2071eea6c",
             "width": 256,
             "height": 240
           }

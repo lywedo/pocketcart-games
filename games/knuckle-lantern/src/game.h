@@ -8,11 +8,12 @@
 #include "sound.h"
 
 #define NF 3
-#define NFX 12
+#define NFX 15
 
 #define RA_FLIP 0x40
 #define RA_BIG 0x80
 #define RA_HIDE 0x20
+#define RA_FLIPV 0x80
 #define FL_LOW 0x04
 #define NONE 0xff
 
@@ -29,11 +30,15 @@
 #define HAPTIC_BAO_DOWN 0x10
 #define HAPTIC_WHIRL 0x11
 #define HAPTIC_PAN 0x12
+#define HAPTIC_BURST 0x13
+#define HAPTIC_STEAM 0x14
+#define HAPTIC_FEST 0x15
 
 #define SW_IRON_BAO 0
 #define SW_ONE_PUNCH 1
 #define SW_BOSS_NOW 2
 #define SW_PAN 3
+#define SW_ENDLESS 4
 
 enum { T_BAO, T_SKEWER, T_TOFU, T_WOK };
 enum {
@@ -42,7 +47,7 @@ enum {
 };
 enum {
   E_NONE, E_IMPACT, E_SPARK, E_DUST, E_SWEAT, E_DIZZY, E_SHOCK, E_SPLINTER, E_DIGIT, E_GLOW, E_BUN, E_CRATE, E_BIG,
-  E_BLAST, E_BURST, E_RING, E_STREAK
+  E_BLAST, E_BURST, E_RING, E_STREAK, E_FLAME, E_PUFF, E_BOMB
 };
 enum { K_LIGHT, K_HEAVY, K_LAUNCH, K_DOWN, K_TRIP, K_SLAM, K_WHIRL, K_FLING };
 enum {
@@ -80,6 +85,8 @@ extern unsigned char final_ko;
 #define J_NAMES 0x20
 #define J_COMBO 0x40
 #define J_MSG 0x80
+#define J2_TAG 0x01
+#define J2_WINDOW 0x02
 #define J2_CRATE 0x04
 
 /* render.s */
@@ -113,9 +120,32 @@ extern unsigned char cr_st[2], cr_col[2], cr_row[2], cr_job[2];
 /* weapon.c */
 void wpn_clear(void);
 
-/* main.c */
-void banner(const char *text);
+/* chain.c */
+extern unsigned char sk;
+#pragma zpsym ("sk")
+extern unsigned char ban_t;
+void chain_reset(void);
+void chain_stop(void);
+void chain_count(void);
+void chain_tag(void);
+void chain_window(void);
+
+/* hud.s. The banner's text must stay as it is until both rows are on screen. */
+void __fastcall__ banner(const char *text);
 void banner_off(void);
+void __fastcall__ ban_row(unsigned char lower);
+/* These write at hud_at, which holds HUD_AT(column, row). hud_put takes tiles from tb, hud_bar draws hud_n tiles. */
+#define HUD_AT(col, row) ((unsigned char)((row) * 32 + (col)))
+extern unsigned char hud_at, hud_n;
+#pragma zpsym ("hud_at")
+#pragma zpsym ("hud_n")
+void __fastcall__ hud_put(unsigned char n);
+void __fastcall__ hud_text(const char *text);
+void __fastcall__ hud_bar(unsigned char level);
+
+/* main.c */
+extern const unsigned char bar_tile[5];
+extern unsigned char tb[32];
 void __fastcall__ pal_backdrop(unsigned char col);
 extern unsigned char flash_t, hype, hold_jobs;
 

@@ -34,6 +34,40 @@ This version changes the fight, so the whole form above applies to it. Beyond th
 - **Vibration:** two new patterns, the whirl's short double tick and the pan's thud.
 - **Sound:** six new effects (whirl, swing, knock, clang, break, throw), again never heard by anyone.
 
+### New in 2.1.0, for the same playtest
+
+Chain skills are new; the moves, enemies and rounds are those of 2.0.0. A person should judge:
+
+- **Do the skills come at the right pace?** In scripted play the Lantern Burst (8 hits) goes off about twice a round, the Steam Blast (16) two to four times a match, the Lantern Festival (24) once or twice a match for punch-and-kick play and never for a script that uses every move. Too often, too rarely, or about right? The chain's time (128 frames) is the first number to change.
+- **Is the game now too easy?** Three scripted players that lost in 2.0.0 win in 2.1.0. Wok takes half damage from skills: does a Festival on him still feel like a reward, and does it make him trivial?
+- **Can you read the counter on a phone?** The tall digits, the `>16 STEAM` tag and the draining bar: do you see them while fighting, and did you understand what the chain is for without reading anything?
+- **Do the skills feel earned and spectacular?** The flame ring is thin when fighters stand on one line. Does a skill going off by itself ever get in your way?
+- **Flashes:** the Festival flashes the backdrop on each of its four volleys, 24 frames apart (2.5 a second). Comfortable to look at?
+- **Vibration:** three new patterns (Burst, Blast, Festival), chosen by numbers. **Sound:** a tick that climbs with the count and three skill sounds, never heard by anyone.
+- **The cheat** Endless Combo: fun, or does it make every fight the same?
+
+## Agent playtest of 2.1, 2026-12-23
+
+No substitute for a person, as before. Twenty-two scripted runs, on the live PocketCart and again in Mesen, for the release bytes (sha256 `f573e2e4…c0da7c1d`): 35,768 frames, about ten minutes of game time for each pass. No frame was late; the busiest took 28,195 of 29,780 cycles.
+
+**What the 129 screenshots show.**
+
+- The counter is the first thing the eye finds on the HUD: tall digits, `HITS >16 STEAM` beside them and the bar under it (`combo-burst-count.png`, `cheat-endless-combo-still-there.png`).
+- The Burst: the banner, speed lines, and a ring of flames running out past the enemies (`win-combo-ko.png`, `combo-burst-ring.png`).
+- The Blast turns everything above the deck to white billows and the deck to cold blue, with puffs over the enemies as they fly (`combo-steam-blast.png`, `combo-steam-puffs.png`).
+- The Festival is the loudest picture in the game: a gold sky of lanterns and fireworks, a lit market, a warm deck, lantern bombs in the air (`combo-festival-bombs.png`), and a white flash on the last volley (`combo-festival-last-volley.png`).
+- The chain goes when Bao is hit (`combo-reset-hit-count-gone.png`) and when time runs out (`combo-reset-timeout-count-gone.png`); with the cheat it stays (`cheat-endless-combo-still-there.png`).
+- The title says `CHAIN HITS = SKILLS` under the controls (`title-later.png`).
+
+**What looks weak.**
+
+1. The Burst's ring is eight small flames; at full reach, or with fighters on one line, it reads as sparks more than a ring.
+2. The skill banner is English only, and it covers the middle of the sky for its 50 frames.
+3. A lantern bomb crossing the market band looks like one of the stall lanterns for a moment.
+4. The steam backdrop is a pattern that repeats every 32 pixels.
+5. After the last knockout of a round the count stays on screen until the end card.
+6. The balance and the pace of the skills were tuned against scripted players only, and the skills make the game easier.
+
 ## Agent playtest of 2.0, 2026-12-23
 
 As for 1.0 below, this is no substitute for a person. Sixteen scripted runs, on the live PocketCart and again in Mesen, for the release bytes (sha256 `643959c6…cde5994b`): 29,058 frames, about eight minutes of game time for each pass. No frame was late; the busiest took 27,977 of 29,780 cycles.

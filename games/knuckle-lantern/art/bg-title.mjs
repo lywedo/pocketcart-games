@@ -10,7 +10,7 @@ export const TITLE_FRAMES = 8;
 export const TITLE_PALS = [...STAGE_PALS.slice(0, 3), [0x0f, 0x16, 0x27, 0x37]];
 export const TITLE_CYCLES = STAGE_CYCLES;
 export const PROMPT = { col: 15, row: 22, linkCol: 2, linkRow: 28, link: "RUMBLE WITH POCKETCART LINK" };
-const CONTROLS = [[24, "B PUNCH  A KICK"], [26, "A+B JUMP, B: WHIRL"]];
+const CONTROLS = [[24, "B PUNCH  A KICK"], [25, "A+B JUMP, B: WHIRL"], [26, "CHAIN HITS = SKILLS"]];
 
 const stageBand = (bank) => {
   const { frames, rate } = STAGE_BANDS.find((b) => b.bank === bank);

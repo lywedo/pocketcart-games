@@ -23,7 +23,7 @@ RA_HIDE  = $20
 GRAV     = 4
 FLOOR    = $c0
 HUD_X    = 104
-HUD_Y    = 20
+HUD_Y    = 12
 
 .segment "ZEROPAGE"
 wx:     .res 1

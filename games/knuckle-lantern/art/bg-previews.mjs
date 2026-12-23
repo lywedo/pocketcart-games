@@ -8,8 +8,9 @@ import { BODY_MAP, FIGHTER_COLS, FRAMES, HEADS, SMEAR_MAP } from "./fighters.mjs
 import { FX, FX_MAP, FX_PAL } from "./effects.mjs";
 import { BANK_BASE, COLS, bandAt } from "./bg-lib.mjs";
 
-export function compose(screen, look, { clock = 0, cam = 0, rush = null, stage = true } = {}) {
-  const { common, banks, pals, cycles } = look;
+export function compose(screen, look, { clock = 0, cam = 0, rush = null, stage = true, swap = null } = {}) {
+  const { common, banks } = look;
+  const { pals, cycles } = swap ? { pals: swap.pals, cycles: [] } : look;
   const c = new Canvas(256, 240, 0x0f);
   const now = pals.map((p) => [...p]);
   for (const cy of cycles) {
@@ -22,8 +23,10 @@ export function compose(screen, look, { clock = 0, cam = 0, rush = null, stage =
     if (b.bank) {
       live = banks[b.bank];
       frame = Math.floor(clock / b.rate) % b.frames;
+      if (swap?.[b.bank]) [live, frame] = [swap[b.bank], swap.frame];
     }
-    const scroll = !stage ? Math.floor((clock * b.move) / 16) : i === 0 ? 0 : 32 + Math.floor((cam * b.move) / 256);
+    const move = swap?.oneScroll && i > 0 && !b.deck ? screen.bands[2].move : b.move;
+    const scroll = !stage ? Math.floor((clock * b.move) / 16) : i === 0 ? 0 : 32 + Math.floor((cam * move) / 256);
     const end = screen.bands[i + 1]?.line ?? 240;
     const streaks = rush !== null && !b.deck && !(live?.name === "deck");
     for (let y = b.line; y < end; y++) {
@@ -109,6 +112,70 @@ function hud(screen, ids) {
   return { ...screen, nt };
 }
 
+function chainHud(screen, common, count, next, left) {
+  const nt = [...screen.nt];
+  const { ids } = common;
+  const text = (col, row, s) => [...s].forEach((ch, i) => (nt[row * COLS + col + i] = ch.charCodeAt(0)));
+  const bar = (col, row, n, v) => {
+    nt[row * COLS + col] = ids.GFX_T_BAR_L;
+    for (let i = 0; i < n; i++) nt[row * COLS + col + 1 + i] = ids[`GFX_T_BAR${Math.max(0, Math.min(4, v - i * 4))}`];
+    nt[row * COLS + col + 1 + n] = ids.GFX_T_BAR_R;
+  };
+  text(2, 1, "BAO");
+  text(17, 1, "SKEWER");
+  text(24, 1, "TOFU");
+  bar(2, 2, 12, 37);
+  bar(17, 2, 4, 9);
+  bar(24, 2, 4, 14);
+  [...count].forEach((ch, i) => {
+    nt[3 * COLS + 2 + i] = common.bigTop[ch.charCodeAt(0) - 32];
+    nt[4 * COLS + 2 + i] = common.bigBot[ch.charCodeAt(0) - 32];
+  });
+  text(3 + count.length, 3, `HITS ${next}`);
+  bar(3 + count.length, 4, 8, left);
+  return { ...screen, nt };
+}
+
+// The big font on black: what the game had on the first two lines, the added digits and letters on the third.
+function fontSheet(common, pals) {
+  const c = new Canvas(200, 76, 0x0f);
+  const lines = ["ACDEFGHIKLNOPRSTUWY!.?123", "0456789BMV", "0123456789 BURST STEAM", "FESTIVAL BLAST!"];
+  lines.forEach((line, n) => [...line].forEach((ch, i) => {
+    [common.bigTop, common.bigBot].forEach((half, h) => {
+      const t = common.bank.slots[half[ch.charCodeAt(0) - 32]];
+      t.forEach((v, k) => {
+        if (v) c.px[(n * 19 + 2 + h * 8 + (k >> 3)) * c.w + i * 8 + (k & 7)] = pals[0][v];
+      });
+    });
+  }));
+  return c;
+}
+
+function writeSkills(save, { stage, common, banks, steamPals, festPals, crateIds, bannerRow }, look) {
+  const crated = withCrates(stage, { ...common.ids, ...crateIds }, [[6, 24], [22, 20]]);
+  const shot = (screen, when) => {
+    const c = compose(screen, look, when);
+    cast(c, stage, when.cam);
+    return c;
+  };
+  const steam = (frame) => ({ sky: banks.steam, market: banks.steam, frame, pals: steamPals, oneScroll: true });
+  const fest = (frame) => ({ sky: banks["fest-sky"], market: banks["fest-market"], frame, pals: festPals });
+  const hot = chainHud(crated, common, "16", ">24 FEST", 32);
+  const best = chainHud(crated, common, "24", "", 32);
+  const steamed = withBanner(hot, common, bannerRow, "STEAM BLAST!");
+  const feast = withBanner(best, common, bannerRow, "LANTERN FESTIVAL");
+  save(fontSheet(common, look.pals), "big-font.png", 5);
+  save(shot(hot, { cam: 0 }), "hud-16-hits.png", 3);
+  const each = Array.from({ length: banks["fest-sky"].frames }, (_, f) => f);
+  const both = [steamed, hot].flatMap((s) => [0, 1].map((f) => shot(s, { cam: 6, swap: steam(f) })));
+  save(sheetOf(both, 2), "steam.png", 2);
+  save(shot(steamed, { cam: 0, swap: steam(0) }), "steam-3x.png", 3);
+  save(sheetOf(each.map((f) => shot(feast, { cam: 0, swap: fest(f) })), 4), "festival-frames.png", 2);
+  save(sheetOf(each.map((f) => shot(best, { cam: 0, swap: fest(f) })), 4), "festival-open.png", 2);
+  save(sheetOf([-24, 24].map((cam) => shot(feast, { cam, swap: fest(3) })), 2), "festival-camera.png", 2);
+  save(shot(feast, { cam: 0, swap: fest(3) }), "festival-3x.png", 3);
+}
+
 function withBanner(screen, common, row, str) {
   const nt = [...screen.nt];
   for (let i = 0; i < 16; i++) {
@@ -170,6 +237,8 @@ export function writeAll(out, scene) {
   const banners = [["ROUND 1", {}], ["TRY AGAIN?", { cam: 24, clock: 20 }]].map(([text, when]) => (
     compose(withBanner(live, common, bannerRow, text), look, when)));
   save(sheetOf(banners, 2), "stage-banner.png", 2);
+
+  writeSkills(save, scene, look);
 
   if (floorTries.length) {
     save(sheetOf(floorTries.map((cols) => {

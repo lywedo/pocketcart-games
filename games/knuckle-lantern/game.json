@@ -3,18 +3,25 @@
   "title": { "en": "Knuckle Lantern", "zh": "灯笼擂台" },
   "author": "lywedo",
   "year": "2026",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "license": "GPL-3.0-only",
   "shellColor": "#D9432B",
   "tagline": {
-    "en": "Brainless rooftop brawling under neon. Spin kicks, frying pans, one big boss.",
-    "zh": "霓虹灯笼底下，屋顶开打。旋风腿、平底锅，拳拳到肉！"
+    "en": "Brainless rooftop brawling under neon. Keep hitting and the skills fire.",
+    "zh": "霓虹灯笼底下，屋顶开打。连击不断，大招自己放！"
   },
   "description": {
-    "en": "Festival night, and the rival food stalls want your rooftop. You are Bao, a bun cook with very fast fists.\nNothing to memorise: chain punches and kicks, launch thugs into the night sky, juggle them and kick crates at their friends. Jump and press B for the Lantern Whirl. Grab a rolling pin or a frying pan, swing it, throw it. The thugs grab them too.\nThe roof runs off towards the skyline, and the neon signs, lanterns and crowd slide past as the fight moves.\nThree rounds, then Wok: tall hat, big moustache, and light jabs barely bother him.\nOn phones that can vibrate, you feel every hit.",
-    "zh": "庙会之夜，灯笼高挂，对手摊档的打手盯上了你的屋顶。你是包子铺的小厨师阿包，拳头比刚出笼的包子还烫。\n不用背招式，放开了打就行：连拳连脚，把人挑上天，空中追打，还能把木箱踹到他们脸上。跳起来按 B 就是“灯笼旋风”，转着圈连踢四下。地上的擀面杖和平底锅捡起来就能抡、能扔，不过小心，打手们也会抢。\n屋顶一路伸向远处的天际线，霓虹招牌、灯笼和看热闹的人群随着打斗左右滑动。\n三回合打到底，压轴的是大厨“铁锅”：帽子高，胡子翘，轻拳轻脚他根本不放在眼里。\n手机支持震动的话，每一拳都有手感。"
+    "en": "Festival night, and the rival food stalls want your rooftop. You are Bao, a bun cook with very fast fists.\nNothing to memorise: chain punches and kicks, launch thugs into the night sky and juggle them. Jump and press B for the Lantern Whirl. Grab a rolling pin or a frying pan. The thugs grab them too.\nKeep hitting and skills go off by themselves: Lantern Burst at 8 in a row, Steam Blast at 16, Lantern Festival at 24. Get hit or stop too long and the count is gone.\nThree rounds, then Wok: tall hat, big moustache, and light jabs barely bother him.\nOn phones that can vibrate, you feel every hit.",
+    "zh": "庙会之夜，灯笼高挂，对手摊档的打手盯上了你的屋顶。你是包子铺的小厨师阿包，拳头比刚出笼的包子还烫。\n不用背招式，放开了打就行：连拳连脚，把人挑上天，空中追打。跳起来按 B 就是“灯笼旋风”。地上的擀面杖和平底锅捡起来就能抡、能扔，不过小心，打手们也会抢。\n连击不断，大招自己放：连中 8 下“灯笼爆”，16 下“蒸笼爆”，24 下“灯会”，满天灯笼砸下来。挨了打，或者停手太久，连击就清零。\n三回合打到底，压轴的是大厨“铁锅”：帽子高，胡子翘，轻拳轻脚他根本不放在眼里。\n手机支持震动的话，每一拳都有手感。"
   },
   "controls": [
+    {
+      "input": { "en": "Hits in a row", "zh": "连续击中" },
+      "action": {
+        "en": "Skills fire by themselves at 8, 16 and 24 hits",
+        "zh": "连中 8、16、24 下，自动放出大招"
+      }
+    },
     {
       "input": { "en": "D-pad", "zh": "方向键" },
       "action": { "en": "Walk; up and down move along the deck", "zh": "走动，上下可前后走位" }
@@ -122,6 +129,15 @@
         "zh": "阿包手里永远有一口平底锅，怎么砸都不会坏。扔出去或掉在地上，马上又回到手里。"
       },
       "code": ["03FB:01"]
+    },
+    {
+      "id": "endless-combo",
+      "name": { "en": "Endless Combo", "zh": "连击不断" },
+      "description": {
+        "en": "The hit count never runs out and never drops when Bao is hit. It starts again only after a Lantern Festival or a new round.",
+        "zh": "连击数不会超时清零，阿包挨打也不会断。只有放完“灯会”或新回合开始，才重新计数。"
+      },
+      "code": ["03FC:01"]
     }
   ],
   "haptics": {
@@ -135,7 +151,10 @@
     "8": [30, 40, 30, 40, 160],
     "16": [70, 40, 70, 40, 300],
     "17": [18, 20, 18],
-    "18": [60, 30, 90]
+    "18": [60, 30, 90],
+    "19": [25, 20, 60],
+    "20": [30, 25, 30, 25, 90],
+    "21": [40, 30, 40, 30, 40, 30, 200]
   },
-  "screenshots": ["title-later", "win-combo-ko", "whirl-hit-2", "weapon-pan-hit"]
+  "screenshots": ["title-later", "win-combo-ko", "combo-steam-blast", "combo-festival-bombs"]
 }

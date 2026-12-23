@@ -19,11 +19,13 @@
 .importzp scn_off, _f_wpn
 
 NF      = 3
-NFX     = 12
+NFX     = 15
 RA_FLIP = $40
 RA_HIDE = $20
 FL_LOW  = $04
-OAM     = _pc_oam
+E_BLAST = 13                    ; as in game.h
+E_BOMB  = 19
+OAM    = _pc_oam
 
 ; Fighters take the slots after HIT and LIMB; shadows and dust get whatever they leave.
 R_HIT   = 0
@@ -496,7 +498,7 @@ draw_fx:
     lda _fx_x,x
     jsr place
     lda _fx_fl,x
-    and #3
+    and #$83                    ; bit 7 turns the parts upside down
     sta pal
     lda _fx_fl,x
     and #RA_FLIP
@@ -747,6 +749,16 @@ _fx_step:
 @done:
     rts
 @kill:
+    lda _fx_t,x
+    cmp #E_BOMB
+    bne @gone
+    lda #E_BLAST
+    sta _fx_t,x
+    lda #0
+    sta _fx_age,x
+    sta _fx_vy,x
+    beq @novy
+@gone:
     lda #0
     sta _fx_t,x
     beq @next

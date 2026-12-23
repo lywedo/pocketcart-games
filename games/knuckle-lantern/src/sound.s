@@ -1,11 +1,14 @@
 ; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
 
-.export _snd_init, _snd_update, _music_play, _sfx_play, _snd_pause
+.export _snd_init, _snd_update, _music_play, _sfx_play, _sfx_tick, _snd_pause
 
 .import snd_vol_data, snd_arp_data, snd_pit_data
 .import snd_inst_vol, snd_inst_arp, snd_inst_pit, snd_inst_duty, snd_inst_att
 .import snd_song_tempo, snd_song_frac, snd_songs
 .import snd_sfx_prio, snd_sfx_lo, snd_sfx_hi
+.import pc_far_map, pc_far_home
+
+FAR_SOUND    = 1
 
 APU_PULSE1   = $4000
 APU_SWEEP1   = $4001
@@ -21,7 +24,8 @@ APU_STATUS   = $4015
 
 NCH       = 7
 FX_FIRST  = 4
-SFX_COUNT = 22
+SFX_COUNT = 27
+SFX_TICK  = 22
 HOLD      = 10
 NOT_READ  = $FF
 SEQ_MARK  = $80
@@ -100,7 +104,8 @@ bit_of:     .byte $01, $02, $04, $08
 not_bit:    .byte $FE, $FD, $FB, $F7
 first_due:  .byte 0, 0, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3
 
-.segment "CODE"
+; The streams and envelopes sit in a far bank that hides $8000-$9FFF while it is read, so the reader stays here.
+.assert _snd_init >= $A000, lderror, "the sound code must lie above the far bank window"
 
 _snd_init:
     lda #0
@@ -242,6 +247,7 @@ _sfx_play:
     lda note
     sta slot_id-FX_FIRST,x
     lda #0
+    sta ch_trans,x
     bit vol
     bpl @timer
     lda #HOLD
@@ -256,6 +262,19 @@ _sfx_play:
     cpx #NCH
     bne @slot
 @done:
+    rts
+
+; void __fastcall__ sfx_tick(unsigned char semis)
+_sfx_tick:
+    pha
+    lda #SFX_TICK
+    jsr _sfx_play
+    pla
+    ldx slot_id
+    cpx #SFX_TICK
+    bne @busy
+    sta ch_trans+FX_FIRST
+@busy:
     rts
 
 stop_fx:
@@ -293,6 +312,12 @@ _snd_update:
     lda #0
     sta fresh
 @clock:
+    lda #FAR_SOUND
+    jsr pc_far_map
+    jsr play
+    jmp pc_far_home
+
+play:
     lda #STEPS
     sta budget
     lda tempo

@@ -13,6 +13,11 @@
 #define GFX_BANK_COMMON        CHR_BG_COMMON
 #define GFX_BANK_RUSH          CHR_BG_RUSH
 #define GFX_RUSH_FRAMES        2
+#define GFX_BANK_STEAM         CHR_BG_STEAM
+#define GFX_STEAM_FRAMES       2
+#define GFX_BANK_FEST_SKY      CHR_BG_FEST_SKY
+#define GFX_BANK_FEST_MARKET   CHR_BG_FEST_MARKET
+#define GFX_FEST_FRAMES        8
 #define GFX_NT_FAR_BANK        0
 #define GFX_STAGE_CYCLES       2
 #define GFX_TITLE_CYCLES       2
@@ -54,5 +59,7 @@ extern const unsigned char gfx_banner_restore[64];
 extern const unsigned char gfx_floor_pat[16];
 /* The floor's own tiles, 32 a row from GFX_FLOOR_ROW0: the exact tiles to put back under a crate. */
 extern const unsigned char gfx_floor_box[];
+/* The four background palettes while the steam or the festival shows. */
+extern const unsigned char gfx_pal_steam[16], gfx_pal_fest[16];
 
 #endif

@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 // Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
 // Draws every background of the game and writes assets/chr/bg-*.png, src/gfx_bg.s and src/gfx_bg.h.
-// Usage: node art/make-bg.mjs [--preview <folder>] [--draft] [--floor 07,17,27/0c,04,27]
-// --draft previews without writing outputs; --floor compares floor palettes in the previews;
+// Options: --preview <folder>, --draft (writes no outputs), --floor 07,17,27/0c,04,27 (floor palettes to compare),
 // --rules '{"seamBelow":2}' checks against stricter split rules (see RULES in bg-check.mjs).
 
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -11,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { writeIndexed } from "../tools/pngio.mjs";
 import { cut, packScreen } from "./lib.mjs";
 import { BANK_BASE, BANK_TILES, COLS, FrameBank, layout } from "./bg-lib.mjs";
-import { BLANK, commonBank } from "./bg-common.mjs";
+import { BLANK, addBig, commonBank } from "./bg-common.mjs";
 import {
   BANNER_ROW, CRATE, DECK_LINE, FLOOR_BOX, STAGE_BANDS, STAGE_COLS, STAGE_CYCLES, STAGE_FRAMES, STAGE_PALS,
   FLOOR_PATCH, paintStage, stageCommon,
@@ -20,7 +19,10 @@ import {
   PROMPT, TITLE_BANDS, TITLE_CYCLES, TITLE_FRAMES, TITLE_PALS, paintTitle, titleCommon, titleText,
 } from "./bg-title.mjs";
 import { RUSH_FRAMES, rushBank } from "./bg-rush.mjs";
-import { RULES, checkBanks,checkScreen, checkStage, flatRows } from "./bg-check.mjs";
+import { STEAM_FRAMES, STEAM_PALS, steamBank } from "./bg-steam.mjs";
+import { FEST_FRAMES, FEST_PALS, festivalBank } from "./bg-festival.mjs";
+import { SKILL_BIG } from "./bg-letters.mjs";
+import { RULES, checkBackdrop, checkBanks, checkFestival, checkScreen, checkStage, flatRows } from "./bg-check.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -51,11 +53,22 @@ const stage = layout({
   common: stageCommon, banks, commonBank: common.bank, cols: STAGE_COLS,
 });
 stage.bands = STAGE_BANDS;
+// Cleared here and not in the painting: without these stars there, every later common tile would change its number.
+for (let i = COLS; i < RULES.hudRows * COLS; i++) {
+  stage.nt[i] = BLANK;
+  stage.bytes[(i >> 5) & 1][(i >> 6) * 32 + (i & 31)] = BLANK;
+}
 const title = layout({
   name: "title", pics: Array.from({ length: TITLE_FRAMES }, (_, f) => paintTitle(f)), bands: spread(TITLE_BANDS),
   common: titleCommon, banks, commonBank: common.bank, texts: titleText(), blank: BLANK,
 });
 title.bands = TITLE_BANDS;
+
+banks.steam = steamBank(stage);
+const festSky = festivalBank("fest-sky", stage, banks.sky, [6, 7, 8]);
+const festMarket = festivalBank("fest-market", stage, banks.market, [10, 11, 12, 13, 14]);
+const covered = [...festSky.torn, ...festMarket.torn].filter((t) => t.hidden);
+addBig(common, SKILL_BIG);
 
 const deckTile = (id) => banks.deck.tiles[id - BANK_BASE];
 function plank(row, tone) {
@@ -75,7 +88,15 @@ const problems = [
     common: common.bank, cycles: STAGE_CYCLES, bannerRow: BANNER_ROW, crate: crateTiles, floorPat: patTiles, rules,
   }),
   ...checkScreen(title, { common: common.bank, banks, rules, wrap: true }),
+  ...checkBackdrop(banks.rush, RUSH_FRAMES),
+  ...checkBackdrop(banks.steam, STEAM_FRAMES),
+  ...checkFestival(stage, {
+    common: common.bank, banks, sky: festSky, market: festMarket, frames: FEST_FRAMES, rules,
+  }),
 ];
+Object.assign(banks, { "fest-sky": festSky, "fest-market": festMarket });
+const cells = covered.map((t) => `${t.col},${t.row}`).join(" ");
+if (cells) console.log(`festival cells that show another cell's picture, all behind the banner: ${cells}`);
 
 console.log(`common bank: ${common.bank.used} of ${BANK_TILES} tiles`);
 for (const { name, used, frames } of Object.values(banks)) {
@@ -96,6 +117,7 @@ if (previewAt) {
   const { writeAll } = await import("./bg-previews.mjs");
   writeAll(previewAt, {
     stage, title, common, banks, crateIds, bannerRow: BANNER_ROW, prompt: PROMPT, floorTries,
+    steamPals: STEAM_PALS, festPals: FEST_PALS,
     stageLook: { pals: STAGE_PALS, cycles: STAGE_CYCLES }, titleLook: { pals: TITLE_PALS, cycles: TITLE_CYCLES },
   });
 }
@@ -144,7 +166,7 @@ const asm = [
   ".export _gfx_stage_bands, _gfx_title_bands, _gfx_stage_cycles, _gfx_title_cycles",
   ".export _gfx_nt_stage_a, _gfx_nt_stage_b, _gfx_nt_title_a, _gfx_nt_title_b",
   ".export _gfx_pal_title, _gfx_pal_stage, _gfx_big_top, _gfx_big_bot",
-  ".export _gfx_banner_restore, _gfx_floor_pat, _gfx_floor_box",
+  ".export _gfx_banner_restore, _gfx_floor_pat, _gfx_floor_box, _gfx_pal_steam, _gfx_pal_fest",
   "",
   '.segment "RODATA"',
   "",
@@ -157,6 +179,8 @@ const asm = [
   "_gfx_banner_restore:", ...bytes(restore),
   "_gfx_floor_pat:", ...bytes(floorPat),
   "_gfx_floor_box:", ...bytes(box),
+  "_gfx_pal_steam:", ...bytes(STEAM_PALS.flat()),
+  "_gfx_pal_fest:", ...bytes(FEST_PALS.flat()),
   "",
   '.segment "FAR0"',
   "",
@@ -173,6 +197,11 @@ const defines = {
   GFX_BANK_COMMON: "CHR_BG_COMMON",
   GFX_BANK_RUSH: "CHR_BG_RUSH",
   GFX_RUSH_FRAMES: RUSH_FRAMES,
+  GFX_BANK_STEAM: "CHR_BG_STEAM",
+  GFX_STEAM_FRAMES: STEAM_FRAMES,
+  GFX_BANK_FEST_SKY: "CHR_BG_FEST_SKY",
+  GFX_BANK_FEST_MARKET: "CHR_BG_FEST_MARKET",
+  GFX_FEST_FRAMES: FEST_FRAMES,
   GFX_NT_FAR_BANK: 0,
   GFX_STAGE_CYCLES: STAGE_CYCLES.length,
   GFX_TITLE_CYCLES: TITLE_CYCLES.length,
@@ -214,6 +243,8 @@ const h = [
   "extern const unsigned char gfx_floor_pat[16];",
   "/* The floor's own tiles, 32 a row from GFX_FLOOR_ROW0: the exact tiles to put back under a crate. */",
   "extern const unsigned char gfx_floor_box[];",
+  "/* The four background palettes while the steam or the festival shows. */",
+  "extern const unsigned char gfx_pal_steam[16], gfx_pal_fest[16];",
   "",
   "#endif",
 ];

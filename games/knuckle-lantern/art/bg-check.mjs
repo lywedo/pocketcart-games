@@ -110,6 +110,9 @@ export function checkStage(screen, { common, cycles, bannerRow, crate, floorPat,
   const bad = [];
   for (let i = 0; i < rules.hudRows * COLS; i++) {
     if (screen.nt[i] >= BANK_BASE) bad.push(`stage: HUD row ${Math.floor(i / COLS)} uses a switched tile`);
+    if (i >= COLS && common.slots[screen.nt[i]].some((v) => v)) {
+      bad.push(`stage: HUD row ${Math.floor(i / COLS)} is not empty at column ${i % COLS}`);
+    }
   }
   const cycled = new Set(cycles.map((c) => c.pal));
   for (let c = 12; c < 28; c++) {
@@ -132,6 +135,29 @@ export function checkStage(screen, { common, cycles, bannerRow, crate, floorPat,
   }
   if (common.slots.slice(BANK_TILES).some((t) => t)) bad.push("common bank: a tile is above $7F");
   return bad;
+}
+
+// The festival banks stand in for the stage's own under the same tile numbers and the same splits.
+export function checkFestival(screen, { common, banks, sky, market, frames, rules = RULES }) {
+  const bad = [];
+  for (const [fest, own] of [[sky, banks.sky], [market, banks.market]]) {
+    if (fest.frames !== frames) bad.push(`bank ${fest.name}: ${fest.frames} frames, not ${frames}`);
+    if (fest.tiles.length !== own.tiles.length) {
+      bad.push(`bank ${fest.name}: ${fest.tiles.length} tiles where ${own.name} has ${own.tiles.length}`);
+    }
+    for (const { row, col, id, hidden } of fest.torn) {
+      if (hidden) continue;
+      bad.push(`bank ${fest.name}: tile ${id + BANK_BASE} needs a second picture at column ${col}, row ${row}`);
+    }
+  }
+  const bands = screen.bands.map((b) => (b.bank === "sky" || b.bank === "market" ? { ...b, frames } : b));
+  const swapped = { ...screen, name: "festival stage", bands };
+  return [...bad, ...checkScreen(swapped, { common, banks: { ...banks, sky, market }, rules })];
+}
+
+export function checkBackdrop(bank, frames) {
+  const full = bank.tiles.length === BANK_TILES && bank.tiles.every((t) => t.length === frames);
+  return full && bank.frames === frames ? [] : [`bank ${bank.name}: needs all ${BANK_TILES} tiles in ${frames} frames`];
 }
 
 export function checkBanks(banks) {

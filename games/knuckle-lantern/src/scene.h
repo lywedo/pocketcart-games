@@ -24,7 +24,16 @@ void scene_close(void);
 /* Once a frame, after shake_tick() and before rnd_draw(). */
 void scene_tick(void);
 
-/* The backdrop from the HUD down to the deck turns into speed lines for this many frames, 254 at most. */
+/* The backdrop from the HUD down to the deck turns into speed lines for this many frames, 254 at most.
+   Does nothing while a skill's backdrop shows. */
 void __fastcall__ scene_rush(unsigned char frames);
+
+/* A skill's backdrop with its own palettes, for scn_left frames; LOOK_STAGE puts the stage back at once. */
+enum { LOOK_STAGE, LOOK_STEAM, LOOK_FEST };
+void __fastcall__ scene_look(unsigned char look);
+/* scn_dark: the backdrop colour to return to after a flash. */
+extern unsigned char scn_left, scn_dark;
+#pragma zpsym ("scn_left")
+#pragma zpsym ("scn_dark")
 
 #endif

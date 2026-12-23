@@ -26,6 +26,14 @@ function bigFontTile(mask, top) {
   return t;
 }
 
+export function addBig({ bank, bigTop, bigBot }, letters) {
+  for (const [ch, [top, bot]] of Object.entries(letters)) {
+    const i = String(ch).charCodeAt(0) - 0x20;
+    bigTop[i] = bank.add(bigFontTile(top, true), `big ${ch} top`);
+    bigBot[i] = bank.add(bigFontTile(bot, false), `big ${ch} bottom`);
+  }
+}
+
 export function commonBank() {
   const bank = new BgBank();
   const font = font8x8();
@@ -49,11 +57,7 @@ export function commonBank() {
   const bigBot = new Array(64).fill(0);
   bigTop[0] = BLANK;
   bigBot[0] = BLANK;
-  for (const [ch, [top, bot]] of Object.entries(BIG)) {
-    const i = String(ch).charCodeAt(0) - 0x20;
-    bigTop[i] = bank.add(bigFontTile(top, true), `big ${ch} top`);
-    bigBot[i] = bank.add(bigFontTile(bot, false), `big ${ch} bottom`);
-  }
+  addBig({ bank, bigTop, bigBot }, BIG);
   const add = bank.add.bind(bank);
   bank.add = (t, name) => {
     const id = add(t, name);

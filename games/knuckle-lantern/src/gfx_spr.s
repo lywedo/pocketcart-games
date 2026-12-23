@@ -303,6 +303,16 @@ fx_icon_pin:
     .byte $02,$f8,$fc,$bb,$03,$00,$fc,$bb,$43
 fx_icon_pan:
     .byte $02,$f8,$fc,$c2,$03,$00,$fc,$c3,$03
+fx_lbomb0:
+    .byte $04,$f8,$f8,$f5,$03,$00,$f8,$f6,$03,$f8,$00,$f7,$03,$00,$00,$f7
+    .byte $43
+fx_lbomb1:
+    .byte $04,$f8,$f8,$f8,$03,$00,$f8,$f9,$03,$f8,$00,$fa,$03,$00,$00,$fb
+    .byte $03
+fx_flame:
+    .byte $01,$fc,$fc,$fc,$03
+fx_puff:
+    .byte $01,$fc,$fc,$fd,$03
 _gfx_fx:
     .addr fx_impact0
     .addr fx_impact1
@@ -341,6 +351,10 @@ _gfx_fx:
     .addr fx_streak
     .addr fx_icon_pin
     .addr fx_icon_pan
+    .addr fx_lbomb0
+    .addr fx_lbomb1
+    .addr fx_flame
+    .addr fx_puff
 wp_pin_ground:
     .byte $02,$f8,$f8,$bb,$03,$00,$f8,$bb,$43
 wp_pin_up:

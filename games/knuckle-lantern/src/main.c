@@ -6,6 +6,8 @@
 
 #define WORLD_COL (GFX_WORLD_X0 / 8)
 #define RUSH_KO 24
+#define NAME_ROW 1
+#define BAR_ROW 2
 
 unsigned char gs, gt, round_no, fight_on;
 unsigned char jobs, jobs2;
@@ -13,16 +15,11 @@ unsigned char jobs, jobs2;
 extern const unsigned char ty_hp[];
 void shake_tick(void);
 
-static unsigned char ban[32];
-static unsigned char tb[32];
+unsigned char tb[32];
 unsigned char flash_t, hype, hold_jobs;
-static unsigned char i, n, c, ch, slow, again, posed;
+static unsigned char i, n, c, slow, again, posed;
 static unsigned char tm_f, tm_s, tm_m;
 static const char *msg_text;
-
-#pragma bss-name (push, "ZEROPAGE")
-static const unsigned char *bs;
-#pragma bss-name (pop)
 
 static const struct scene title_scene = {
   gfx_title_bands, gfx_title_cycles, GFX_TITLE_BANDS, GFX_TITLE_CYCLES, 1, SCENE_TITLE
@@ -32,62 +29,24 @@ static const struct scene stage_scene = {
 };
 
 static const char * const names[4] = { "BAO", "SKEWER", "TOFU", "WOK" };
-static const unsigned char bar_tile[5] = { GFX_T_BAR0, GFX_T_BAR1, GFX_T_BAR2, GFX_T_BAR3, GFX_T_BAR4 };
+const unsigned char bar_tile[5] = { GFX_T_BAR0, GFX_T_BAR1, GFX_T_BAR2, GFX_T_BAR3, GFX_T_BAR4 };
 static const unsigned char bar_scale[4] = { 0, 71, 90, 23 };
 static const char round_txt[3][8] = { "ROUND 1", "ROUND 2", "ROUND 3" };
 
-void banner(const char *s) {
-  bs = (const unsigned char *)s;
-  n = strlen(s);
-  c = gfx_big_top[0];
-  ch = gfx_big_bot[0];
-  for (i = 0; i < 16; ++i) {
-    ban[i] = c;
-    ban[16 + i] = ch;
-  }
-  c = (16 - n) >> 1;
-  for (i = 0; i < n; ++i) {
-    ch = bs[i] - 0x20;
-    ban[c] = gfx_big_top[ch];
-    ban[16 + c] = gfx_big_bot[ch];
-    ++c;
-  }
-  jobs |= J_BAN0 | J_BAN1;
-}
-
-void banner_off(void) {
-  memcpy(ban, gfx_banner_restore + GFX_BANNER_COL, 16);
-  memcpy(ban + 16, gfx_banner_restore + 32 + GFX_BANNER_COL, 16);
-  jobs |= J_BAN0 | J_BAN1;
-}
-
 void bar(unsigned char slot) {
   if (!slot) {
-    c = f_hp[0] >> 1;
-    n = 12;
-    i = 2;
-  } else {
-    i = slot == 1 ? 17 : 24;
-    if (!f_on[slot]) {
-      memset(tb, ' ', 6);
-      pc_tiles(i, 3, tb, 6);
-      return;
-    }
-    c = ((unsigned int)f_hp[slot] * bar_scale[f_type[slot]] + 255) >> 8;
-    n = 4;
+    hud_at = HUD_AT(2, BAR_ROW);
+    hud_n = 12;
+    hud_bar(f_hp[0] >> 1);
+    return;
   }
-  tb[0] = GFX_T_BAR_L;
-  for (slot = 1; slot <= n; ++slot) {
-    if (c >= 4) {
-      tb[slot] = GFX_T_BAR4;
-      c -= 4;
-    } else {
-      tb[slot] = bar_tile[c];
-      c = 0;
-    }
+  hud_at = slot == 1 ? HUD_AT(17, BAR_ROW) : HUD_AT(24, BAR_ROW);
+  if (!f_on[slot]) {
+    hud_text("      ");
+    return;
   }
-  tb[n + 1] = GFX_T_BAR_R;
-  pc_tiles(i, 3, tb, n + 2);
+  hud_n = 4;
+  hud_bar(((unsigned int)f_hp[slot] * bar_scale[f_type[slot]] + 255) >> 8);
 }
 
 void put_name(unsigned char slot) {
@@ -95,29 +54,13 @@ void put_name(unsigned char slot) {
   if (f_on[slot]) {
     memcpy(tb, names[f_type[slot]], strlen(names[f_type[slot]]));
   }
-  pc_tiles(slot == 1 ? 17 : 24, 2, tb, 6);
+  hud_at = slot == 1 ? HUD_AT(17, NAME_ROW) : HUD_AT(24, NAME_ROW);
+  hud_put(6);
 }
 
-void combo_text(void) {
-  memset(tb, ' ', 8);
-  if (combo >= 2) {
-    n = combo;
-    c = '0';
-    while (n >= 10) {
-      n -= 10;
-      ++c;
-    }
-    i = 0;
-    if (c > '0') {
-      tb[i++] = c;
-    }
-    tb[i++] = '0' + n;
-    memcpy(tb + i, " HITS!", 6);
-  }
-  pc_tiles(2, 4, tb, 8);
-}
-
+/* One row a frame. cr_job is 1 to draw a crate, 2 for the floor where it stood; the lower rows are 3 and 4. */
 void crate_tiles(void) {
+  unsigned char lower;
   const unsigned char *floor;
   for (i = 0; i < 2; ++i) {
     if (!cr_job[i]) {
@@ -125,40 +68,35 @@ void crate_tiles(void) {
     }
     c = cr_col[i] + WORLD_COL;
     n = cr_row[i];
-    if (cr_job[i] == 1) {
-      tb[0] = GFX_T_CRATE_TL;
-      tb[1] = GFX_T_CRATE_TR;
-      tb[2] = GFX_T_CRATE_BL;
-      tb[3] = GFX_T_CRATE_BR;
+    lower = cr_job[i] > 2;
+    n += lower;
+    if (cr_job[i] & 1) {
+      tb[0] = lower ? GFX_T_CRATE_BL : GFX_T_CRATE_TL;
+      tb[1] = lower ? GFX_T_CRATE_BR : GFX_T_CRATE_TR;
     } else {
       floor = gfx_floor_box + ((unsigned int)(n - GFX_FLOOR_ROW0) << 5) + c;
       tb[0] = floor[0];
       tb[1] = floor[1];
-      tb[2] = floor[32];
-      tb[3] = floor[33];
     }
     pc_tiles(c, n, tb, 2);
-    pc_tiles(c, n + 1, tb + 2, 2);
-    cr_job[i] = 0;
+    cr_job[i] = lower ? 0 : cr_job[i] + 2;
     return;
   }
   jobs2 &= ~J2_CRATE;
 }
 
-/* One HUD job a frame after the banner keeps the NMI copy under 60 bytes and the CPU cost flat. */
+/* One job a frame keeps the NMI copy short and the CPU cost flat. */
 void ppu_jobs(void) {
   if (jobs & J_BAN0) {
-    pc_tiles(GFX_BANNER_COL, GFX_BANNER_ROW, ban, 16);
+    ban_row(0);
     jobs &= ~J_BAN0;
-  }
-  if (jobs & J_BAN1) {
-    pc_tiles(GFX_BANNER_COL, GFX_BANNER_ROW + 1, ban + 16, 16);
+  } else if (jobs & J_BAN1) {
+    ban_row(1);
     jobs &= ~J_BAN1;
-  }
-  if (pc_vbuf_len >= 30) {
-    return;
-  }
-  if (jobs & J_BAR0) {
+  } else if (jobs & J_COMBO) {
+    chain_count();
+    jobs &= ~J_COMBO;
+  } else if (jobs & J_BAR0) {
     bar(0);
     jobs &= ~J_BAR0;
   } else if (jobs & J_BAR1) {
@@ -171,9 +109,12 @@ void ppu_jobs(void) {
     put_name(1);
     put_name(2);
     jobs &= ~J_NAMES;
-  } else if (jobs & J_COMBO) {
-    combo_text();
-    jobs &= ~J_COMBO;
+  } else if (jobs2 & J2_TAG) {
+    chain_tag();
+    jobs2 &= ~J2_TAG;
+  } else if (jobs2 & J2_WINDOW) {
+    chain_window();
+    jobs2 &= ~J2_WINDOW;
   } else if (jobs & J_MSG) {
     if (msg_text) {
       pc_put(5, 4, msg_text);
@@ -204,7 +145,7 @@ void ambient(void) {
     --hype;
   }
   if (flash_t && !--flash_t) {
-    pal_backdrop(gfx_pal_stage[0]);
+    pal_backdrop(scn_dark);
   }
 }
 
@@ -250,9 +191,7 @@ void round_enter(void) {
   pc_screen_off();
   pc_palette(gfx_pal_stage);
   load_scene(gfx_nt_stage_a, gfx_nt_stage_b, round_no + 1);
-  /* A star of the sky here would touch the first enemy's name. */
-  pc_text(22, 1, " ");
-  pc_text(2, 2, "BAO");
+  pc_text(2, NAME_ROW, "BAO");
   jobs = 0;
   jobs2 = 0;
   fight_round();
@@ -340,11 +279,11 @@ void fight_tick(void) {
     gs = G_CLEAR;
     gt = 0;
     banner("K.O.!");
-    pal_backdrop(0x30);
+    chain_stop();
     scene_rush(RUSH_KO);
+    pal_backdrop(0x30);
     flash_t = 4;
     hype = 150;
-    combo_t = 0;
   } else if (!f_hp[0]) {
     fight_on = 0;
     gs = G_LOSE;
@@ -403,8 +342,11 @@ void results_enter(void) {
   pc_screen_off();
   pc_fill(' ');
   banner("YOU WIN!");
-  pc_tiles(8, 6, ban, 16);
-  pc_tiles(8, 7, ban + 16, 16);
+  ban_row(0);
+  ban_row(1);
+  /* This screen does not start 4 columns in, as the stage does. */
+  pc_vbuf[1] -= 4;
+  pc_vbuf[20] -= 4;
   jobs = 0;
   jobs2 = 0;
   pc_text(8, 11, "TIME");

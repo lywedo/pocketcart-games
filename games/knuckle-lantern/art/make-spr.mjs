@@ -174,6 +174,10 @@ for (const e of fx) {
     const [y0, y1] = extent(e.parts, "dy");
     check(x1 - x0 <= 32 && y1 - y0 <= 24, `effect ${e.name} is ${x1 - x0}x${y1 - y0}; at most 32x24`);
   }
+  if (e.name.startsWith("LBOMB")) {
+    check(lines <= 2 && e.parts.length === 4, `effect ${e.name} must be 16x16 with at most 2 sprites on a line`);
+  }
+  if (e.name === "FLAME" || e.name === "PUFF") check(e.parts.length === 1, `effect ${e.name} must be one sprite`);
   if (e.name.startsWith("RING")) {
     check(lines <= 3, `effect ${e.name} puts ${lines} sprites on a line; the ring must be thin`);
     for (const f of body.filter((b) => b.name.startsWith("WHIRL"))) {
@@ -337,4 +341,6 @@ for (const e of fx) {
 if (previewAt) {
   const { writeSpritePreviews } = await import("./spr-previews.mjs");
   writeSpritePreviews(previewAt, { tiles: bank.tiles, heads, body, fx, weapons, hands });
+  const { writeSkillPreviews } = await import("./skill-previews.mjs");
+  writeSkillPreviews(previewAt, ROOT, { tiles: bank.tiles, heads, body, fx });
 }

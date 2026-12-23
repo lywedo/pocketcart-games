@@ -9,7 +9,7 @@
 X_MIN = 24
 X_MAX = 232
 GRAV  = 4
-NFX   = 12
+NFX   = 15
 FX_RSV = 3
 
 .segment "BSS"

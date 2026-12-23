@@ -134,7 +134,7 @@ name = _ninst
     .ident(.sprintf("_s2_%d", id)) = on_noise
 .endmacro
 
-.segment "RODATA"
+.segment "FAR1"
 
 snd_vol_data:
 SEQ v_silent, snd_vol_data
@@ -1053,6 +1053,8 @@ lose_noi:
     n DT1,T8, DT2,T8, DK,T8, REST,T4D, REST,T16, DB1,T16
     END
 
+.segment "RODATA"
+
 snd_song_tempo:
     .byte 0, 3, 3, 2, 3, 3, 4
 snd_song_frac:
@@ -1067,6 +1069,8 @@ snd_songs:
     .word lose_p1, lose_p2, lose_tri, lose_noi
 
 ; ---------------------------------------------------------------- effects: lengths count frames
+
+.segment "FAR1"
 
 fx_whoosh_n:
     n N_WHOOSH,10
@@ -1313,7 +1317,77 @@ fx_throw_n:
     n N_WHOOSH,10
     END
 
-NSFX = 22
+fx_tick_p:
+    INS I_PING2
+    n G4,7
+    END
+
+fx_burst_n:
+    n N_WHOOSH2,6, N_BURST,3, N_RUMBLE_F,30
+    END
+
+fx_burst_t:
+    n REST,6
+    INS I_THUMP_L
+    n C4,6, F3,14
+    END
+
+fx_burst_p:
+    INS I_SWISH2
+    n D3,6
+    INS I_FALL
+    n A5,2, E5,2, C5,2, A4,2, F4,3, C4,5
+    END
+
+fx_steam_n:
+    n N_CHARGE,15, N_BURST,4, N_CRASH_T,30
+    END
+
+fx_steam_t:
+    n REST,15
+    INS I_THUMP_L
+    n G3,14
+    END
+
+fx_steam_p:
+    INS I_RISE
+    n E4,2, G4,2, B4,2, D5,2, Fs5,2, A5,2, C6,3
+    INS I_GROWL
+    n G2,18
+    END
+
+fx_fest_n:
+    n REST,16, N_BURST,4, DT1,5, N_BURST,4, DT2,6, N_BURST,3, N_RUMBLE_F,24
+    END
+
+fx_fest_t:
+    n REST,16
+    INS I_THUMP_L
+    n A3,9, E3,10, C3,12
+    END
+
+fx_fest_p:
+    INS I_RISE
+    n C5,2, D5,2, E5,2, G5,2, A5,2, C6,2, D6,2, E6,2
+    INS I_PING
+    n A6,4, E6,4, C7,16
+    END
+
+fx_boom_n:
+    n N_BURST,3, N_RUMBLE_F,20
+    END
+
+fx_boom_t:
+    INS I_THUMP_L
+    n F3,14
+    END
+
+fx_boom_p:
+    INS I_SNAP
+    n D3,5
+    END
+
+NSFX = 27
 HOLDS = $80
 SFX 0,  1,          fx_whoosh_p,  0,           fx_whoosh_n
 SFX 1,  2,          fx_whoosh2_p, 0,           fx_whoosh2_n
@@ -1337,6 +1411,13 @@ SFX 18, 4,          fx_knock_p,   fx_knock_t,  fx_knock_n
 SFX 19, 5,          fx_clang_p,   fx_clang_t,  fx_clang_n
 SFX 20, 4,          fx_break_p,   fx_break_t,  fx_break_n
 SFX 21, 2,          fx_throw_p,   0,           fx_throw_n
+SFX 22, 4,          fx_tick_p,    0,           0
+SFX 23, 7,          fx_burst_p,   fx_burst_t,  fx_burst_n
+SFX 24, 7,          fx_steam_p,   fx_steam_t,  fx_steam_n
+SFX 25, 7,          fx_fest_p,    fx_fest_t,   fx_fest_n
+SFX 26, 7,          fx_boom_p,    fx_boom_t,   fx_boom_n
+
+.segment "RODATA"
 
 snd_sfx_prio:
 .repeat NSFX, i

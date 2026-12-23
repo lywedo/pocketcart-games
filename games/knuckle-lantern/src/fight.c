@@ -20,7 +20,6 @@ unsigned char rnd_shake;
 const unsigned char rnd_shadow = FX_SHADOW;
 
 unsigned char tok, left_in_round, final_ko;
-unsigned char combo, combo_t, best_combo;
 unsigned int dmg_taken;
 unsigned char shake_amp;
 unsigned char cr_st[2], cr_col[2], cr_row[2], cr_job[2];
@@ -40,20 +39,21 @@ unsigned char fi;
 unsigned char u, d, e, t, st, mv, k, ci, att, vic, wi, w, tol, hk, hd, hy, cue;
 #pragma bss-name (pop)
 
-/*                                  -  IMP SPK DST SWT DIZ SHK SPL DIG GLW BUN CRT BIG BLS BST RNG STK */
-const unsigned char fxt_life[]  = { 0, 12,  8, 12, 20,  0, 12, 26, 22,  0,  0,  0,  8,  6, 12,  8,  6 };
+/*                                  -  IMP SPK DST SWT DIZ SHK SPL DIG GLW BUN CRT BIG BLS BST RNG STK FLM PUF BMB */
+const unsigned char fxt_life[]  = { 0, 12,  8, 12, 20,  0, 12, 26, 22,  0,  0,  0,  8,  6, 12,  8,  6, 14, 24, 20 };
 const unsigned char fxt_base[]  = { 0, FX_IMPACT0, FX_SPARK0, FX_DUST0, FX_SWEAT, FX_DIZZY0, FX_SHOCK0,
                                     FX_SPLINTER, FX_DIGIT0, FX_GLOW, FX_BUN, FX_CRATE, FX_IMPACT1, FX_IMPACT1,
-                                    FX_BURST0, FX_RING0, FX_STREAK };
-const unsigned char fxt_shift[] = { 0,  2,  2,  2,  7,  3,  2,  7,  7,  7,  7,  7,  2,  2,  2,  2,  7 };
-const unsigned char fxt_mask[]  = { 0,  3,  1,  3,  0,  1,  3,  0,  0,  0,  0,  0,  1,  1,  3,  1,  0 };
-const unsigned char fxt_grav[]  = { 0,  0,  0,  0,  3,  0,  0,  4,  0,  0,  0,  0,  0,  0,  0,  0,  0 };
+                                    FX_BURST0, FX_RING0, FX_STREAK, FX_FLAME, FX_PUFF, FX_LBOMB0 };
+const unsigned char fxt_shift[] = { 0,  2,  2,  2,  7,  3,  2,  7,  7,  7,  7,  7,  2,  2,  2,  2,  7,  7,  7,  2 };
+const unsigned char fxt_mask[]  = { 0,  3,  1,  3,  0,  1,  3,  0,  0,  0,  0,  0,  1,  1,  3,  1,  0,  0,  0,  1 };
+const unsigned char fxt_grav[]  = { 0,  0,  0,  0,  3,  0,  0,  4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0 };
 const unsigned char fxt_fl[] = {
   0, 3, 3, 3 | FL_LOW, 3 | FL_LOW, 3 | FL_LOW, 3 | FL_LOW, 3 | FL_LOW, 3, 3, 3, 3, 3, 3 | FL_LOW,
-  3, 3, 3 | FL_LOW
+  3, 3, 3 | FL_LOW, 3, 3, 3
 };
 static const unsigned char cue_code[] = {
-  0, HAPTIC_PICKUP, HAPTIC_LIGHT, HAPTIC_WHIRL, HAPTIC_PAN, HAPTIC_HEAVY, HAPTIC_SLAM, HAPTIC_KO
+  0, HAPTIC_PICKUP, HAPTIC_LIGHT, HAPTIC_WHIRL, HAPTIC_PAN, HAPTIC_HEAVY, HAPTIC_SLAM, HAPTIC_KO,
+  HAPTIC_BURST, HAPTIC_STEAM, HAPTIC_FEST
 };
 
 static const unsigned char wave_d[4] = { 18, 38, 58, 78 };
@@ -519,10 +519,11 @@ void apply_hit(void) {
   f_hp[vic] = u;
   if (!vic) {
     pc_haptic(u ? HAPTIC_HURT : HAPTIC_BAO_DOWN);
-    jobs |= J_BAR0 | J_COMBO;
+    jobs |= J_BAR0;
     dmg_taken += hd;
-    combo = 0;
-    combo_t = 0;
+    if (!u || !pc_switch[SW_ENDLESS]) {
+      chain_end();
+    }
     glow_off();
   } else {
     d = hc;
@@ -537,14 +538,7 @@ void apply_hit(void) {
     }
     jobs |= vic == 1 ? J_BAR1 : J_BAR2;
     if (bao_src) {
-      ++combo;
-      combo_t = 60;
-      if (combo > best_combo) {
-        best_combo = combo;
-      }
-      if (combo >= 2) {
-        jobs |= J_COMBO;
-      }
+      chain_hit();
     }
   }
   d = 0;
@@ -582,7 +576,8 @@ void apply_hit(void) {
     fx_spawn(E_SPARK);
     sfx_play(hs ? hs : SFX_HIT);
   } else {
-    if (hk != K_SLAM) {
+    /* The hit-effect sprites of a Lantern Burst all go to its flames. */
+    if (hk != K_SLAM && sk != 1) {
       /* Lower slots are drawn first, so this keeps the impact ahead of the sparks that follow it. */
       fx_hint = NFX - 4;
       if (hk == K_FLING || hs == SFX_CLANG || !f_hp[vic]) {
@@ -672,6 +667,7 @@ void apply_hit(void) {
 }
 
 void crate_break(void) {
+  hold_jobs = 1;
   k = cr_fx[ci];
   if (k < NFX) {
     ex = fx_x[k];
@@ -842,7 +838,9 @@ void slam_hit(void) {
   }
   shake(4, 4);
   scene_rush(10);
-  cue = Q_SLAM;
+  if (cue < Q_SLAM) {
+    cue = Q_SLAM;
+  }
   att = 0;
   bao_src = 1;
   hk = K_SLAM;
@@ -1532,7 +1530,11 @@ void attrs(void) {
     if (f_type[fi] == T_WOK) {
       u |= RA_BIG;
     }
-    if ((f_inv[fi] & 2) || (st == S_KO && fi && t >= 60 && (t & 2))) {
+    if (!fi && sk) {
+      if ((unsigned char)pc_frames & 4) {
+        u |= 3;
+      }
+    } else if ((f_inv[fi] & 2) ||(st == S_KO && fi && t >= 60 && (t & 2))) {
       u |= RA_HIDE;
     }
     f_rattr[fi] = u;
@@ -1558,8 +1560,7 @@ void fight_round(void) {
   fclk = 0;
   wave_n = 4;
   final_ko = 0;
-  combo = 0;
-  combo_t = 0;
+  chain_reset();
   bun_fx = NONE;
   glow_fx = NONE;
   shake_amp = 0;
@@ -1615,6 +1616,7 @@ void fight_update(void) {
   if (fight_on) {
     bao_input();
   }
+  chain_tick();
   popup();
   for (fi = 0; fi < NF; ++fi) {
     if (!f_on[fi]) {
@@ -1655,10 +1657,6 @@ void fight_update(void) {
   }
   fx_step();
   attach();
-  if (combo_t && !--combo_t) {
-    combo = 0;
-    jobs |= J_COMBO;
-  }
   if (cue) {
     pc_haptic(cue_code[cue]);
     cue = 0;
