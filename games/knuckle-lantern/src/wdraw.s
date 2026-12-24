@@ -13,8 +13,9 @@ NW       = 2
 W_GROUND = 1
 W_HELD   = 2
 W_FALL   = 3
-WP_COUNT = 5
+WP_COUNT = 13                   ; this and WP_TURN0 as in gfx_spr.h
 WP_GROUND = 0
+WP_TURN0 = 5
 WP_ROOM  = 3*4                  ; this and R_LIMB as in render.s, FR_SWING as in gfx_spr.h
 R_LIMB   = 14*4
 FR_SWING = 37
@@ -28,9 +29,6 @@ HUD_Y    = 12
 .segment "ZEROPAGE"
 wx:     .res 1
 pose:   .res 1
-
-.segment "RODATA"
-spin:   .byte 1, 3, 2, 4
 
 .segment "FIXED"
 
@@ -58,10 +56,9 @@ wpn_loose:
     stx wx
     lda _w_t,x
     lsr a
-    lsr a
-    and #3
-    tay
-    lda spin,y
+    and #7
+    clc
+    adc #WP_TURN0
     jsr loose
     ldx wx
 @next:

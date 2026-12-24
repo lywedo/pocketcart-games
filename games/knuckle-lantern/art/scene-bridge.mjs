@@ -5,6 +5,7 @@ import { art } from "./bg-lib.mjs";
 import {
   BOATMAN, DANCER, DRAGON_HEAD, FAR_POST, GLOBE, LOTUS, PASSENGER, dragon, hanzi, outlined, person, roof, smallLantern,
 } from "./bridge-shapes.mjs";
+import { put } from "./stack-scenery.mjs";
 
 const SKY_WIDE = 328;
 const BANK_WIDE = 376;
@@ -216,11 +217,10 @@ function farBank(pic, f) {
     person(pic, x, 88 + ((kind + f) & 1), kind);
   }
 
-  pic.palette(10, 10, 15, 11, 2);
+  pic.palette(10, 10, 13, 11, 2);
   roof(pic, 98, 73, 19, 6, 2, {});
   stall(pic, 80, 32, f, 0);
-  pic.rect(112, 80, 16, 16, 0);
-  board(pic, 112, 80, 16, 15, ["tea"], f, 1);
+  pic.rect(108, 72, 24, 24, 0);
 
   roof(pic, 146, 74, 24, 5, 2, {});
   roof(pic, 232, 73, 22, 6, 2, {});
@@ -239,8 +239,7 @@ function farBank(pic, f) {
   gate(pic, f);
   person(pic, 311, 89 - (f & 1), 0);
   person(pic, 321, 89 - ((f + 1) & 1), 3);
-  pic.palette(44, 10, 46, 11, 2);
-  tree(pic, 352, 16, f);
+  put(pic, "lantern", 120, 72, f, { from: 72, to: 95 });
 }
 
 function ripples(pic, f) {
@@ -306,7 +305,9 @@ function boat(pic, x, f) {
 function canal(pic, f) {
   pic.palette(0, 12, 50, 15, 2);
   ripples(pic, f);
-  [44, 82, 236, 272, 332, 368].forEach((x, k) => lotus(pic, x, f, k));
+  [44, 82, 272, 332, 368].forEach((x, k) => lotus(pic, x, f, k < 2 ? k : k + 1));
+  for (const side of [228, 254]) pic.rect(side + (f & 1), 116, 10, 1, 3);
+  put(pic, "umbrella", 246, 118, f, { from: 104, to: 119 });
   boat(pic, 136, f);
   for (let x = 16; x < WATER_WIDE; x += BAY) outlined(pic, x, 104, FAR_POST);
 }

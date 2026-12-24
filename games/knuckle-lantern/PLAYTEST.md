@@ -58,6 +58,42 @@ The moves, weapons and skills are those of 2.1.0. The game around them is new: a
 - **Stage 4** varies most between runs: is the first fight at the Golden Wok harder than Wok himself?
 - **Sound:** one new chime, when `GO` appears. The stages share the fight tune and the cards have no tune of their own: does that feel thin?
 
+### New in 3.1.0, for the same playtest
+
+The fights, stages, story, weapons and skills are those of 3.0.0, so everything asked above still stands. What is new is how things look. A person should judge:
+
+- **The title.** A big paper lantern hangs in front of the city and turns. Does it look round and solid on a phone, and do you find out by yourself that A or B gives it a punch?
+- **The new Market Street.** The wine-coloured street is now blue and wet, with one tall wall of stalls behind it. Is it richer than the old one, can you still see the fighters at once, and is it too busy anywhere?
+- **The posts on the walk.** A lamp, a neon sign, a stone lantern or a torch slides past close in front of Bao. Does the street feel deep when it does, or is something just in the way?
+- **The lantern under `STAGE CLEAR!`** has a different picture in each stage: a chili, Mochi's face, a bowl of noodles, the stolen lantern. Can you tell what they are?
+- **Pan and pin** now spin flat when they fly. Do they look better, and can you still follow them?
+- **Lanterns, vane, umbrella, gong and plates** in the scenery turn slowly the whole time. Nice, or does it pull your eyes off the fight?
+
+## Agent playtest of 3.1, 2026-12-25
+
+No substitute for a person: nobody has played this version yet. Thirty-one scripted runs, on the live PocketCart and again in Mesen, for the ROM with sha256 `90707e01…9b162e01`: 100,855 frames for each pass. No frame was late; the busiest took 28,086 of 29,780 cycles.
+
+**The fights did not change.** The button presses recorded for 3.0.0 give the same events, vibration cues and results screens here. Positions, health and the state of the game were also compared with the released 3.0.0 frame by frame, in all 31 runs: they are equal, but for one blank frame in each of seven runs, where a stage now loads a little sooner.
+
+**What the 230 screenshots and the frame-by-frame films show.**
+
+- The title's lantern reads as a real, round lantern: ribs, gold caps, a fist that comes round the side, a tassel that swings after it (`title-later.png`).
+- Market Street is now the richest of the four: Bao's stall with its steamers, a stepped alley, a cook pulling noodles, a plate shop, roofs with washing and a cat, lamplight on wet stones (`stage-1-names.png`, `stage-1-chili.png`).
+- The posts lean as the camera passes and show one side, the front, then the other (`stage-1-travel.png`, `stage-2-travel.png`, `stage-3-travel.png`, `stage-4-travel.png`).
+- The lantern under the words is easy to read in all four stages (`stage-1-clear.png` to `stage-4-clear.png`).
+- `LANTERN BURST!`, `STEAM BLAST!` and `LANTERN FESTIVAL` now stand in the middle of the screen (`combo-burst-ring.png`, `combo-steam-blast.png`, `skills-every-stage-s4-festival.png`).
+- No torn line in 419 frames of the four walks, looked for by a script that finds torn lines planted for it. It cannot see a tear inside a line of one plain colour.
+
+**What looks weak.**
+
+1. The posts are thin sticks with a solid head. The pole itself does not look round.
+2. The things that turn in the scenery have four views each, so close up they step more than they turn.
+3. After Wok falls, the stolen lantern turns under the words while a lantern still hangs in his gate behind it.
+4. When its line is full, a flying pan loses half of its disc for a few frames. It was worse before.
+5. The lantern under `STAGE CLEAR!` can lose a piece behind Bao or a beaten enemy, since it only gets the sprites they leave over.
+6. The rooftop, the bridge and the gate have new objects but the old floors, and the rooftop's floor is still the least finished.
+7. Only the lantern on the title answers to a button, and nothing on the screen says so.
+
 ## Agent playtest of 3.0, 2026-12-23
 
 No substitute for a person, as before. Thirty-one scripted runs, on the live PocketCart and again in Mesen, for the release bytes (sha256 `5158f613…70b118a4`). No frame was late; the busiest took 27,823 of 29,780 cycles.

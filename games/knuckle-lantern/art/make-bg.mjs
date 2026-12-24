@@ -21,7 +21,7 @@ import { SKILL_BIG } from "./bg-letters.mjs";
 import { RULES, checkScene, checkTitle, plainAreas } from "./bg-check.mjs";
 import { CARD, CARD_ORDER, buildCard, orderCards, writeCards } from "./bg-cards.mjs";
 import { cards } from "./cards.mjs";
-import { scene as street } from "./scene-street.mjs";
+import { scene as street } from "./scene-street-31.mjs";
 import { scene as roofs } from "./scene-roofs.mjs";
 import { scene as bridge } from "./scene-bridge.mjs";
 import { scene as gate } from "./scene-gate.mjs";
@@ -33,6 +33,8 @@ const CHR_KB = 256;
 const FAR_BYTES = 8192;
 // FAR1 is the music's; the linker stops the build if a longer score eats into what is taken here.
 const FAR1_ROOM = 4608;
+// FAR2 also holds the views of the title's lantern, which make-spr.mjs writes.
+const FAR2_ROOM = 5120;
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -214,8 +216,10 @@ const bytes = (list) => {
   for (let i = 0; i < list.length; i += 16) out.push(`    .byte ${list.slice(i, i + 16).map(hex).join(",")}`);
   return out;
 };
+// The engine changes a bank BANK_LINE lines into its band; a joint has no spare row, so its band is named early.
+const BANK_LINE = 4;
 const bandRows = (bands, sheetOf) => bands.map((b) => (
-  `    .byte ${b.line}, ${b.move}, ${b.bank ? symbol(sheetOf[b.bank] ?? b.bank) : "$ff"}, ${b.frames}, ${b.rate}`));
+  `    .byte ${b.line - (b.joint ? BANK_LINE : 0)}, ${b.move}, ${b.bank ? symbol(sheetOf[b.bank] ?? b.bank) : "$ff"}, ${b.frames}, ${b.rate}`));
 const cycleBytes = (c) => [c.pal, c.colours.length, c.rate, ...c.colours.flat()];
 const cycleRows = (name, cycles) => [
   ...cycles.flatMap((c, i) => [`${name}_cycle${i}:`, ...bytes(cycleBytes(c))]),
@@ -285,7 +289,7 @@ function blockRows(b) {
 const far = [
   { bank: 0, room: FAR_BYTES, used: 0, rows: [] },
   {
-    bank: 2, room: FAR_BYTES, used: blockSize * SCENES.length + CARD.bytes * builtCards.length,
+    bank: 2, room: FAR2_ROOM, used: blockSize * SCENES.length + CARD.bytes * builtCards.length,
     rows: SCENES.flatMap((s) => blockRows(byScene.get(s))),
   },
   { bank: 1, room: FAR1_ROOM, used: 0, rows: [] },

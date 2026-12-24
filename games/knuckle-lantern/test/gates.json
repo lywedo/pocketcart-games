@@ -14,7 +14,7 @@
       "name": "title",
       "steps": [
         { "frames": 60, "shot": "early" },
-        { "frames": 240, "shot": "later" }
+        { "frames": 240, "shot": "later", "views": { "area": [120, 76, 16, 16], "least": 40 } }
       ],
       "expect": { "events": [1], "rumbles": 0, "haptics": {} }
     },
@@ -58,7 +58,7 @@
         { "frames": 37 },
         { "frames": 2, "hold": ["start"] },
         { "frames": 29, "shot": "walk-in" },
-        { "frames": 40, "shot": "names" },
+        { "frames": 40, "shot": "names", "views": { "area": [216, 78, 16, 16], "least": 10 } },
         { "frames": 32, "shot": "fight", "sound": true },
         { "frames": 6 },
         { "frames": 12, "hold": ["down", "left"] },
@@ -343,7 +343,7 @@
         { "frames": 6 },
         { "frames": 2, "hold": ["b"] },
         { "frames": 3, "shot": "chili-ko" },
-        { "frames": 115, "shot": "clear", "sound": true },
+        { "frames": 115, "shot": "clear", "sound": true, "views": { "area": [120, 78, 16, 16], "least": 20 } },
         { "frames": 68 },
         { "frames": 8, "hold": ["right"], "shot": "go-on" },
         { "frames": 16, "hold": ["right"], "shot": "walk-off" },
@@ -695,7 +695,7 @@
         { "frames": 61, "hold": ["right"] },
         { "frames": 2, "hold": ["start", "right"] },
         { "frames": 25, "hold": ["right"] },
-        { "frames": 73, "shot": "fight" },
+        { "frames": 73, "shot": "fight", "views": { "area": [88, 99, 16, 12], "least": 12 } },
         { "frames": 17 },
         { "frames": 12, "hold": ["down", "left"] },
         { "frames": 2, "hold": ["b"] },
@@ -1604,7 +1604,7 @@
         { "frames": 47, "hold": ["right"] },
         { "frames": 2, "hold": ["start", "right"] },
         { "frames": 25, "hold": ["right"] },
-        { "frames": 82, "shot": "fight" },
+        { "frames": 82, "shot": "fight", "views": { "area": [80, 78, 16, 16], "least": 10 } },
         { "frames": 8 },
         { "frames": 19, "hold": ["down", "right"] },
         { "frames": 4, "hold": ["right"] },
@@ -1940,7 +1940,7 @@
         { "frames": 148, "shot": "card" },
         { "frames": 29 },
         { "frames": 2, "hold": ["a"] },
-        { "frames": 89, "shot": "fight" },
+        { "frames": 89, "shot": "fight", "views": { "area": [154, 100, 16, 16], "least": 13 } },
         { "frames": 18 },
         { "frames": 19, "hold": ["down", "right"] },
         { "frames": 4, "hold": ["right"] },

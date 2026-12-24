@@ -1,8 +1,9 @@
 // Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
-// The rooftops' places, painted alike by the scene and by its festival: towers, moon, mast, boards, parapet.
+// The rooftops' places, painted alike by the scene and by its festival: towers, moon, weather vane, boards.
 
 import { NEON, PAGODA, neonMask } from "./bg-shapes.mjs";
 import { LETTERS } from "./roofs-shapes.mjs";
+import { put } from "./stack-scenery.mjs";
 
 export const SKY_WIDE = 320;
 export const MID_WIDE = 352;
@@ -13,7 +14,12 @@ export const MID_UNITS = [
   [15, "aerials"], [16, "tank"], [18, "cooler"], [19, "inn"],
 ];
 // A number is one of NEIGHBOURS. Twelve units, twice over; the second time in other colours, which costs no tiles.
-export const NEAR_UNITS = ["shirt", "trousers", "sheet", "smalls", 0, 5, 2, "lamp", 7, 1, "cat", 6];
+export const NEAR_UNITS = ["shirt", "trousers", "sheet", "smalls", 0, 5, 2, "big", "big", 1, "cat", 6];
+
+// It stands across both "big" units, its foot behind the parapet.
+export function bigLanterns(pic, f) {
+  for (let x = 128; x < NEAR_WIDE; x += 192) put(pic, "broad", x, 98, f, { from: 97, to: 111 });
+}
 
 export function moon(pic, cx, cy) {
   pic.each(cx - 12, 48, 24, 16, (x, y) => {
@@ -89,17 +95,14 @@ export function pagoda(pic, x) {
   PAGODA.forEach((row, j) => pic.stamp(x, 48 + j, [row], j >= 16 ? { 2: 3 } : {}));
 }
 
-// A lattice mast with red lamps.
-export function mast(pic, x, f) {
-  for (let y = 49; y < 72; y++) {
-    const half = 1 + ((y - 49) >> 2);
-    pic.set(x + 8 - half, y, 0);
-    pic.set(x + 7 + half, y, 0);
-    if (y % 4 === 1) pic.rect(x + 8 - half, y, half * 2, 1, 0);
-    else pic.set(x + 8 - half + ((y * 2) % (half * 2)), y, 0);
+// A rooster in the wind on the ridge of a small roof; x is the middle.
+export function weatherVane(pic, x, f) {
+  for (let y = 64; y < 72; y++) {
+    const half = y < 68 ? 3 + (y - 64) * 2 : 8;
+    pic.rect(x - half, y, half * 2, 1, 0);
   }
-  pic.rect(x + 7, 48, 2, 2, f & 2 ? 2 : 3);
-  for (const at of [x + 5, x + 9]) pic.rect(at, 57, 2, 1, f & 2 ? 3 : 2);
+  for (const at of [x - 5, x + 2]) pic.rect(at, 69, 3, 2, 3);
+  put(pic, "vane", x, 65, f, { from: 48, to: 64 });
 }
 
 const GLYPHS = { ...NEON, ...LETTERS };

@@ -15,6 +15,9 @@ import { NEW_FX, NEW_FX_NAMES } from "./bursts.mjs";
 import {
   HANDS, NO_WEAPON, OWNER_COLOURS, POSE_NAMES, WEAPON_NAMES, WEAPON_POSES, WEAPON_TILES,
 } from "./weapons.mjs";
+import { KEEP_ROWS, KEEP_VIEWS, keepSheet } from "./keepsakes.mjs";
+import { POSTS, postSheet } from "./posts.mjs";
+import { LANTERN_PALS, titleSheet } from "./title-lantern.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -22,10 +25,15 @@ const previewAt = args[0] === "--preview" ? resolve(args[1]) : null;
 
 const COMMON_SHEET = "spr-fight";
 const STAGE_SHEET = "spr-stage";
+const TITLE_SHEET = "spr-title";
+const WALK_SHEET = "spr-walk";
+const CLEAR_SHEET = "spr-clear";
 const BANK_TILES = 64;
 const SLOTS = 4;
 const COMMON_TILES = (SLOTS - 1) * BANK_TILES;
 const FX_PALETTE = 3;
+const TITLE_FAR = 2;
+const CLEAR_FAR = 1;
 
 // What only one stage loads, and the colours its two rank-and-file fighters wear there.
 const STAGES = [
@@ -137,11 +145,53 @@ const stageTiles = STAGES.map((s) => {
   const own = bank.copy();
   heads[s.head] = drawHead(s.head, own);
   if (s.pose) body[FRAME_NAMES.indexOf(s.pose)] = drawBody(s.pose, own);
-  const n = own.tiles.length;
-  check(n <= SLOTS * BANK_TILES, `${s.name} needs ${n} sprite tiles; the table holds 256`);
   return own.tiles;
 });
 const tilesFor = (head) => (stageHeads.includes(head) ? stageTiles[stageHeads.indexOf(head)] : bank.tiles);
+
+// The last slot holds the rival, what only a fight draws, and what is left over; the walk's bank has the GO arrow and
+// the posts in place of the fight's tiles. The slot before it holds only what STAGE CLEAR can do without: its lantern
+// takes that slot while the words are up.
+const FIGHT_ONLY = /^(SKEWER|TOFU)-[01]$|^(IMPACT|SPARK|BURST|LBOMB|FLAME|PUFF|SWEAT)|^(HURT_|TAUNT)/;
+const drawnBy = bank.tiles.map(() => []);
+const note = (name, parts) => parts.forEach((p) => drawnBy[p.tile]?.push(name));
+for (const [name, moods] of Object.entries(heads)) moods.forEach((parts, m) => note(`${name}-${m}`, parts));
+body.forEach((f) => note(f.name, f.parts));
+fx.forEach((e) => note(e.name, e.parts));
+Object.values(weapons).flat().forEach((parts) => note("weapon", parts));
+const onlyFor = (test) => bank.tiles.map((_, i) => i).filter((i) => drawnBy[i].every((n) => test.test(n)));
+const goTiles = onlyFor(/^GO[01]$/);
+const fightTiles = onlyFor(FIGHT_ONLY);
+const MOVES = new RegExp(`^(${FRAME_NAMES.filter((n) => !/^(WIN|LAUNCHED|TUMBLE|DOWN|HURT_)/.test(n)).join("|")})$`);
+const others = bank.tiles.map((_, i) => i).filter((i) => !goTiles.includes(i) && !fightTiles.includes(i));
+const moves = onlyFor(MOVES).filter((i) => others.includes(i));
+const needed = others.filter((i) => !moves.includes(i));
+const CLEAR_AT = COMMON_TILES - BANK_TILES;
+const steady = [...needed, ...moves];
+check(needed.length <= CLEAR_AT, `STAGE CLEAR needs ${needed.length} tiles beside its lantern; ${CLEAR_AT} fit`);
+const RIVAL_TILES = Math.max(...stageTiles.map((tiles) => tiles.length - bank.tiles.length));
+const PROPS_AT = RIVAL_TILES + goTiles.length;
+const TAIL_AT = BANK_TILES - (steady.length - COMMON_TILES);
+const lastBank = (rival, middle) => {
+  const out = Array.from({ length: BANK_TILES }, (_, i) => rival[i] ?? null);
+  middle.forEach((t, i) => (out[RIVAL_TILES + i] = t));
+  steady.slice(COMMON_TILES).forEach((i, n) => (out[TAIL_AT + n] = bank.tiles[i]));
+  return out;
+};
+const tilePlace = new Map([
+  ...steady.map((i, n) => [i, n < COMMON_TILES ? n : TAIL_AT + n]),
+  ...goTiles.map((i, n) => [i, COMMON_TILES + RIVAL_TILES + n]),
+  ...fightTiles.map((i, n) => [i, COMMON_TILES + RIVAL_TILES + n]),
+]);
+const placeOf = (tile) => tilePlace.get(tile) ?? COMMON_TILES + tile - bank.tiles.length;
+const posts = STAGES.map((_, i) => postSheet(i));
+const keeps = STAGES.map((_, i) => keepSheet(i));
+const POST_ROOM = RIVAL_TILES + TAIL_AT - PROPS_AT;
+const postSpot = (n) => (n < RIVAL_TILES ? n : n + goTiles.length);
+posts.forEach((p, i) => check(p.tiles.length <= POST_ROOM, `${STAGES[i].name}: ${p.tiles.length} tiles for a post, ${POST_ROOM} fit`));
+keeps.forEach((k, i) => check(k.tiles.length <= BANK_TILES, `${STAGES[i].name}: ${k.tiles.length} tiles for its lantern`));
+check(steady.length >= COMMON_TILES, "a bank that never changes has empty tiles");
+check(RIVAL_TILES + fightTiles.length <= TAIL_AT, `${RIVAL_TILES + fightTiles.length - TAIL_AT} fight tiles too many`);
 
 const hands = body.map((f) => {
   check(f.name in HANDS, `body frame ${f.name} has no hand entry`);
@@ -173,7 +223,7 @@ const lineReport = body.map((f, i) => {
 });
 for (const w of WEAPON_NAMES) {
   weapons[w].forEach((parts, i) => {
-    const limit = POSE_NAMES[i] === "GROUND" || POSE_NAMES[i] === "FWD" ? 2 : 1;
+    const limit = /^(GROUND|FWD|TURN\d)$/.test(POSE_NAMES[i]) ? 2 : 1;
     check(parts.length <= 3, `${w} ${POSE_NAMES[i]} has ${parts.length} parts`);
     check(mostOnLine(parts) <= limit, `${w} ${POSE_NAMES[i]} puts ${mostOnLine(parts)} sprites on a line`);
   });
@@ -206,10 +256,8 @@ for (const e of fx) {
 const usage = `heads ${headTiles}, bodies ${bodyTiles - headTiles}, weapons ${weaponTiles - bodyTiles}, ` +
   `effects ${bank.tiles.length - weaponTiles}`;
 console.log(`sprite tiles in every stage: ${bank.tiles.length} (${usage})`);
-STAGES.forEach((s, i) => {
-  const n = stageTiles[i].length;
-  console.log(`  ${s.name}: ${n - bank.tiles.length} for ${s.head}, ${n} in all, ${256 - n} free`);
-});
+console.log(`  only in a fight: ${fightTiles.length} and up to ${RIVAL_TILES} for a rival; ` +
+  `${TAIL_AT - RIVAL_TILES - fightTiles.length} free; room for props in a walk or a cleared stage: ${TAIL_AT - PROPS_AT}`);
 if (problems.length) {
   for (const p of problems) console.error(`make-spr: ${p}`);
   process.exit(1);
@@ -228,8 +276,17 @@ function writeSheet(name, tiles) {
   writeIndexed(join(ROOT, "assets", "chr", `${name}.png`), pixels, GREYS);
 }
 mkdirSync(join(ROOT, "assets", "chr"), { recursive: true });
-writeSheet(COMMON_SHEET, stageTiles[0].slice(0, COMMON_TILES));
-writeSheet(STAGE_SHEET, stageTiles.flatMap((tiles) => fullBank(tiles.slice(COMMON_TILES))));
+const rivals = stageTiles.map((tiles) => tiles.slice(bank.tiles.length));
+writeSheet(COMMON_SHEET, steady.slice(0, COMMON_TILES).map((i) => bank.tiles[i]));
+writeSheet(STAGE_SHEET, rivals.flatMap((own) => fullBank(lastBank(own, fightTiles.map((i) => bank.tiles[i])))));
+writeSheet(WALK_SHEET, posts.flatMap(({ tiles }) => {
+  const out = lastBank([], goTiles.map((i) => bank.tiles[i]));
+  tiles.forEach((t, n) => (out[postSpot(n)] = t));
+  return fullBank(out);
+}));
+writeSheet(CLEAR_SHEET, keeps.flatMap(({ tiles }) => fullBank(tiles)));
+const lantern = titleSheet();
+writeSheet(TITLE_SHEET, lantern.tiles.flatMap(fullBank));
 
 const hex = (v) => `$${(v & 0xff).toString(16).padStart(2, "0")}`;
 const bytes = (list) => {
@@ -237,7 +294,7 @@ const bytes = (list) => {
   for (let i = 0; i < list.length; i += 16) out.push(`    .byte ${list.slice(i, i + 16).map(hex).join(",")}`);
   return out;
 };
-const partBytes = (parts) => [parts.length, ...parts.flatMap((p) => [p.dx, p.dy, p.tile, p.attr])];
+const partBytes = (parts) => [parts.length, ...parts.flatMap((p) => [p.dx, p.dy, placeOf(p.tile), p.attr])];
 
 const asm = [
   "; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.",
@@ -291,16 +348,119 @@ asm.push("_gfx_fighter_cols:", ...sizeOf(COL_NAMES.flatMap((c) => FIGHTER_COLS[c
 const symbol = (sheet) => `CHR_${sheet.toUpperCase().replace(/-/g, "_")}`;
 asm.push("_gfx_spr_slots:");
 for (const { name, stage } of SCREENS) {
-  const row = [0, 1, 2].map((b) => `${symbol(COMMON_SHEET)}+${b}`);
-  asm.push(`    .byte ${[...row, `${symbol(STAGE_SHEET)}+${stage}`].join(", ")} ; ${name}`);
+  const own = name === "title";
+  const row = [0, 1, 2].map((b) => `${symbol(own ? TITLE_SHEET : COMMON_SHEET)}+${b}`);
+  asm.push(`    .byte ${[...row, own ? `${symbol(TITLE_SHEET)}+3` : `${symbol(STAGE_SHEET)}+${stage}`].join(", ")} ; ${name}`);
 }
 size += SCREENS.length * SLOTS;
 asm.push("_gfx_spr_pal:");
 for (const { name, stage } of SCREENS) {
-  const row = [...["BAO", ...STAGES[stage].thugs].map((c) => FIGHTER_COLS[c]), FX_PAL];
+  const row = name === "title" ? LANTERN_PALS : [...["BAO", ...STAGES[stage].thugs].map((c) => FIGHTER_COLS[c]), FX_PAL];
   asm.push(`${sizeOf(row.flatMap((c) => [0x0f, ...c]))[0]} ; ${name}`);
 }
 writeFileSync(join(ROOT, "src", "gfx_spr.s"), `${asm.join("\n")}\n`);
+
+// The title's lantern hangs on one cord sprite; each row below swings a little later than the one above.
+const HOOK = { x: 128, line: 57 };
+const CORD_ROW = { y: -8, x: -4, count: 1 };
+const lanternRows = [CORD_ROW, ...lantern.rows.map((r) => ({ ...r, y: r.y - lantern.rows[0].y }))];
+const TASSEL_ROW = 9;
+const lag = (i) => (i < TASSEL_ROW ? i : TASSEL_ROW + (i - TASSEL_ROW) * 3);
+const hold = (view) => {
+  const off = Math.min(view, lantern.views.length - view);
+  return off < 2 ? 9 : off < 4 ? 6 : 3;
+};
+const viewBytes = ({ cells }) => [lantern.extras.CORD, FX_PALETTE, ...cells.flatMap((c) => [c.tile, c.attr])];
+const titleAsm = [
+  "; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.",
+  "; Generated by art/make-spr.mjs. The title's lantern: rows of sprites from the cord down, then every view's",
+  "; tiles and attributes in the same order.",
+  "",
+  '.include "chr.inc"',
+  '.include "gfx_title.inc"',
+  "",
+  ".export tl_x, tl_y, tl_count, tl_lag, tl_hold, tl_bank, tl_views",
+  "",
+  '.segment "RODATA"',
+  "",
+  "tl_x:", ...bytes(lanternRows.map((r) => HOOK.x + r.x)),
+  "tl_y:", ...bytes(lanternRows.map((r) => HOOK.line - CORD_ROW.y + r.y - 1)),
+  "tl_count:", ...bytes(lanternRows.map((r) => r.count)),
+  "tl_lag:", ...bytes(lanternRows.map((_, i) => lag(i))),
+  "tl_hold:", ...bytes(lantern.views.map((_, v) => hold(v))),
+  "tl_bank:", ...lantern.views.map((v) => `    .byte ${symbol(TITLE_SHEET)}+${v.bank}`),
+  "",
+  `.segment "FAR${TITLE_FAR}"`,
+  "",
+  "tl_views:", ...lantern.views.flatMap((v) => bytes(viewBytes(v))),
+];
+writeFileSync(join(ROOT, "src", "gfx_title.s"), `${titleAsm.join("\n")}\n`);
+
+const wordOf = (name, i, v) => `${name}_${i}_${v}`;
+const headAt = COMMON_TILES;
+const POST_LINE = 96;
+const POST_PAL = 1;
+const heads3d = posts.flatMap(({ views }) => views);
+const headDys = [...new Set(heads3d.flat().map((p) => p.dy))];
+check(heads3d.flat().length <= 256, `${heads3d.flat().length} sprites in all views of the posts' heads, 256 fit`);
+check(headDys.every((dy) => dy % 2 === 0), "a post's head must start on an even line");
+const propAsm = [
+  "; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.",
+  "; Generated by art/make-spr.mjs. The posts of the walk: ps_from says where each view of a head starts in the four",
+  "; tables after it. Then STAGE CLEAR's lanterns.",
+  "",
+  '.include "chr.inc"',
+  "",
+  ".export ps_from, ps_x, ps_y, ps_tile, ps_attr, ps_pole, ps_cols, kp_x, kp_count, kp_views",
+  "",
+  '.segment "RODATA"',
+  "",
+  "ps_from:", ...bytes([0, ...heads3d.map((_, i) => heads3d.slice(0, i + 1).flat().length)]),
+  "ps_x:", ...bytes(heads3d.flat().map((p) => p.dx)),
+  "ps_y:", ...bytes(heads3d.flat().map((p) => POST_LINE + p.dy - 1)),
+  "ps_tile:", ...bytes(heads3d.flat().map((p) => headAt + postSpot(p.tile))),
+  "ps_attr:", ...bytes(heads3d.flat().map((p) => p.attr | POST_PAL)),
+  "ps_pole:", ...bytes(posts[0].pole.map((t) => headAt + postSpot(t.tile))),
+  "ps_cols:", ...POSTS.flatMap(({ colours }) => bytes(colours)),
+  "kp_x:", ...bytes(KEEP_ROWS.map((r) => r.x + HOOK.x)),
+  "kp_count:", ...bytes(KEEP_ROWS.map((r) => r.count)),
+  "kp_views:", ...STAGES.map((_, i) => `    .addr ${wordOf("kp", i, 0)}`),
+  "",
+  `.segment "FAR${CLEAR_FAR}"`,
+  "",
+  ...keeps.flatMap(({ views }, i) => [
+    `${wordOf("kp", i, 0)}:`,
+    ...views.flatMap((cells) => bytes(cells.flatMap((c) => [CLEAR_AT + c.tile, c.attr]))),
+  ]),
+];
+posts.forEach(({ pole }) => pole.forEach((t, n) => {
+  if (t.tile !== posts[0].pole[n].tile) throw new Error("every stage's post must start with the same two tiles");
+}));
+writeFileSync(join(ROOT, "src", "gfx_props.s"), `${propAsm.join("\n")}\n`);
+const titleInc = {
+  TL_ROWS: lanternRows.length,
+  TL_VIEWS: lantern.views.length,
+  TL_VIEW_BYTES: viewBytes(lantern.views[0]).length,
+  TL_FAR_BANK: TITLE_FAR,
+  TL_GLINT0: lantern.extras.GLINT0,
+  TL_GLINT1: lantern.extras.GLINT1,
+  TL_GLINT_PAL: FX_PALETTE,
+  PP_LINE: POST_LINE,
+  PP_HEAD_TOP: POST_LINE + Math.min(...headDys),
+  PP_HEAD_END: POST_LINE + Math.max(...headDys) + 8,
+  PP_HEAD_WIDE: Math.max(...heads3d.flatMap((parts) => headDys.map((dy) => parts.filter((p) => p.dy === dy).length))),
+  KP_ROWS: KEEP_ROWS.length,
+  KP_VIEWS: KEEP_VIEWS,
+  KP_VIEW_BYTES: keeps[0].views[0].length * 2,
+  KP_FAR_BANK: CLEAR_FAR,
+};
+writeFileSync(join(ROOT, "src", "gfx_title.inc"), [
+  "; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.",
+  "; Generated by art/make-spr.mjs. Names for src/title.s, src/props.s and src/render.s.",
+  "",
+  ...Object.entries(titleInc).map(([k, v]) => `${k.padEnd(14)} = ${v}`),
+  "",
+].join("\n"));
 
 const enumList = (prefix, names, last) => {
   const lines = [];

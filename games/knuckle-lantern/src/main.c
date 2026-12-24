@@ -204,6 +204,7 @@ void title_enter(void) {
     pc_text(GFX_TITLE_LINK_COL, GFX_TITLE_LINK_ROW, "RUMBLE WITH POCKETCART LINK");
   }
   clear_sprites();
+  lantern_open();
   scene_open(&title_scene);
   jobs = 0;
   jobs2 = 0;
@@ -339,6 +340,7 @@ void clear_tick(void) {
     posed = gt;
     fight_win_pose();
     banner("STAGE CLEAR!");
+    keep_open();
     pc_event(EV_CLEAR);
     pc_haptic(HAPTIC_WIN);
     music_play(SONG_CLEAR);
@@ -358,6 +360,7 @@ void clear_tick(void) {
       set_st(S_IDLE);
       f_head[0] = HEAD_BAO * 3;
       banner_off();
+      keep_close();
       go_arrow();
     }
   }
@@ -404,6 +407,7 @@ void results_enter(void) {
   pc_screen_off();
   pc_fill(' ');
   pc_palette(scn_block + GFX_SC_PAL_STAGE);
+  keep_close();
   load_banks(stage + 1);
   scene_close();
   banner("YOU WIN!");
@@ -481,6 +485,11 @@ void main(void) {
         pc_put(GFX_TITLE_PROMPT_COL, GFX_TITLE_PROMPT_ROW, (gt & 16) ? "PRESS START" : "           ");
       }
       scene_tick();
+      if (pc_pad_new & (PAD_A | PAD_B)) {
+        lantern_punch();
+        sfx_play(SFX_HIT);
+      }
+      lantern_tick();
       if (pc_pad_new & PAD_START) {
         game_start(0);
       }

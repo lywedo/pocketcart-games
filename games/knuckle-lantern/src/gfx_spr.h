@@ -44,7 +44,8 @@ enum {
   W_PIN, W_PAN, W_COUNT
 };
 enum {
-  WP_GROUND, WP_UP, WP_FWD, WP_DIAG, WP_DOWN, WP_COUNT
+  WP_GROUND, WP_UP, WP_FWD, WP_DIAG, WP_DOWN, WP_TURN0, WP_TURN1, WP_TURN2, WP_TURN3, WP_TURN4, WP_TURN5,
+  WP_TURN6, WP_TURN7, WP_COUNT
 };
 /* gfx_weapon[w * WP_COUNT + pose]: n and parts, anchored at the grip; WP_GROUND at the middle of its lower
    edge, on the ground line. The pin's parts say FX palette. The pan's say owner's palette: give it its holder's,

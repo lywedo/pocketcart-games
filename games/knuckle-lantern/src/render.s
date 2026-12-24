@@ -5,8 +5,9 @@
 ; OAM is split into classes so that what is drawn on top can differ from what is dropped first.
 
 .export _rnd_draw, _phys_move, _phys_x, _fx_step, _rnd8, _rng
-.export draw_parts, place
+.export draw_parts, place, bk
 .exportzp ptr, pal, flp, hitp, oamp, oend, ax, ay, lim, zone, own_ax, own_zone, own_oam
+.export R_CORE : absolute
 
 .import _pc_oam
 .import _gfx_body, _gfx_body_big, _gfx_head, _gfx_fx
@@ -16,7 +17,10 @@
 .import _rnd_shadow
 .import scn_row
 .import wpn_held, wpn_loose, wpn_back
-.importzp scn_off, _f_wpn
+.import post_draw, keep_draw, limbs
+.importzp scn_off, _f_wpn, _scn_travel
+
+.include "gfx_title.inc"
 
 NF      = 3
 NFX     = 15
@@ -411,7 +415,7 @@ draw_fighter:
     lda zone
     sta own_zone,x
     ldy #3
-    lda #$80
+    lda limbs
     sta lim
     jsr draw_parts
 ; A held weapon is drawn when every fighter has its share of the lines, into slots kept right behind its holder.
@@ -585,9 +589,23 @@ _rnd_draw:
 .repeat 64, I
     sta OAM+I*4
 .endrep
+; On a walk the post is counted here, all of it at once: it covers the same lines wherever it is.
+    ldx #0
+    ldy #0
+    lda _scn_travel
+    beq @count
+    ldx #PP_HEAD_WIDE
+    ldy #1
+@count:
     lda #0
 .repeat NBK, I
+  .if I >= PP_HEAD_TOP / 2 && I < PP_HEAD_END / 2
+    stx bk+I
+  .elseif I >= PP_HEAD_END / 2 && I < 240 / 2
+    sty bk+I
+  .else
     sta bk+I
+  .endif
 .endrep
     sta nlb
     ldx #0
@@ -615,6 +633,7 @@ _rnd_draw:
     sta oamp
     lda #0
     sta oend
+    jsr post_draw
     ldx #0
 @df:
     cpx nord
@@ -650,7 +669,8 @@ _rnd_draw:
     jsr draw_shadows
     jsr wpn_back
     lda #FL_LOW
-    jmp draw_fx
+    jsr draw_fx
+    jmp keep_draw
 
 ; Velocities stay under 7 px a frame, so sixteenths plus velocity never overflow a signed byte.
 .macro STEP sub, vel, pos

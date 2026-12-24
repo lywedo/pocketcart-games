@@ -5,7 +5,8 @@ import { art } from "./bg-lib.mjs";
 import { SIGN_HANZI, neonMask } from "./bg-shapes.mjs";
 import { AERIALS, CAT, CUP, DISH, HUT, INN_MOON, NEIGHBOURS, TANK, cooler } from "./roofs-shapes.mjs";
 import {
-  MID_UNITS, MID_WIDE, NEAR_UNITS, NEAR_WIDE, SKY_WIDE, board, mast, moon, neonWord, pagoda, parapet, skyline,
+  MID_UNITS, MID_WIDE, NEAR_UNITS, NEAR_WIDE, SKY_WIDE, bigLanterns, board, moon, neonWord, pagoda, parapet, skyline,
+  weatherVane,
 } from "./roofs-places.mjs";
 
 export const FEST_FRAMES = 4;
@@ -89,10 +90,10 @@ function sky(pic, f) {
   moon(pic, 192, 56);
   for (const [x, start] of [[4, 3], [100, 5], [131, 1], [213, 4], [246, 6]]) rise(pic, x, SMALL, 8, start, f);
   for (const [x, start] of [[18, 4], [112, 12], [224, 9], [306, 2]]) rise(pic, x, MIDDLE, 16, start, f);
-  firework(pic, 56, 57, f);
+  firework(pic, 48, 57, f);
   firework(pic, 278, 57, f + 2);
   skyline(pic, f, 62);
-  mast(pic, 80, f);
+  weatherVane(pic, 80, f);
   pagoda(pic, 137);
   for (const [x, start] of [[210, 22], [34, 8]]) rise(pic, x, LARGE, 24, start, f);
 }
@@ -162,8 +163,9 @@ function near(pic, f) {
     } else if (kind === "cat") {
       pic.stamp(x, 101, CAT[0]);
       bulbs(pic, x + 1, 97, 4, 4, f);
-    } else bigLantern(pic, x, 97 + (((u + f) >> 1) & 1), SWING[(f + u) & 3]);
+    } else if (kind !== "big") bigLantern(pic, x, 97 + (((u + f) >> 1) & 1), SWING[(f + u) & 3]);
   }
+  bigLanterns(pic, f);
   parapet(pic);
   for (let x = 0; x < NEAR_WIDE; x += 8) pic.rect(x + 2, 114, 3, 3, ((x >> 3) + f) & 1 ? 3 : 2);
 }

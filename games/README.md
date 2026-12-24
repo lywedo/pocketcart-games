@@ -22,4 +22,4 @@ Build output (`build/`) is not kept here. A game is released when its entry is i
 
 | Game | What it is |
 |---|---|
-| [Knuckle Lantern (灯笼擂台)](knuckle-lantern/) | A one-screen brawler on a night-market rooftop: three rounds, two enemies at a time, a boss at the end |
+| [Knuckle Lantern (灯笼擂台)](knuckle-lantern/) | A brawler on Lantern Festival night: four stages walked to the right, three rivals and a boss, skills that fire by themselves, and a story about a stolen lantern |

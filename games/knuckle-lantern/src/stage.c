@@ -82,6 +82,7 @@ static void crates_new(void) {
 }
 
 static void part_start(void) {
+  pc_chr(5, gfx_spr_slots[stage + 1][3]);
   leg = (stage << 1) + part;
   tok_reset();
   rbase = leg_at[leg];
@@ -129,6 +130,7 @@ void go_arrow(void) {
   go_fx = fx_keep(E_GO);
   go = GO_ARROW;
   walk_x = f_x[0];
+  pc_chr(5, CHR_SPR_WALK + stage);
   sfx_play(SFX_GO);
 }
 
@@ -223,6 +225,7 @@ void go_tick(void) {
       crate_pop(1);
     } else if (go_t == 20) {
       go_arrow();
+      post_open();
       banner("GO!");
       ban_t = 50;
     }

@@ -6,7 +6,7 @@ An original brawler with a story. On Lantern Festival night Boss Wok's crew stea
 
 The ROM is a standard 327,696-byte file in the NES format (mapper 4, MMC3: 64 KB of program, 256 KB of tiles, 8 KB of work RAM, no battery), so it plays in any emulator. On [PocketCart](https://game.lywedo.com/) it also vibrates the phone with every hit and offers five cheats; see [Package](#package).
 
-Version 3.0.0. New: [the story](#the-story), [four stages](#the-stages) with a walk to the right in each, three rivals, and all new scenery ([How the scenes are drawn](#how-the-scenes-are-drawn)). The fighting is that of 2.1.0: the moves, the weapons and the [chain skills](#chain-skills).
+Version 3.1.0. New: a big paper lantern that turns on the title and takes a punch, a new Market Street, and things that turn like solid objects in all four stages ([Things that turn](#things-that-turn)): lanterns, a weather vane, an umbrella, a gong, the posts Bao walks past, the pan and the pin in the air, and a lantern under every `STAGE CLEAR!`. The banner now sits in the middle of the screen. The fights, the enemies, the weapons, the [chain skills](#chain-skills), the cheats and [the story](#the-story) are those of 3.0.0.
 
 ## Controls
 
@@ -28,6 +28,7 @@ Version 3.0.0. New: [the story](#the-story), [four stages](#the-stages) with a w
 | Hits in a row | Nothing to press: skills fire by themselves at 8, 16 and 24 hits |
 | `GO` arrow | Walk right: to the next fight, and after `STAGE CLEAR!` off the right edge to the next stage |
 | A or B on a story card | The first press shows the whole page, the next turns it |
+| A or B on the title | Punch the lantern: it spins and swings. It does nothing else |
 | Start | Start; skip the story; pause; after a fall, try the stage again |
 
 Every fight has two crates. They break into splinters: one holds a steamed bun that gives back health, the other a weapon. When Bao is knocked out, Start begins the stage he fell in again, from its first fight, with full health and no story cards; B goes back to the title.
@@ -53,14 +54,14 @@ Twelve cards: a picture, and a few lines typed out below it. A page left alone t
 
 ## The stages
 
-Each stage is two fights with a walk between them. When the first fight is won, crates left on the floor break, a chime plays and `GO` blinks at the right: walking right past the middle of the screen slides the whole scene by in depth, running is faster, stopping stops it. After 256 pixels of floor the second fight starts, and its last enemy is the stage's rival. After `STAGE CLEAR!` the arrow returns and Bao walks off the right edge to the next story card.
+Each stage is two fights with a walk between them. When the first fight is won, crates left on the floor break, a chime plays and `GO` blinks at the right: walking right past the middle of the screen slides the whole scene by in depth, running is faster, stopping stops it. On the way a tall post passes close in front, a different one in each stage. After 256 pixels of floor the second fight starts, and its last enemy is the stage's rival. After `STAGE CLEAR!` a lantern with the stage's own picture turns under the words, then the arrow returns and Bao walks off the right edge to the next story card.
 
 | Stage | Place | What is there | First fight | Second fight |
 |---|---|---|---|---|
-| 1 | Market Street 夜市 | Bao's own stall with the empty lantern hook, a grill hung with ducks, a noodle cook, a tea stall, masks; flats with lit windows above; shoppers, a cat, a bicycle; wet wine-dark paving with 夜市 painted on it; the backs of spectators' heads in front | Skewer, Skewer | Skewer, Skewer, then **Chili** |
-| 2 | The Rooftops 屋顶 | A skyline with a pagoda and the moon, neon TEA and DUMPLING boards, neighbours at the railing; indigo slabs with lit skylights; a parapet with cats, pigeons and plant pots in front | Tofu, Skewer, Tofu | Skewer, Tofu, then **Mochi** |
-| 3 | Temple Bridge 庙会 | Sky lanterns over the hills; on the far bank a drum tower, a tea stall, a dragon dance, the 庙会 board and the temple gate; a canal with a lit boat and lotus lamps; a stone deck with a red runner; the near railing with its lantern posts in front | Skewer, Tofu, Skewer | Tofu, Skewer, then **Noodle** |
-| 4 | The Golden Wok 金锅 | The great sign with its chasing bulbs, the crew watching from a balcony, kitchens with a cook tossing a flaming wok, jade lions, and the gate where the stolen lantern hangs glowing; jade slabs and a carpet; rope posts and a brazier in front | Tofu, Skewer | **Wok**, with Skewer, Tofu and Tofu coming one at a time |
+| 1 | Market Street 夜市 | Bao's own bun stall with its steamers and the empty lantern hook, a stepped alley, a cook pulling noodles, a turning lantern on a shut stall, a plate shop with a pile that wobbles; above them roofs with a tea house, washing, a cat, and the 包市, 茶 and fish signs; wet blue paving with lamplight and puddles on it; the backs of spectators' heads and stacks of steamers in front | Skewer, Skewer | Skewer, Skewer, then **Chili** |
+| 2 | The Rooftops 屋顶 | A skyline with a pagoda, the moon and a rooster vane that swings in the wind, neon TEA and DUMPLING boards, neighbours at the railing between turning lanterns; indigo slabs with lit skylights; a parapet with cats, pigeons and plant pots in front | Tofu, Skewer, Tofu | Skewer, Tofu, then **Mochi** |
+| 3 | Temple Bridge 庙会 | Sky lanterns over the hills; on the far bank a drum tower, a tea stall, a big turning lantern, a dragon dance, the 庙会 board and the temple gate; a canal with a lit boat, a floating umbrella that turns, and lotus lamps; a stone deck with a red runner; the near railing with its lantern posts in front | Skewer, Tofu, Skewer | Tofu, Skewer, then **Noodle** |
+| 4 | The Golden Wok 金锅 | The great sign with its chasing bulbs, the crew watching from a balcony, kitchens with a cook tossing a flaming wok, a gong that swings, a turning lantern, jade lions, and the gate where the stolen lantern hangs glowing; jade slabs and a carpet; rope posts and a brazier in front | Tofu, Skewer | **Wok**, with Skewer, Tofu and Tofu coming one at a time |
 
 | Rival | Health | Habit |
 |---|---|---|
@@ -84,7 +85,7 @@ Skewer (58) and Tofu (46) are the rank and file. Enemies get quicker from fight 
 
 Bao has 96 health, filled up at the start of every stage; he gets 32 back at the start of a stage's second fight and 24 from a bun.
 
-Measured with scripted players, on the clock the results screen shows, story skipped:
+Measured with scripted players on 3.0.0, whose fights this version keeps, on the clock the results screen shows, story skipped:
 
 | Player | Whole game | Falls |
 |---|---|---|
@@ -121,19 +122,33 @@ The chain ends when Bao takes a hit that hurts him, when 128 frames (about 2 sec
 Every scene is one flat background layer, as on any game for this console. The depth comes from changing the picture part-way down the screen, eight times a frame, with the cartridge's scanline counter.
 
 - **Bands that slide.** The screen is cut into nine bands: the HUD, three bands of scenery, and five strips of floor. A camera follows the fight by up to 24 pixels each way, and each band scrolls by its own share of that: the far band barely moves, the nearest strip of floor almost all the way.
-- **A set of tiles for each band.** A band can bring its own 128 tiles, so nearly every 8 by 8 cell of scenery is its own drawing: the street and the bridge use three sets above the floor, the rooftop and the gate two, and the floor has one more. Each set has up to 8 frames, swapped by switching tile banks and not by redrawing: steam rises, lanterns sway, a cook fans his grill, the dragon dances, bulbs chase round the sign.
+- **A set of tiles for each band.** A band can bring its own 128 tiles, so nearly every 8 by 8 cell of scenery is its own drawing: the street and the bridge use three sets above the floor, the rooftop and the gate two, and the floor has one more. The street's stalls run across two sets that move as one, so its wall is one tall picture and not two ribbons. Each set has up to 8 frames, swapped by switching tile banks and not by redrawing: steam rises, lanterns sway, a cook pulls noodles, the dragon dances, bulbs chase round the sign.
 - **A foreground.** The floor's last strip, which nobody can stand on, holds things in front of the fight: spectators' heads, a parapet with cats, a railing with lantern posts, rope posts and a brazier. It moves fastest, which gives the scene most of its depth.
 - **The walk.** During a walk to the right every band slides by its own amount, from 14 pixels for the far sky to 95 for the nearest scenery, while the floor moves 256. Each floor strip is one piece of paving that repeats exactly as often as the strip slides, so at the end the game can put the floor back where it began and nobody sees it.
-- **Colour cycles.** Two a scene, costing no tiles: lanterns glow, neon flickers, water glints, the wok fires pulse on the slabs.
+- **Colour cycles.** Two a scene, one on the street, costing no tiles: lanterns glow, neon flickers, water glints, the wok fires pulse on the slabs.
 - **Fighters stay planted.** Every sprite is shifted by the share of the band its feet are in, so nobody slides against the floor. Crates are background tiles and move with their strip.
 - **In the air.** Up to two wisps of steam (street, rooftop) or embers (bridge, gate) drift across when there is sprite room; none start during a chain.
 - **The rush.** On a knockout, a slam or the last hit of a whirl, everything above the floor swaps to speed lines for a few frames.
 - **Story cards** are full screens cut into up to three strips with a tile set each. A rival's card and his beaten card share their tiles: both hold both faces, one of them hidden in black. A colour cycle makes the lantern glow.
-- **The title** scrolls the rooftop's layers past at different speeds behind a logo that stays still.
+- **The title** scrolls the rooftop's layers past at different speeds behind a logo that stays still, and hangs the big lantern in front of them.
 
 A scene is two packed screens (a picture 512 pixels wide), its tile banks and one block of 714 bytes: bands, palettes, cycles, the banks and frame counts of its backdrops. The blocks and screens live in data banks; the game copies the current scene's block into the cartridge's work RAM when a stage loads.
 
-A split costs 79 processor cycles and spoils one scanline, the one just above the band it starts. The art keeps that line one flat colour everywhere, so nothing tears; it is also why the bands are divided by flat lines right across the screen. Fighters are not drawn smaller when they stand further back: there is no tile room for a second size of every frame.
+A split costs 79 processor cycles and spoils one scanline, the one just above the band it starts. The art keeps that line one flat colour everywhere, so nothing tears; it is also why the bands are divided by flat lines right across the screen. In the street's wall that line is a thin black one, between a head and its coat, so it is hard to notice. Fighters are not drawn smaller when they stand further back: there is no tile room for a second size of every frame.
+
+### Things that turn
+
+The console can neither turn nor scale a picture. Everything here that turns is worked out beforehand, on the computer that builds the game: each object is described in code as a solid shape, drawn from every side it will show, and saved as small tiles. The game then only picks the right view for each frame, so what you see is a real shape turning, not a squeezed drawing.
+
+| What | Views | Drawn as | What it does |
+|---|---|---|---|
+| The title's lantern, red paper with a fist printed on both sides | 24 | Sprites, 64 pixels wide and 96 tall with its tassel | Turns and swings on its cord; A or B gives it a punch |
+| The post of each walk: a street lamp, a neon 串 sign, a stone lantern, an iron torch with a gas flame | 4 of a head, and 3 of them mirrored | Sprites | Slides past faster than anything else, leans with the camera, and shows its right side, its front, then its left |
+| The lantern under `STAGE CLEAR!`: a chili, Mochi's face, a bowl of noodles, and at the last gate the stolen one | 12 | Sprites, behind everything else | Turns and swings until the arrow comes; the stolen one stays through `YOU WIN!` |
+| Pan and pin, thrown or dropped | 8 | Sprites, no more than they needed before | Spin flat through the air |
+| Lanterns, vane, umbrella, gong, plates in the scenery | 4 | Background tiles | Turn, swing or wobble; they cost no time and no sprites |
+
+A line of the screen can show only 8 sprites. So the posts come only on a walk, when Bao is alone on the street, and the lantern under `STAGE CLEAR!` takes only what the fighters leave over. In a fight all the turning things but the weapons are part of the background.
 
 ## Hit feel
 
@@ -157,7 +172,7 @@ Every connecting blow freezes both fighters for a few frames (hitstop), flashes 
 | Enemies | two at a time; only one attacks at a time, and the one waiting keeps 16 pixels of depth away |
 | Enemies and weapons | an unarmed enemy within 80 pixels of a free weapon may fetch it; its swing is announced by 14 frames of flashing: 10 damage with the pin, 14 and a knockdown with the pan. Wok never takes one |
 
-Known limits: enemies start each game from the same random seed, so the same button presses always give the same fight; three colours per fighter, and all fighters share one body, so a rival is a head, three colours and a habit; when three fighters line up in depth the sprite budget drops a limb, a weapon, half of the whirl's ring or some of the Burst's flames for a frame rather than flicker; a rolling pin lying on the floor is small; the banner and the story are in English only (Chinese appears only as hand-drawn signs); the banner blanks the middle of the top band while it shows; on the busiest frames the scene's own animation and some HUD updates wait up to three frames.
+Known limits: enemies start each game from the same random seed, so the same button presses always give the same fight; three colours per fighter, and all fighters share one body, so a rival is a head, three colours and a habit; a thrown pan loses half of its disc for a few frames when its line is full; the posts are thin sticks with a solid head, not round poles; when three fighters line up in depth the sprite budget drops a limb, a weapon, half of the whirl's ring or some of the Burst's flames for a frame rather than flicker; a rolling pin lying on the floor is small; the banner and the story are in English only (Chinese appears only as hand-drawn signs); the banner blanks the middle of the top band while it shows; on the busiest frames the scene's own animation and some HUD updates wait up to three frames.
 
 ## PocketCart Link
 
@@ -221,23 +236,23 @@ Measured on this version, on the live PocketCart; the cycle counts come from Mes
 
 | What | Value |
 |---|---|
-| Gates on PocketCart | 523 of 523 |
+| Gates on PocketCart | 529 of 529 |
 | Runs in Mesen, with Link absent | 31 of 31 |
-| Busiest frame in the test runs | 27,823 of the 29,780 processor cycles in a frame; no late frames. The worst seen in any scripted game while tuning was 28,181 |
+| Busiest frame in the test runs | 28,086 of the 29,780 processor cycles in a frame, in a fight of stage 3; no late frames. A walk with its post takes 26,900 at most, `STAGE CLEAR!` with its lantern 24,561, the title with its lantern 18,670. The game's own limit is 28,500 |
 | Sprites on one line | never more than 8 |
-| Program | 3,934 bytes free in the 32 KB of code, 377 in its fixed part. The four data banks of 8 KB have 1,001, 3,878, 4,280 and 2,475 bytes free: packed screens, music and the story's words, scene blocks and card records, and the code and tables that run from work RAM |
-| Tiles | 249 KB of the 256 KB used: 44 KB each for the street, the rooftop and the gate, 40 for the bridge, 32 for the story cards, 38 for the title, logo, fonts and speed lines, 7 for sprites |
-| Variables | 190 bytes free below the C stack, 26 in zero page, 1,282 of the 8,192 in work RAM |
+| Program | 1,337 bytes free in the 32 KB of code, 379 in its fixed part. The four data banks of 8 KB have 776, 2,246, 1,256 and 2,391 bytes free: packed screens, music and the story's words, scene blocks and card records, and the code and tables that run from work RAM |
+| Tiles | 251 KB of the 256 KB used: 44 KB each for the street, the rooftop and the gate, 40 for the bridge, 32 for the story cards, 24 for the title, logo, fonts and speed lines, 23 for sprites (fighters and rivals 7, the title's lantern 8, the posts 4, the lanterns of `STAGE CLEAR!` 4) |
+| Variables | 190 bytes free below the C stack, 26 in zero page, 1,021 of the 8,192 in work RAM |
 
 | Run | Frames | Gates | Events | Haptic cues, code × count | Cheats |
 |---|---|---|---|---|---|
 | `boot` | 60 | 10 | `01` | none | |
-| `title` | 300 | 10 | `01` | none | |
+| `title` | 300 | 11 | `01` | none | |
 | `intro` | 5,700 | 18 | `01 02 04 01 02` | 7 × 11, 16 × 1 | |
-| `stage-1` | 2,720 | 27 | `01 02 10 10 10 10 10 11` | 1 × 37, 2 × 12, 4 × 5, 6 × 3, 7 × 1, 8 × 1, 18 × 1, 19 × 3, 20 × 1, 21 × 1 | |
-| `stage-2` | 5,670 | 22 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11` | 1 × 77, 2 × 25, 4 × 11, 6 × 4, 7 × 5, 8 × 2, 18 × 1, 19 × 7, 20 × 3, 21 × 1 | |
-| `stage-3` | 9,530 | 22 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11` | 1 × 119, 2 × 32, 4 × 17, 6 × 11, 7 × 14, 8 × 3, 17 × 7, 18 × 5, 19 × 8, 20 × 3, 21 × 1 | |
-| `stage-4` | 4,960 | 25 | `01 02 10 10 10 10 10 10 11 03 02` | 1 × 19, 2 × 5, 3 × 14, 4 × 6, 5 × 1, 6 × 9, 7 × 14, 8 × 2, 17 × 3, 18 × 4, 19 × 2 | Straight to Wok |
+| `stage-1` | 2,720 | 29 | `01 02 10 10 10 10 10 11` | 1 × 37, 2 × 12, 4 × 5, 6 × 3, 7 × 1, 8 × 1, 18 × 1, 19 × 3, 20 × 1, 21 × 1 | |
+| `stage-2` | 5,670 | 23 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11` | 1 × 77, 2 × 25, 4 × 11, 6 × 4, 7 × 5, 8 × 2, 18 × 1, 19 × 7, 20 × 3, 21 × 1 | |
+| `stage-3` | 9,530 | 23 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11` | 1 × 119, 2 × 32, 4 × 17, 6 × 11, 7 × 14, 8 × 3, 17 × 7, 18 × 5, 19 × 8, 20 × 3, 21 × 1 | |
+| `stage-4` | 4,960 | 26 | `01 02 10 10 10 10 10 10 11 03 02` | 1 × 19, 2 × 5, 3 × 14, 4 × 6, 5 × 1, 6 × 9, 7 × 14, 8 × 2, 17 × 3, 18 × 4, 19 × 2 | Straight to Wok |
 | `between` | 3,060 | 13 | `01 02 10 10 10 10 10 11` | 1 × 28, 2 × 5, 4 × 5, 6 × 4, 7 × 2, 8 × 1, 17 × 6, 18 × 3, 19 × 2, 20 × 2 | |
 | `story-cards` | 6,118 | 19 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11 03` | 4 × 23, 5 × 1, 6 × 8, 7 × 3, 8 × 5 | One Hit and Goodnight |
 | `checkpoint` | 7,600 | 15 | `01 02 10 10 10 10 10 11 04 02 10 10 10` | 1 × 43, 2 × 7, 4 × 8, 6 × 8, 7 × 17, 8 × 1, 16 × 1, 17 × 6, 18 × 6, 19 × 2, 20 × 2 | |
@@ -265,9 +280,9 @@ Measured on this version, on the live PocketCart; the cycle counts come from Mes
 
 The other 5 gates check the ROM file. Cue codes are decimal here, as in `game.json`; 16 is `$10`, 17 is `$11`, 18 is `$12`, 19 to 21 are `$13` to `$15`. Together the runs are 100,855 frames, about 28 minutes of game time.
 
-What the runs show: `intro` the three intro pages and the stage 1 card, a fight lost by standing still, then the story skipped with Start; `stage-1` to `stage-4` each stage from its start to its clear with the arrow, the walk and the rival; `between` and `story-cards` the cards between stages, the ending and the results; `checkpoint` a fall in stage 2 and the stage begun again; `win` the whole game with no cheat; `skills-every-stage` the Blast and the Festival in stages 2 to 4. The events and cues a run expects were written down from a recorded run of this build, so those gates catch a later change; they do not prove by themselves that the counts are right.
+What the runs show: `intro` the three intro pages and the stage 1 card, a fight lost by standing still, then the story skipped with Start; `stage-1` to `stage-4` each stage from its start to its clear with the arrow, the walk and the rival; `between` and `story-cards` the cards between stages, the ending and the results; `checkpoint` a fall in stage 2 and the stage begun again; `win` the whole game with no cheat; `skills-every-stage` the Blast and the Festival in stages 2 to 4. The events and cues a run expects were written down from a recorded run of 3.0.0. This version passes the same recordings with the same events, cues and results, which is how we know that the fights did not change; those gates do not prove by themselves that the counts are right. Six gates are new: they look at one small square of the screen over many frames and count different pictures, so the run fails if the title's lantern, the lantern of stage 1's `STAGE CLEAR!` or the big lantern in the scenery of any stage stands still.
 
-No gate checks that a chain ends when it should, that Wok takes half damage from skills, that a skill never empties a fight, that the stolen lantern or any other piece of scenery is where the story needs it, or how a card reads; those rest on the screenshots and the code. No run covers an enemy stepping out of a whirl and punishing the landing, or a fall in stages 1, 3 or 4. No person has played this version, and the game has not been run on a real console; a real cartridge would need an MMC3 board with work RAM.
+No gate checks that the vane, the umbrella, the gong or the plates move, that a chain ends when it should, that Wok takes half damage from skills, that a skill never empties a fight, that the stolen lantern or any other piece of scenery is where the story needs it, that A or B punches the title's lantern, that a post passes on every walk, or how a card reads; those rest on the screenshots and the code. No run covers an enemy stepping out of a whirl and punishing the landing, or a fall in stages 1, 3 or 4. No person has played this version, and the game has not been run on a real console; a real cartridge would need an MMC3 board with work RAM.
 
 ## Build
 
@@ -278,7 +293,7 @@ From a checkout of [pocketcart-game-maker](https://github.com/lywedo/pocketcart-
 ./pcart node tools/pcart-check.mjs ../pocketcart-games/games/knuckle-lantern     # the scripted test runs on PocketCart
 ```
 
-Without the container you need Node.js 22 and cc65 2.19. The art is drawn as text in `art/`; [`art/README.md`](art/README.md) explains how a scene and a card are made. `node art/make-spr.mjs` redraws `assets/chr/spr-*.png` and `src/gfx_spr.*`; then `node art/make-bg.mjs` redraws `assets/chr/bg-*.png` and `src/gfx_bg.*` and checks every scene and card against the split rules; `node art/make-cover.mjs` redraws the cover. All give the same bytes every time.
+Without the container you need Node.js 22 and cc65 2.19. The art is drawn as text in `art/`; [`art/README.md`](art/README.md) explains how a scene and a card are made. `node art/make-spr.mjs` redraws `assets/chr/spr-*.png`, `src/gfx_spr.*`, `src/gfx_title.*` and `src/gfx_props.s`; then `node art/make-bg.mjs` redraws `assets/chr/bg-*.png` and `src/gfx_bg.*` and checks every scene and card against the split rules; `node art/make-cover.mjs` redraws the cover. All give the same bytes every time.
 
 ## Files
 
@@ -292,18 +307,20 @@ Without the container you need Node.js 22 and cc65 2.19. The art is drawn as tex
 | `src/chain.c`, `src/hud.s` | The chain, its three skills and its place on the HUD; fast text and bars for the HUD and the banner |
 | `src/scene.s`, `src/scene.h` | A scene's camera, bands, tile frames, palette cycles, shake, the walk, and the rush, steam and festival backdrops |
 | `src/render.s`, `src/hot.s` | Sprite drawing with a budget of 8 sprites per line, physics, effects |
+| `src/title.s`, `src/props.s` | The title's lantern; the posts of the walks and the lanterns under `STAGE CLEAR!` |
 | `src/sound.s`, `src/music.s`, `src/sound.h` | The sound engine, songs and sound effects |
-| `src/gfx_bg.*`, `src/gfx_spr.*`, `src/gfx.h`, `assets/chr/` | Graphics tables and tile sheets, written by `art/make-bg.mjs` and `art/make-spr.mjs` |
-| `art/scene-*.mjs`, `art/cards.mjs` | The four scenes and the twelve story cards |
+| `src/gfx_bg.*`, `src/gfx_spr.*`, `src/gfx_title.*`, `src/gfx_props.s`, `assets/chr/` | Graphics tables and tile sheets, written by `art/make-bg.mjs` and `art/make-spr.mjs`; `src/gfx.h` includes them for the C code |
+| `art/scene-*.mjs`, `art/street-4.mjs`, `art/cards.mjs` | The four scenes, the street's stalls and roofs, and the twelve story cards |
+| `art/title-lantern.mjs`, `art/posts.mjs`, `art/keepsakes.mjs`, `art/weapons.mjs`, `art/stack-scenery.mjs` | The things that turn: the title's lantern, the posts, the lanterns under `STAGE CLEAR!`, pan and pin, and the objects in the scenery |
 | `game.json`, `assets/cover.png` | The package: text in English and Chinese, controls, cheats, vibration patterns; the cover, drawn by `art/make-cover.mjs` |
-| `src/runtime.s`, `src/far.s`, `src/pcart.c`, `src/pcart.h`, `src/chr.s`, `cfg/`, `tools/` | From the pocketcart-game-maker `nes-mmc3` template, unchanged |
+| `src/runtime.s`, `src/far.s`, `src/stack.s`, `src/stack.h`, `src/pcart.c`, `src/pcart.h`, `src/chr.s`, `cfg/`, `tools/` | From the pocketcart-game-maker `nes-mmc3` template, unchanged but for the game's name in `tools/build.mjs`. `stack.s` is not in this ROM: the game draws its turning things with its own code, and its art scripts use the template's shape tools |
 | `test/gates.json`, `test/out/` | The scripted test runs and the report of the run this release was built from |
 | `IDEA.md`, `SPEC.md` | The design; `SPEC.md` also records the name check |
 | `PROVENANCE.md`, `PLAYTEST.md` | Where every part comes from; the playtests |
 
 ## Sound
 
-The template has no music, so this game has its own small engine, written for it in assembly: four channels (two pulse, triangle, noise, no samples), byte-code streams with loops and calls, instruments with volume, pitch and arpeggio envelopes, a music clock with a fractional frame step, and three effect slots with priorities that borrow a channel and hand it back. It was written rather than taken from an existing engine so that everything builds from text inside the container, stays small (about 1.8 KB of code), and carries no third-party licence. The songs (title, fight, boss and three jingles) and all sound effects were composed here as note data, which lives in a data bank; the build fails if the player that reads it ever links below `$A000`, where the bank is mapped. Version 3 adds one chime, for the `GO` arrow, and no new song: the four stages share the fight tune, Wok has the boss tune, and the title tune plays over the intro.
+The template has no music, so this game has its own small engine, written for it in assembly: four channels (two pulse, triangle, noise, no samples), byte-code streams with loops and calls, instruments with volume, pitch and arpeggio envelopes, a music clock with a fractional frame step, and three effect slots with priorities that borrow a channel and hand it back. It was written rather than taken from an existing engine so that everything builds from text inside the container, stays small (about 1.8 KB of code), and carries no third-party licence. The songs (title, fight, boss and three jingles) and all sound effects were composed here as note data, which lives in a data bank; the build fails if the player that reads it ever links below `$A000`, where the bank is mapped. Version 3 adds one chime, for the `GO` arrow, and no new song: the four stages share the fight tune, Wok has the boss tune, and the title tune plays over the intro. The punch on the title's lantern uses a hit sound of the fights.
 
 ## Licence
 

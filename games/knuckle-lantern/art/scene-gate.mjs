@@ -6,6 +6,7 @@ import { MOON, burst } from "./bg-shapes.mjs";
 import {
   CHOP, CLEAVER, CLOUD, CREW, DUCK, FLOATER, GAUDY, HANZI, LION, STOLEN, TASSEL, TOSS, flame, roof, signLetter,
 } from "./gate-shapes.mjs";
+import { put } from "./stack-scenery.mjs";
 
 const NIGHT = 0;
 const LACQUER = 1;
@@ -142,13 +143,13 @@ function emblem(pic, x, f) {
   }
 }
 
-const PILLARS = [1, 5, 9];
+const PILLARS = [1, 5];
 
 function front(pic, f) {
   counter(pic);
   kitchenToss(pic, 32, f);
   kitchenChop(pic, 96, f);
-  larder(pic, 160, f);
+  gongHall(pic, 144, f);
   for (const u of PILLARS) pillar(pic, u, false);
   unit(pic, 0, 12, FIRE);
   lion(pic, 13);
@@ -227,18 +228,23 @@ function kitchenChop(pic, x, f) {
   for (const i of [34, 40]) pic.stamp(x + i + drift, 97 + (f & 1), ["..3.", ".3..", "..3.", ".3.."]);
 }
 
-function larder(pic, x, f) {
-  room(pic, x, 3, x + 24, 120, f);
-  for (const i of [1, 9]) pic.stamp(x + i, 97, DUCK);
-  unit(pic, (x >> 4) + 1, 12, LACQUER);
-  pic.rect(x + 16, 96, 16, 16, 0);
-  pic.stamp(x + 17, 97 + (f & 1), GAUDY);
-  for (const [i, y] of [[33, 97], [40, 97], [33, 105], [40, 105]]) {
-    pic.rect(x + i + 1, y, 4, 1, 3);
-    pic.rect(x + i, y + 1, 6, 5, 2);
-    pic.rect(x + i + 1, y + 2, 1, 3, 3);
-    pic.rect(x + i - 1, y + 6, 8, 1, 0);
+function gongHall(pic, x, f) {
+  unit(pic, x >> 4, 12, LACQUER, 4);
+  pic.each(x, 96, 64, 24, (px, y, i) => {
+    if (i < 1 || i > 62) return 0;
+    if (y === 96 || y === 98) return 3;
+    if (y === 97) return 2;
+    if (y > 116) return y === 117 ? 3 : 1;
+    return y % 8 === 3 || i % 8 === 0 ? 0 : 1;
+  });
+  for (const i of [5, 32]) {
+    pic.rect(x + i - 1, 99, 6, 18, 0);
+    pic.rect(x + i, 99, 4, 20, 2);
+    pic.rect(x + i, 99, 1, 20, 3);
+    pic.rect(x + i - 2, 117, 8, 2, 2);
   }
+  put(pic, "gong", x + 20, 97, f);
+  put(pic, "lantern", x + 50, 96, f);
 }
 
 function lion(pic, u) {

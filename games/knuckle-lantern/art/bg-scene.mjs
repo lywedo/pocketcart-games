@@ -34,20 +34,20 @@ export const columnsOf = (move) => (
 
 export const CRATE = art(`
   0000000000000000
-  0333333333333330
-  0333333333333330
-  0330022222200330
-  0333300220033330
-  0320333003330230
-  0322003333002230
+  0003333333333330
+  0033333333333320
+  0330222222033220
+  0333022220333220
+  0323302203323220
+  0320333333023220
   0000000000000000
   0000000000000000
-  0322003333002230
-  0320333003330230
-  0333300220033330
-  0330022222200330
-  0333333333333330
-  0111111111111110
+  0320333333023220
+  0323302203323220
+  0333022220333220
+  0330222222033220
+  0333333333333200
+  0111111111111000
   0000000000000000`);
 
 export function bandsOf(scene) {
@@ -89,7 +89,6 @@ function paint(scene, f) {
   return pic;
 }
 
-const crateRows = CRATE.map((r) => [...r].map(Number));
 const CRATE_PARTS = [["TL", 0, 0], ["TR", 8, 0], ["BL", 0, 8], ["BR", 8, 8]];
 
 export function buildScene(scene, common) {
@@ -98,12 +97,16 @@ export function buildScene(scene, common) {
   for (const b of bands) if (b.bank) banks[b.bank] = new FrameBank(b.bank, b.frames, b.near);
   const crateIds = {};
   const crate = {};
+  const crateRows = (scene.crate ?? CRATE).map((r) => [...r].map(Number));
   for (const [k, x, y] of CRATE_PARTS) {
     const seq = new Array(banks.floor.frames).fill(cut(crateRows, x, y));
     crate[`crate ${k}`] = seq;
     crateIds[`GFX_T_CRATE_${k}`] = banks.floor.add(seq);
   }
 
+  for (const lines of scene.held ?? []) {
+    common.bank.add(Uint8Array.from({ length: 64 }, (_, i) => Number(lines[i >> 3])), `${scene.name}, held`);
+  }
   const { festival } = scene;
   const pics = Array.from({ length: Math.max(...bands.map((b) => b.frames)) }, (_, f) => paint(scene, f));
   const litPics = Array.from({ length: festival.frames }, (_, f) => {

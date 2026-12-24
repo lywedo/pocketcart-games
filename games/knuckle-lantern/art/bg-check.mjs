@@ -56,6 +56,17 @@ export function checkScreen(screen, { common, banks, rules = RULES, wrap = false
     }
     if (i === 0) return;
     const row = b.line >> 3;
+    if (b.joint) {
+      const own = banks[b.bank]?.tiles;
+      if (!own) fail(`the joint at line ${b.line} has no bank below it`);
+      if (!everyCol(row - 1, (t) => zeroLine(t, 7))) fail(`joint at line ${b.line}: line ${b.line - 1} is not black`);
+      const over = nt.slice((row - 1) * COLS, row * COLS).filter((id) => id >= BANK_BASE);
+      const lit = over.find((id) => !own?.[id - BANK_BASE]?.every((t) => zeroLine(t, 7)));
+      if (lit !== undefined) {
+        fail(`joint at line ${b.line}: tile ${lit.toString(16)} of row ${row - 1} ends lit in the bank below`);
+      }
+      return;
+    }
     if (b.bank) {
       for (let r = row; r < row + rules.separatorRows; r++) {
         const switched = columns.find((c) => nt[r * COLS + c] >= BANK_BASE);
@@ -163,7 +174,8 @@ function checkTravel(built, rules, fail) {
   above.forEach((b, i) => {
     const far = WORLD_X + shiftOf(b.move, TRAVEL + CAMERA) + 4 + 255;
     if (far > 511) fail(`band ${i + 1} moves by ${b.move}: it needs ${far + 1} px of picture, the screens hold 512`);
-    if (i && b.move <= above[i - 1].move) fail(`band ${i + 1} must move faster than the band above it`);
+    const half = b.joint && above[i - 1]?.joint && b.move === above[i - 1].move;
+    if (i && !half && b.move <= above[i - 1].move) fail(`band ${i + 1} must move faster than the band above it`);
   });
   const slowest = STRIPS[0].weight;
   if (above.at(-1).move >= slowest) fail(`the last band above the floor must move slower than ${slowest}`);
@@ -225,7 +237,7 @@ export function checkScene(built, { common, rules = RULES }) {
 export function plainAreas({ scene, screen, pics }) {
   const found = [];
   for (const [i, b] of screen.bands.slice(1, scene.bands.length + 1).entries()) {
-    const top = b.bank ? b.line + 8 : b.line;
+    const top = b.bank && !b.joint ? b.line + 8 : b.line;
     const end = screen.bands[i + 2].line;
     for (let y = top; y + 16 <= end; y += 8) {
       for (let x = 0; x + 24 <= columnsOf(b.move) * 8; x += 8) {

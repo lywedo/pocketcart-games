@@ -933,3 +933,79 @@ Across the full runs a stage saw 2 to 5 Bursts, 0 to 3 Blasts and 0 or 1 Festiva
 - No new cheat. `boss-now` starts at stage 4's card.
 
 **Not done.** Fighters are not drawn smaller in the distance. The rivals share the common body. The game's own text is English only. The cards' fireworks and steam do not move. Checkpoints are per stage, not per fight.
+
+## 20. Version 3.1.0: a new street and things that turn, 2026-12-25
+
+One rule for this version: the fights of 3.0.0 stay as they are, down to the frame. Everything here is something to look at. The story, stages, enemies, weapons, skills, cheats, vibration cues, music and package format did not change.
+
+### 20.1 What is new
+
+| Where | What |
+|---|---|
+| Title | A paper lantern with a fist on it, 64 pixels wide and 96 tall with its tassel, turns and swings in front of the skyline. A or B punches it: a hit sound, a fast spin, a wide swing |
+| Stage 1 | A new Market Street: one tall wall of stalls that runs across two bands, roofs with washing and signs, wet blue paving with puddles, new steam and festival pictures |
+| All stages | Scenery that turns: a lantern in each; a rooster vane on the rooftop, an umbrella in the canal, a gong at the gate, a pile of plates in the street |
+| Walks | A post passes close in front: a red street lamp, a neon 串 sign, a stone lantern, an iron torch with a blue gas flame. A second one follows 336 pixels behind |
+| `STAGE CLEAR!` | A lantern comes down under the words, turns and swings: a chili, Mochi's face, a bowl of noodles, the stolen lantern. The last one stays through `YOU WIN!` |
+| Weapons | Pan and pin spin flat when thrown or dropped, in 8 real views |
+| Banner | The words of a skill or a knockout stand in the middle of the screen in every stage. Behind speed lines or steam all bands share one scroll; it is now that of the band which holds the words (`RUSH_LEAD = 1` in `scene.s`), and no longer that of the band below, which moves further |
+| Crate | Redrawn as a box with a lit top, a cross of boards and a dark side |
+
+### 20.2 How a thing turns
+
+- Each object is a solid described in code. The art scripts draw it from every side it will show, in the console's four tones, and save the views as tiles. The game only picks a view.
+- **Title lantern:** 24 views for half a turn. The far side carries the same fist, so half a turn is one loop. Each row of sprites hangs a little further along the swing than the row above. It uses the whole sprite list; nothing else on the title is a sprite.
+- **Posts:** 4 views of a head, 3 of them mirrored for the other side, chosen by the distance from the middle of the screen. The post moves 2 5/8 pixels for each pixel of floor and leans with that distance. Its colours take the sprite palette of the fighters who have left.
+- **Lanterns under the words:** 12 views, drawn after everything else, so they get only the sprites the fighters leave over.
+- **Scenery:** 4 views in the band's own animation frames, 10 to 15 tiles an object, no sprites and no time.
+- The posts, the title and the clear lanterns have tile banks of their own, switched in when no fight needs that slot.
+
+### 20.3 As built
+
+The ROM is 327,696 bytes, sha256 `90707e0138eb7ad9f94037a137f62840f6d84dbd60a562c623c680629b162e01`.
+
+| What | As built |
+|---|---|
+| Gates on PocketCart | 529 of 529 in 31 runs, 230 screenshots, 100,855 frames, no late frame, never more than 8 sprites on a line |
+| Runs in Mesen, Link absent | 31 of 31 |
+| Busiest frame | 28,086 cycles in a fight (`stage-3`); limit 28,500 |
+| Program free | 1,337 bytes at home, 379 in its fixed part; the four far banks 776, 2,246, 1,256 and 2,391 |
+| Memory free | 190 bytes of variables, 26 of zero page, 1,021 of work RAM |
+| Tiles | 251 KB of 256 KB: street 44, rooftop 44, bridge 40, gate 44, cards 32, title and common 24, sprites 23 (fights 7, title lantern 8, posts 4, clear lanterns 4) |
+
+Busiest frame of each state, in cycles, over all 31 runs:
+
+| State | 3.1.0 |
+|---|---|
+| Title | 18,670 |
+| Story card | 17,935 |
+| Fight | 28,086 |
+| Fight won, before the arrow | 24,331 |
+| Arrow, standing | 21,066 |
+| Walk with a post | 26,900 |
+| `STAGE CLEAR!` | 24,561 |
+| `YOU WIN!` | 15,387 |
+| Walking off the screen | 16,931 |
+| Bao is down | 19,778 |
+| `TRY AGAIN?` | 17,779 |
+| Pause | 19,900 |
+| Results | 9,871 |
+
+**The fights are the same.** Every run recorded for 3.0.0 passes with its events, cues and results. The released 3.0.0 was also compared with this version after every frame of all 31 runs, over positions, heights, health, moves, weapons, the chain, the random numbers and the clock. 24 runs are equal throughout. In 7 runs one blank frame differs, while a stage loads: the new version is a step further with setting up the enemies. The frame after it is equal again.
+
+**No torn lines.** A script looked at 419 frames of the four walks for a line that does not fit its neighbours and found none. It does find tears planted for it, but not inside a line of one plain colour.
+
+**Six new gates**, none changed. Each watches one small square for a while and counts different pictures: the title's lantern (at least 40), the lantern of stage 1's `STAGE CLEAR!` (20), and the big lantern in the scenery of stages 1 to 4 (10, 12, 10, 13).
+
+### 20.4 Choices and limits
+
+- The lantern turns below `STAGE CLEAR!` and not above it: the space above belongs to the health bars.
+- Bao himself is not on the title as a solid figure. The lantern uses all the sprites, and his portrait is there already.
+- The torch at the gate is iron grey. Brown was lost against the red and gold sign, and blue looked like a beam of light.
+- The first post was too slow: a walk took 29,482 cycles, over the limit. Its rows are now written out one after another.
+- Two body tiles of the fighters changed by one pixel each, so that they can be shared. That made room for the spinning weapons.
+- The poles are flat sticks with one light edge. The plates and the gong cannot be hit.
+- `art/scene-street.mjs` and `assets/chr/bg-street-shoppers.png` belonged to the old street and are gone.
+- No new song and no new cheat. No person has played this version.
+
+Section 14a still holds. Objects drawn from many sides beforehand are a common technique for this kind of console. The lantern with the fist, the posts, the four pictures on the lanterns and the street with its stalls were drawn for this game.

@@ -9,14 +9,14 @@
       "year": "2026",
       "file": "games/knuckle-lantern/release/knuckle-lantern.nes",
       "size": 327696,
-      "sha256": "5158f613b225ab67ee170e7b1b2a769c0f38fdfce67b010eacec901570b118a4",
-      "crc32": "69EC3756",
+      "sha256": "90707e0138eb7ad9f94037a137f62840f6d84dbd60a562c623c680629b162e01",
+      "crc32": "C41B3B6D",
       "mapper": 4,
       "battery": false,
       "shellColor": "#D9432B",
       "package": {
         "v": 1,
-        "version": "3.0.0",
+        "version": "3.1.0",
         "license": "GPL-3.0-only",
         "title": {
           "en": "Knuckle Lantern",
@@ -27,8 +27,8 @@
           "zh": "追着被偷的灯笼，一路向右打穿四关。连击不断，大招自己放！"
         },
         "description": {
-          "en": "Lantern Festival night. Boss Wok's crew stole the paper lantern that hung over your bun stall for three generations, and no lantern means no stall. You are Bao, a bun cook with very fast fists.\nChase it right through four stages: Market Street, the Rooftops, Temple Bridge and the Golden Wok. Win a fight, follow the GO arrow, and get past Chili, Mochi and Noodle to reach Wok. A short story plays in between.\nNothing to memorise: punch, kick, juggle, whirl, swing a pin or a pan. Keep hitting and skills fire by themselves at 8, 16 and 24 in a row.\nOn phones that can vibrate, you feel every hit.",
-          "zh": "元宵灯会之夜，大厨“铁锅”的手下偷走了包子铺挂了三代的纸灯笼。街上的规矩：没了灯笼，就没了铺子。你是小厨师阿包，拳头比刚出笼的包子还烫。\n一路向右追过四关：夜市、屋顶、庙会桥、金锅酒楼。打完一波，跟着 GO 箭头往右走；小辣椒、麻薯、面条挨个拦路，最后是铁锅。关卡之间有小故事，可以跳过。\n不用背招式：拳、脚、空中追打、灯笼旋风，擀面杖和平底锅捡起来就抡。连击不断，连中 8、16、24 下，大招自己放。\n手机支持震动的话，每一拳都有手感。"
+          "en": "Lantern Festival night. Boss Wok's crew stole the paper lantern that hung over your bun stall for three generations, and no lantern means no stall. You are Bao, a bun cook with very fast fists.\nChase it right through four stages, follow the GO arrow, and get past Chili, Mochi and Noodle to reach Wok.\nNothing to memorise: punch, kick, juggle, whirl, swing a pin or a pan. Keep hitting and skills fire by themselves.\nNew in 3.1: a new Market Street, and lanterns and lamp posts that turn as you pass. Punch the big lantern on the title with A or B!\nOn phones that can vibrate, you feel every hit.",
+          "zh": "元宵灯会之夜，大厨“铁锅”的手下偷走了包子铺挂了三代的纸灯笼。街上的规矩：没了灯笼，就没了铺子。你是小厨师阿包，拳头比刚出笼的包子还烫。\n一路向右追过四关：夜市、屋顶、庙会桥、金锅酒楼。打完一波，跟着 GO 箭头往右走；小辣椒、麻薯、面条挨个拦路，最后是铁锅。关卡之间有小故事，可以跳过。\n不用背招式：拳、脚、空中追打、灯笼旋风，擀面杖和平底锅捡起来就抡。连击不断，连中 8、16、24 下，大招自己放。\n3.1 新内容：夜市整条街重新画过，灯笼和灯柱从身边经过时会转动。标题画面还挂着一盏大灯笼，按 A 或 B 就能给它一拳！\n手机支持震动的话，每一拳都有手感。"
         },
         "controls": [
           {
@@ -345,6 +345,17 @@
             200
           ]
         },
+        "authors": [
+          {
+            "name": "lywedo",
+            "github": "lywedo"
+          }
+        ],
+        "shell": {
+          "color": "#D9432B",
+          "material": "translucent",
+          "board": "green"
+        },
         "cover": {
           "file": "cover.png",
           "size": 31066,
@@ -355,29 +366,29 @@
         "screenshots": [
           {
             "file": "shot-1.png",
-            "size": 15762,
-            "sha256": "640c3b9a552f95dd38a898a9b595de825e3dcbbefe1ccdbfb43891984c248d5e",
+            "size": 17896,
+            "sha256": "0dd14706af822108da27876a5dd2eb9082a582e8bc5dcf9ef958a2a78a8dd841",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-2.png",
-            "size": 12196,
-            "sha256": "57752ac21b8bd45aa1d3851748e5124788299f76500eb31f39b260f358629abe",
+            "size": 19062,
+            "sha256": "fe289ee6a29e039e8f5a460ca445bb41f894b54da4a880eb4d1bb0cc067edc9a",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-3.png",
-            "size": 15727,
-            "sha256": "354782cdb2b9255a1d3f3d577343bed6eb631ab09817b4c4b9a4861c1a9dc2d4",
+            "size": 15780,
+            "sha256": "7766ef99fa042055d5572996948f88524fcb4805aa65f6a86bad2237eb111dbb",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-4.png",
-            "size": 18315,
-            "sha256": "e24b0ac76959696661131ed8567a346d4575ffc9efa1dad216a4eb02856bceb7",
+            "size": 18297,
+            "sha256": "4cf59e96b7ba8bebb19378af2191230cb7827cf4d3be23ceeaeaeae949f32e67",
             "width": 256,
             "height": 240
           }

@@ -66,10 +66,27 @@ beyond is ignored and costs nothing. Nothing wraps round.
 - `separators` gives the eight lines of a separator row, one colour digit a line, top to bottom. Every row where a
   band brings its own bank needs one, and so does row 15. The framework paints them over your picture. Each new pattern
   takes one tile of the bank all scenes share, which has about eleven left: three new ones a scene at most.
+- A band with `joint: true` brings its own bank without a separator row, so a picture can run on across two bands:
+  `scene-street-31.mjs` draws its whole wall that way. Keep the line above it black in every frame, the festival's too;
+  the generator numbers the tiles so that this line is black in both banks. Two joint bands may have equal weights.
+- `crate` is a crate of the scene's own, 16 x 16, with lines 0, 7, 8 and 15 black. `held` takes tiles of the shared
+  bank and shows them nowhere, which keeps the numbers of the scenes after it.
 - `pic` has `set`, `rect`, `line`, `disc`, `each`, `stamp` and `palette(col0, row0, col1, row1, p)`. `stamp` draws an
   `art(...)` block of digits, where `.` is a hole. `bg-shapes.mjs` has lanterns, neon lettering, bursts and towers.
 - `festival.paint` paints lines 48-119 again, in the festival's own colours. It keeps the scene's palette areas,
   since the game changes the four palettes but not which area uses which.
+
+## Things that turn
+
+`stack-scenery.mjs` holds lanterns, a weather vane, an umbrella, a gong and a pile of plates, each built from slices and
+drawn from four sides. `put(pic, "lantern", x, y, f)` paints one into the scene at frame `f`, with a black outline. For
+what hangs, `x, y` is the hook; for what stands, the foot. `{ from, to }` keeps it inside those lines.
+
+- It costs 10 to 15 tiles of the band's own bank, no sprites and no time. The band needs four frames.
+- An object takes one palette, so all its 16 x 16 areas must have it. It may not cross a separator row or a joint.
+- Paint it in the festival as well. The three scenes that share their painting with the festival do so already.
+- The crate in `bg-scene.mjs` is a box drawn by hand: lit top in lines 1 and 2, below it a front with a cross of boards
+  and a dark side. Lines 7 and 8 stay black; there they are the gap between two planks.
 
 ## The floor
 
@@ -127,6 +144,7 @@ tiles that differ by up to three pixels become one.
 - Exactly three bands above the floor, on whole rows, at least 16 lines tall, the first at line 40 with a bank.
 - Each band moves faster than the one above it: the first at most 32, the last less than 96.
 - A separator row is one common tile in one palette, all the way across.
+- The line above a joint is black, with the tiles of the bank above it and with the same numbers in the bank below.
 - Where a band starts without a new bank, the line above is one colour all the way across and the first line is empty.
 - Every bank fits in 128 tiles, in every frame, in the festival too; the scene fits its share of the ROM.
 - The floor after a travel is the floor at rest, pixel for pixel, at both ends of the camera and in the middle.

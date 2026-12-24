@@ -38,8 +38,8 @@ function filled(rings) {
 }
 const MASKS = Object.fromEntries(Object.entries(SHAPES).map(([ch, rings]) => [ch, filled(rings)]));
 
-// Cream at the top to orange at the foot, a red block behind, and a glint that crosses in the last steps.
-export function logoLetter(pic, x0, y0, ch, step, steps) {
+// Cream at the top to orange at the foot, and a red block behind. The glints on it are sprites.
+export function logoLetter(pic, x0, y0, ch) {
   const m = MASKS[ch];
   const on = (x, y) => m[y]?.[x] === 1;
   for (let y = 0; y < 24; y++) {
@@ -52,9 +52,6 @@ export function logoLetter(pic, x0, y0, ch, step, steps) {
         v = rim ? 3 : foot ? 2 : 3;
         const edge = !on(x + 1, y - 1) || !on(x, y);
         if (edge) v = 2;
-        const at = x + (y - 1) * 0.6;
-        const sweep = (step - (steps - 5)) * 9 - 4;
-        if (step >= steps - 5 && at >= sweep && at < sweep + 5) v = 3;
       } else if (v && (on(x + 1, y - 1) || on(x, y))) v = 0;
       pic.set(x0 + x, y0 + y, v);
     }

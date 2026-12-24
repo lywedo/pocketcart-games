@@ -133,6 +133,36 @@ export function attributes(pal, screen) {
 
 export const bandAt = (bands, row) => bands.findLast((b) => b.line <= row * 8);
 
+// At a joint the bank changes in the middle of the line above it, so that line is black in both banks: a number
+// used in the row above a joint is, in the bank below, a tile whose last line is black too.
+function matchJoints(nt, bands, banks) {
+  const upper = bands.filter((b, i) => b.joint || bands[i + 1]?.joint);
+  const closed = (seq) => !seq || seq.every((t) => t.slice(56).every((v) => v === 0));
+  const plain = new Uint8Array(64);
+  let need = 0;
+  for (const b of upper) {
+    const bank = banks[b.bank];
+    if (!bank) continue;
+    const below = bands[bands.indexOf(b) + 1];
+    const last = below?.joint ? below.line / 8 - 1 : -1;
+    const used = new Set(last < 0 ? [] : nt.slice(last * COLS, (last + 1) * COLS));
+    const order = () => bank.tiles.map((t, i) => [i, used.has(i + BANK_BASE) ? 0 : closed(t) && closed(bank.lit[i]) ? 1 : 2]);
+    while (order().filter(([, rank]) => rank < 2).length < need) {
+      bank.tiles.push(new Array(bank.frames).fill(plain));
+      bank.lit.push(null);
+      bank.wanted++;
+    }
+    const from = order().sort((one, two) => one[1] - two[1] || one[0] - two[0]).map(([i]) => i);
+    const to = new Map(from.map((old, now) => [old, now]));
+    bank.tiles = from.map((i) => bank.tiles[i]);
+    bank.lit = from.map((i) => bank.lit[i]);
+    for (const [k, i] of bank.map) bank.map.set(k, to.get(i));
+    const end = below ? below.line / 8 : ROWS;
+    for (let i = (b.line / 8) * COLS; i < end * COLS; i++) if (nt[i] >= BANK_BASE) nt[i] = BANK_BASE + to.get(nt[i] - BANK_BASE);
+    need = used.size;
+  }
+}
+
 // Turns painted frames into tile numbers. Rows named in `common` may use only the common bank.
 // texts are written in the small font; blank, if given, is the common tile for cells that stay empty.
 // colsAt(band) is how many columns can come on screen; the rest repeat the last one and cost no tiles.
@@ -144,9 +174,10 @@ export function layout({
   for (let row = 0; row < ROWS; row++) {
     const band = bandAt(bands, row);
     const cols = colsAt(band);
+    const shared = bandAt(bands, row + 1)?.joint && !(row & 1) ? colsAt(bandAt(bands, row + 1)) : 0;
     for (let col = 0; col < COLS; col++) {
       const from = col < cols ? col : cols - 1;
-      if (from !== col && !(row & 1) && !(col & 1)) pal[row >> 1][col >> 1] = pal[row >> 1][from >> 1];
+      if (from !== col && col >= shared && !(row & 1) && !(col & 1)) pal[row >> 1][col >> 1] = pal[row >> 1][from >> 1];
       if (common(row)) {
         nt[row * COLS + col] = commonBank.add(pics[0].tile(from, row), `${name} row ${row}`);
         continue;
@@ -158,6 +189,7 @@ export function layout({
       nt[row * COLS + col] = empty ? blank : bank.add(seq, lit);
     }
   }
+  if (bands.some((b) => b.joint)) matchJoints(nt, bands, banks);
   for (const { row, col, text } of texts) [...text].forEach((ch, i) => (nt[row * COLS + col + i] = ch.charCodeAt(0)));
   const screen = (s) => [
     ...Array.from({ length: ROWS * 32 }, (_, i) => nt[Math.floor(i / 32) * COLS + s * 32 + (i % 32)]),

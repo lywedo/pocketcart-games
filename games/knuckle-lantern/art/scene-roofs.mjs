@@ -6,7 +6,8 @@ import {
   AERIALS, CAT, CUP, DISH, HUT, INN_MOON, NEIGHBOURS, SHEET, SHIRT, SMALLS, TANK, TROUSERS, cooler,
 } from "./roofs-shapes.mjs";
 import {
-  MID_UNITS, MID_WIDE, NEAR_UNITS, NEAR_WIDE, SKY_WIDE, board, mast, moon, neonWord, pagoda, parapet, skyline,
+  MID_UNITS, MID_WIDE, NEAR_UNITS, NEAR_WIDE, SKY_WIDE, bigLanterns, board, moon, neonWord, pagoda, parapet, skyline,
+  weatherVane,
 } from "./roofs-places.mjs";
 import { paintRoof } from "./roofs-floor.mjs";
 import { FEST_FRAMES, FEST_PALS, paintFestival } from "./roofs-festival.mjs";
@@ -60,14 +61,14 @@ function sky(pic, f) {
     pic.rect(x, y - 1, 1, 3, 3);
   }
   moon(pic, 192, 56);
-  burst(pic, 56, 56, f);
+  burst(pic, 48, 56, f);
   burst(pic, 278, 56, f + 2);
   skyline(pic, f);
-  mast(pic, 80, f);
+  weatherVane(pic, 80, f);
   pagoda(pic, 137);
-  pic.palette(4, 6, 9, 7, 2);
+  pic.palette(4, 6, 7, 7, 2);
   pic.palette(32, 6, 37, 7, 2);
-  pic.palette(10, 6, 11, 7, 1);
+  pic.palette(8, 6, 11, 7, 1);
   pic.palette(0, 8, 63, 9, 3);
 }
 
@@ -113,7 +114,7 @@ function mid(pic, f) {
   pic.rect(0, 95, MID_WIDE, 1, 0);
 }
 
-const NEAR_PALS = [2, 1, 2, 1, 1, 2, 2, 1, 2, 1, 1, 2, 1, 2, 1, 2, 2, 1, 1, 1, 1, 2, 1, 1];
+const NEAR_PALS = [2, 1, 2, 1, 1, 2, 2, 1, 1, 1, 1, 2, 1, 2, 1, 2, 2, 1, 1, 1, 1, 2, 1, 1];
 
 function near(pic, f) {
   pic.each(0, 97, NEAR_WIDE, 15, (x, y) => (y < 102 ? (y > 98 ? (x + y) & 1 : 0) : 1));
@@ -125,12 +126,10 @@ function near(pic, f) {
     if (typeof kind === "number") {
       const y = 98 + ((u + (f >> 1)) & 1);
       NEIGHBOURS[kind].forEach((row, j) => (y + j < 112 ? pic.stamp(x, y + j, [row]) : null));
-    } else if (kind === "lamp") {
-      pic.rect(x + 7, 97, 2, 1, 0);
-      lantern(pic, x + 1, 98, -SWING[f]);
     } else if (kind === "cat") pic.stamp(x, 101, CAT[f === 2 ? 1 : 0]);
-    else washing(pic, x, u, f);
+    else if (kind !== "big") washing(pic, x, u, f);
   }
+  bigLanterns(pic, f);
   pic.palette(0, 14, 63, 15, 3);
   parapet(pic);
 }

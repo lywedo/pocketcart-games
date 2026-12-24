@@ -70,9 +70,9 @@ export function steamBank(stage) {
   bank.tiles = Array.from({ length: BANK_TILES }, () => plain);
   const [, , second] = stage.bands;
   const lower = second.strip ? stage.bands[1] : second;
-  const first = (lower.line >> 3) + (lower.bank ? 1 : 0);
+  const first = (lower.line >> 3) + (lower.bank && !lower.joint ? 1 : 0);
   // The sky's rows go first, so that where bands share a number the lower rows, which show more of it, win.
-  for (let row = 6; row < 15; row++) {
+  for (let row = stage.bands[1].joint ? 5 : 6; row < 15; row++) {
     for (let col = COLS - 1; col >= 0; col--) {
       const id = stage.nt[row * COLS + col] - BANK_BASE;
       if (id < 0 || id >= BANK_TILES) continue;

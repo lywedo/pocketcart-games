@@ -98,6 +98,16 @@ void __fastcall__ phys_move(unsigned char i);
 void fx_step(void);
 unsigned char rnd8(void);
 
+/* title.s: the lantern of the title takes the whole sprite list. Open it with the screen off, then tick it. */
+void lantern_open(void);
+void lantern_tick(void);
+void lantern_punch(void);
+
+/* props.s: the posts that pass on a walk, whose colours take palette 1, and the lantern under STAGE CLEAR. */
+void post_open(void);
+void keep_open(void);
+void keep_close(void);
+
 /* stage.c */
 #define STAGES 4
 enum { GO_NONE, GO_WAIT, GO_ARROW };

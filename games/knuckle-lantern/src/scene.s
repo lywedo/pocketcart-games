@@ -24,7 +24,7 @@ WORLD_X    = 32
 CAM_MID    = 32
 CAM_REACH  = 24
 HALF       = $80
-RUSH_LEAD  = 2                  ; the band above the deck whose scroll the others take during a rush
+RUSH_LEAD  = 1                 ; the band above the deck whose scroll the others take during a rush
 LOOK_FEST  = 2                  ; as in scene.h
 LIT_BANDS  = 3                  ; the bands between the HUD and the floor, in every scene
 

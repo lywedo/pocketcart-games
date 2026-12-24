@@ -18,7 +18,7 @@ const stageBand = (bank) => {
 };
 const still = { bank: null, frames: 1, rate: 1 };
 export const TITLE_BANDS = [
-  { line: 0, move: 0, bank: "logo", frames: 8, rate: 7, name: "logo" },
+  { line: 0, move: 0, bank: "logo", frames: 1, rate: 1, name: "logo" },
   { line: 56, move: 3, ...stageBand("sky"), name: "sky and skyline" },
   { line: 88, move: 9, ...stageBand("market"), name: "neon signs and lanterns" },
   { line: 112, move: 16, ...still, name: "crowd and railing" },
@@ -72,7 +72,7 @@ export function paintTitle(f) {
 
   pic.palette(0, 0, 63, 7, 3);
   ["KNUCKLE", "LANTERN"].forEach((word, line) => {
-    [...word].forEach((ch, i) => logoLetter(pic, 16 + i * 24, 8 + line * 24, ch, f, TITLE_FRAMES));
+    [...word].forEach((ch, i) => logoLetter(pic, 16 + i * 24, 8 + line * 24, ch));
   });
   logoBoard(pic, 192, 8);
 

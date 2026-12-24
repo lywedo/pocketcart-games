@@ -1,18 +1,18 @@
 {
   "package": 1,
   "title": { "en": "Knuckle Lantern", "zh": "灯笼擂台" },
-  "author": "lywedo",
+  "authors": [{ "name": "lywedo", "github": "lywedo" }],
   "year": "2026",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "license": "GPL-3.0-only",
-  "shellColor": "#D9432B",
+  "shell": { "color": "#D9432B", "material": "translucent", "board": "green" },
   "tagline": {
     "en": "Chase the stolen lantern across four neon stages. Keep hitting, skills fire.",
     "zh": "追着被偷的灯笼，一路向右打穿四关。连击不断，大招自己放！"
   },
   "description": {
-    "en": "Lantern Festival night. Boss Wok's crew stole the paper lantern that hung over your bun stall for three generations, and no lantern means no stall. You are Bao, a bun cook with very fast fists.\nChase it right through four stages: Market Street, the Rooftops, Temple Bridge and the Golden Wok. Win a fight, follow the GO arrow, and get past Chili, Mochi and Noodle to reach Wok. A short story plays in between.\nNothing to memorise: punch, kick, juggle, whirl, swing a pin or a pan. Keep hitting and skills fire by themselves at 8, 16 and 24 in a row.\nOn phones that can vibrate, you feel every hit.",
-    "zh": "元宵灯会之夜，大厨“铁锅”的手下偷走了包子铺挂了三代的纸灯笼。街上的规矩：没了灯笼，就没了铺子。你是小厨师阿包，拳头比刚出笼的包子还烫。\n一路向右追过四关：夜市、屋顶、庙会桥、金锅酒楼。打完一波，跟着 GO 箭头往右走；小辣椒、麻薯、面条挨个拦路，最后是铁锅。关卡之间有小故事，可以跳过。\n不用背招式：拳、脚、空中追打、灯笼旋风，擀面杖和平底锅捡起来就抡。连击不断，连中 8、16、24 下，大招自己放。\n手机支持震动的话，每一拳都有手感。"
+    "en": "Lantern Festival night. Boss Wok's crew stole the paper lantern that hung over your bun stall for three generations, and no lantern means no stall. You are Bao, a bun cook with very fast fists.\nChase it right through four stages, follow the GO arrow, and get past Chili, Mochi and Noodle to reach Wok.\nNothing to memorise: punch, kick, juggle, whirl, swing a pin or a pan. Keep hitting and skills fire by themselves.\nNew in 3.1: a new Market Street, and lanterns and lamp posts that turn as you pass. Punch the big lantern on the title with A or B!\nOn phones that can vibrate, you feel every hit.",
+    "zh": "元宵灯会之夜，大厨“铁锅”的手下偷走了包子铺挂了三代的纸灯笼。街上的规矩：没了灯笼，就没了铺子。你是小厨师阿包，拳头比刚出笼的包子还烫。\n一路向右追过四关：夜市、屋顶、庙会桥、金锅酒楼。打完一波，跟着 GO 箭头往右走；小辣椒、麻薯、面条挨个拦路，最后是铁锅。关卡之间有小故事，可以跳过。\n不用背招式：拳、脚、空中追打、灯笼旋风，擀面杖和平底锅捡起来就抡。连击不断，连中 8、16、24 下，大招自己放。\n3.1 新内容：夜市整条街重新画过，灯笼和灯柱从身边经过时会转动。标题画面还挂着一盏大灯笼，按 A 或 B 就能给它一拳！\n手机支持震动的话，每一拳都有手感。"
   },
   "controls": [
     {
@@ -168,5 +168,5 @@
     "20": [30, 25, 30, 25, 90],
     "21": [40, 30, 40, 30, 40, 30, 200]
   },
-  "screenshots": ["stage-1-chili", "intro-intro-1", "skills-every-stage-s3-festival", "win-s4-wok"]
+  "screenshots": ["title-later", "stage-1-clear", "skills-every-stage-s3-festival", "win-s4-wok"]
 }

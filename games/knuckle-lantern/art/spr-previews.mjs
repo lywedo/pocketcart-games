@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { Canvas, UI } from "./lib.mjs";
 import { FIGHTER_COLS } from "./fighters.mjs";
 import { FX_PAL } from "./effects.mjs";
-import { NO_WEAPON, POSE_NAMES, WEAPON_NAMES } from "./weapons.mjs";
+import { NO_WEAPON, POSE_NAMES, TURNS, WEAPON_NAMES } from "./weapons.mjs";
 
 const FX_COLS = [0x0f, ...FX_PAL];
 const DECK = 0x07;
@@ -120,14 +120,16 @@ export function writeSpritePreviews(out, { tiles, tilesFor, heads, body, fx, wea
     label: `${w} ${p}`,
     draw: (c, x, y) => c.sprite(weapons[w][i], tiles, x, p === "GROUND" ? y : y - 24, false, pals("BAO")),
   })));
-  const flying = WEAPON_NAMES.flatMap((w) => ["UP", "DIAG", "FWD", "DOWN", "FWD"].map((p, i) => ({
-    label: `${w} FLY`,
+  const hot = Array(4).fill(FX_COLS);
+  const flying = WEAPON_NAMES.flatMap((w) => TURNS.map((p) => ({
+    label: `${w} ${p}`,
     draw: (c, x, y) => {
-      c.sprite(effect.STREAK, tiles, x - 14, y - 24, false, pals("BAO"));
-      c.sprite(weapons[w][POSE_NAMES.indexOf(p)], tiles, x, y - 24, i === 4, pals("BAO"));
+      c.sprite(effect.STREAK, tiles, x - 14, y - 24, false, hot);
+      c.sprite(weapons[w][POSE_NAMES.indexOf(p)], tiles, x, y - 24, false, hot);
     },
   })));
-  sheet("weapons.png", [...poses, ...flying], { w: 56, h: 62, perRow: 5, scale: 4 });
+  sheet("weapons.png", poses, { w: 56, h: 62, perRow: POSE_NAMES.length, scale: 4 });
+  sheet("weapons-air.png", flying, { w: 56, h: 62, perRow: TURNS.length, scale: 4 });
 
   const hit = (n) => ({
     label: n,
