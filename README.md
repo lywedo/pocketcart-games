@@ -8,9 +8,9 @@ Each game is a small, complete thing: one idea you can enjoy in about three minu
 
 Every game listed in [games.json](games.json) is playable on [game.lywedo.com](https://game.lywedo.com/). The site reads this repo's main branch live, so a game shows up there a few minutes after its release is merged, and each one links back to its folder here.
 
-Each game is a package, not only a ROM: beside the `.nes` file it has a cover, a description and a controls list in English and Chinese, cheats you can switch on from the game's page, and the vibration patterns it plays. PocketCart shows all of that on its shelf.
+Each game is a package, not only a ROM: beside the `.nes` file it has a cover, a description and a controls list in English and Chinese, cheats you can switch on from the game's page, and the vibration patterns it plays. It also says who made it and how its cartridge looks: colour, material and circuit board. PocketCart shows all of that, with each author's name on the game's page.
 
-Every game is also an ordinary `.nes` file that runs on other NES emulators. Some extras need PocketCart: the games carry PocketCart Link, a small port that only PocketCart answers, used to make a phone vibrate when a hit lands. Each game's README says which extras it has. Nothing you need in order to play depends on it.
+Every game is also an ordinary `.nes` file that runs on other NES emulators. Some extras need PocketCart: the games carry PocketCart Link, a small port that only PocketCart answers, used to make a phone vibrate when a hit lands or to light up the space around the screen. Each game's README says which extras it has. Nothing you need in order to play depends on it.
 
 ## Building a game yourself
 
@@ -28,7 +28,7 @@ See [games/README.md](games/README.md).
 
 ## Contributing
 
-Pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Because the site reads main directly, merging a pull request publishes it.
+Pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Your game carries your own name, linked to your GitHub page if you like, and the cartridge look you give it. Because the site reads main directly, merging a pull request publishes it.
 
 ## Licence
 
