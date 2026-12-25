@@ -263,7 +263,7 @@ R  air     -              fallen statue
 q  air     -              ball tree, one ball; may be stacked
 Q  air     -              ball tree, stem and pot
 _  air     -              white fence
-U  air     -              stump, cut flat
+U  air     -              flower stalks, mown level
 ?  air     -              painted board: no daisies
 f  air     -              flag and top of its pole
 p  air     -              flag, right end

@@ -23,12 +23,5 @@ Build output (`build/`) is not kept here. A game is released when its entry is i
 | Game | What it is |
 |---|---|
 | [Knuckle Lantern (灯笼擂台)](knuckle-lantern/) | A brawler on Lantern Festival night: four stages walked to the right, three rivals and a boss, skills that fire by themselves, and a story about a stolen lantern |
-
-## Finished, waiting for a first play by a person
-
-These pass all their scripted tests, but they are not released and PocketCart does not list them.
-
-| Game | What it is |
-|---|---|
 | [Emberpot (小炉守月)](emberpot/) | A small stove on wheels guards three moon jars on painted dishes: 18 stages, walls you bake with the same embers you fight with, and a very curious cat |
 | [Tansy Runs Wild (籽弹花开)](tansy-runs-wild/) | Run, jump and shoot seeds to the right through three stages and three machines. A shot that misses takes root and grows into a leaf to climb or a bud that throws you high |

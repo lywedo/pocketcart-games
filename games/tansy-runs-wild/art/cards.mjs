@@ -2,7 +2,7 @@
 // The eight card pictures: three for the story, three for the stages, two for the ending.
 
 import { Bank, Pic, STRIP, STRIP_BANK, Screen, disc, either, grid, isBlank, poly, rect, writeText } from "./bg-lib.mjs";
-import { CLOUD as CUT_CLOUD, DAISY, DAISY_SMALL, STUMP, TWIG, baize, ballTree } from "./scene-lawn.mjs";
+import { CLOUD as CUT_CLOUD, DAISY, DAISY_SMALL, STALKS, TWIG, baize, ballTree } from "./scene-lawn.mjs";
 import { SWALLOW, ground, leafPlant } from "./scene-terraces.mjs";
 import { CLOUD, bareLine, columns, edged, house, kites, moor, pole, sheet, shirt, socks, trousers, turf } from "./scene-washday.mjs";
 
@@ -358,8 +358,7 @@ function flatLand() {
   gone(print, 168, 16);
   const cloud = CUT_CLOUD.map((row) => row.padEnd(32, "."));
   print.stamp(SKY, cloud, 40, 2).stamp(SKY, cloud, 184, 2);
-  const stump = new Pic(16, 16).stamp(0, 0, STUMP);
-  for (const x of [0, 32, 64, 176, 208, 240]) print.lay(EARTH, stump, x, 64);
+  for (const x of [0, 16, 32, 48, 64, 80, 160, 176, 192, 208, 224, 240]) print.stamp(LEAF, STALKS, x, 64);
   baron(print, 96, false);
   const lawn = baize();
   const pair = new Pic(32, 16).fill(rect(0, 0, 32, 16), (x, y) => (y < 13 ? lawn.get(x, y) : lawn.get(x, 5)));

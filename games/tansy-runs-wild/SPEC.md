@@ -10,7 +10,7 @@ Id `tansy-runs-wild`. Template `nes-mmc3`. Written 2026-12-24, before any code; 
 2. **The idea.** A shot that misses takes root. In an earth wall it grows a leaf to stand on; in soft ground it grows a bud that throws you upward; in a bare flower bed it grows flowers.
 3. **Win.** Beat the Baron at the end of stage 3. The lawn blooms, the ending plays, the results show.
 4. **Lose.** Four hearts. Lose them all and you lose one of three tries and return to the last gate. With no tries left it is GAME OVER, with a free CONTINUE from the start of that stage.
-5. **Length.** The three stages are 97 seconds of pure running (544 blocks at 1.5 pixels a frame); the first is 31 seconds. Everything else is climbing, fighting and bosses. Guess: 5 to 7 minutes for a practised run, 12 to 20 for a first full run with continues, about three minutes for stage 1 the first time. These are guesses until the grey stage is measured (section 12, step 2), and no text for players gives a length before that.
+5. **Length.** The three stages are 97 seconds of pure running (544 blocks at 1.5 pixels a frame); the first is 31 seconds. Everything else is climbing, fighting and bosses. Guess: 5 to 7 minutes for a practised run, 12 to 20 for a first full run with continues, about three minutes for stage 1 the first time. A script has since played it all in 4:20 on the game's clock (section 15). How long a person needs is still a guess, and no text for players gives a length.
 
 ## 2. Controls
 
@@ -49,7 +49,7 @@ If the player stands still in front of a soft wall for 4 seconds, the wall shows
 
 | Screen | Content |
 |---|---|
-| Title | The logo TANSY RUNS WILD and the characters 籽弹花开, printed on cloth over a valley that scrolls slowly in three layers. Flowers open along it. PRESS START blinks. Two control lines: `B SHOOT  A JUMP` and `DOWN+B IN THE AIR GROWS A SPRING`. `BUZZ AND GLOW ON POCKETCART` when Link is present. Title song |
+| Title | The logo TANSY RUNS WILD and the characters 籽弹花开, printed on cloth over a valley that scrolls slowly in three layers. Flowers open along it. PRESS START blinks. Two control lines: `B SHOOT  A JUMP` and `DOWN+B IN AIR GROWS A SPRING`. `BUZZ AND GLOW ON POCKETCART` when Link is present. Title song |
 | Story cards | A picture and up to four lines of text. A or B turns the page, Start skips all. A page left alone turns after 8 seconds |
 | Stage card | The stage's number, name and one picture, 120 frames. A or B skips it |
 | Play | A one-line status strip at the top: hearts, seed and count, score, beds, tries. During a boss the score gives way to the boss's bar |
@@ -881,6 +881,8 @@ Numbers are from `docs/NES-PITFALLS.md`.
 - **Cover:** drawn by `art/make-cover.mjs`: Tansy in mid-jump between two leaves on a tall brick-coloured bank, the title printed on the sky, everything in the block-print style.
 - **Panel tints** follow the stage's cloth and accent. They are calm, one per stage. Bursts and shakes are for bosses and FULL BLOOM only.
 
+This was the first draft; `game.json` has the texts of the released game.
+
 ```json
 {
   "package": 1,
@@ -1121,7 +1123,7 @@ After a change: `./pcart node <game>/data/make-data.mjs`, `reach.mjs`, the build
 
 **Changed after the critique.** A glass bell with eyes that bounced shots while shut and opened to fire was in the first draft. Its look and its rule together were too close to one very well-known enemy, so it is **gone**. If a glass bell returns with the glasshouse stage, it has no eyes and no opening: it traps plants, a leaf it covers grows huge and lifts it off, and the player beats it by planting (section 13).
 
-**Kept clear of on purpose.** Games about plants and gardens exist, and one large series sets plants against the undead on a lawn. This game has no undead, no lanes, no planting from a menu, no collected sunlight, no plants that fight and no shooter that is itself a plant. The basic seed is millet, not a pea. The seeds come in tins, not packets. A sunflower must not appear in the art, and no mower is on the player's side. A fan-shaped shot is a genre habit; it must not come with a letter in a badge or a flying capsule. Tansy wears no overalls and no cap, enemies are never beaten by jumping on them, and no block is hit from below.
+**Kept clear of on purpose.** Games about plants and gardens exist, and one large series sets plants against the undead on a lawn. This game has no undead, no lanes, no planting from a menu, no collected sunlight, no plants that fight and no shooter that is itself a plant. The basic seed is millet, not a pea. The seeds come in tins, not packets. A sunflower must not appear in the art, and no mower is on the player's side. A fan-shaped shot is a genre habit; it must not come with a letter in a badge or a flying capsule. Tansy wears no overalls and no cap, enemies are never beaten by jumping on them, and no block is hit from below. A greedy man in green who fells a forest is a known picture-book figure: the Baron mows and does not fell, his hat is low and flat, his moustache and eyebrows are clipped hedges, and no text speaks of trees.
 
 Small independent games were found that share one part of the idea (11.3). None is a full run-and-shoot game built on it, and none was used as a source.
 
@@ -1157,7 +1159,7 @@ Candidates: "Tansy Volley", "Tansy Runs Wild", 籽弹花开.
 | Web | "Baron Baize" character OR game OR villain | No match |
 | WIPO Global Brand Database | - | **Left for the owner.** It has a robot check that an agent must not pass. Search TANSY RUNS WILD and 籽弹花开, classes 9, 28, 41 |
 
-**Chosen:** Tansy Runs Wild / 籽弹花开. **Still open:** itch.io's own search box, the last part of the NES World list, and WIPO. None blocks the build, because the owner cannot be reached. The logo is one module (`art/logo.mjs`), drawn in step 4, so a change of name costs one picture, the cover and the texts. WIPO must be closed before release.
+**Chosen:** Tansy Runs Wild / 籽弹花开. **Still open:** itch.io's own search box, the last part of the NES World list, and WIPO. None blocks the build, because the owner cannot be reached. The logo is one module (`art/logo.mjs`), drawn in step 4, so a change of name costs one picture, the cover and the texts. WIPO is left for lywedo to search by hand; version 1.0 was released with it open, as the first game was.
 
 ### 11.3 Nearest neighbours in idea: stay clear
 
@@ -1425,8 +1427,8 @@ A fourth stage fits only with packed stage maps or on a bigger board: the roadma
 
 | What | Result | Plan |
 |---|---|---|
-| Stage 1 with its machine, scripted | 0:57; 1:29 when it also plants and opens crates | |
-| Stage 2 with the Kite, scripted | about 1:42 | |
+| Stage 1 with its machine, scripted | 0:58 | |
+| Stage 2 with the Kite, scripted | 1:40 | |
 | Stage 3 with the Baron, scripted | 1:43, all 24 beds | |
 | Bosses alone, scripted | Flatfoot 0:14, Kite 0:23 (0:44 without a plant), Baron 0:26 | 0:15 to 0:25 |
 | The whole game in one go, scripted | no lost try, no cheat, 40 of 112 beds; 4:20 on the game's clock, 5 minutes from title to title | 5 to 7 minutes |

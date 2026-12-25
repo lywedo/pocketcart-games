@@ -4,7 +4,9 @@ An original run, jump and shoot game in which your misses grow into the way up. 
 
 > 原创横版跑跳射击游戏。平绒男爵把山头全剃成了草坪。送种子的艾菊只剩一袋种子、一把铜嘴弹籽枪，枪法还很差。打中了，敌人散架；打偏了，种子就生根：土墙上长出能踩的叶子，松土里冒出能把人弹上天的花苞，空花坛开满花。每一关的尽头都有一台大机器，借植物才好对付。
 
-**Not released.** All three stages can be played, from the title to the ending. Only scripts have played them so far: no person has, and nobody has listened to the sound. [PLAYTEST.md](PLAYTEST.md) keeps that open.
+Version 1.0: three stages with a machine at the end of each, ten kinds of enemy, four seeds, 112 flower beds to plant and an ending.
+
+**No person has played it yet.** Scripts have played it from the title to the ending, and nobody has listened to the sound. [PLAYTEST.md](PLAYTEST.md) has the form for the first play.
 
 The ROM is a standard 327,696-byte file in the NES format (mapper 4, MMC3: 64 KB of program, 256 KB of tiles, 8 KB of work RAM, no battery). On [PocketCart](https://game.lywedo.com/) it also vibrates the phone, lights the space around the screen and offers five cheats; see [PocketCart extras](#pocketcart-extras).
 
@@ -29,7 +31,7 @@ The ROM is a standard 327,696-byte file in the NES format (mapper 4, MMC3: 64 KB
 - **Climb with leaves.** Shoot a wall of dark, dug earth and a leaf grows at the height of the shot. Hop onto it, shoot again, climb on. Pale stone is hard: nothing grows there.
 - **Fly with buds.** On soft ground, hop and shoot down. Whoever lands on the bud is thrown much higher than a jump. In stage 1, stand still on soft ground for a few seconds and the strip at the top shows the buttons.
 - **One press, one plant.** Only the first seed of a press takes root. Holding B is for fighting.
-- **Plants do not last.** They wilt after 8 seconds, and droop before they do. A new seed on a plant gives it its full time again. Four can live at once.
+- **Plants do not last.** They wilt after 8 seconds, those of a gourd after 15, and droop before they do. A new seed on a plant gives it its full time again. Four can live at once.
 - **Plant the beds.** Each bare flower bed that opens gives points, and more for each in a row without a miss. Every tenth bed planted without being hit gives a heart berry.
 - **Four hearts, three tries.** A fall costs one heart and puts her back on firm ground. With no hearts left she loses a try and goes back to the last gate. After the last try, CONTINUE is free: the same stage from its start, with a score of 0. One more try comes at 15,000 points and at every 30,000 after that.
 
@@ -78,20 +80,19 @@ Measured with scripted players in an emulator, on the clock of the results scree
 
 | Player of stage 1 | Time | Beds |
 |---|---|---|
-| Fights what comes and goes on | 0:57 | 8 |
-| The same, but also plants the beds within reach and opens the crates | 1:29 | 26 |
+| Fights what comes and goes on | 0:58 | 9 |
 | Holds Right and B and taps A | never gets past the first wall | |
 
 How long a person takes is not known yet.
 
-**Washday Ridge** is 208 blocks long, with two checkpoints and a boss gate. The wind blows in gusts, and the washing on the lines shows each one before it pushes. A gust carries Tansy, seeds, hats and kites. Washing lines sag under her, kites are moving steps, and a hanging sheet or quilt hides her from Straw Tom. From the middle of the stage on the wind comes from the other side.
+**Washday Ridge** is 208 blocks long, with two checkpoints and a boss gate. The wind blows in gusts, and the washing on the lines shows each one before it pushes. A gust carries seeds, hats and kites, and Tansy too while she is in the air. Washing lines sag under her, kites are moving steps, and a hanging sheet or quilt hides her from Straw Tom. Past the middle of the stage the wind turns against her for a stretch; over the last quarter it is at her back again.
 
 | New enemy of stage 2 | What it does | What it does with a plant |
 |---|---|---|
 | Straw Tom 草人, a scarecrow | Throws his hat, which comes back to him | A leaf in the way of the hat catches it, and he stands helpless; a hat on its way home shears the leaf |
 | Huff 呼呼, a leather bellows | Opens, then blows Tansy and her seeds back | A leaf between them stops the wind, and wilts faster |
 
-**The Bellows Kite** swoops across, blows, and drops pegs that cut plants. What breaks is its winch, on a mound of soft earth in the middle, and that is open only while the rope hangs slack. Grow leaves up the mound, duck under the top one while the kite swoops, then shoot level into the winch. It can also be beaten with jumps alone, in about twice the time. A scripted player beats stage 2 and the Kite in about 1:42.
+**The Bellows Kite** swoops across, blows, and drops pegs that cut plants. What breaks is its winch, on a mound of soft earth in the middle, and that is open only while the rope hangs slack. Grow leaves up the mound, duck under the top one while the kite swoops, then shoot level into the winch. It can also be beaten with jumps alone, in about twice the time. A scripted player beats stage 2 and the Kite in 1:40.
 
 **The Great Lawn** is 160 blocks long, with one checkpoint and a boss gate. Baize is hard, so Tansy has to have it torn open. A statue of the Baron falls to the side she stands on. A Rolly cracks the baize where it hits a wall. What is torn stays soft, and there buds and leaves grow.
 
@@ -105,8 +106,8 @@ How long a person takes is not known yet.
 
 ## PocketCart extras
 
-- **Vibration** when a seed hits, when Tansy is hurt or thrown by a bud, for a first leaf, a pickup and a boss's blows, and at the ending.
-- **Light around the screen**: a colour for each stage, a flash at a gate, a shake with the boss, a burst for the whole quilt, a full bloom and the ending.
+- **Vibration** when a seed hits or breaks something, when Tansy is hurt or thrown by a bud, for every leaf and pickup, for five beds in a row, when the lawn cracks, when a boss appears, throws her off or breaks, when a try is lost, and at the results and the ending.
+- **Light around the screen**: a colour for each stage, a flash at a checkpoint, a warning when a boss appears or only one heart is left, a glow for a new tin, a shake when something heavy hits the ground or a boss breaks, a burst for the whole quilt, a full bloom and the ending.
 - **Five cheats**, listed in `game.json`: Evergreen 四季常青, Deep roots 根深叶茂, Full tins 满罐种子, Pick a stage 任选关卡 and One pop 一籽到底. With Pick a stage, Left and Right on the title choose the stage, Up and Down the gate, up to the boss.
 
 In any other emulator the game plays the same without these.
@@ -141,7 +142,7 @@ The scripts in `test/plays` look at the game and wait: for the start of play, fo
 | `src/tune.h`, `data/*.txt` | Numbers and stages to tune |
 | `src/gen_*`, `src/*.inc` | Generated; never edited by hand |
 | `src/runtime.s`, `far.s`, `pcart.*`, `chr.s`, `tools/` | The template's |
-| `art/` | The scripts that draw everything in `assets/chr/`, and the cover |
+| `art/` | The scripts that draw the sheets in `assets/chr/` and the cover; the five test sheets `bg-g-*` come from `data/scene-grey.mjs` |
 | `test/plays/`, `test/gates.json` | Scripted players, and their recording |
 | `notes/` | One page for each builder: done, in progress, next |
 

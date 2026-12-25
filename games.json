@@ -394,6 +394,618 @@
           }
         ]
       }
+    },
+    {
+      "id": "emberpot",
+      "title": "Emberpot",
+      "titleZh": "小炉守月",
+      "author": "lywedo",
+      "year": "2026",
+      "file": "games/emberpot/release/emberpot.nes",
+      "size": 327696,
+      "sha256": "b58a24b6f2f1fcb3071bd8414cff33830e8da15439b1b301d1fcc7417f9e7c44",
+      "crc32": "1F353C31",
+      "mapper": 4,
+      "battery": false,
+      "shellColor": "#EAF1FA",
+      "package": {
+        "v": 1,
+        "version": "1.0.0",
+        "license": "GPL-3.0-only",
+        "title": {
+          "en": "Emberpot",
+          "zh": "小炉守月"
+        },
+        "tagline": {
+          "en": "One ember bakes the wall. Two more smash it.",
+          "zh": "一粒火星把泥墙烧成瓷，再来两粒就打碎。"
+        },
+        "description": {
+          "en": "The potter is asleep, and three moon jars must last until morning. Roll a little fire-pot over three painted dishes and guard the jars from ants, moths, tin frogs and one very curious cat.\nYour embers bake soft clay into porcelain that sends enemy seeds back. Hit the wall again and it cracks; a third hit smashes it. Scoop up clay, carry a jar to a safer place, and catch any thief before it reaches the rim. An ember wakes a stolen jar, and its light slows the thief.\n18 stages, 8 kinds of enemy, 4 glazes, 3 visits from the cat. The game's own text is in English.",
+          "zh": "陶工睡着了，三只月光罐得平安等到天亮。你就是那只小火炉，要在三只彩绘大盘上守住它们。打罐子主意的有蚂蚁、飞蛾、铁皮蛙，还有一只好奇心特别重的猫。\n火星打在软泥上，泥就烧成瓷，能把敌人的种子弹回去；再打一下会裂，第三下就碎。铲起泥团补墙，把罐子搬到稳妥的地方。罐子要是被偷了，赶在小偷翻出盘沿之前把它追回来。火星能唤醒被偷的罐子，月光会拖慢小偷。\n共 18 关，8 种敌人，4 种釉，猫还会来捣乱 3 次。游戏内文字为英文。"
+        },
+        "controls": [
+          {
+            "input": {
+              "en": "D-pad",
+              "zh": "方向键"
+            },
+            "action": {
+              "en": "Roll in four directions",
+              "zh": "向四个方向移动"
+            }
+          },
+          {
+            "input": {
+              "en": "B",
+              "zh": "B"
+            },
+            "action": {
+              "en": "Fire an ember; hold to keep firing",
+              "zh": "发射火星，按住连发"
+            }
+          },
+          {
+            "input": {
+              "en": "A at wet clay",
+              "zh": "面对软泥按 A"
+            },
+            "action": {
+              "en": "Scoop up a lump",
+              "zh": "铲起一团泥"
+            }
+          },
+          {
+            "input": {
+              "en": "A at open floor",
+              "zh": "面对空地按 A"
+            },
+            "action": {
+              "en": "Set a clay wall, or the jar you carry",
+              "zh": "放下一堵泥墙，或放下头顶的罐子"
+            }
+          },
+          {
+            "input": {
+              "en": "A at a cracked wall",
+              "zh": "面对裂墙按 A"
+            },
+            "action": {
+              "en": "Mend it with a lump",
+              "zh": "用泥团补好"
+            }
+          },
+          {
+            "input": {
+              "en": "A at a jar",
+              "zh": "面对罐子按 A"
+            },
+            "action": {
+              "en": "Carry it on the lid; you cannot fire",
+              "zh": "顶在头上搬走，此时不能发射"
+            }
+          },
+          {
+            "input": {
+              "en": "Start",
+              "zh": "Start"
+            },
+            "action": {
+              "en": "Start and pause",
+              "zh": "开始、暂停"
+            }
+          },
+          {
+            "input": {
+              "en": "Select on the title",
+              "zh": "标题画面按 Select"
+            },
+            "action": {
+              "en": "Enter a potter's mark to reach a later stage",
+              "zh": "输入窑印，直达后面的关卡"
+            }
+          }
+        ],
+        "capabilities": [
+          "haptics",
+          "effects"
+        ],
+        "cheats": [
+          {
+            "id": "iron-pot",
+            "name": {
+              "en": "Iron pot",
+              "zh": "铁打的炉"
+            },
+            "description": {
+              "en": "The pot never chips or breaks.",
+              "zh": "小炉不会受损，也不会碎。"
+            },
+            "code": [
+              "03F8:01"
+            ]
+          },
+          {
+            "id": "stuck-jars",
+            "name": {
+              "en": "Stuck jars",
+              "zh": "粘牢的罐"
+            },
+            "description": {
+              "en": "Nobody but you can lift a jar or knock one off its stand.",
+              "zh": "除了你，谁也拿不走罐子，也碰不掉。"
+            },
+            "code": [
+              "03F9:01"
+            ]
+          },
+          {
+            "id": "endless-clay",
+            "name": {
+              "en": "Endless clay",
+              "zh": "用不完的泥"
+            },
+            "description": {
+              "en": "You always carry five lumps.",
+              "zh": "身上永远有五团泥。"
+            },
+            "code": [
+              "03FA:01"
+            ]
+          },
+          {
+            "id": "always-red",
+            "name": {
+              "en": "Always ox-red",
+              "zh": "红釉常驻"
+            },
+            "description": {
+              "en": "The pot wears the fast-firing glaze the whole time.",
+              "zh": "小炉一直披着红釉，射得更快。"
+            },
+            "code": [
+              "03FB:01"
+            ]
+          },
+          {
+            "id": "open-shelf",
+            "name": {
+              "en": "Open shelf",
+              "zh": "全部开放"
+            },
+            "description": {
+              "en": "Left and right on the title pick any stage. Works only on the title screen.",
+              "zh": "在标题画面按左右键，可选任意一关。只在标题画面生效。"
+            },
+            "code": [
+              "03FC:01"
+            ]
+          }
+        ],
+        "haptics": {
+          "16": [
+            12
+          ],
+          "17": [
+            20,
+            15,
+            20
+          ],
+          "18": [
+            60,
+            40,
+            60
+          ],
+          "19": [
+            40,
+            30,
+            40,
+            30,
+            160
+          ],
+          "20": [
+            20,
+            40,
+            80
+          ],
+          "21": [
+            120
+          ]
+        },
+        "effects": {
+          "16": {
+            "kind": "tint",
+            "color": "#2456A6"
+          },
+          "17": {
+            "kind": "tint",
+            "color": "#6FA88F"
+          },
+          "18": {
+            "kind": "tint",
+            "color": "#C98A3C"
+          },
+          "19": {
+            "kind": "tint",
+            "color": "#A8521E"
+          },
+          "20": {
+            "kind": "pulse",
+            "color": "#FF6A3D",
+            "ms": 700,
+            "strength": 2
+          },
+          "21": {
+            "kind": "pulse",
+            "color": "#FFC93C",
+            "ms": 900,
+            "strength": 3
+          },
+          "22": {
+            "kind": "pulse",
+            "color": "#CFE8FF",
+            "ms": 500,
+            "strength": 1
+          }
+        },
+        "authors": [
+          {
+            "name": "lywedo",
+            "github": "lywedo"
+          }
+        ],
+        "shell": {
+          "color": "#EAF1FA",
+          "material": "frosted",
+          "board": "blue"
+        },
+        "cover": {
+          "file": "cover.png",
+          "size": 11436,
+          "sha256": "8308c3c5584fc274f02436a89ef8bafe157d89e05e8605d7567b9fff995784f7",
+          "width": 960,
+          "height": 512
+        },
+        "screenshots": [
+          {
+            "file": "shot-1.png",
+            "size": 23426,
+            "sha256": "5518c8b8b590394a6975ee11e8d8bf54f9c258cbc87b70e21f639e65fde48a88",
+            "width": 256,
+            "height": 240
+          },
+          {
+            "file": "shot-2.png",
+            "size": 22061,
+            "sha256": "f6769117b3f2335ffcd7b9c15e6e86c1997df38b0ae0fe6bc306ce611c0b0ffa",
+            "width": 256,
+            "height": 240
+          },
+          {
+            "file": "shot-3.png",
+            "size": 21493,
+            "sha256": "8fac2b71ac2616c706f09325a4d08c73f65207359d97142d580de76966ff3e63",
+            "width": 256,
+            "height": 240
+          },
+          {
+            "file": "shot-4.png",
+            "size": 22848,
+            "sha256": "b1be5e11de3f2e0384598543f738224d340b098e680a0ab0cbe732fbd317b364",
+            "width": 256,
+            "height": 240
+          }
+        ]
+      }
+    },
+    {
+      "id": "tansy-runs-wild",
+      "title": "Tansy Runs Wild",
+      "titleZh": "籽弹花开",
+      "author": "lywedo",
+      "year": "2026",
+      "file": "games/tansy-runs-wild/release/tansy-runs-wild.nes",
+      "size": 327696,
+      "sha256": "b10675507364739303019e563730f68f606b376c813ac1a6da92f42cbb70ed2d",
+      "crc32": "F16063D9",
+      "mapper": 4,
+      "battery": false,
+      "shellColor": "#8CBF5A",
+      "package": {
+        "v": 1,
+        "version": "1.0.0",
+        "license": "GPL-3.0-only",
+        "title": {
+          "en": "Tansy Runs Wild",
+          "zh": "籽弹花开"
+        },
+        "tagline": {
+          "en": "Run, jump, shoot seeds. Your misses grow into the way up.",
+          "zh": "跑、跳、射种子。打偏了也不亏：种子落地，长成你的路。"
+        },
+        "description": {
+          "en": "Baron Baize has mown the hills flat. Tansy, a seed courier with a brass popper and very poor aim, is going to fix that.\nRun to the right through three bright stages, from the Terraces to the Great Lawn, and break the machine at the end of each. Seeds that hit take the Trim Crew apart. Seeds that miss take root: an earth wall grows a leaf to climb, soft ground grows a bud that throws you high.\nFour kinds of seed, ten enemies, three bosses and 112 flower beds to bring back. Checkpoints are close and continues are free.",
+          "zh": "平绒男爵把山头都剃成了草坪。送种子的姑娘艾菊背着铜嘴弹籽枪出发了，她枪法很差，不过没关系。\n一路向右跑过三关，从清晨的梯田到男爵的大草坪，每关尽头都有一台大机器等着你。打中了，修剪队就散架；打偏了，种子就生根：土墙上长出能踩的叶子，松土里冒出能把你弹上天的花苞。\n四种种子，十种敌人，三个 Boss，一百一十二个等你种满的花坛。复活点很密，续关不限次数。"
+        },
+        "controls": [
+          {
+            "input": {
+              "en": "Left, Right",
+              "zh": "左、右"
+            },
+            "action": {
+              "en": "Run",
+              "zh": "奔跑"
+            }
+          },
+          {
+            "input": {
+              "en": "A",
+              "zh": "A"
+            },
+            "action": {
+              "en": "Jump; hold for a higher jump",
+              "zh": "跳跃，按久一点跳得更高"
+            }
+          },
+          {
+            "input": {
+              "en": "B",
+              "zh": "B"
+            },
+            "action": {
+              "en": "Shoot seeds; hold to keep shooting",
+              "zh": "发射种子，按住连发"
+            }
+          },
+          {
+            "input": {
+              "en": "Up + B",
+              "zh": "上 + B"
+            },
+            "action": {
+              "en": "Shoot up; with Left or Right, diagonally",
+              "zh": "向上射，加左右就斜着射"
+            }
+          },
+          {
+            "input": {
+              "en": "Down + B in the air",
+              "zh": "下 + B（空中）"
+            },
+            "action": {
+              "en": "Shoot down: soft ground grows a spring bud",
+              "zh": "向下射，松土里长出弹跳花苞"
+            }
+          },
+          {
+            "input": {
+              "en": "Shoot an earth wall",
+              "zh": "射向土墙"
+            },
+            "action": {
+              "en": "Grow a leaf to stand on; press B again for each new one",
+              "zh": "长出一片能踩的叶子，松开 B 再按才会长下一片"
+            }
+          },
+          {
+            "input": {
+              "en": "Down",
+              "zh": "下"
+            },
+            "action": {
+              "en": "Duck",
+              "zh": "蹲下"
+            }
+          },
+          {
+            "input": {
+              "en": "Down + A",
+              "zh": "下 + A"
+            },
+            "action": {
+              "en": "Drop through a leaf or a washing line",
+              "zh": "穿过叶子或晾衣绳，往下落"
+            }
+          },
+          {
+            "input": {
+              "en": "Select",
+              "zh": "Select"
+            },
+            "action": {
+              "en": "Swap between millet and the tin you carry",
+              "zh": "在小米和罐装种子之间切换"
+            }
+          },
+          {
+            "input": {
+              "en": "Start",
+              "zh": "Start"
+            },
+            "action": {
+              "en": "Start, pause, skip the story",
+              "zh": "开始、暂停、跳过故事"
+            }
+          }
+        ],
+        "capabilities": [
+          "haptics",
+          "effects"
+        ],
+        "cheats": [
+          {
+            "id": "evergreen",
+            "name": {
+              "en": "Evergreen",
+              "zh": "四季常青"
+            },
+            "description": {
+              "en": "Tansy never loses a heart. A fall still puts her back on firm ground.",
+              "zh": "艾菊不再掉心，掉进坑里还是会被送回原来的地面。"
+            },
+            "code": [
+              "03F8:01"
+            ]
+          },
+          {
+            "id": "deep-roots",
+            "name": {
+              "en": "Deep roots",
+              "zh": "根深叶茂"
+            },
+            "description": {
+              "en": "Plants do not wilt with time. Enemies can still cut them.",
+              "zh": "植物不会自己枯萎，但敌人仍能剪断它们。"
+            },
+            "code": [
+              "03F9:01"
+            ]
+          },
+          {
+            "id": "full-tins",
+            "name": {
+              "en": "Full tins",
+              "zh": "满罐种子"
+            },
+            "description": {
+              "en": "Special seeds never run out once you have found a tin.",
+              "zh": "捡到罐装种子后，怎么射都用不完。"
+            },
+            "code": [
+              "03FA:01"
+            ]
+          },
+          {
+            "id": "pick-a-stage",
+            "name": {
+              "en": "Pick a stage",
+              "zh": "任选关卡"
+            },
+            "description": {
+              "en": "On the title, Left and Right choose the stage a new game starts in, Up and Down the gate, up to the boss.",
+              "zh": "在标题画面按左右键选关卡，按上下键选起点，最远可以直接从 Boss 战开始。"
+            },
+            "code": [
+              "03FB:01"
+            ]
+          },
+          {
+            "id": "one-pop",
+            "name": {
+              "en": "One pop",
+              "zh": "一籽到底"
+            },
+            "description": {
+              "en": "Any seed breaks any enemy. Every hit on a boss counts as four.",
+              "zh": "一颗种子放倒任何小兵，打 Boss 每命中一次算四下。"
+            },
+            "code": [
+              "03FC:01"
+            ]
+          }
+        ],
+        "haptics": {
+          "16": [
+            12
+          ],
+          "17": [
+            18,
+            14,
+            30
+          ],
+          "18": [
+            10,
+            24,
+            10,
+            24,
+            40
+          ],
+          "19": [
+            60,
+            40,
+            60
+          ],
+          "20": [
+            120,
+            60,
+            200
+          ]
+        },
+        "effects": {
+          "16": {
+            "kind": "tint",
+            "color": "#F2D9A0"
+          },
+          "17": {
+            "kind": "tint",
+            "color": "#A9C8F0"
+          },
+          "18": {
+            "kind": "tint",
+            "color": "#F0C46A"
+          },
+          "21": {
+            "kind": "burst",
+            "color": "#F28CB0",
+            "ms": 1600
+          },
+          "22": {
+            "kind": "pulse",
+            "color": "#FFF1C2",
+            "ms": 500,
+            "strength": 1
+          }
+        },
+        "authors": [
+          {
+            "name": "lywedo",
+            "github": "lywedo"
+          }
+        ],
+        "shell": {
+          "color": "#8CBF5A",
+          "material": "frosted",
+          "board": "green"
+        },
+        "cover": {
+          "file": "cover.png",
+          "size": 6373,
+          "sha256": "6665969c5cb7b5639c2219bb847a6608021067d5aeb9def65501327c6d6a3921",
+          "width": 960,
+          "height": 512
+        },
+        "screenshots": [
+          {
+            "file": "shot-1.png",
+            "size": 17266,
+            "sha256": "b51b9762227f87d3cf98afe7de2c352b705180828daa0796e061cbfb1db1acbc",
+            "width": 256,
+            "height": 240
+          },
+          {
+            "file": "shot-2.png",
+            "size": 13277,
+            "sha256": "cbf28f5a3122c06aa65f452e86326dfdf61f4b78143cebbecf319586321e737e",
+            "width": 256,
+            "height": 240
+          },
+          {
+            "file": "shot-3.png",
+            "size": 12665,
+            "sha256": "c7b71c318fa0fbbb9ab589c2b317183731c3ff57b13e7a58c28c440e595b7941",
+            "width": 256,
+            "height": 240
+          },
+          {
+            "file": "shot-4.png",
+            "size": 11460,
+            "sha256": "76738eb4f32472da8cfc6797a828691ee213ef4e938a9846840aab4065d416b5",
+            "width": 256,
+            "height": 240
+          }
+        ]
+      }
     }
   ]
 }

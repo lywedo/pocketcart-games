@@ -33,4 +33,4 @@
 
 **Data bank 2:** title 521 bytes, cards 2,619, two palettes 64, and the songs. The cards sit here and not in bank 3 as in SPEC 7.9. The bank is full: section 15 has what is left.
 
-**Differs from SPEC.md:** palettes, see `art/palettes.mjs`. Rows 10 and 11: a hedge with two repeating lower tiles, bunting in four palettes, a cut hedge. Tile ranges follow the scene files, not 5.6. Hearts, bed and bar use BG 3, seed and hat BG 2 in every stage. New: wash-house, thorn tree, goat; caged swallow, hedge hare, barrow, stumps, painted board. Left out in stage 3: parasols.
+**Differs from SPEC.md:** palettes, see `art/palettes.mjs`. Rows 10 and 11: a hedge with two repeating lower tiles, bunting in four palettes, a cut hedge. Tile ranges follow the scene files, not 5.6. Hearts, bed and bar use BG 3, seed and hat BG 2 in every stage. New: wash-house, thorn tree, goat; caged swallow, hedge hare, barrow, mown stalks, painted board. Left out in stage 3: parasols.

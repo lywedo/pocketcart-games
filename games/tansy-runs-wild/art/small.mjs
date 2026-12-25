@@ -49,7 +49,7 @@ const BUD_TIRED = [
 const BERRY = tile(`...##.#. .##o##.. #wwo#oo# #woooow# #oooooo# .#oooo#. ..#oo#.. ...##...`);
 const CUP = tile(`.....##. .###.#o# #www##o# #oooooo# #wooo##. #wooo#.. #oooo#.. .####...`);
 const RIBBON = tile(`.##..##. #ow##wo# #oo##oo# .##oo##. .#o##o#. #ow##wo# #o#..#o# .#....#.`);
-const TIN = tile(`.######. #wwwwoo# #.####.# #wwooo#. #w####o# #wwooo#. #wwoooo# .######.`);
+const TIN = tile(`.######. #wwwooo# ######## #wwwooo# #ww##oo# #ww##oo# #wwwooo# .######.`);
 const HINT = tile(`...##... ..#ww#.. ##woow## #woooow# ##oooo## ..####.. ...##... ..####..`);
 
 const DIGITS = [

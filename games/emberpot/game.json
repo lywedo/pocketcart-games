@@ -6,10 +6,10 @@
   "version": "1.0.0",
   "license": "GPL-3.0-only",
   "shell": { "color": "#EAF1FA", "material": "frosted", "board": "blue" },
-  "tagline": { "en": "One ember bakes the wall. Two more smash it.", "zh": "一粒火星烧成瓷，再来两粒就打碎。" },
+  "tagline": { "en": "One ember bakes the wall. Two more smash it.", "zh": "一粒火星把泥墙烧成瓷，再来两粒就打碎。" },
   "description": {
-    "en": "The potter is asleep, and three moon jars must last until morning. Roll a little fire-pot over three painted dishes and guard the jars from ants, moths, tin frogs and one very curious cat.\nYour embers bake soft clay into porcelain that sends enemy seeds back. Hit it again and it cracks, then shatters. Scoop up clay, carry a jar to a safer place, and chase any thief before it reaches the rim. An ember wakes a stolen jar, and its light slows the thief.\n18 stages, 8 kinds of enemy, 4 glazes, 3 visits from the cat. The game's own text is in English.",
-    "zh": "陶工睡着了，三只月光罐得平安等到天亮。你就是那只小火炉，在三只彩绘大盘上守住它们：来偷罐子的有蚂蚁、飞蛾、铁皮蛙，还有一只好奇的猫。\n火星打在软泥上，泥就烧成瓷，能把敌人的种子弹回去；再打会裂，三下就碎。铲起泥团补墙，把罐子搬到稳妥的地方；罐子被偷了，趁小偷还没翻出盘沿，追回来。火星能唤醒罐子，月光会拖慢小偷。\n共 18 关、8 种敌人、4 种釉、3 场猫戏。游戏内文字为英文。"
+    "en": "The potter is asleep, and three moon jars must last until morning. Roll a little fire-pot over three painted dishes and guard the jars from ants, moths, tin frogs and one very curious cat.\nYour embers bake soft clay into porcelain that sends enemy seeds back. Hit the wall again and it cracks; a third hit smashes it. Scoop up clay, carry a jar to a safer place, and catch any thief before it reaches the rim. An ember wakes a stolen jar, and its light slows the thief.\n18 stages, 8 kinds of enemy, 4 glazes, 3 visits from the cat. The game's own text is in English.",
+    "zh": "陶工睡着了，三只月光罐得平安等到天亮。你就是那只小火炉，要在三只彩绘大盘上守住它们。打罐子主意的有蚂蚁、飞蛾、铁皮蛙，还有一只好奇心特别重的猫。\n火星打在软泥上，泥就烧成瓷，能把敌人的种子弹回去；再打一下会裂，第三下就碎。铲起泥团补墙，把罐子搬到稳妥的地方。罐子要是被偷了，赶在小偷翻出盘沿之前把它追回来。火星能唤醒被偷的罐子，月光会拖慢小偷。\n共 18 关，8 种敌人，4 种釉，猫还会来捣乱 3 次。游戏内文字为英文。"
   },
   "controls": [
     { "input": { "en": "D-pad", "zh": "方向键" }, "action": { "en": "Roll in four directions", "zh": "向四个方向移动" } },
@@ -26,8 +26,8 @@
     { "id": "iron-pot", "name": { "en": "Iron pot", "zh": "铁打的炉" }, "description": { "en": "The pot never chips or breaks.", "zh": "小炉不会受损，也不会碎。" }, "code": ["03F8:01"] },
     { "id": "stuck-jars", "name": { "en": "Stuck jars", "zh": "粘牢的罐" }, "description": { "en": "Nobody but you can lift a jar or knock one off its stand.", "zh": "除了你，谁也拿不走罐子，也碰不掉。" }, "code": ["03F9:01"] },
     { "id": "endless-clay", "name": { "en": "Endless clay", "zh": "用不完的泥" }, "description": { "en": "You always carry five lumps.", "zh": "身上永远有五团泥。" }, "code": ["03FA:01"] },
-    { "id": "always-red", "name": { "en": "Always ox-red", "zh": "一直红釉" }, "description": { "en": "The pot wears the fast-firing glaze the whole time.", "zh": "小炉一直披着连发的红釉。" }, "code": ["03FB:01"] },
-    { "id": "open-shelf", "name": { "en": "Open shelf", "zh": "全部开放" }, "description": { "en": "Left and right on the title pick any stage. Takes effect at the title.", "zh": "在标题画面按左右选任意一关。只在标题画面生效。" }, "code": ["03FC:01"] }
+    { "id": "always-red", "name": { "en": "Always ox-red", "zh": "红釉常驻" }, "description": { "en": "The pot wears the fast-firing glaze the whole time.", "zh": "小炉一直披着红釉，射得更快。" }, "code": ["03FB:01"] },
+    { "id": "open-shelf", "name": { "en": "Open shelf", "zh": "全部开放" }, "description": { "en": "Left and right on the title pick any stage. Works only on the title screen.", "zh": "在标题画面按左右键，可选任意一关。只在标题画面生效。" }, "code": ["03FC:01"] }
   ],
   "haptics": { "16": [12], "17": [20, 15, 20], "18": [60, 40, 60], "19": [40, 30, 40, 30, 160], "20": [20, 40, 80], "21": [120] },
   "effects": {

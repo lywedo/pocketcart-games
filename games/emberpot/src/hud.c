@@ -73,12 +73,15 @@ static void ask_jars(void) {
     }
 }
 
-/* c, below 20, at i and i + 1. */
+/* c, below 100, at i and i + 1. */
 static void number(void) {
     status[i] = BLANK;
     if (c >= TENS) {
-        c -= TENS;
-        status[i] = DIGIT + 1;
+        status[i] = DIGIT;
+        do {
+            c -= TENS;
+            ++status[i];
+        } while (c >= TENS);
     }
     ++i;
     status[i] = DIGIT + c;

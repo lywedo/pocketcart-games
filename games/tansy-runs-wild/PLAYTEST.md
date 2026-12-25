@@ -1,8 +1,8 @@
 # Playtests
 
-## Person playtest: open
+## Person playtest: not done yet
 
-Only scripts have played this game. The owner's playtest is asked for since stage 1 is finished (SPEC.md 12.3, step 3) and stays open until it has happened. No person has played or heard it.
+lywedo asked for this release on 2026-12-25, before playing the game. Every test gate had passed, and the pictures had been reviewed by the agent. The form below is for the first play. Until it is filled in, only scripts have played the three stages, and nobody has held a controller on this game or heard its sound.
 
 | Date | Minutes played | Won or lost | Fun, 1 to 5 | Played again without being asked? |
 |---|---|---|---|---|

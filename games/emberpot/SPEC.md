@@ -1,20 +1,18 @@
 # Emberpot (小炉守月): spec for 1.0
 
-Status: this is the design that version 1.0 was built from. All 18 stages are in the ROM. Game id `emberpot`, template `nes-mmc3`. Numbers marked "estimate" were not measured. The enemy, wave and score numbers here are where tuning started; the ones in the game are in `src/tune.c` and `levels/`.
+Status: this is the design that version 1.0 was built from. All 18 stages are in the ROM. Game id `emberpot`, template `nes-mmc3`. Numbers marked "estimate" were not measured. The enemy, Cat, wave and score numbers here are where tuning started; the ones in the game are in `src/tune.c` and `levels/`.
 
 **1.0 is three finished dishes:** 18 stages, 3 Cat fights, 8 enemies, an ending. What comes later is in section 10.
 
 Words used here: a **cell** is a square of 16 by 16 pixels. The **field** is 14 cells wide and 12 tall. The **pot** is the player. A **jar** is one of the three things you guard. A **dish** is a world of six stages.
 
-**Files beside this one.** Builders copy them into the game folder; they do not retype them.
+**Files beside this one.**
 
 | File | What |
 |---|---|
 | `src/core.h`, `src/scene.h`, `src/sound.h`, `src/gfx_spr.h`, `src/game.h` | The contracts between builders. Section 12.2 says what every name means |
 | `src/tune.h`, `src/tune.c` | Every number of the rules, and the layout of the tables |
-| `levels/1-1.txt`, `levels/1-6.txt`, `levels/2-3.txt` | Three complete stage files: the first stage, a Cat stage, a stage with streams |
-
-The headers pass a C89 syntax check together with the template's `pcart.h` (checked with `gcc`, not with cc65).
+| `levels/*.txt` | The 18 stage files. `1-1`, `1-6` and `2-3` came first, as examples: the first stage, a Cat stage, a stage with streams |
 
 ## 1. The game in five lines
 
@@ -22,7 +20,7 @@ The headers pass a C89 syntax check together with the template's `pcart.h` (chec
 2. **You win a stage** when every wave is beaten and at least one jar is left. You win the game after 18 stages on 3 dishes. The sixth stage of each dish is a visit from the Cat.
 3. **You lose a stage** when the last jar goes over the edge, or when the pot breaks with no mends left. You can try the same stage again at once.
 4. **One rule makes it new:** one ember bakes clay into porcelain, a second cracks it, a third smashes it. Your one gun is also your building tool.
-5. **Length.** A stage takes 50 to 90 seconds. A clean run takes about 24 minutes, a first full run 35 to 50 minutes with retries (estimates). One dish is one sitting.
+5. **Length.** A script needs about 11 minutes for all 18 stages. For a person, 50 to 90 seconds a stage and 35 to 50 minutes for a first full run are estimates until somebody has played. One dish is one sitting.
 
 ## 2. Controls
 
@@ -784,7 +782,7 @@ Read: heat 0, one lump; picture a; set 0, song 2 (cobalt); the pot in cell `68` 
 
 ## 8. The package
 
-This block follows `PACKAGE.md` and the round's contracts. `haptics` patterns are in milliseconds.
+This was the first draft; `game.json` has the texts of the released game. The block follows `PACKAGE.md`. `haptics` patterns are in milliseconds.
 
 ```json
 {
@@ -1048,7 +1046,7 @@ After a change in tuning, record the runs again with `test/play.mjs --all` and r
 | **Theft defence: raiders come in from the edges, take the goods you guard and drag them off the screen while you chase them.** The clearest early example is Rip-Off, an arcade game of 1980 in which one or two players in vehicles guard fuel canisters | The goods act: a moon jar can be moved, and **an ember wakes it so that its light slows its own thief**. The jars stand among walls that you build, bake and break, and thieves walk by what those walls cost. Beaten thieves drop the jar, and it walks home when touched. Three jars a stage, new ones each stage, not one stock for the whole game | Mechanic |
 | Walls you can break and walls you cannot | One wall with three states that you build, bake, mend and break; porcelain returns fire; broken walls still hurt | Mechanic |
 | Other kinds of ground | Streams that carry, vents that breathe and bake, slant tiles that flip. No water that blocks, no cover, no ice | Mechanic |
-| Power-ups | You make them yourself by baking a pot at a fixed place, and it takes time you do not have. No prize carriers, no pick-ups that armour the base, stop time, destroy everyone or raise the gun's rank | Mechanic |
+| Power-ups | You make them yourself by baking a pot at a fixed place, and it takes time you do not have. Two of the four make the embers stronger for 15 seconds, one slows every enemy for 6 and one brings back a jar. No prize carriers, no pick-ups that armour the base, stop the enemies, destroy everyone or improve the gun for good | Mechanic |
 | Several enemy types in one arena | Eight different bodies with eight ways to move; seven of the eight never shoot | Mechanic |
 | Waves and a stage number | Three short waves with a look ahead at who comes and from where | Mechanic |
 | Extra lives | Mends with gold and a short comeback | Mechanic |

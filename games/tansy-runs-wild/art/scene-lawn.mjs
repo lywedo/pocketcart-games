@@ -165,23 +165,24 @@ export function ballTree() {
   return edged(pic, poly([[3, 25], [13, 25], [11, 32], [5, 32]]), (x) => (x === 6 ? 3 : 2));
 }
 
-export const STUMP = grid(`
+/** Flower stalks, every one mown at the same height. */
+export const STALKS = grid(`
   ................
   ................
   ................
   ................
   ................
-  ....11111111....
-  ..113333333311..
-  .13332222223331.
-  .13323333332331.
-  .11333333333311.
-  .12113333331121.
-  .12321111112321.
-  .12322123212321.
-  .12322123212321.
-  1122212221222211
-  1222122122122221
+  ................
+  ..11....11...11.
+  ..13....13...13.
+  ..13.11.13...13.
+  .113131.1311.13.
+  ..1331..13131131
+  ..131...131.1331
+  ..13....13...131
+  ..13....13...13.
+  .1131..1131.1131
+  1131311131311311
 `);
 
 const HARE = grid(`
@@ -692,7 +693,7 @@ addPlants(blocks)
   .addAll(SKY, "statue", fallen(), ["rR"])
   .addAll(SKY, "pavilion", new Pic(16, 16).stamp(0, 0, BIG_CROWN), ["0"])
   .addAll(SKY, "fence", new Pic(16, 16).stamp(0, 0, PICKET).stamp(8, 0, PICKET), ["_"])
-  .addAll(BRICK, "garden", new Pic(16, 16).stamp(0, 0, STUMP), ["U"])
+  .addAll(LEAF, "garden", new Pic(16, 16).stamp(0, 0, STALKS), ["U"])
   .addAll(ACCENT, "garden", sign(), ["?"])
   .addAll(BRICK, "garden", new Pic(16, 16).stamp(0, 0, BOX), ["$"])
   .addAll(ACCENT, "flag", eachFrame(flag), ["fp", "i ", "I "])

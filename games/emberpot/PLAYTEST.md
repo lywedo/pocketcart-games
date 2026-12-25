@@ -2,7 +2,7 @@
 
 ## Person playtest: not done yet
 
-All 18 stages are in the ROM, and only scripts have played them. No person has played the game or listened to it. This form is for the first play.
+lywedo asked for this release on 2026-12-25, before playing the game. Every test gate had passed, and the pictures had been reviewed by the agent. The form below is for the first play. Until it is filled in, only scripts have played the 18 stages, and nobody has held a controller on this game or heard its sound.
 
 | Date | Minutes played | Won or lost | Fun, 1 to 5 | Played again without being asked? |
 |---|---|---|---|---|
@@ -45,3 +45,5 @@ One row for each stop of `SPEC.md` section 12.3: what was looked at, the decisio
 | 2026-12-25 | 6, review | 14 repairs | Independent reviewers read all code and played scenes. Among the repairs: streams no longer carry the pot into walls, two jars can no longer stand in one place, a beaten Cat stays beaten, a pause no longer hides the pot |
 | 2026-12-25 | 6, the pot | Redrawn | Its wheels looked like shoes, which brought it near a known arcade character. It is now a stove with round wheels, a lid with glowing slots and a fire door |
 | 2026-12-25 | 6, all gates | Passed, waits for the owner's playtest | Every gate passes on PocketCart and every run in the Mesen emulator. In 160,000 frames of random play over all 18 stages no frame is late and nothing stops. The busiest frame of a built crowd takes 27,507 of 29,780 cycles |
+| 2026-12-25 | Check before the release | One repair | Above 19 the hit counter of a Cat fight showed a broken digit, and no gate saw it. It was repaired and every gate was run again |
+| 2026-12-25 | Release of 1.0 | Released | lywedo asked for it before the playtest, which stays open |

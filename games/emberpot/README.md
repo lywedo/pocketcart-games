@@ -20,7 +20,7 @@ Version 1.0: 18 stages on three dishes (blue-and-white, celadon, three-colour), 
 
 ## How it plays
 
-- **Jars.** A thief takes a jar off its stand and runs for the rim of the dish. Hit the thief and it drops the jar. An ember wakes a stolen jar, and its light slows the thief. The stage is lost when the last jar goes over the edge, or when the pot breaks and has no mend left.
+- **Jars.** A thief takes a jar off its stand and runs for the rim of the dish. Beat the thief and it drops the jar; roll over the jar and it hops home. An ember wakes a stolen jar, and its light slows the thief. The stage is lost when the last jar goes over the edge, or when the pot breaks and has no mend left.
 - **Walls.** Enemies chew through wet clay. Baked porcelain holds longer and sends enemy seeds back. You carry at most five lumps of clay to build and mend with.
 - **Glazes.** Some stages have a glaze pot. Bake it with three embers, then roll over it: ox-red fires faster, oil-black hits harder, ice-crack slows every enemy, moon-white brings back a lost jar.
 - **The Cat** waits at the end of every dish.
@@ -31,7 +31,7 @@ Version 1.0: 18 stages on three dishes (blue-and-white, celadon, three-colour), 
 
 ## Where it runs
 
-The ROM is a standard 327,696-byte file in the NES format (mapper 4, MMC3: 64 KB of program, 256 KB of tiles, 8 KB of work RAM, no battery), so it plays in any emulator. On [PocketCart](https://game.lywedo.com/) it also vibrates the phone, lights the space around the screen and offers five cheats.
+The ROM is a standard 327,696-byte file in the NES format (mapper 4, MMC3: 64 KB of program, 256 KB of tiles, 8 KB of work RAM, no battery), so it plays in any NES emulator that supports mapper 4. On [PocketCart](https://game.lywedo.com/) it also vibrates the phone, lights the space around the screen and offers five cheats.
 
 ## Build and test
 

@@ -12,7 +12,7 @@
   },
   "description": {
     "en": "Baron Baize has mown the hills flat. Tansy, a seed courier with a brass popper and very poor aim, is going to fix that.\nRun to the right through three bright stages, from the Terraces to the Great Lawn, and break the machine at the end of each. Seeds that hit take the Trim Crew apart. Seeds that miss take root: an earth wall grows a leaf to climb, soft ground grows a bud that throws you high.\nFour kinds of seed, ten enemies, three bosses and 112 flower beds to bring back. Checkpoints are close and continues are free.",
-    "zh": "平绒男爵把山头都剃成了草坪。送种子的姑娘艾菊背着铜嘴弹籽枪出发了，她枪法很差，不过没关系。\n一路向右跑过三关，从清晨的梯田到男爵的大草坪，每关尽头都有一台大机器等着你。打中了，修剪队就散架；打偏了，种子就生根：土墙上长出能踩的叶子，松土里冒出能把你弹上天的花苞。\n四种种子，十种敌人，三个大块头，一百一十二个等你种满的花坛。复活点很密，续关不限次数。"
+    "zh": "平绒男爵把山头都剃成了草坪。送种子的姑娘艾菊背着铜嘴弹籽枪出发了，她枪法很差，不过没关系。\n一路向右跑过三关，从清晨的梯田到男爵的大草坪，每关尽头都有一台大机器等着你。打中了，修剪队就散架；打偏了，种子就生根：土墙上长出能踩的叶子，松土里冒出能把你弹上天的花苞。\n四种种子，十种敌人，三个 Boss，一百一十二个等你种满的花坛。复活点很密，续关不限次数。"
   },
   "controls": [
     { "input": { "en": "Left, Right", "zh": "左、右" }, "action": { "en": "Run", "zh": "奔跑" } },
@@ -20,19 +20,19 @@
     { "input": { "en": "B", "zh": "B" }, "action": { "en": "Shoot seeds; hold to keep shooting", "zh": "发射种子，按住连发" } },
     { "input": { "en": "Up + B", "zh": "上 + B" }, "action": { "en": "Shoot up; with Left or Right, diagonally", "zh": "向上射，加左右就斜着射" } },
     { "input": { "en": "Down + B in the air", "zh": "下 + B（空中）" }, "action": { "en": "Shoot down: soft ground grows a spring bud", "zh": "向下射，松土里长出弹跳花苞" } },
-    { "input": { "en": "Shoot an earth wall", "zh": "射向土墙" }, "action": { "en": "Grow a leaf you can stand on", "zh": "长出一片可以踩的叶子" } },
+    { "input": { "en": "Shoot an earth wall", "zh": "射向土墙" }, "action": { "en": "Grow a leaf to stand on; press B again for each new one", "zh": "长出一片能踩的叶子，松开 B 再按才会长下一片" } },
     { "input": { "en": "Down", "zh": "下" }, "action": { "en": "Duck", "zh": "蹲下" } },
-    { "input": { "en": "Down + A", "zh": "下 + A" }, "action": { "en": "Drop through a leaf or a washing line", "zh": "从叶子或晾衣绳上跳下去" } },
+    { "input": { "en": "Down + A", "zh": "下 + A" }, "action": { "en": "Drop through a leaf or a washing line", "zh": "穿过叶子或晾衣绳，往下落" } },
     { "input": { "en": "Select", "zh": "Select" }, "action": { "en": "Swap between millet and the tin you carry", "zh": "在小米和罐装种子之间切换" } },
     { "input": { "en": "Start", "zh": "Start" }, "action": { "en": "Start, pause, skip the story", "zh": "开始、暂停、跳过故事" } }
   ],
   "capabilities": ["haptics", "effects"],
   "cheats": [
-    { "id": "evergreen", "name": { "en": "Evergreen", "zh": "四季常青" }, "description": { "en": "Tansy never loses a heart. Falls still put her back.", "zh": "艾菊不再掉心，掉进坑里仍会回到岸上。" }, "code": ["03F8:01"] },
+    { "id": "evergreen", "name": { "en": "Evergreen", "zh": "四季常青" }, "description": { "en": "Tansy never loses a heart. A fall still puts her back on firm ground.", "zh": "艾菊不再掉心，掉进坑里还是会被送回原来的地面。" }, "code": ["03F8:01"] },
     { "id": "deep-roots", "name": { "en": "Deep roots", "zh": "根深叶茂" }, "description": { "en": "Plants do not wilt with time. Enemies can still cut them.", "zh": "植物不会自己枯萎，但敌人仍能剪断它们。" }, "code": ["03F9:01"] },
     { "id": "full-tins", "name": { "en": "Full tins", "zh": "满罐种子" }, "description": { "en": "Special seeds never run out once you have found a tin.", "zh": "捡到罐装种子后，怎么射都用不完。" }, "code": ["03FA:01"] },
-    { "id": "pick-a-stage", "name": { "en": "Pick a stage", "zh": "任选关卡" }, "description": { "en": "On the title, Left and Right choose the stage a new game starts in, Up and Down the gate, up to the boss.", "zh": "在标题画面按左右键选关卡，按上下键选起点，可以直接去打大块头。" }, "code": ["03FB:01"] },
-    { "id": "one-pop", "name": { "en": "One pop", "zh": "一籽到底" }, "description": { "en": "Any seed breaks any enemy. Bosses lose four at a time.", "zh": "一颗种子放倒任何小兵，打大块头一次顶四次。" }, "code": ["03FC:01"] }
+    { "id": "pick-a-stage", "name": { "en": "Pick a stage", "zh": "任选关卡" }, "description": { "en": "On the title, Left and Right choose the stage a new game starts in, Up and Down the gate, up to the boss.", "zh": "在标题画面按左右键选关卡，按上下键选起点，最远可以直接从 Boss 战开始。" }, "code": ["03FB:01"] },
+    { "id": "one-pop", "name": { "en": "One pop", "zh": "一籽到底" }, "description": { "en": "Any seed breaks any enemy. Every hit on a boss counts as four.", "zh": "一颗种子放倒任何小兵，打 Boss 每命中一次算四下。" }, "code": ["03FC:01"] }
   ],
   "haptics": {
     "16": [12],

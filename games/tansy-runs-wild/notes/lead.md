@@ -1,6 +1,6 @@
 # Lead
 
-**State:** version 1.0 is finished as a candidate and waits for its first play by a person. It is not released: it has no `release/` folder and no entry in `games.json`. `PLAYTEST.md` has the form for the first play. SPEC.md section 15 says how the game ended up against its plan.
+**State:** version 1.0 is released (2026-12-25) and still waits for its first play by a person. `PLAYTEST.md` has the form for the first play. SPEC.md section 15 says how the game ended up against its plan.
 
 ## Open
 
