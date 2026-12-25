@@ -1,0 +1,30 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# The bud that stands there, and her own with A held and without: the same height. Who only stands there gets a word.
+cheats pick-a-stage
+events 01 02
+until screen TITLE limit 300
+wait 30
+press up
+begin
+right until x 73.4 limit 200
+hold a+right for 2
+hold right until thrown limit 60
+hold right until falling limit 90
+shot thrown
+hold right until ground limit 60
+expect row 3
+right until x 84.6 limit 200
+wait 250
+shot puzzled
+bud limit 200
+hold right until feet < 100 limit 60
+shot without-a
+hold right until ground limit 60
+expect row 3
+right until x 90.4 limit 200
+wait 10
+bud limit 200
+hold a+right until feet < 100 limit 60
+shot with-a
+hold right until ground limit 60
+expect row 3

@@ -1,0 +1,18 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Speeds in pixels a frame, times in frames, sizes and wake distance in pixels. Keep the order of the rows.
+# flags: edges falls armour safe flies, and one of cuts eats flattens perches waters, joined by commas; - for none
+# shot: hat drop peg flag knocked, or -
+# hp, speed and score are SPEC.md 4.5.
+# name      hp half-w height speed score wake flags                wait warn shot shot-speed
+none        0  0      0      0     0     0    -                    0    0    -    0
+snips       2  5      28     0.75  100   192 edges,falls,cuts     20   0    -    0
+nibs        1  10     8      0.5   50    160  eats                 60   0    -    0
+rolly       3  10     24     1.25  200   160  falls,armour,flattens 0   30   -    0
+whirr       2  8      16     1.0   150   160  flies,cuts           90   20   -    0
+magpie      1  8      16     2.25  300   160  flies,perches        60   30   -    0
+tom         4  5      32     0     250   160  -                    120  30   hat  2.0
+huff        3  8      16     0     200   160  -                    60   40   -    0
+drencher    3  8      24     0.25  200   160  edges,falls,waters   100  30   drop 2.0
+edger       2  6      16     1.0   200   160  flies,perches        40   0    -    0
+clip        3  10     24     1.75  300   160  falls                0    20   -    0
+kite        1  16     8      0.5   0     160  safe,flies           0    0    -    0

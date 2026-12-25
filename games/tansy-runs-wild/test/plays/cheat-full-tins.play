@@ -1,0 +1,16 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Full tins: 40 presses with a tin of 30 mustard seeds leave 30.
+cheats full-tins evergreen
+events 01 02 16 15
+until screen TITLE limit 300
+wait 30
+begin
+travel right until x 25 limit 1500
+right until tin = 30 limit 200
+shot tin
+repeat 40
+hold b for 3
+wait 12
+end
+expect tin = 30
+shot still-full

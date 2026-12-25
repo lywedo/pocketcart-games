@@ -1,0 +1,57 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# From the checkpoint to the boss gate: under the long block and up the shaft, over the pit from a leaf, up the stair.
+cheats pick-a-stage evergreen
+until screen TITLE limit 300
+wait 30
+press right
+press right
+press up
+press start
+until screen PLAY limit 400
+wait 20
+shot checkpoint
+avoid off
+hold right until x 99.5 limit 300
+shot maze
+hold right until x 106.4 limit 300
+climb right to row 2 limit 900
+shot shaft
+hold right until x 113 limit 300
+until ground limit 90
+shot torn
+hold right until x 118.5 limit 300
+hold left for 2
+wait 10
+hold right for 1
+shoot 1
+wait 14
+shot leaf-bridge
+jump full right
+shot on-bridge
+jump full right
+shot far-bank
+travel right until x 131.5 limit 600
+shot garden
+travel right until x 142.2 limit 900
+hold right until x 142.8 limit 30
+shot first-step
+repeat 2
+hold a for 8
+hold a+b for 3
+hold a for 12
+wait 6
+hold b for 3
+until ground limit 90
+end
+shot drencher-gone
+hold right until x 142.8 limit 60
+shoot 1
+wait 14
+jump full right
+shot stair-leaf
+jump full right
+shot stair-top
+travel right until x 155 limit 600
+shot pavilion
+travel right until x > 157.5 limit 300
+shot gate

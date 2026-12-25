@@ -1,0 +1,63 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# The wrong way: both Rollys are shot before one has cracked the lawn at the wall that needs it. Another comes over the
+# wall and cracks the lawn where it falls, so nobody is stuck there.
+cheats pick-a-stage evergreen
+until screen TITLE limit 300
+wait 30
+press right
+press right
+begin
+right until x 17.5 limit 700
+wait 10
+bud right limit 200
+until ground limit 90
+avoid off
+travel right until x 30 limit 900
+avoid on
+travel right until x 40 limit 1200
+hunt limit 400
+travel right until x 50.7 limit 1200
+avoid off
+hold right+b until x 56.4 limit 100
+wait 40
+hunt limit 200
+wait 10
+bud right limit 200
+until ground limit 90
+hold right until x 62 limit 200
+until ground limit 90
+avoid on
+travel right until x 70 limit 900
+until ground limit 90
+until rolly walks limit 200
+hunt limit 900
+shot first-shot
+avoid off
+hold left for 30
+jump full left
+hold left until x < 68.8 limit 60
+hold right until x 68.7 limit 60
+jump full right
+expect row 2
+hold right until x 72.7 limit 60
+jump full right
+expect row 2
+hold right until x 81 limit 300
+until rolly walks limit 300
+hunt limit 900
+shot second-shot
+hold right until x >= 81 limit 300
+until rolly waits limit 700
+hold right until x >= 83 limit 60
+until rolly walks limit 300
+shot third
+until rolly held limit 300
+shot third-lands
+hunt limit 900
+hold right until x 87.4 limit 200
+wait 10
+bud right limit 200
+until ground limit 90
+expect row 2
+expect x > 89
+shot over

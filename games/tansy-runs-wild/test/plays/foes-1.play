@@ -1,0 +1,52 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Snips, Whirr and Rolly: the warning of each, its attack, and how it is beaten.
+events 01 02 16 15
+until screen TITLE limit 300
+wait 30
+begin
+avoid off
+until snips walks limit 60
+until foe-gap < 60 limit 400
+shot snips-walks
+until hearts = 3 limit 300
+shot snips-hurts
+until not safe limit 200
+hunt limit 400
+shot snips-beaten
+wait 12
+shot snips-in-pieces
+travel right until x 25 limit 1500
+right until tin = 30 limit 200
+press select
+avoid off
+hold right until x 35.6 limit 400
+until whirr warns limit 600
+wait 10
+shot whirr-warns
+until whirr walks limit 60
+wait 30
+shot whirr-dips
+hunt limit 900
+shot whirr-beaten
+avoid on
+travel right until x 61.4 limit 900
+avoid off
+right until x > 62 limit 100
+until rolly warns limit 300
+wait 10
+shot rolly-warns
+until rolly walks limit 60
+hold b for 3
+wait 9
+expect foe-hp = 3
+shot rolly-front
+press select
+hold left until x < 54.3 limit 200
+hold right for 2
+until foe-gap < 23 limit 400
+jump full
+hold left for 2
+hold b for 4
+shot rolly-from-behind
+hold b until rolly beaten limit 30
+shot rolly-beaten

@@ -1,0 +1,39 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# The Quilt Barn whole: the top three from the bank beside it, the lower three standing, the two in the middle from a hop.
+cheats pick-a-stage
+events 01 02 18
+until screen TITLE limit 300
+wait 30
+press up
+begin
+travel right until x 95.3 limit 900
+shot barn
+hold right for 8
+hold a for 20
+hold right for 10
+until ground limit 60
+expect row 5
+shoot 3
+wait 12
+expect beds = 3
+shot top-row
+hold right until x 99.2 limit 60
+until ground limit 60
+hunt limit 600
+shoot 3
+hold a for 2
+hold a+b for 2
+until ground limit 60
+hold a for 2
+hold a+b for 2
+wait 6
+shot last-petal
+until ground limit 60
+expect beds = 8
+shot whole
+wait 40
+shot glow
+wait 30
+shot glow-later
+wait 160
+shot glow-over

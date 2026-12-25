@@ -1,0 +1,22 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Deep roots: the leaves on which she climbed the first wall still stand after 900 frames, nearly twice their time.
+cheats deep-roots evergreen
+events 01 02 16
+until screen TITLE limit 300
+wait 30
+begin
+right until x 15.4 limit 500
+jump full right
+right until x 21.6 limit 300
+until foes < 1 limit 300
+right until x 21.8 limit 60
+hold right until on-plant or x 22.3 limit 60
+jump hop right
+until on-plant limit 60
+climb right to row 2 limit 600
+expect leaves = 2
+expect plants = 3
+shot leaves
+wait 900
+expect plants = 3
+shot leaves-stay

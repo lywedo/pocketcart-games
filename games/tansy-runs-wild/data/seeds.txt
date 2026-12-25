@@ -1,0 +1,7 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Speeds in pixels a frame, times in frames. Keep the order of the rows.
+# name      damage speed  rise   gravity rate alive tin grows    life lift
+millet      1      5.0    0      0       10   3     0   leaf     480  6.75
+mustard     1      4.5    1.25   0       14   6     30  leaf     480  6.75
+gourd       4      2.5    3.0    0.2     24   2     12  gourd    900  7.5
+dandelion   1      2.0    0      0       20   3     24  none     0    0

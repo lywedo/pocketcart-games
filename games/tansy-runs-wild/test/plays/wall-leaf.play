@@ -1,0 +1,37 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# The wall of six blocks: a leaf in the block she fills, a fifth that wilts the oldest, and a stand on the leaf it spares.
+cheats pick-a-stage
+events 01 02 16
+until screen TITLE limit 300
+wait 30
+press up
+press up
+begin
+travel right until x 162 limit 900
+until foes < 1 limit 300
+until plants = 0 limit 500
+hold right until x 165.6 limit 200
+shoot 1 right
+expect plants = 1
+expect ground
+shot in-her-own-block
+wait 6
+repeat 3
+  jump hop right
+  expect on-plant
+  shoot 1 right
+  wait 6
+end
+expect plants = 4
+shot four-leaves
+jump hop right
+expect on-plant
+shoot 1 right
+expect plants = 4
+shot the-oldest-wilts
+wait 6
+expect on-plant
+jump full right
+expect x > 166
+expect row 2
+shot on-top

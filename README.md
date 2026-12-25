@@ -2,7 +2,7 @@
 
 Original NES games made for [PocketCart](https://game.lywedo.com/), published with their full source.
 
-Each game is a small, complete thing: one idea you can enjoy in about three minutes. They are built with [pocketcart-game-maker](https://github.com/lywedo/pocketcart-game-maker), a skill for AI coding agents, and every game here was tested on PocketCart and played by a person before it was released.
+Each game is a small, complete thing: one idea you can enjoy in about three minutes. They are built with [pocketcart-game-maker](https://github.com/lywedo/pocketcart-game-maker), a skill for AI coding agents, and every game here was tested on PocketCart before it was released. Each game's `PLAYTEST.md` says whether a person has played it yet.
 
 ## Playing
 

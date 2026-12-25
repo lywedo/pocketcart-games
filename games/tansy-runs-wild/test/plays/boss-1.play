@@ -1,0 +1,27 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Old Flatfoot from its gate, with millet: three rides on the deck.
+cheats pick-a-stage
+events 01 02 17 11 12
+until screen TITLE limit 300
+wait 30
+press down
+begin
+avoid off
+shot warning
+board limit 900
+shot first-ride
+hold b until not on-band limit 200
+shot bucked
+expect boss-hp < 13
+board limit 900
+hold b until not on-band limit 200
+expect boss-hp < 8
+shot half
+board limit 900
+hold b until boss DOWN limit 200
+shot beaten
+wait 40
+shot falls-apart
+until screen RESULT limit 400
+wait 200
+shot results

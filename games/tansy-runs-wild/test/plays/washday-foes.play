@@ -1,0 +1,59 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Straw Tom: a sheet hides her from him, his hat passes over her when she ducks, and a bud holds it while he stands bare.
+cheats pick-a-stage
+events 01 02 16
+until screen TITLE limit 300
+wait 30
+press right
+press start
+until screen PLAY limit 600
+travel right until x 42 limit 3000
+bud right limit 300
+until ground limit 200
+travel right until x 59.6 limit 1200
+until ground limit 100
+press select
+shoot 1
+wait 14
+jump full right
+wait 4
+jump full right
+hold right until x 63.9 limit 90
+until ground limit 90
+avoid off
+hold right until x 67.5 limit 160
+until ground limit 60
+drop
+until row 7 limit 60
+until ground limit 60
+wait 100
+expect hearts = 3
+shot hidden
+hold right until x 70 limit 90
+until tom warns limit 200
+wait 6
+shot grab
+until tom held limit 90
+wait 10
+hold down for 20
+shot hat-over-her
+hold down until tom walks limit 200
+expect hearts = 3
+bud limit 200
+until ground limit 90
+hold left until x 69.8 limit 60
+drop
+until row 7 limit 60
+hold right for 2
+until tom held limit 400
+wait 20
+shot hat-caught
+wait 40
+expect tom held
+shot helpless
+hunt limit 300
+shot tom-beaten
+hold right until x 75 limit 300
+until ground limit 60
+until hearts < 3 limit 600
+shot hat-hurts

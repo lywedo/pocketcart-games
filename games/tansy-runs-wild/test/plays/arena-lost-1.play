@@ -1,0 +1,25 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# A try lost in the arena: play starts at the boss gate, the machine is whole and no bud is left over.
+cheats pick-a-stage
+events 01 02 17 13 17
+until screen TITLE limit 300
+wait 30
+press down
+begin
+avoid off
+board limit 900
+hold b until not on-band limit 200
+expect boss-hp < 13
+hold right until x 9 limit 200
+bud limit 200
+until hearts = 1 limit 3000
+shot one-heart
+until tries < 3 limit 1200
+until hearts = 4 limit 400
+until boss WARN limit 60
+expect plants = 0
+expect boss-hp = 18
+expect hearts = 4
+expect gate = 3
+until boss MOVE limit 200
+shot again

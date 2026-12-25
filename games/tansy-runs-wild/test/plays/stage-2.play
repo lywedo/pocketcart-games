@@ -1,0 +1,169 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Washday Ridge from its card to its results, with the leaves and buds that its beats ask for.
+cheats pick-a-stage
+events 01 02 16 10 10 17 11 12
+until screen TITLE limit 300
+wait 30
+press right
+press start
+until screen CARD limit 100
+wait 60
+shot card
+until screen PLAY limit 400
+wait 20
+shot start
+travel right until x 13 limit 900
+shot house
+travel right until x 20.5 limit 1500
+until ground limit 60
+shot tor
+travel right until x 28 limit 900
+shot quilt
+travel right until x 42 limit 900
+shot pit-1
+bud right limit 300
+shot thrown
+until ground limit 200
+shot pole-line
+travel right until x 52 limit 900
+shot bank
+travel right until x 59.6 limit 900
+until ground limit 60
+press select
+shoot 1
+wait 14
+shot wall-leaf
+jump full right
+wait 4
+jump full right
+travel right until x 63.9 limit 90
+until ground limit 90
+hold right until x 67.5 limit 160
+until ground limit 60
+drop
+until row 7 limit 60
+until ground limit 60
+wait 60
+shot sheet
+hold right until x 69.8 limit 90
+until tom held limit 300
+hold down until tom walks limit 200
+bud limit 200
+until ground limit 90
+hold left until x 69.8 limit 60
+drop
+until row 7 limit 60
+hold right for 2
+until tom held limit 400
+wait 20
+shot hat-caught
+wait 30
+hunt limit 300
+travel right until gate = 1 limit 900
+wait 20
+shot checkpoint
+travel right until x 92.3 limit 900
+until huff shoots limit 300
+until huff walks limit 100
+hold right until x 92.4 limit 60
+wait 10
+shoot 1
+until huff shoots limit 300
+wait 40
+shot shield
+until huff walks limit 100
+repeat 2
+hold a for 16
+hold a+b for 3
+hold a for 5
+until ground limit 60
+end
+until huff walks or huff beaten limit 300
+hold a for 16
+hold a+b for 3
+hold a for 5
+until ground limit 60
+wait 20
+shoot 1
+wait 14
+jump full right
+wait 4
+jump full right
+travel right until x 98.8 limit 900
+until kite-gap > 60 limit 400
+until kite-gap < 58 limit 400
+hold a+right until kite-gap < 6 limit 60
+until ground limit 60
+shot kite
+until foes 1 limit 200
+hunt limit 300
+hold right until x 107.2 limit 200
+until ground limit 60
+hold a+right until x 109.6 limit 60
+until ground limit 60
+hold right until x 111.7 limit 60
+until kite-gap > 60 limit 600
+until kite-gap < 54 limit 600
+hold a+right until kite-gap < 6 limit 60
+until ground limit 60
+shot kite-2
+until x 118.8 limit 600
+shoot 1
+wait 16
+shot far-leaf
+jump full right
+wait 4
+jump full right
+travel right until x 129 limit 300
+until ground limit 60
+shot headwind
+travel right until x 133.6 limit 300
+until ground limit 60
+shot walled-beds
+hunt limit 300
+travel right until x 137.4 limit 300
+shoot 1
+wait 14
+jump full right
+wait 4
+jump full right
+shot wall-top
+travel right until gate = 2 limit 900
+travel right until x 153 limit 900
+shot family-1
+travel right until x 163 limit 1200
+shot family-2
+travel right until x 172 limit 1200
+shot family-3
+travel right until x 176.2 limit 1200
+shoot 1
+wait 14
+jump full right
+wait 4
+jump full right
+travel right until x 183 limit 200
+shot lee-top
+travel right until x 193 limit 1200
+shot lee
+travel right until x 200 limit 1200
+shot last-house
+travel right until screen ARENA limit 1200
+wait 40
+shot arena
+avoid off
+until boss WARN limit 60
+until boss ATTACK limit 200
+right until x 6.6 limit 200
+press select
+winch limit 3000
+shot beaten
+until screen RESULT limit 400
+wait 200
+shot results
+press start
+until screen CARD limit 400
+wait 60
+shot next-card
+until screen PLAY limit 400
+wait 20
+shot next-stage

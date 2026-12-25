@@ -1,0 +1,58 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Stage 1 (SPEC.md 4.6).
+# Columns: 0 bed, Snips, step, wall   28 diagonal shot, wind pump   46 pit   58 Rolly's steps   72 checkpoint, three buds
+#          86 stone bank: only a bud leads up   96 Quilt Barn   107 wall: a leaf, or over the barn's roof   111 islands
+#          128 checkpoint   133 bank: a leaf; twelve beds down   157 sunk ground, wall of six
+name: THE TERRACES
+par: 120
+song: TERRACES
+wind: 0 0 0
+roof: no
+checkpoints: 72 128
+gate: 174
+arena: flatfoot
+[map]
+....78..................ooo..123.......PV.......78........................78........78....78..123....h....................78.............ooo......................78...yYyY...BW
+.12390.......123...78..[GGG].456.......pv.......90.......123..............90..ooo...90.oo.90..456.jTTTTTJ..yY..78..123....90.....123.[GGGGGG]ooo.....123..........90..[GGGG],,EF
+.456.../f\...456...90..<eee>..i........Xx..............[]456......ooo..b.....jTTJ.....qsS...qsSi..ttttttt..[]..90..456...........456.<eeeeeeeGGG]ooo.456..............<eeeeeGGGG
+..i.../mmm\...i........<eeeeG]i.../f\..Xx./f\..........<>.i...b.qssssssS.....tttt.....Q#%...Q#%i..Lwn!zwR..<e]......i...yoY../f\..i..<eeeeeeeeeeeGGG].i....123.../f\..<eeeeeeeee
+..i../mmmmm\..i..qS....<eeeee>I../mmm\.Xx/mmm\............I..&GG#######%^....L..R.....Q#%...Q#%i[]Lw:c:aR..<ee]..,o.I...[G]..lmr^.i..<eeeeeeeeeeeeeee+i....456../mmm\.<eeeeeeeee
+b,I..lmmmomr;,I..Q%,b,.<eeeeeeG];oom.r;Xxlmmmr;...;oooo.;,[GG##########%.,..;L.*R,;?..Q#%,..Q#%I<>Lwz!nARuU<ee>..[GG]...<e>..lmr.,I..<eeeeeeeeeeeeeee>Iooo;,I...lmmmr.<eeeeeeeee
+GGGGggGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGggGGGGGGGG]...[GGGGGGGGGGGGGGGGGGGGGGGggGGGGGGGGggGGGGggGGGGGGGGGGGGGGGGGG]~~<ee>~~~<e>~~[GGGGGGGGGGGGGGGGGGGGGGGGGGGGGG].,,lmmmr,<eeeeeeeee
+dDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDd...dDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDd==dDdD===dDd==DdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdKKKKKKKKKKKKKKKKKKK
+[things]
+14   6  snips   left
+22   6  leaf    right
+27   1  tin     mustard
+36   6  crate   berry
+39   6  snips   left
+43   3  whirr   left
+70   3  rolly   left
+75   6  bud
+93   2  cup
+100  4  quilt
+105  6  nibs    left
+115  2  whirr   left
+121  2  whirr   left
+126  6  tin     gourd
+135  1  crate   dandelion
+138  1  magpie  gourd
+159  7  berry
+163  7  snips   left
+[arena]
+................
+................
+................
+................
+................
+................
++..&gggggggg+..&
+zvvZzZzZzZzZzvvZ
+[band]
+........
+.1234...
+.5678...
+.MNMN...
+.mnmn...
+[arena-things]
+7    6  tin     mustard

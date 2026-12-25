@@ -1,0 +1,8 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Times in frames, speeds in pixels a frame. a is used at first, b from the HP in half. Keep the order of the rows.
+# name      hp half warn speed-a speed-b rest-a rest-b attack-a attack-b ride hits kick shot-every shot-speed score
+flatfoot    18 9    60   1.0     1.5     90     70     0        0        90   6    48   0          0          3000
+# kite: shot-every is pixels of its way, so that its pegs fall at fixed places.
+kite        24 12   60   1.35    1.7     90     70     150      120      0    0    0    42         2.0        5000
+carriage    20 10   60   0.75    1.0     60     45     0        0        120  8    48   150        2.0        0
+baron       12 6    30   0.75    1.0     50     40     80       80      0    0    0    0          0          10000

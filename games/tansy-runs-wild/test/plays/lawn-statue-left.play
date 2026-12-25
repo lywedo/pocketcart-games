@@ -1,0 +1,32 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Stage 3 from its start past the statue, which falls to the left because she steps back from it.
+cheats pick-a-stage evergreen
+until screen TITLE limit 300
+wait 30
+press right
+press right
+press start
+until screen PLAY limit 400
+wait 30
+shot start
+right until x 17.5 limit 700
+wait 10
+shot crack
+bud right limit 200
+until ground limit 90
+shot first-wall
+avoid off
+travel right until x 30 limit 900
+avoid on
+shot clips
+travel right until x 40 limit 1200
+hunt limit 400
+shot hedge
+travel right until x 50.7 limit 1200
+shot statue
+hold left until x 46.6 limit 100
+shot leans
+wait 12
+shot falls
+wait 40
+shot fallen

@@ -1,0 +1,18 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Nothing is pressed until the tries are gone; then CONTINUE.
+events 01 02 13 13 13 04 02
+until screen TITLE limit 300
+wait 30
+begin
+until hearts < 4 limit 900
+shot hurt
+until hearts < 1 limit 4000
+wait 30
+shot down
+until screen OVER limit 9000
+wait 30
+shot game-over
+press start
+until screen PLAY limit 400
+expect tries = 3
+expect score = 0

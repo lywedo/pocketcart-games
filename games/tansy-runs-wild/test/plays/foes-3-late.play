@@ -1,0 +1,48 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Edger: a leaf in its way holds it, and she can duck under it. Drencher: its drops give a leaf its whole time again.
+cheats pick-a-stage
+events 01 02
+until screen TITLE limit 300
+wait 30
+press right
+press right
+press up
+press start
+until screen PLAY limit 400
+hold right until x 95 limit 200
+hold a for 6
+hold a+b for 3
+hold a for 8
+until ground limit 60
+shoot 4
+until edger held limit 600
+shot edger-held
+repeat 2
+hold a for 3
+wait 1
+hold b for 3
+until ground limit 60
+end
+shot edger-beaten
+hold right until x 97.6 limit 600
+hold down until foe-gap < 6 limit 100
+hold down for 26
+expect hearts = 4
+shot edger-passed
+hold right until x 106.4 limit 600
+climb right to row 2 limit 900
+hold right until x 113 limit 300
+until ground limit 90
+hold right until x 118.5 limit 300
+shoot 1
+wait 14
+expect leaves > 0
+hold right until x 119 limit 60
+until drencher warns limit 300
+shot drencher-tips
+until drencher shoots limit 60
+wait 30
+shot drencher-pours
+wait 500
+expect plants > 0
+shot leaf-lasts

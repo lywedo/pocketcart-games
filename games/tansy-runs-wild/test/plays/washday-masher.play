@@ -1,0 +1,12 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Right and B held and A tapped every 40 frames do not get over the first tor: it asks for the lines or for leaves.
+cheats pick-a-stage
+events 01 02
+until screen TITLE limit 300
+wait 30
+press right
+press start
+until screen PLAY limit 600
+mash right+b a every 40 for 3000
+expect x < 26
+shot stuck

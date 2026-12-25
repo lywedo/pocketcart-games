@@ -1,0 +1,7 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+events 01
+until screen TITLE limit 300
+wait 60
+shot title
+wait 120
+shot later

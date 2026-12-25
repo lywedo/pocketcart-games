@@ -1,0 +1,226 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# The Great Lawn from its start through all of its beds, over the Baron and to the ending.
+cheats pick-a-stage
+events 01 02 15 16 10 17 11 12 03
+until screen TITLE limit 300
+wait 30
+press right
+press right
+begin
+wait 20
+shot start
+right until x 17.5 limit 700
+wait 10
+bud right limit 200
+until ground limit 90
+expect row 3
+hold left until x 19.2 limit 60
+hold right for 2
+shoot 4
+wait 12
+expect beds = 3
+shot first-beds
+avoid off
+hold right until x 23.5 limit 300
+until ground limit 90
+shoot 3
+fetch limit 200
+avoid on
+hold right until x 27 limit 300
+jump full right
+hold right until x 32.8 limit 120
+hunt limit 500
+wait 14
+shot clip-bud
+spring right to row 3 limit 400
+expect row 3
+hold left until x < 34.4 limit 60
+hold right for 2
+shoot 4
+wait 12
+expect beds = 6
+shot clip-shelf
+travel right until x 42.6 limit 900
+avoid off
+climb right to row 2 limit 600
+shot hedge-top
+avoid on
+travel right until x 50.7 limit 1200
+hold left until x 46.6 limit 100
+wait 60
+shot statue-down
+hunt limit 400
+hold right until x 48.6 limit 100
+bud right limit 200
+until ground limit 90
+expect row 2
+hold left until x 51.2 limit 60
+hold right for 2
+shoot 4
+wait 12
+expect beds = 9
+shot statue-shelf
+hold right until x 54.8 limit 100
+jump full right
+expect row 2
+shot second-wall
+avoid on
+travel right until x 68.7 limit 900
+until ground limit 90
+avoid off
+jump full right
+expect row 2
+until rolly walks limit 200
+until rolly held limit 200
+wait 60
+shot rolly-passes
+hold right until x 72.7 limit 60
+jump full right
+expect row 2
+hold right until x 78.6 limit 200
+wait 62
+shot rolly-comes
+jump full right
+hold left for 2
+until rolly held limit 60
+shot rolly-slams
+shoot 4
+shot rolly-beaten
+wait 12
+hold left until x < 80.6 limit 100
+wait 6
+bud right limit 200
+until ground limit 90
+expect row 3
+hold left until x < 83.3 limit 60
+hold right for 2
+shoot 4
+wait 12
+expect beds = 12
+hold right until x 85.8 limit 100
+jump full right
+expect row 2
+shot third-wall
+hold right until x 94.6 limit 100
+until ground limit 60
+until gate = 1 limit 10
+press select
+hold a for 6
+hold a+b for 3
+hold a for 8
+until ground limit 60
+shot checkpoint
+shoot 4
+until edger held limit 400
+shot edger-held
+repeat 2
+hold a for 3
+wait 1
+hold b for 3
+until ground limit 60
+end
+shot edger-beaten
+hold left for 2
+shoot 3 left
+fetch limit 200
+hold right until x 100.6 limit 600
+until foe-gap < 60 limit 200
+hold down until foe-gap < 6 limit 100
+hold down for 26
+shot edger-passed
+hold right until x 106.4 limit 600
+climb right to row 2 limit 900
+hold left until x < 107.4 limit 60
+hold left+a for 14
+until ground limit 60
+expect row 3
+hold left until x < 104.6 limit 60
+press select
+shoot 4
+wait 12
+expect beds = 15
+shot maze-beds
+jump full right
+expect row 2
+hold right until x 113 limit 300
+until ground limit 90
+shot torn
+hold right until x 118.5 limit 300
+shoot 1
+wait 14
+hold left until x < 117.4 limit 60
+shot leaf-bridge
+hold right until x 119 limit 60
+jump full right
+expect on-plant
+shoot 4
+shot on-bridge
+jump full right
+expect row 6
+hold right for 2
+shoot 4
+wait 12
+expect beds = 18
+shot far-bank
+travel right until x 135 limit 600
+shoot 3
+shot garden
+travel right until x 138.4 limit 200
+climb right to row 4 limit 600
+hold left until x < 139.3 limit 60
+hold right for 2
+shoot 4
+wait 12
+expect beds = 21
+shot first-step
+wait 36
+hold right until x 141 limit 100
+repeat 3
+hold a for 8
+hold a+b for 3
+hold a for 12
+wait 6
+hold b for 3
+until ground limit 90
+end
+shot drencher-beaten
+wait 45
+hold right until x 142.8 limit 100
+jump full right
+expect on-plant
+shot stair-leaf
+jump full right
+expect row 2
+hold left until x < 147.3 limit 60
+hold right for 2
+shoot 4
+wait 12
+expect beds = 24
+shot stair-top
+avoid on
+travel right until x > 157 limit 1200
+shot gate
+travel right until screen ARENA limit 300
+wait 40
+shot arena
+avoid off
+saddle limit 1500
+hold b until not on-band limit 200
+saddle limit 1500
+hold b until not on-band limit 200
+saddle limit 1500
+hold b until boss WARN limit 200
+until boss GUARD limit 200
+mallet limit 4000
+until screen RESULT limit 400
+wait 260
+shot results
+press start
+until screen END limit 100
+wait 60
+press a
+wait 60
+wait 560
+shot final
+press start
+until screen TITLE limit 100

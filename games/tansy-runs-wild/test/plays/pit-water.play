@@ -1,0 +1,17 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# The water between the islands costs one heart, once, and she stands on the bank again.
+cheats pick-a-stage
+events 01 02
+until screen TITLE limit 300
+wait 30
+press up
+begin
+travel right until x 108 limit 900
+avoid off
+hold right until hearts = 3 limit 200
+until safe limit 60
+wait 90
+expect hearts = 3
+expect ground
+expect x < 111
+shot back-on-the-bank

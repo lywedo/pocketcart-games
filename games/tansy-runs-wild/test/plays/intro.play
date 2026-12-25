@@ -1,0 +1,28 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# The story: A or B turns a page, a page left alone turns by itself, and a second game goes straight to the stage's card.
+events 01 02 01 02
+until screen TITLE limit 300
+wait 30
+press start
+until screen CARD limit 100
+wait 40
+shot page-1
+press a
+wait 40
+shot page-2
+press b
+wait 40
+shot page-3
+wait 520
+shot stage-card
+until screen PLAY limit 200
+wait 20
+press start
+hold select until screen TITLE limit 120
+wait 30
+press start
+until screen CARD limit 100
+wait 40
+shot second-time
+until screen PLAY limit 200
+shot play

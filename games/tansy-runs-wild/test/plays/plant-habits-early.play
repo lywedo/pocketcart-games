@@ -1,0 +1,51 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# What three enemies do with a plant: a bud throws Snips, a leaf stalls Whirr in the air, Rolly flattens one.
+events 01 02 16
+until screen TITLE limit 300
+wait 30
+begin
+avoid off
+hold right until x 4.5 limit 60
+hold a for 13
+hold a+down+b for 2
+hold left until ground limit 60
+hold left until x < 3 limit 60
+expect plants >= 1
+until snips thrown limit 400
+wait 12
+shot snips-thrown
+until snips walks limit 100
+expect foe-hp = 1
+hunt limit 300
+avoid on
+travel right until x 25 limit 1500
+avoid off
+hold right until x 34.6 limit 400
+until whirr walks limit 200
+hold left until x 32.4 limit 200
+hold left+a for 20
+until ground limit 60
+hold left+a for 20
+hold left until ground limit 60
+expect row 4
+until x 28.9 or ground limit 60
+hold left for 2
+shoot 1
+until whirr held limit 900
+shot whirr-stalls
+until whirr walks limit 60
+avoid on
+travel right until x 59.6 limit 1500
+avoid off
+hold right+a for 16
+hold right until x > 62 limit 60
+until rolly warns limit 300
+hold left until x < 59.8 limit 100
+hold right for 2
+shoot 1
+wait 12
+expect plants >= 1
+shot leaf-before-rolly
+hold left until x < 55 limit 200
+until plants = 0 limit 60
+shot rolly-flattens

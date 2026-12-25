@@ -1,0 +1,81 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# The wind as an enemy and as a help: Huff blows her back and a leaf stops him; the headwind carries her to the ribbon.
+cheats pick-a-stage evergreen
+events 01 02 16 15
+until screen TITLE limit 300
+wait 30
+press right
+press up
+press start
+until screen PLAY limit 600
+avoid off
+travel right until x 92.3 limit 400
+until huff warns limit 300
+wait 10
+shot huff-fills
+until huff shoots limit 100
+wait 50
+expect x < 91.6
+shot huff-blows
+until huff walks limit 100
+hold right until x 92.4 limit 60
+wait 10
+shoot 1
+until huff shoots limit 300
+wait 50
+expect x > 92
+shot leaf-shields
+until huff walks limit 100
+avoid on
+hunt limit 900
+wait 90
+shoot 1
+wait 20
+jump full right
+wait 4
+jump full right
+travel right until x 98.8 limit 900
+until kite-gap > 60 limit 400
+until kite-gap < 58 limit 400
+hold a+right until kite-gap < 6 limit 60
+until ground limit 60
+until foes 1 limit 200
+hunt limit 300
+hold right until x 107.2 limit 200
+until ground limit 60
+hold a+right until x 109.6 limit 60
+until ground limit 60
+hold right until x 111.7 limit 60
+until kite-gap > 60 limit 600
+until kite-gap < 54 limit 600
+hold a+right until kite-gap < 6 limit 60
+until ground limit 60
+until x 118.8 limit 600
+shoot 1
+wait 16
+jump full right
+wait 4
+jump full right
+travel right until x 129 limit 300
+until ground limit 60
+travel right until x 133.6 limit 300
+until ground limit 60
+hunt limit 300
+travel right until x 137.4 limit 300
+shoot 1
+wait 14
+jump full right
+wait 4
+jump full right
+hold right until x 141 limit 60
+hold left until x 140.4 limit 60
+shot wall-top
+until wind = 0 limit 400
+until wind < 0 limit 400
+wait 4
+hold left for 6
+hold a+left for 24
+hold left until ground limit 60
+expect row = 2
+wait 4
+shot ribbon

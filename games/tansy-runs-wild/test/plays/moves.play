@@ -1,0 +1,50 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# A picture of each move: run, turn, hop, full jump, duck, the five aims, drop through a branch, and the swap of seeds.
+cheats pick-a-stage
+events 01 02
+until screen TITLE limit 300
+wait 30
+press up
+begin
+hold right for 14
+shot run
+hold left for 3
+shot turn
+wait 12
+hold up+b for 5
+shot aim-up
+wait 14
+hold up+right+b for 4
+shot aim-diagonal
+wait 14
+hold down for 8
+shot duck
+hold down+b for 5
+shot duck-shoot
+wait 14
+hold a for 2
+wait 8
+shot hop
+until ground limit 40
+wait 5
+shot landed
+hold a for 14
+hold a+down+b for 4
+shot aim-down
+until ground limit 60
+hold b for 4
+shot aim-level
+left until x 73 limit 60
+right until x 73.4 limit 60
+jump hop right
+expect row 3
+wait 10
+drop
+expect air
+until ground limit 90
+expect row 7
+shot dropped
+right until x 84.6 limit 200
+wait 10
+bud right limit 200
+right until x 90.4 limit 200

@@ -1,0 +1,32 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Gourds from the Magpie or the dandelions in the crate: the second tin takes the place of the first, and tufts open beds.
+cheats pick-a-stage
+events 01 02 15 15
+until screen TITLE limit 300
+wait 30
+press up
+press up
+begin
+right until x 131 limit 200
+until foes > 0 limit 300
+hunt limit 200
+wait 20
+fetch limit 400
+expect tin = 12
+until ground limit 60
+press select
+climb right to row 2 limit 400
+shoot 3
+wait 12
+shot crate-open
+fetch limit 200
+expect tin = 24
+right until x 136 limit 60
+shoot 1
+shot tufts
+wait 60
+shot on-the-wind
+right +b until x 150 limit 300
+wait 60
+expect beds > 3
+shot beds

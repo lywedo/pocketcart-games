@@ -1,0 +1,62 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Stage 3 (SPEC.md 4.6). Flat baize and brick are hard; hedge, cracks and torn lawn are soft.
+# A Rolly cracks the baize where it falls, where it runs into a wall and where it is beaten. A statue tears three blocks.
+# Columns: 0 crack, wall   22 Clips, shelf, hedge wall   46 statue, wall   61 Rollys, two walls   93 checkpoint
+#          95 Edgers' block, shaft   110 Drenchers, pit   132 sunk garden, hedge, gap, pavilion, gate
+name: THE GREAT LAWN
+par: 120
+song: LAWN
+wind: 0 0 0
+roof: no
+checkpoints: 93
+gate: 158
+arena: carriage
+[map]
+...................................................ooo.............................................................................................ooo..0.....BW
+.fp..YZ....fp......ooo.............ooo.....sss.....ssss...sss.fp.......ss...sss....ooo...sss........ooo....sss............ss....ab.................sss.7889...EF
+.i...P*....i.......sss............ssss.....<e>.....iabi...###.i........ii...###....sss...###......ssssssss.<##.......ab.........cj.........ooo.....<e>.uvvw.ssss
+.i.........i.......###....q./\.q.qi..i..q..<e>12...icji12.#S#.i........ii...#S#....i.i...#S#......<S####S>.<S#.......cj.........kl.........ssss....<e>.xyyz.#S##
+.i.........i.......#S#....q.=!.q.qi..i..q..<e>34...ikli34.###.i....sss.ii...###....i.i...###.^.............<##.......kl.....ooo.mn...AJV...<ee>....<e>ssssss####
+_I__U..?.__I_.{}.;.###__..Q.[].Q.QI..I__Q..<e>56.__ImnI56.###.I__..#S#.II...###U._.I.I...###....U.__.,_.,_.<##,;.,;..mn....[hhhhhhh].CKX...<ee>....<e>#S##S#####
+GHGHGHGHGHGHGHGHG%%###GHGHGHGHGHGHGHGHGHGHGHGHGHGHGHGHGHGH###HGHGHGHGHGHGHG%###HGHGHGHGHG###GHGHGHGHGHGHGHG###g%gHg%gH+....<eeeeeee>,LMN;,.<ee>,;,;<e>##########
+dDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDd....DdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdD
+[things]
+24  6  crate    mustard
+32  6  clip     left
+38  6  snips    left
+41  6  clip     left
+52  6  statue
+57  6  snips    left
+68  4  drencher left
+71  1  ribbon
+77  1  rolly    left
+86  6  rolly    left
+92  6  crate    gourd
+102 6  snips    left
+103 5  edger    left
+104 2  edger    left
+117 2  drencher left
+122 1  cup
+127 5  snips    left
+128 1  drencher left
+136 7  crate    berry
+145 7  snips    left
+148 1  drencher left
+154 4  clip     left
+[arena]
+................
+................
+................
+................
+................
+................
+G+..&G+..&G+..&G
+dDvvdDdvvDdDvvdD
+[band]
+.111111.
+.F2342B.
+.F5675B.
+.FacacB.
+.fejejb.
+[arena-things]
+7   6  tin     mustard

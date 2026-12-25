@@ -1,0 +1,5 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# stages: the order of play. The first three places belong to the code of terraces, washday and lawn, see src/over.h.
+# last: the last finished stage. The ending follows it. Only the cheat "pick a stage" goes on behind it.
+stages: terraces washday lawn
+last: lawn

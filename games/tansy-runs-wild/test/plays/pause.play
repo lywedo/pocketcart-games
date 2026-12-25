@@ -1,0 +1,19 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Pause, the same picture after it, and back to the title with Select held.
+events 01 02 01
+until screen TITLE limit 300
+wait 30
+begin
+hold right for 40
+wait 20
+shot before
+press start
+wait 60
+shot paused
+press start
+shot after
+wait 60
+press start
+hold select until screen TITLE limit 120
+wait 60
+shot title

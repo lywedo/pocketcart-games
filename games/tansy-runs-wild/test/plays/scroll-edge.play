@@ -1,0 +1,21 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Back and forth for 600 frames over places where a column is drawn, with leaves and a bloom to draw as well.
+events 01 02 16
+until screen TITLE limit 300
+wait 30
+begin
+right until x 15.4 limit 500
+jump full right
+right until x 21.6 limit 300
+until foes < 1 limit 300
+right until x 21.8 limit 60
+hold right until on-plant or x 22.3 limit 60
+jump hop right
+until on-plant limit 60
+climb right to row 2 limit 600
+repeat 7
+  hold right+b until x > 27.2 limit 90
+  hold left+b until x < 24.4 limit 90
+end
+expect hearts = 4
+shot after-600

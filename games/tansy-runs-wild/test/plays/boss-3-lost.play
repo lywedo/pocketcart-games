@@ -1,0 +1,19 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Nothing is pressed at the Baron: he takes a try, and the next one begins at the gate with the carriage whole.
+cheats pick-a-stage
+events 01 02 17 13 17
+until screen TITLE limit 300
+wait 30
+press right
+press right
+press down
+begin
+until hearts < 4 limit 2400
+shot hit
+until tries < 3 limit 9000
+until hearts = 4 limit 400
+until boss WARN limit 60
+expect boss-hp = 20
+expect plants = 0
+until boss MOVE limit 200
+shot again

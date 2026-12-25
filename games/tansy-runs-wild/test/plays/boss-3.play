@@ -1,0 +1,52 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Baron Baize from his gate, with millet: three rides on the canopy, up leaves on the carriage's back. Then he comes on
+# foot, cracks the lawn with the seeds he knocks back, and walks onto the buds that she plants there.
+cheats pick-a-stage
+events 01 02 17 11 12 03
+until screen TITLE limit 300
+wait 30
+press right
+press right
+press down
+begin
+avoid off
+until boss WARN limit 60
+shot warning
+saddle limit 1500
+shot first-ride
+hold b until not on-band limit 200
+shot shaken-off
+expect boss-hp < 13
+saddle limit 1500
+hold b until not on-band limit 200
+expect boss-hp < 8
+shot half
+saddle limit 1500
+hold b until boss WARN limit 200
+shot falls-apart
+wait 20
+shot scraps
+until boss GUARD limit 200
+shot on-foot
+mallet until boss THROWN limit 1500
+wait 6
+shot thrown
+expect hearts > 2
+mallet limit 3000
+shot beaten
+wait 40
+shot lawn-opens
+until screen RESULT limit 400
+wait 200
+shot results
+press start
+until screen END limit 100
+wait 60
+shot ending-1
+press a
+wait 60
+shot ending-2
+wait 560
+shot final
+press start
+until screen TITLE limit 100

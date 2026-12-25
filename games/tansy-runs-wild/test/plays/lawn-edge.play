@@ -1,0 +1,40 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# She goes on to column 32, turns back over the first wall, and the left edge of the picture stops her before column 18.
+# That column is cracked too, so a bud brings her over again.
+cheats pick-a-stage evergreen one-pop
+until screen TITLE limit 300
+wait 30
+press right
+press right
+begin
+right until x 17.5 limit 700
+wait 10
+bud right limit 200
+until ground limit 90
+avoid off
+hold right until x 23 limit 200
+until ground limit 90
+travel right until x 28.8 limit 400
+hunt limit 900
+hold right until x > 31.5 limit 200
+until ground limit 60
+shot farthest
+travel left until x < 27.5 limit 400
+until ground limit 60
+hold left for 50
+hold a for 10
+hold left until x < 24.7 limit 60
+until ground limit 60
+expect row 6
+shot on-the-crate
+jump full left
+expect row 3
+hold left for 90
+until ground limit 90
+expect row 7
+expect x < 18.9
+shot edge
+bud right limit 200
+until ground limit 90
+expect row 3
+shot over-again

@@ -1,0 +1,29 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# One pop: one seed breaks a Snips, and one seed from the front breaks a Rolly in its armour.
+cheats one-pop
+events 01 02 16
+until screen TITLE limit 300
+wait 30
+begin
+avoid off
+until snips walks limit 60
+until foe-gap < 60 limit 400
+expect foe-hp = 2
+hold b for 3
+until snips beaten limit 30
+shot snips-broken
+avoid on
+travel right until x 61.4 limit 3000
+avoid off
+right until x > 62 limit 100
+until rolly warns limit 300
+until rolly walks limit 60
+hold left until x < 54.3 limit 200
+hold right for 2
+until foe-gap < 64 limit 400
+expect foe-hp = 3
+shot rolly-comes
+hold b for 3
+until rolly beaten limit 30
+shot rolly-broken
+expect hearts = 4

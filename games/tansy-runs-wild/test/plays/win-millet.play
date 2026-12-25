@@ -1,0 +1,48 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Stage 1 from its card to its results with no tin from the stage. Flatfoot's own tin, dropped at half health, is still taken.
+events 01 02 16 10 10 17 11 12
+until screen TITLE limit 300
+wait 30
+begin
+travel right until x 22 limit 1500
+travel right until row <= 2 limit 600
+until ground limit 90
+# the first tin stands on this roof, at column 27: she jumps over it
+hold right until x 25 limit 90
+jump full right
+shot over-the-tin
+expect tin = 0
+travel right until gate = 1 limit 3000
+expect tin = 0
+right until x 73.4 limit 200
+hold a+right for 2
+hold right until thrown limit 60
+hold right until falling limit 90
+hold right until row 3 limit 90
+shoot 2
+right until x 84.6 limit 300
+wait 10
+bud right limit 200
+until ground limit 60
+shoot 2
+right until x 90.4 limit 300
+wait 10
+bud right limit 200
+until ground limit 60
+travel right until x 97 limit 400
+travel right until gate = 2 limit 2400
+expect tin = 0
+travel right until x 165 limit 2400
+travel right until x > 171 limit 1200
+travel right until screen ARENA limit 1500
+expect tin = 0
+avoid off
+board limit 900
+hold b until not on-band limit 200
+board limit 900
+hold b until not on-band limit 200
+board limit 900
+hold b until boss DOWN limit 200
+until screen RESULT limit 400
+wait 260
+shot results

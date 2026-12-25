@@ -1,0 +1,37 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# The tin of mustard: the swap and back, three leaves from one volley, and the tin running out.
+events 01 02 16 15
+until screen TITLE limit 300
+wait 30
+begin
+right until x 15.4 limit 500
+jump full right
+right until x 21.8 limit 400
+hold right until on-plant or x 22.3 limit 60
+jump hop right
+until on-plant limit 60
+climb right to row 2 limit 600
+right until tin = 30 limit 200
+press select
+shot millet-again
+press select
+left until x 21.6 limit 200
+until ground limit 90
+until plants = 1 limit 600
+left until x 19.4 limit 90
+hold a for 20
+hold left for 14
+until ground limit 60
+expect row 5
+hold right until x 18.7 limit 30
+shoot 1
+shot volley
+wait 14
+shot three-leaves
+expect plants = 3
+hold b until tin = 1 limit 700
+shot last-one
+hold b until tin = 0 limit 60
+wait 20
+shoot 1
+shot millet

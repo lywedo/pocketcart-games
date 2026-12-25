@@ -1,0 +1,15 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Nothing is pressed until the tries are gone; then the other choice of the game-over screen, to the title.
+events 01 02 13 13 13 04 01
+until screen TITLE limit 300
+wait 30
+begin
+until screen OVER limit 9000
+wait 30
+press down
+shot other-choice
+press start
+until screen TITLE limit 400
+wait 60
+shot title
+expect screen TITLE

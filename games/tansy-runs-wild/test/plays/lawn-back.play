@@ -1,0 +1,63 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# She sees the second Rolly from the wall, turns back until it is far out of the picture, and comes again. It is still
+# there and cracks the lawn for her.
+cheats pick-a-stage evergreen
+until screen TITLE limit 300
+wait 30
+press right
+press right
+begin
+right until x 17.5 limit 700
+wait 10
+bud right limit 200
+until ground limit 90
+avoid off
+travel right until x 30 limit 900
+avoid on
+travel right until x 40 limit 1200
+hunt limit 400
+travel right until x 50.7 limit 1200
+avoid off
+hold right+b until x 56.4 limit 100
+wait 40
+hunt limit 200
+wait 10
+bud right limit 200
+until ground limit 90
+hold right until x 62 limit 200
+until ground limit 90
+avoid on
+travel right until x 70 limit 900
+until ground limit 90
+until rolly walks limit 200
+hunt limit 900
+avoid off
+hold left for 30
+jump full left
+hold left until x < 68.8 limit 60
+hold right until x 68.7 limit 60
+jump full right
+expect row 2
+hold right until x 72.7 limit 60
+jump full right
+expect row 2
+hold right until x >= 77.6 limit 60
+until rolly held limit 30
+wait 20
+shot seen
+hold left until x < 76.6 limit 60
+jump full left
+expect row 2
+hold left until x < 71.4 limit 60
+wait 60
+shot turned-back
+hold right until x 72.7 limit 60
+jump full right
+expect row 2
+hold right until x 78.6 limit 200
+until rolly held limit 10
+shot still-there
+hold right until ground limit 90
+until rolly walks limit 300
+until rolly held limit 400
+shot cracks

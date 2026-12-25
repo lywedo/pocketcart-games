@@ -1,0 +1,24 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# A player who lets every enemy come gets to the first checkpoint with two hearts or more.
+cheats pick-a-stage
+events 01 02 16 10
+until screen TITLE limit 300
+wait 30
+press right
+press start
+until screen PLAY limit 600
+travel right carefully until x 42 limit 4000
+bud right limit 300
+until ground limit 200
+travel right carefully until x 59.6 limit 2000
+until ground limit 60
+press select
+shoot 1
+wait 14
+jump full right
+wait 4
+jump full right
+travel right carefully until gate = 1 limit 3000
+expect tries = 3
+expect hearts >= 2
+shot checkpoint

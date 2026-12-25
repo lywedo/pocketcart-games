@@ -1,0 +1,25 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Evergreen: the Snips that ends the run "lose" takes no heart and no try, and a fall only puts her back.
+cheats evergreen
+events 01 02 16
+until screen TITLE limit 300
+wait 30
+begin
+until safe limit 900
+shot hit
+expect hearts = 4
+wait 3000
+expect hearts = 4
+expect tries = 3
+expect x < 6
+shot still-there
+travel right until x 45 limit 2400
+avoid off
+hold right until row > 8 limit 200
+until safe limit 90
+until ground limit 90
+wait 60
+expect hearts = 4
+expect tries = 3
+expect x < 47
+shot back-from-the-pit

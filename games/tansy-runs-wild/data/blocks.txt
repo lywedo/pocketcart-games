@@ -1,0 +1,329 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# What a map character does. art/tiles-<stage>.txt has the same characters and says how each looks.
+# kind: air solid oneway hurts water bed line sheet crack check gate    flags: soft break, or -
+# Comments stand only above the first [part], here and in the stage and tile files, because # is also a map character.
+# char  kind     flags        note
+[all]
+.  air
+o  bed     -              bare flower bed
+[grey]
+#  solid   -              hard ground and walls
+e  solid   soft           earth wall
+g  solid   soft           ground that takes a bud
+[terraces]
+g  solid   soft           dug earth: a bud may grow
++  solid   soft           dug earth, right end beside a pit
+&  solid   soft           dug earth, left end beside a pit
+G  solid   -              paving: no bud
+]  solid   -              paving, right end beside a pit or a wall's top right
+[  solid   -              paving, left end beside a pit or a wall's top left
+K  solid   -              paving in r8, where the ground is sunk
+d  solid   -              under the ground
+D  solid   -              under the ground
+<  solid   soft           earth wall, left side
+e  solid   soft           earth wall
+>  solid   soft           earth wall, right side
+q  solid   -              stone bank, top left
+s  solid   -              stone bank, top
+S  solid   -              stone bank, top right
+Q  solid   -              stone bank, left side
+#  solid   -              stone bank
+%  solid   -              stone bank, right side
+_  oneway  -              branch
+j  oneway  -              thatch, left end
+T  oneway  -              thatch
+J  oneway  -              thatch, right end
+$  solid   break,name:crate   crate
+~  water   -              ditch
+=  water   -              ditch, deep
+B  gate    -              boss gate, top left
+W  gate    -              boss gate, top right
+E  gate    -              boss gate, foot left
+F  gate    -              boss gate, foot right
+^  air     -              willow over a checkpoint
+?  air     -              painted board: arrow down and a seed
+n  bed     soft           bare petal; its full one is the block 4 numbers on
+z  bed     soft           bare petal
+!  bed     soft           bare petal
+:  bed     soft           bare petal
+N  air     -              full petal of n
+Z  air     -              full petal of z
+|  air     -              full petal of !
+-  air     -              full petal of :
+c  air     -              cat asleep in the window
+C  air     name:awake     cat awake
+t  air     -              thatch, lower half
+w  air     -              barn wall
+L  air     -              barn post
+R  air     -              barn post
+a  air     -              barn door, top
+A  air     -              barn door, foot
+h  air     -              hen
+u  air     -              dog
+U  air     -              dog
+1  air     -              tree crown
+2  air     -              tree crown
+3  air     -              tree crown
+4  air     -              tree crown
+5  air     -              tree crown
+6  air     -              tree crown
+i  air     -              trunk
+I  air     -              trunk, foot
+b  air     -              bush
+/  air     -              far terrace
+f  air     -              far terrace
+\  air     -              far terrace
+l  air     -              far terrace
+m  air     -              far terrace
+r  air     -              far terrace
+,  air     -              grass
+;  air     -              grass
+*  air     -              wild flowers
+y  air     -              barley
+Y  air     -              barley
+P  air     -              sails
+V  air     -              sails
+p  air     -              sails
+v  air     -              sails
+X  air     -              pump tower
+x  air     -              pump tower
+7  air     -              swallows
+8  air     -              swallows
+9  air     -              swallows
+0  air     -              swallows
+[terraces-arena]
+g  solid   soft           dug earth
++  solid   soft           dug earth, right end beside a ditch
+&  solid   soft           dug earth, left end beside a ditch
+v  solid   soft           floor of the ditch
+d  solid   -              under the ground
+D  solid   -              under the ground
+z  solid   -              painted border
+Z  solid   -              painted border
+1  solid   -              the machine's deck
+2  solid   -              the machine's deck
+3  solid   -              the machine's deck
+4  solid   -              the machine's deck
+5  solid   -              the machine's side
+6  solid   -              the machine's side
+7  solid   -              the machine's side
+8  solid   -              the machine's side
+M  solid   -              drum
+N  solid   -              drum
+m  solid   -              drum
+n  solid   -              drum
+[washday]
+g  solid   soft           turf: a bud may grow
++  solid   soft           turf, right end beside a pit
+&  solid   soft           turf, left end beside a pit
+<  solid   soft           turf wall, left side
+e  solid   soft           turf wall
+>  solid   soft           turf wall, right side
+s  solid   -              rock columns, top; also paving where no bud may grow
+#  solid   -              rock columns, under s
+d  solid   -              under the ground
+D  solid   -              under the ground
+$  solid   break,name:crate   washing hamper: the crate of this stage
+P  oneway  -              washing pole, top
+i  air     -              washing pole
+I  air     -              washing pole, foot
+_  line    -              bare washing line
+~  sag     name:sag       the line under her feet
+a  oneway  -              red sheet, top left
+b  oneway  -              red sheet, top right
+c  sheet   -              red sheet, middle left; may be repeated downwards
+j  sheet   -              red sheet, middle right; may be repeated downwards
+n  sheet   -              red sheet, foot left
+t  sheet   -              red sheet, foot right
+A  oneway  -              quilt, top left
+C  oneway  -              quilt, top
+J  oneway  -              quilt, top right
+R  sheet   -              quilt, middle left
+T  sheet   -              quilt, middle
+U  sheet   -              quilt, middle right
+G  sheet   -              quilt, foot left
+L  sheet   -              quilt, foot
+N  sheet   -              quilt, foot right
+v  oneway  -              shirt, top left
+w  oneway  -              shirt, top right
+x  air     -              shirt, lower left
+y  air     -              shirt, lower right
+V  oneway  -              trousers, top
+X  air     -              trousers, legs
+Y  oneway  -              dress, top
+Z  air     -              dress, skirt
+K  oneway  -              child's shirt
+M  oneway  -              baby's suit and doll's dress
+k  oneway  -              socks
+^  air     -              streamers over a checkpoint
+B  gate    -              boss gate (a mangle), top left
+W  gate    -              boss gate, top right
+E  gate    -              boss gate, foot left
+F  gate    -              boss gate, foot right
+7  air     -              kite in the sky
+8  air     -              kite in the sky
+9  air     -              kite in the sky
+0  air     -              kite in the sky
+r  air     -              wash-house, roof
+z  air     -              wash-house, roof
+=  air     -              wash-house, wall
+!  air     -              wash-house, wall
+1  air     -              thorn tree, crown
+2  air     -              thorn tree, crown
+3  air     -              thorn tree, crown
+4  air     -              thorn tree, trunk
+u  air     -              thorn tree, foot
+/  air     -              moor, rising
+f  air     -              moor, rising
+\  air     -              moor, falling
+m  air     -              moor, under the other three
+,  air     -              grass in the wind
+;  air     -              grass in the wind
+*  air     -              thistles
+h  air     -              goat eating a sock
+H  air     -              goat eating a sock
+[washday-arena]
+g  solid   soft           turf under the mound
+<  solid   soft           the mound, left
+>  solid   soft           the mound, right
+s  solid   -              rock columns, top
+#  solid   -              rock columns, under s
+d  solid   -              under the ground
+D  solid   -              under the ground
+1  solid   -              tin hood
+2  solid   -              tin hood
+3  air     -              winch, open and turning: seeds go in. Keep 3 4 5 6 in this order, kite.c counts on it
+4  air     -              winch, open and turning
+5  solid   -              winch, shut; stands in place of 3
+6  solid   -              winch, shut; stands in place of 4
+/  air     -              moor, rising
+f  air     -              moor, rising
+\  air     -              moor, falling
+m  air     -              moor, under the other three
+A  air     -              banner, top
+a  air     -              banner
+b  air     -              banner
+B  air     -              banner, foot
+w  air     -              white wind
+x  air     -              white wind
+y  air     -              white wind
+z  air     -              white wind
+W  air     -              white wind
+X  air     -              white wind
+Y  air     -              white wind
+Z  air     -              white wind
+c  air     -              coil of rope
+p  air     -              basket of pegs
+k  air     -              broken kite
+K  air     -              broken kite
+,  air     -              grass in the wind
+;  air     -              grass in the wind
+*  air     -              thistles
+[lawn]
+G  solid   -              baize, light stripe
+H  solid   -              baize, dark stripe
++  solid   -              baize, right end beside a pit
+&  solid   -              baize, left end beside a pit
+%  crack   name:crack     crack in the baize: soft
+g  solid   soft           torn lawn: a bud may grow
+d  solid   -              under the ground
+D  solid   -              under the ground
+s  solid   -              brick wall, top
+#  solid   -              brick wall
+S  solid   -              brick wall with the crown
+[  solid   soft           hedge, top left: in r5 or lower
+h  solid   soft           hedge, top: in r5 or lower
+]  solid   soft           hedge, top right: in r5 or lower
+<  solid   soft           hedge wall, left side
+e  solid   soft           hedge wall
+>  solid   soft           hedge wall, right side
+t  solid   soft           hedge, one block wide: in r5 or lower
+$  solid   break,name:crate   croquet box: the crate of this stage
+B  gate    -              boss gate (the carriage house), top left
+W  gate    -              boss gate, top right
+E  gate    -              boss gate, foot left
+F  gate    -              boss gate, foot right
+^  air     -              daisy chain over a checkpoint
+a  oneway  -              statue, hat: a Drencher or Tansy stands on it
+b  oneway  -              statue, hat
+c  air     -              statue, chest
+j  air     -              statue, chest
+k  air     -              statue, legs
+l  air     -              statue, legs
+m  air     -              statue, plinth; it stays when the statue falls
+n  air     -              statue, plinth
+r  air     -              fallen statue
+R  air     -              fallen statue
+1  air     -              pale arcade, top
+2  air     -              pale arcade, top
+3  air     -              pale arcade, arch
+4  air     -              pale arcade, arch
+5  air     -              pale arcade, foot
+6  air     -              pale arcade, foot
+q  air     -              ball tree, one ball; may be stacked
+Q  air     -              ball tree, stem and pot
+_  air     -              white fence
+U  air     -              stump, cut flat
+?  air     -              painted board: no daisies
+f  air     -              flag and top of its pole
+p  air     -              flag, right end
+i  air     -              flagpole
+I  air     -              flagpole, foot
+A  air     -              fountain
+J  air     -              fountain
+V  air     -              fountain
+C  air     -              fountain
+K  air     -              fountain
+X  air     -              fountain
+L  air     -              fountain
+M  air     -              fountain
+N  air     -              fountain
+,  air     -              daisies
+;  air     -              daisies
+{  air     -              barrow of cut flowers
+}  air     -              barrow of cut flowers
+/  air     -              hedge hare, ears
+\  air     -              hedge hare, ears
+=  air     -              hedge hare
+!  air     -              hedge hare
+Y  air     -              the swallow's cage
+Z  air     -              the swallow's cage
+P  air     -              the swallow's cage
+*  air     -              the swallow's cage
+0  air     -              crown on the pavilion
+7  air     -              pavilion roof, left
+8  air     -              pavilion roof; may be repeated
+9  air     -              pavilion roof, right
+u  air     -              pavilion fringe and post, left
+v  air     -              pavilion fringe; may be repeated
+w  air     -              pavilion fringe and post, right
+x  air     -              pavilion rail and post, left
+y  air     -              pavilion rail; may be repeated
+z  air     -              pavilion rail and post, right
+[lawn-arena]
+G  solid   -              baize, light stripe
+H  solid   -              baize, dark stripe
++  solid   -              baize, right end beside a drain
+&  solid   -              baize, left end beside a drain
+%  crack   name:crack     crack in the baize: soft
+g  solid   soft           torn lawn
+v  solid   -              floor of a drain
+d  solid   -              under the ground
+D  solid   -              under the ground
+1  solid   -              the machine's canopy: she stands on it
+2  solid   -              the machine's cabin, window
+3  solid   -              the machine's cabin, crown
+4  solid   -              the machine's cabin, crown
+5  solid   -              the machine's cabin, window
+6  solid   -              the machine's cabin, crown
+7  solid   -              the machine's cabin, crown
+a  solid   -              the machine's wheel
+c  solid   -              the machine's wheel
+e  solid   -              the machine's wheel
+j  solid   -              the machine's wheel
+F  solid   -              the machine's front, clean plates
+f  solid   -              the machine's front, lowest plate; the wheel of knives is a sprite before it
+B  solid   soft           the machine's back, dirt: leaves grow here
+b  solid   soft           the machine's back, foot
+r  air     -              wreck of the carriage, for phase 2
+R  air     -              wreck of the carriage, for phase 2

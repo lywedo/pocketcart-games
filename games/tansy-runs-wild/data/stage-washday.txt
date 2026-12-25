@@ -1,0 +1,58 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Stage 2 (SPEC.md 4.6). Columns: 0 lines as steps, tor   24 first gust, quilt, pole line   44 gaps   62 Straw Toms
+#          82 checkpoint   87 Huff   99 kites   123 wind from the other side, bird   146 checkpoint, highest line   180 lee side
+name: WASHDAY RIDGE
+par: 140
+song: WASHDAY
+wind: 128 180 300
+roof: no
+checkpoints: 82 146
+gate: 206
+arena: kite
+[map]
+......78...........ooo.............78................78..........................................oo78............78..................................................................................78.........
+123...90..........ssss.....P_ACJ_P.90................90.......ss...............................ssss90............90...................kP....sss......PvwVYKMkP_ACJ_P_VKk_P_ab_MP....sss.oo...........90.........
+.4...P_abvwVkYP...####s....i.RTU.i.......P_KM_Y_P.............##.P_ab_P....Pab__P..............####...........oo...........ssss........i....###......ixyXZ...i.RTU.i.X...i.cj..i....###sss.oo...................
+.4...i.cjxyX.Zi...#####s...i.GLN.i.......i....Z.i.............##.i.cj.i....icj..i...123.78.....<e##..........sss.......78..<###.oo.....i....###123...i.......i.GLN.i.....i.cj..i....######sss....oo.............
+.4.P_i.cj..rz.i...<>####/f\i.....i.ss....i......Iooo..........<#.i.cj.i/f\.icj..i.^..4..90.oo..<e##..........###.......90..<###ggg+....I....<##.4.^..i/f\.rz.i.....i.....i.cj..i....<########....&g+..........BW
+.u,IoI*nt;o=!oI,;.<>####mmmI,;hH*I,##ooooI;,....&ggg+...P__P..##,IontoImmmoInt*oI,.;.u.,..&g+..####..P_VkKYP.###...........####<ee>..sssss..###.u...;Immm,=!;IoooooIoooooI;nto,I,...<########....<e>....;ooo,.EF
+sssssssssgggssssgggsssssssssgggggsssssggggg+....<eee>...s..s..ssssgssggsssggsssggggsssg+..<e>..####..s.X..Zs.###...........####<ee>..#ooo#..###ssssssggggggggggggggggggggggssssg+...#########....<e>....gggggggg
+dDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdD....dDdDd...D..D..DdDdDdDdDdDdDdDdDdDdDdDdDd..dDd..DdDd..D.....D.dDd...........dDdDdDdD..DdDdD..dDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDdDd...dDdDdDdDd....DdD....dDdDdDdD
+[things]
+12   6  nibs    left
+23   2  whirr   left
+25   6  gust    right
+30   1  berry
+38   6  nibs    left
+45   2  tin     mustard
+53   2  magpie  gourd
+73   6  tom     left
+80   2  tom     left
+84   6  gust    off
+96   1  huff    left
+99   1  gust    right
+102  3  kite    4
+113  2  whirr   left
+114  5  kite    5
+124  2  tin     dandelion
+127  4  gust    left
+135  1  ribbon
+137  2  magpie  mustard
+153  6  gust    right
+162  1  whirr   left
+167  6  nibs    left
+167  1  cup
+169  1  tom     left
+174  6  tom     left
+195  4  bud
+[arena]
+.wxyz..12..wxyz.
+.WXYZ..56..WXYZ.
+A......<>......A
+a......<>......a
+b/f\...<>../f\.b
+Bmmm\kK<>c/mmmpB
+sssssssggsssssss
+dDdDdDdDdDdDdDdD
+[arena-things]
+5   6  tin     mustard

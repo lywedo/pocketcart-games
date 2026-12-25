@@ -1,0 +1,31 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Nibs and the Magpie: how they come, what they do, and five gourds stolen.
+cheats pick-a-stage
+events 01 02 15 10
+until screen TITLE limit 300
+wait 30
+press up
+begin
+travel right until x 97 limit 900
+avoid off
+travel right until x 99 limit 200
+until nibs walks limit 300
+until foe-gap < 60 limit 400
+shot nibs-crawls
+until foe-gap < 34 limit 200
+hunt limit 200
+shot nibs-beaten
+avoid on
+travel right until x 125 limit 1500
+until ground limit 90
+hold left until tin = 12 limit 60
+right until x 130.5 limit 300
+avoid off
+until magpie warns limit 300
+wait 10
+shot magpie-warns
+until magpie walks limit 60
+wait 14
+shot magpie-dives
+until tin = 7 limit 200
+shot magpie-steals

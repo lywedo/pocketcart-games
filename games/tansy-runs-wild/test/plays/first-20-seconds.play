@@ -1,0 +1,25 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# The path of SPEC.md section 2: a bed, a Snips, a step, and the wall that needs a leaf.
+events 01 02 16 15
+until screen TITLE limit 300
+wait 30
+begin
+shot start
+right until x 9.5 limit 200
+shoot 2
+expect beds >= 1
+right until x 15.4 limit 400
+jump full right
+right until x 21.6 limit 300
+until foes < 1 limit 300
+right until x 21.8 limit 60
+hold right until on-plant or x 22.3 limit 60
+jump hop right
+until on-plant limit 60
+shot ready-leaf
+climb right to row 2 limit 600
+shot on-the-wall
+right until x 25.5 limit 200
+right until tin > 0 limit 300
+expect hearts >= 3
+shot tin

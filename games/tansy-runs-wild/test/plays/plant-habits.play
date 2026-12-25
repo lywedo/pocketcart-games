@@ -1,0 +1,56 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# What three enemies do with a leaf: Nibs eats it and sleeps, the Magpie perches on it, Snips stops to cut it.
+cheats pick-a-stage
+events 01 02 16
+until screen TITLE limit 300
+wait 30
+press up
+begin
+travel right until x 97 limit 900
+avoid off
+travel right until x 99.6 limit 200
+hold left for 2
+shoot 1
+wait 12
+expect plants >= 1
+avoid off
+until nibs walks limit 200
+until foe-gap < 40 limit 500
+jump full right
+until nibs held limit 300
+wait 20
+shot nibs-eats
+wait 60
+shot nibs-sleeps
+hold left until x 99.5 limit 200
+expect hearts = 4
+shot nibs-harmless
+avoid on
+travel right until x 129.5 limit 1200
+avoid off
+hold right until x 131.5 limit 100
+hold a for 2
+hold a+b for 2
+until ground limit 60
+shot perch-grown
+until magpie warns limit 300
+until magpie held limit 300
+shot magpie-perches
+hunt limit 200
+wait 20
+shot magpie-beaten
+avoid on
+travel right until x 154 limit 1500
+avoid off
+hold right until x 156.5 limit 100
+until snips walks limit 200
+until foe-gap < 44 limit 400
+jump full right
+hold right until x 165.4 limit 200
+climb right to row 7 limit 400
+until snips held limit 200
+wait 6
+shot snips-cuts
+climb right to row 4 limit 400
+shot snips-has-cut
+expect hearts = 4

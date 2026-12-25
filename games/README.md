@@ -7,7 +7,7 @@ One folder per game, named in lower-case letters, digits and dashes. A folder is
 | `README.md` | What the game is, the controls, how to build it, which extras need PocketCart |
 | `IDEA.md`, `SPEC.md` | The idea that was picked and the approved spec, including the name check |
 | `PROVENANCE.md` | Who and what made every file, and the signed originality checklist |
-| `PLAYTEST.md` | The playtest notes that cleared the game for release |
+| `PLAYTEST.md` | The playtests by people, done or still open |
 | `LICENSE` | GPL-3.0-only |
 | `cfg/`, `src/`, `assets/`, `tools/` | The full source; `tools/build.mjs` builds the ROM |
 | `test/gates.json` | The scripted runs the game must pass on PocketCart |
@@ -31,3 +31,4 @@ These pass all their scripted tests, but they are not released and PocketCart do
 | Game | What it is |
 |---|---|
 | [Emberpot (小炉守月)](emberpot/) | A small stove on wheels guards three moon jars on painted dishes: 18 stages, walls you bake with the same embers you fight with, and a very curious cat |
+| [Tansy Runs Wild (籽弹花开)](tansy-runs-wild/) | Run, jump and shoot seeds to the right through three stages and three machines. A shot that misses takes root and grows into a leaf to climb or a bud that throws you high |

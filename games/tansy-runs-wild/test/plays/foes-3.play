@@ -1,0 +1,29 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Clip: a bush until she is near, then bounds; where it is beaten a bud stands, on hard baize too, and throws her up.
+cheats pick-a-stage
+events 01 02 15
+until screen TITLE limit 300
+wait 30
+press right
+press right
+press start
+until screen PLAY limit 400
+right until x 17.5 limit 700
+wait 10
+bud right limit 200
+until ground limit 90
+avoid off
+hold right until x 23.5 limit 300
+until ground limit 90
+shoot 3
+fetch limit 200
+hold right until x 27 limit 300
+jump full right
+hunt limit 500
+wait 14
+shot clip-bud
+hold a for 20
+until thrown limit 60
+shot clip-throws
+hold right until ground limit 90
+expect row 3

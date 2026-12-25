@@ -1,0 +1,21 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# The first wall cannot be passed by jumping alone, for 300 frames, from the ready leaf.
+events 01 02
+until screen TITLE limit 300
+wait 30
+begin
+right until x 15.4 limit 500
+jump full right
+right until x 21.6 limit 300
+until foes < 1 limit 300
+right until x 21.8 limit 60
+hold right until on-plant or x 22.3 limit 60
+jump hop right
+until on-plant limit 60
+repeat 7
+  jump full right
+  expect row > 5
+end
+expect x < 23
+expect leaves = 0
+shot no-way-up

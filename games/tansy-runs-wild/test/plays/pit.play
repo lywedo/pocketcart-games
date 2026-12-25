@@ -1,0 +1,33 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# A fall costs one heart and puts her back on firm ground; from there the pit can be jumped.
+events 01 02 16
+until screen TITLE limit 300
+wait 30
+begin
+right until x 15.4 limit 500
+jump full right
+right until x 21.8 limit 400
+hold right until on-plant or x 22.3 limit 60
+jump hop right
+until on-plant limit 60
+climb right to row 2 limit 600
+right until x 34 limit 400
+shoot 3
+fetch limit 200
+right until x 46 limit 900
+until foes < 1 limit 400
+expect hearts = 4
+hold right until hearts < 4 limit 200
+shot fallen
+until safe limit 60
+until ground limit 90
+expect hearts = 3
+expect x < 47
+wait 12
+shot back
+left until x 44.5 limit 60
+right until x 46.2 limit 60
+jump full right
+expect x > 49.5
+expect hearts = 3
+shot across

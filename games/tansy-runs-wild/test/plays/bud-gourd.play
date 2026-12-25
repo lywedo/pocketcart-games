@@ -1,0 +1,42 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# The Magpie drops its gourds: a gourd's bud, a throw that meets the ceiling of the screen, and a leaf two blocks wide.
+cheats pick-a-stage
+events 01 02 16 15
+until screen TITLE limit 300
+wait 30
+press up
+press up
+begin
+avoid off
+right until x 131 limit 200
+until foes > 0 limit 300
+shot magpie-waits
+hunt limit 200
+wait 20
+fetch limit 400
+expect tin = 12
+shot gourds
+until ground limit 60
+press select
+climb right to row 2 limit 400
+press select
+travel right until x 149.2 limit 400
+wait 20
+bud limit 120
+shot gourd-bud
+until feet < 54 limit 60
+expect feet >= 52
+shot at-the-ceiling
+hold right until ground limit 120
+avoid on
+right until x 162 limit 300
+until foes < 1 limit 300
+right until x 164 limit 60
+until foes < 1 limit 60
+wait 20
+shoot 1
+wait 40
+shot gourd-leaf
+hold right until x 165.6 limit 60
+jump full right
+expect on-plant

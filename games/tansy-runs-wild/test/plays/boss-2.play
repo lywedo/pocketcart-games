@@ -1,0 +1,25 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# The Bellows Kite from its gate, with millet: up the lee side of the mound on leaves, and at the winch while its hood is up.
+cheats pick-a-stage
+events 01 02 17 11 12
+until screen TITLE limit 300
+wait 30
+press right
+press down
+press start
+until screen ARENA limit 400
+until boss WARN limit 60
+shot warning
+avoid off
+until boss ATTACK limit 200
+wait 14
+shot swoop
+right until x 6.6 limit 200
+press select
+winch limit 3000
+shot beaten
+wait 40
+shot falls-apart
+until screen RESULT limit 400
+wait 200
+shot results

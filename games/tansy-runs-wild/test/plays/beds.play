@@ -1,0 +1,55 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Twelve beds downhill without a miss: 50, 100, 150 and up to 300 points each, and a heart berry at the tenth.
+cheats pick-a-stage
+events 01 02 15
+until screen TITLE limit 300
+wait 30
+press up
+press up
+begin
+right until x 131 limit 200
+until foes > 0 limit 300
+hunt limit 200
+wait 20
+fetch limit 400
+expect tin = 12
+until ground limit 60
+press select
+climb right to row 2 limit 400
+jump 10 right
+hold left until x < 136.8 limit 60
+hold right for 2
+shoot 3
+wait 12
+expect beds >= 3
+shot three
+right until x 141.2 limit 90
+until ground limit 30
+shoot 2
+right until x 142.2 limit 30
+hold left for 2
+shoot 1
+wait 12
+expect beds >= 6
+shot six
+right until x 145.2 limit 90
+until ground limit 30
+shoot 2
+right until x 146.2 limit 30
+hold left for 2
+shoot 1
+wait 12
+expect beds >= 9
+shot nine
+right until x 150.4 limit 90
+until ground limit 60
+shoot 1
+wait 12
+expect beds >= 10
+shot berry
+shoot 2
+wait 12
+expect beds = 12
+expect score >= 2850
+shot twelve
+right until x 152.5 limit 60

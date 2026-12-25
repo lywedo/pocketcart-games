@@ -1,0 +1,81 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# The nine beats of stage 1 (SPEC.md 4.6) in plain tiles, to build and test the engine and the moves on.
+# Columns: 0 bed, Snips, step, wall   28 diagonal shot   46 pit   58 Rolly's steps   72 checkpoint, three buds
+#          98 Quilt Barn   111 islands   128 checkpoint, bank, twelve beds down   157 sunk ground, wall of six
+name: GREY
+par: 120
+song: TERRACES
+wind: 0 0 0
+roof: no
+checkpoints: 72 128
+gate: 174
+arena: flatfoot
+[blocks]
+G solid -
+d solid -
+t oneway -
+c solid break,name:crate
+k crack name:crack
+l line -
+L sag name:sag
+^ hurts -
+~ water -
+F gate -
+b air -
+a air -
+i air -
+s air -
+S air -
+r air -
+w air -
+W air name:awake
+h air -
+y air -
+1 solid -
+2 solid -
+3 solid -
+[map]
+........................ooo.............................................................................................................................................b..b..F.
+.......................GGGGG..........h.......................................ooo......oo.........rrrrrrr.............................................................GGGGGGGGGG
+.......................e###d..........i................GG.........ooo........tttt.....ttt...ttt...SSSSSSS................................ooo..........................e###d#####
+.......................e#d##GG........i................ee.....b.GGGGGGGG........i.................SSoooSS................o...........GGGGGGGGooo......................e#d#######
+.................GGa...e######........i......................gGGe##d####........i...............eeSSowoSS.........o.y...GGG..........e#######GGGgooo.b................e#########
+.b....ab.o..y....##.b..e######GG.oo...i..b..ab.....oooo...GGG###ed######........i.ys...........aeeSSoooSS.b..y...GGGG...d##...a....b.e########d##GGGGG.ooo.a..........e########d
+GGGGGGGGGGGGGGGGG##GGGG#######d#GGGGGGGGGGGGGGG...GGGGGGGG#####d########GGggGGGGGGGGggGGGGggGGGGGGGGGGGGGGGGGGG..####...###..GGGGGGGG#######d#########GGGGGGG.b..yy...e######d##
+######d##########d##########d##########d#######...d##########d##########d##########d##########d##########d#####~~###d~~~###~~##d##########d##########d#######GGGgGGGGG#####d####
+[things]
+14   6  snips   left
+22   6  leaf    right
+27   1  tin     mustard
+36   6  crate   berry
+39   6  snips   left
+43   3  whirr   left
+70   3  rolly   left
+75   6  bud
+93   2  cup
+100  4  quilt
+107  6  nibs    left
+115  3  whirr   left
+121  2  whirr   left
+126  6  tin     gourd
+135  3  crate   dandelion
+138  2  magpie  gourd
+159  7  berry
+163  7  snips   left
+[arena]
+................
+................
+................
+................
+................
+................
+g..gggggggggg..g
+#GG##########GG#
+[band]
+........
+.2222...
+.1111...
+.1111...
+.3113...
+[arena-things]
+7    6  tin     mustard

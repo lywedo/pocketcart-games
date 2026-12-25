@@ -1,0 +1,18 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# She stands still before Huff: his wind sends her into the pit until a try is lost, and play goes on from the checkpoint.
+cheats pick-a-stage
+events 01 02 13
+until screen TITLE limit 300
+wait 30
+press right
+press up
+press start
+until screen PLAY limit 600
+avoid off
+travel right until x 91 limit 600
+until tries < 3 limit 9000
+until hearts = 4 limit 400
+expect gate = 1
+expect x < 83
+wait 20
+shot first

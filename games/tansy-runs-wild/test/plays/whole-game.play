@@ -1,0 +1,391 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# The whole game in one go, with no cheat: title, story, three stages and their bosses, ending, and back to the title.
+events 01 02 16 10 10 17 11 12 10 10 17 11 12 10 17 11 12 14 03 01
+until screen TITLE limit 300
+wait 30
+press start
+until screen CARD limit 100
+wait 40
+shot page-1
+press a
+wait 40
+shot page-2
+press b
+wait 40
+shot page-3
+press a
+wait 40
+until screen PLAY limit 900
+wait 20
+# ---- stage 1, as win-millet
+travel right until x 22 limit 1500
+travel right until row <= 2 limit 600
+until ground limit 90
+hold right until x 25 limit 90
+jump full right
+expect tin = 0
+travel right until gate = 1 limit 3000
+expect tin = 0
+right until x 73.4 limit 200
+hold a+right for 2
+hold right until thrown limit 60
+hold right until falling limit 90
+hold right until row 3 limit 90
+shoot 2
+right until x 84.6 limit 300
+wait 10
+bud right limit 200
+until ground limit 60
+shoot 2
+right until x 90.4 limit 300
+wait 10
+bud right limit 200
+until ground limit 60
+travel right until x 97 limit 400
+travel right until gate = 2 limit 2400
+expect tin = 0
+travel right until x 165 limit 2400
+travel right until x > 171 limit 1200
+travel right until screen ARENA limit 1500
+expect tin = 0
+avoid off
+board limit 900
+hold b until not on-band limit 200
+board limit 900
+hold b until not on-band limit 200
+board limit 900
+hold b until boss DOWN limit 200
+until screen RESULT limit 400
+wait 260
+shot results-1
+press start
+until screen CARD limit 100
+wait 60
+shot card-2
+until screen PLAY limit 400
+wait 20
+# ---- stage 2, as stage-2; she brings Flatfoot's tin along and puts it away
+press select
+avoid on
+travel right until x 13 limit 900
+travel right until x 20.5 limit 1500
+until ground limit 60
+travel right until x 28 limit 900
+travel right until x 42 limit 900
+bud right limit 300
+until ground limit 200
+travel right until x 52 limit 900
+travel right until x 59.6 limit 900
+until ground limit 60
+press select
+shoot 1
+wait 14
+jump full right
+wait 4
+jump full right
+travel right until x 63.9 limit 90
+until ground limit 90
+hold right until x 67.5 limit 160
+until ground limit 60
+drop
+until row 7 limit 60
+until ground limit 60
+wait 60
+hold right until x 69.8 limit 90
+until tom held limit 300
+hold down until tom walks limit 200
+bud limit 200
+until ground limit 90
+hold left until x 69.8 limit 60
+drop
+until row 7 limit 60
+hold right for 2
+until tom held limit 400
+wait 50
+hunt limit 300
+travel right until gate = 1 limit 900
+wait 20
+travel right until x 92.3 limit 900
+until huff shoots limit 300
+until huff walks limit 100
+hold right until x 92.4 limit 60
+wait 10
+shoot 1
+until huff shoots limit 300
+wait 40
+until huff walks limit 100
+repeat 2
+hold a for 16
+hold a+b for 3
+hold a for 5
+until ground limit 60
+end
+until huff walks or huff beaten limit 300
+hold a for 16
+hold a+b for 3
+hold a for 5
+until ground limit 60
+wait 20
+shoot 1
+wait 14
+jump full right
+wait 4
+jump full right
+travel right until x 98.8 limit 900
+until kite-gap > 60 limit 400
+until kite-gap < 58 limit 400
+hold a+right until kite-gap < 6 limit 60
+until ground limit 60
+until foes 1 limit 200
+hunt limit 300
+hold right until x 107.2 limit 200
+until ground limit 60
+hold a+right until x 109.6 limit 60
+until ground limit 60
+hold right until x 111.7 limit 60
+until kite-gap > 60 limit 600
+until kite-gap < 54 limit 600
+hold a+right until kite-gap < 6 limit 60
+until ground limit 60
+until x 118.8 limit 600
+shoot 1
+wait 16
+jump full right
+wait 4
+jump full right
+travel right until x 129 limit 300
+until ground limit 60
+travel right until x 133.6 limit 300
+until ground limit 60
+hunt limit 300
+travel right until x 137.4 limit 300
+shoot 1
+wait 14
+jump full right
+wait 4
+jump full right
+travel right until gate = 2 limit 900
+travel right until x 153 limit 900
+travel right until x 163 limit 1200
+travel right until x 172 limit 1200
+travel right until x 176.2 limit 1200
+shoot 1
+wait 14
+jump full right
+wait 4
+jump full right
+travel right until x 183 limit 200
+travel right until x 193 limit 1200
+travel right until x 200 limit 1200
+travel right until screen ARENA limit 1200
+wait 40
+shot arena-2
+avoid off
+until boss WARN limit 60
+until boss ATTACK limit 200
+right until x 6.6 limit 200
+press select
+winch limit 3000
+shot beaten-2
+until screen RESULT limit 400
+wait 200
+shot results-2
+press start
+until screen CARD limit 400
+wait 60
+shot card-3
+until screen PLAY limit 400
+wait 20
+# ---- stage 3, as stage-3
+press select
+avoid on
+right until x 17.5 limit 700
+wait 10
+bud right limit 200
+until ground limit 90
+expect row 3
+hold left until x 19.2 limit 60
+hold right for 2
+shoot 4
+wait 12
+expect beds = 3
+avoid off
+hold right until x 23.5 limit 300
+until ground limit 90
+shoot 3
+fetch limit 200
+avoid on
+hold right until x 27 limit 300
+jump full right
+hold right until x 32.8 limit 120
+hunt limit 500
+wait 14
+spring right to row 3 limit 400
+expect row 3
+hold left until x < 34.4 limit 60
+hold right for 2
+shoot 4
+wait 12
+expect beds = 6
+travel right until x 42.6 limit 900
+avoid off
+climb right to row 2 limit 600
+avoid on
+travel right until x 50.7 limit 1200
+hold left until x 46.6 limit 100
+wait 60
+hunt limit 400
+hold right until x 48.6 limit 100
+bud right limit 200
+until ground limit 90
+expect row 2
+hold left until x 51.2 limit 60
+hold right for 2
+shoot 4
+wait 12
+expect beds = 9
+hold right until x 54.8 limit 100
+jump full right
+expect row 2
+travel right until x 68.7 limit 900
+until ground limit 90
+avoid off
+jump full right
+expect row 2
+until rolly walks limit 200
+until rolly held limit 200
+wait 60
+hold right until x 72.7 limit 60
+jump full right
+expect row 2
+hold right until x 78.6 limit 200
+wait 62
+jump full right
+hold left for 2
+until rolly held limit 60
+shoot 4
+wait 12
+hold left until x < 80.6 limit 100
+wait 6
+bud right limit 200
+until ground limit 90
+expect row 3
+hold left until x < 83.3 limit 60
+hold right for 2
+shoot 4
+wait 12
+expect beds = 12
+hold right until x 85.8 limit 100
+jump full right
+expect row 2
+hold right until x 94.6 limit 100
+until ground limit 60
+until gate = 1 limit 10
+press select
+hold a for 6
+hold a+b for 3
+hold a for 8
+until ground limit 60
+shoot 4
+until edger held limit 400
+repeat 2
+hold a for 3
+wait 1
+hold b for 3
+until ground limit 60
+end
+hold left for 2
+shoot 3 left
+fetch limit 200
+hold right until x 100.6 limit 600
+until foe-gap < 60 limit 200
+hold down until foe-gap < 6 limit 100
+hold down for 26
+hold right until x 106.4 limit 600
+climb right to row 2 limit 900
+hold left until x < 107.4 limit 60
+hold left+a for 14
+until ground limit 60
+expect row 3
+hold left until x < 104.6 limit 60
+press select
+shoot 4
+wait 12
+expect beds = 15
+jump full right
+expect row 2
+hold right until x 113 limit 300
+until ground limit 90
+hold right until x 118.5 limit 300
+shoot 1
+wait 14
+hold left until x < 117.4 limit 60
+hold right until x 119 limit 60
+jump full right
+expect on-plant
+shoot 4
+jump full right
+expect row 6
+hold right for 2
+shoot 4
+wait 12
+expect beds = 18
+travel right until x 135 limit 600
+shoot 3
+travel right until x 138.4 limit 200
+climb right to row 4 limit 600
+hold left until x < 139.3 limit 60
+hold right for 2
+shoot 4
+wait 12
+expect beds = 21
+wait 36
+hold right until x 141 limit 100
+repeat 3
+hold a for 8
+hold a+b for 3
+hold a for 12
+wait 6
+hold b for 3
+until ground limit 90
+end
+wait 45
+hold right until x 142.8 limit 100
+jump full right
+expect on-plant
+jump full right
+expect row 2
+hold left until x < 147.3 limit 60
+hold right for 2
+shoot 4
+wait 12
+expect beds = 24
+avoid on
+travel right until x > 157 limit 1200
+travel right until screen ARENA limit 300
+wait 40
+shot arena-3
+avoid off
+saddle limit 1500
+hold b until not on-band limit 200
+saddle limit 1500
+hold b until not on-band limit 200
+saddle limit 1500
+hold b until boss WARN limit 200
+until boss GUARD limit 200
+mallet limit 4000
+until screen RESULT limit 400
+wait 260
+shot results-3
+press start
+until screen END limit 100
+wait 60
+shot ending
+press a
+wait 620
+shot final
+press start
+until screen TITLE limit 100
+wait 60
+shot title-again
+expect screen TITLE

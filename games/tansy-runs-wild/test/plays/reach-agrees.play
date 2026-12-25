@@ -1,0 +1,31 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Jumps of every length and throws from buds, each compared with data/reach.mjs frame by frame.
+agrees
+cheats pick-a-stage
+events 01 02
+until screen TITLE limit 300
+wait 30
+press up
+begin
+wait 20
+jump full
+jump hop
+jump hop left
+jump hop right
+wait 10
+left until x 73 limit 60
+right until x 73.4 limit 60
+jump hop right
+expect row 3
+wait 10
+jump full right
+wait 5
+jump 5 left
+jump 9 right
+right until x 85 limit 90
+jump full right
+jump 13 left
+jump full left
+right until x 85.4 limit 200
+jump 17 right
+shot at-the-end

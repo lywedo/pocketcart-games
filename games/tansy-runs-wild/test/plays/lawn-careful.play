@@ -1,0 +1,27 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# A player who lets every enemy come gets from the start to the statue with two hearts or more, without a try lost.
+cheats pick-a-stage
+events 01 02
+until screen TITLE limit 300
+wait 30
+press right
+press right
+begin
+travel right carefully until x 17.5 limit 700
+wait 10
+bud right limit 300
+until ground limit 200
+travel right carefully until x 25.5 limit 2000
+avoid off
+travel right until x 30 limit 300
+avoid on
+hold right until x 32.8 limit 120
+hunt limit 900
+travel right carefully until x 42.6 limit 5000
+hunt limit 900
+climb right to row 2 limit 900
+travel right carefully until x 50.7 limit 2000
+wait 70
+expect tries = 3
+expect hearts >= 2
+shot statue-down

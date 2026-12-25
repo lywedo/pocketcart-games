@@ -1,0 +1,44 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Stage 3, the Clips and the Snips of columns 32 to 41: three on the floor, Tansy between them with the mustard tin.
+# Evergreen, so that she can stand among them. The limits are those of SPEC.md 7.7 for a crowd.
+crowd
+cheats pick-a-stage evergreen
+events 01 02 15
+until screen TITLE limit 300
+wait 30
+press right
+press right
+begin
+wait 20
+right until x 17.5 limit 700
+wait 10
+bud right limit 200
+until ground limit 90
+hold left until x 19.2 limit 60
+hold right for 2
+shoot 4
+wait 12
+avoid off
+hold right until x 23.5 limit 300
+until ground limit 90
+shoot 3
+fetch limit 200
+expect tin = 30
+avoid on
+hold right until x 27 limit 300
+jump full right
+avoid off
+hold right until x 32.8 limit 120
+shot coming
+jump full right
+hold right until x 36 limit 200
+until foes >= 3 limit 300
+expect tin = 30
+shot middle
+wait 60
+shot middle-later
+hold b for 40
+shot shoots-ahead
+hold left for 2
+hold left+b for 40
+shot shoots-back

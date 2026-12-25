@@ -1,0 +1,28 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# The Bellows Kite without a single leaf: one seed a jump from the ground. Slow, but no dead end.
+cheats pick-a-stage evergreen
+events 01 02 17 11 12
+until screen TITLE limit 300
+wait 30
+press right
+press down
+press start
+until screen ARENA limit 400
+until boss WARN limit 60
+avoid off
+hold right until x 5 limit 100
+wait 10
+press select
+repeat 12
+until boss SLACK or boss DOWN limit 600
+repeat 2
+hold a+right for 18
+hold a+b for 3
+hold a for 3
+until ground limit 60
+end
+until boss ATTACK or boss DOWN limit 100
+end
+until boss DOWN limit 100
+until screen RESULT limit 400
+wait 60

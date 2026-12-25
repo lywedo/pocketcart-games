@@ -1,0 +1,16 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Pick a stage: Right and Down on the title start a game at the boss gate of stage 2, before the whole Bellows Kite.
+cheats pick-a-stage
+events 01 02 17
+until screen TITLE limit 300
+wait 30
+press right
+press down
+press start
+until screen ARENA limit 400
+until boss WARN limit 60
+expect gate = 3
+expect boss-hp = 24
+expect hearts = 4
+expect tries = 3
+shot the-kite

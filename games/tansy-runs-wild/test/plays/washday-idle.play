@@ -1,0 +1,11 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Nothing is pressed: an enemy comes to her at the start.
+cheats pick-a-stage
+events 01 02
+until screen TITLE limit 300
+wait 30
+press right
+press start
+until screen PLAY limit 600
+until hearts < 4 limit 1200
+shot hurt

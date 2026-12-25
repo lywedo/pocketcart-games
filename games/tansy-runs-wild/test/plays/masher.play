@@ -1,0 +1,10 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Right and B held and A tapped every 40 frames do not climb the first wall: only the first seed of a press takes root.
+events 01 02
+until screen TITLE limit 300
+wait 30
+begin
+mash right+b a every 40 for 1500
+expect x < 24
+expect tries = 3
+shot still-below
