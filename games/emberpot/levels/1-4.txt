@@ -1,0 +1,36 @@
+; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+name   ON THE SLANT
+heat   1
+lumps  2
+paint  b
+tone   1
+face   left
+song   cobalt
+wave   C 1 0          ; of the two walls before the stand one is a mirror already, the other is not
+wave   B 2 120
+next
+wave   C 1 0
+wave   A 3 4          ; the ants need the pot at gate 3, so baked walls must take care of the crickets
+wave   A 3 20
+wave   A 3 20
+wave   A 3 20
+wave   C 2 60
+next
+wave   C 1 0
+wave   B 3 4
+wave   C 2 60
+wave   B 2 60
+wave   B 1 60
+map
+.....2........
+..............
+............\.
+..............
+........##....
+1.............
+.....W..SS....
+.....#.PSS....
+...........#..
+...#.......#..
+..\##........3
+..............

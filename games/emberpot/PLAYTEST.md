@@ -1,0 +1,47 @@
+# Playtests
+
+## Person playtest: not done yet
+
+All 18 stages are in the ROM, and only scripts have played them. No person has played the game or listened to it. This form is for the first play.
+
+| Date | Minutes played | Won or lost | Fun, 1 to 5 | Played again without being asked? |
+|---|---|---|---|---|
+| _pending_ | | | | |
+
+Three notes:
+
+1. _pending_
+2. _pending_
+3. _pending_
+
+Fun below 4 means another round on the design, not on the polish.
+
+### Questions no script can answer
+
+From `SPEC.md` section 9.3. They stay open until the owner has played, and never block a step.
+
+- Is "one shot bakes it" clear in the first 10 seconds, or annoying?
+- Is a stolen jar exciting, or unfair? Does anyone carry a jar without being told twice?
+- Can you tell the floor from the objects on a small phone, on all three dishes?
+- Can you name each enemy from two metres away?
+- Does the sound of a shot tire the ear after ten minutes?
+- Is the blinking in a crowd acceptable?
+- Does the Cat make people smile?
+- Did the player press Start again without being asked?
+
+## Decided by the lead
+
+One row for each stop of `SPEC.md` section 12.3: what was looked at, the decision and its reason.
+
+| Date | Step | Decision | Reason |
+|---|---|---|---|
+| 2026-12-25 | 0, two pictures | Passed, with two repairs | All eight enemies can be named in black except the mouse, which was redrawn. The pot was lost on the blue floor and got a lit, warm body |
+| 2026-12-25 | 1, marks 1 and 2 | Passed | In the pictures of `first-20` the beetle comes through the opened lane and is hit in it. A cricket's seed turns back at a baked wall and beats the cricket |
+| 2026-12-25 | 1, mark 3 | Passed after new stage data; the wall numbers stay | A strong scripted player keeps every jar with or without baking. A weak one keeps more with it, of 15 jars over five openings: 1-3 10 against 6, 1-4 14 against 12, 1-5 14 against 8, 2-2 14 against 10 |
+| 2026-12-25 | 1, holding B | Changed | Standing still and holding B won 1-1 with every jar. Now it costs a jar there and loses every later ordinary stage |
+| 2026-12-25 | 1, mark 4 | Passed | In 60 pictures, one a second, wet clay, baked wall, cracked wall and shards can be told apart. The gate arrow is small and easy to miss. It was drawn larger later |
+| 2026-12-25 | 2 to 5, three dishes, three Cat fights, ending | Passed | Every stage is won by the scripted strong player in all of its three plays. A weaker one loses all three in 2-4 and 3-6, and the weakest wins 2 of 10 in 3-3. Whether that is too hard is for a person to say |
+| 2026-12-25 | 5, stage 3-5 | Changed | The weakest player won 0 of 8, against 8 of 8 in 3-4. Its enemies now come with more time between them, and that player wins about half |
+| 2026-12-25 | 6, review | 14 repairs | Independent reviewers read all code and played scenes. Among the repairs: streams no longer carry the pot into walls, two jars can no longer stand in one place, a beaten Cat stays beaten, a pause no longer hides the pot |
+| 2026-12-25 | 6, the pot | Redrawn | Its wheels looked like shoes, which brought it near a known arcade character. It is now a stove with round wheels, a lid with glowing slots and a fire door |
+| 2026-12-25 | 6, all gates | Passed, waits for the owner's playtest | Every gate passes on PocketCart and every run in the Mesen emulator. In 160,000 frames of random play over all 18 stages no frame is late and nothing stops. The busiest frame of a built crowd takes 27,507 of 29,780 cycles |

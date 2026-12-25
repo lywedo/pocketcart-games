@@ -1,0 +1,36 @@
+; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+name   EYES IN THE DARK
+heat   5
+lumps  5
+paint  cat
+face   up
+song   cat
+cat    3
+wave   A 1 0
+wave   A 1 20
+wave   A 1 20
+next
+wave   B 2 0
+wave   A 1 20
+wave   A 1 20
+next
+wave   O 1 0
+wave   B 2 40
+next
+wave   C 2 0
+wave   A 1 20
+wave   A 1 20
+wave   A 1 20
+map
+..............
+..............
+..............
+...........#..
+1..#.......#..
+...#..........
+......##......
+.............2
+.......SS.....
+..#....SS.....
+..##..P...##..
+..............

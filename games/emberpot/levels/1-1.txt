@@ -1,0 +1,30 @@
+; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+name   FIRST FIRING
+heat   0
+lumps  1
+paint  a
+tone   0
+face   left
+song   cobalt
+wave   B 1 240        ; enemy, gate, frames after the entry before (0: the heat's own gap)
+next
+wave   B 1 0
+wave   B 2 120        ; behind a pot that only looks down the lane
+next
+wave   C 2 0
+wave   A 1 180
+wave   A 1 20
+wave   A 1 20
+map
+..........2...
+..............
+..............
+..........W...
+.........#.#..
+..#####.......
+1.....#P..SS..
+..#####...SS..
+..............
+...##.....#...
+....#....##...
+..............

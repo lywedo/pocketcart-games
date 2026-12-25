@@ -1,0 +1,37 @@
+; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+name   WOUND TIGHT
+heat   2
+lumps  3
+glaze  black
+paint  a
+tone   1
+face   right
+song   celadon
+wave   M 1 240         ; a mouse bursts through wet clay and stops dead at porcelain: bake the two plugs in time
+wave   M 2 60
+next
+wave   M 2 0
+wave   A 2 4
+wave   A 2 20
+wave   A 2 20
+wave   M 1 20
+wave   A 2 20
+next
+wave   M 2 0
+wave   B 1 4
+wave   M 1 20
+wave   B 1 60
+wave   M 2 40
+map
+..........W.1.
+..p.......W...
+..........W...
+.......P..#...
+..........W...
+.....SS...W...
+.....SS...W...
+..........W...
+..............
+WW.WWWWW#WWWWW
+..............
+........2.....

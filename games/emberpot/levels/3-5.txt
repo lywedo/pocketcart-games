@@ -1,0 +1,48 @@
+; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+name   NINE VENTS
+heat   6
+lumps  4
+glaze  black ice
+vents  rows
+paint  c
+tone   0
+face   up
+song   road
+wave   F 1 0          ; frogs and moths come over the room, so the four wet plugs have to be baked in between
+wave   O 4 48
+wave   F 3 64
+wave   O 1 48
+wave   O 3 64
+wave   F 2 64
+wave   O 4 48
+next
+wave   K 3 0
+wave   A 1 20
+wave   A 4 20
+wave   A 2 20
+wave   K 4 40
+wave   A 3 40
+next
+wave   B 1 0          ; from all four gates in turn: open plugs lose the jars here
+wave   B 4 20
+wave   B 3 20
+wave   F 2 20
+wave   B 2 40
+wave   K 1 40
+wave   C 4 40
+wave   F 3 40
+wave   C 1 40
+wave   C 4 40
+map
+.......1......
+..............
+o#....o..#.o..
+.p............
+...WWWW#WW....
+4..#.....W....
+o.oW..SS.W..o.
+...W..SS.#...3
+...W..P..W....
+...WWWW#WW....
+o#...o...o.#..
+.......2.....p

@@ -1,0 +1,44 @@
+; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+name   LOTUS GATE
+heat   4
+lumps  3
+glaze  moon
+paint  c
+tone   0
+face   right
+song   celadon
+wave   M 3 0
+wave   O 1 40
+wave   M 2 60
+wave   O 1 40
+wave   M 3 60
+next
+wave   S 3 0
+wave   C 1 120
+wave   S 2 120
+wave   C 2 160
+next
+wave   B 1 0
+wave   B 2 60
+wave   A 3 60
+wave   A 3 32
+wave   A 3 32
+wave   M 3 80
+wave   B 1 80
+wave   M 2 60
+wave   A 3 60
+wave   B 2 80
+wave   M 3 80
+map
+...........1..
+..p...........
+..............
+#W>>>>>>>W####
+..............
+...SS.P.......
+...SS.........
+.............3
+..............
+#W###<<<<<<<W#
+..............
+..........2...

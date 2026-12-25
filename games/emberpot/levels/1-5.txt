@@ -1,0 +1,42 @@
+; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+name   THE CARP POOL
+heat   2
+lumps  3
+glaze  red
+paint  c
+tone   0
+face   up
+song   cobalt
+wave   B 4 0
+wave   B 1 40
+wave   B 3 60
+next
+wave   O 1 0
+wave   A 2 4
+wave   A 2 20
+wave   A 2 20
+wave   O 4 40
+wave   A 2 40
+wave   O 1 40
+next
+wave   C 1 0
+wave   B 4 4
+wave   B 3 60
+wave   A 2 40
+wave   A 2 20
+wave   A 2 20
+wave   C 4 60
+wave   B 1 60
+map
+...1..........
+..........#...
+..#.......p...
+..............
+..............
+..............
+..............
+......P.......
+4.............
+...#..SS..#..3
+...#..SS..#...
+............2.

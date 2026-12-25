@@ -1,0 +1,45 @@
+; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+name   CRAB ROAD
+heat   5
+lumps  4
+glaze  red moon
+paint  b
+tone   1
+face   left
+song   road
+wave   B 1 0
+wave   A 2 40
+wave   A 2 20
+wave   A 2 20
+wave   B 1 40
+wave   B 2 60
+wave   A 1 40
+wave   B 1 60
+next
+wave   B 2 0
+wave   K 1 60
+wave   B 2 60
+wave   B 1 60
+next
+wave   M 1 0
+wave   K 2 60
+wave   A 1 40
+wave   A 1 20
+wave   A 1 20
+wave   M 2 60
+wave   K 1 92
+wave   A 2 40
+wave   M 1 60
+map
+...2..........
+1.............
+TTTTTTTTWW#...
+..........p...
+..............
+.....##.......
+........#.....
+...p..........
+...#WWTTTTTTTT
+..............
+.........P.SS.
+...........SS.

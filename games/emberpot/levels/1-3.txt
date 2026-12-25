@@ -1,0 +1,36 @@
+; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+name   LAMP MOTHS
+heat   1
+lumps  2
+paint  b
+tone   0
+face   right
+song   cobalt
+wave   O 1 180         ; the pot looks at the door, and the first danger comes over the wall behind it
+wave   O 1 120
+next
+wave   B 2 0
+wave   O 1 40
+wave   B 2 40
+wave   O 1 60
+next
+wave   A 2 0
+wave   O 1 20
+wave   A 2 4
+wave   A 2 20
+wave   O 1 20
+wave   A 2 4
+wave   O 1 40
+map
+...1..........
+..............
+..............
+WWWWWWW.......
+..SS..W...#...
+..SS..W..##...
+...P.........2
+......W.......
+......W..#....
+WWWWWWW..##...
+..............
+..............

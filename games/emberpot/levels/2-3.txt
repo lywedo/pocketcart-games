@@ -1,0 +1,39 @@
+; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+name   RING OF WATER
+heat   3
+lumps  2
+glaze  red ice        ; the first glaze pot in reading order, then the second
+paint  b
+tone   0
+face   up
+song   celadon
+wave   B 1 0
+wave   B 4 0
+wave   B 2 60
+next
+wave   S 3 0
+wave   A 2 60
+wave   A 2 20
+wave   A 2 20
+wave   A 4 60
+wave   A 4 20
+next
+wave   M 1 0
+wave   B 2 100
+wave   M 4 100
+wave   B 3 100
+wave   M 3 100
+wave   B 1 100
+map
+......1.......
+..##......##..
+..#..>>>>..#..
+.....^..v.....
+.p...^..v...p.
+2....^SSv....3
+.....^SSv.....
+..#..^..v..#..
+..#..^..v..#..
+..#..^<<<..#..
+..##......##..
+....P..4......

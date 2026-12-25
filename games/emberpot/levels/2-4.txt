@@ -1,0 +1,38 @@
+; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+name   SLOW AND SURE
+heat   3
+lumps  3
+glaze  ice
+paint  b
+tone   1
+face   up
+song   celadon
+wave   S 1 0          ; the way of the snail runs along the rim: wait for it at the open end
+wave   S 2 60
+next
+wave   S 2 0
+wave   A 3 100
+wave   A 3 40
+wave   A 3 40
+wave   S 1 120
+wave   A 3 60
+wave   A 3 40
+next
+wave   S 1 0
+wave   S 2 100
+wave   C 3 140
+wave   S 1 180
+wave   C 3 140
+map
+1.............
+..WWWWW.......
+WW............
+.............3
+...p......##..
+......SS..#...
+......SS......
+.......P......
+..##..........
+WW.#..........
+..WWWWWWW.....
+2.............

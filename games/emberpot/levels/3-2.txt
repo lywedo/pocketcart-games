@@ -1,0 +1,38 @@
+; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+name   TIN FROGS
+heat   4
+lumps  4
+glaze  ice
+paint  a
+tone   1
+face   down
+song   road
+wave   F 1 60
+wave   F 2 120
+next
+wave   F 2 0
+wave   A 1 4
+wave   A 1 20
+wave   A 1 20
+wave   F 1 60
+wave   A 1 20
+wave   A 1 20
+next
+wave   F 1 0
+wave   C 2 4
+wave   F 2 60
+wave   C 1 92
+wave   F 1 60
+map
+..........1...
+..............
+.#W##.........
+.#....W.......
+.#....#..###..
+.#.SS.#..#p#..
+.W.SS.#..#.#..
+.#..P.#.......
+.#....#.......
+.##W#.........
+..............
+.........2....

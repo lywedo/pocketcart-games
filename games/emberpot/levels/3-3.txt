@@ -1,0 +1,35 @@
+; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+name   THE BRICKYARD
+heat   5
+lumps  2
+paint  b
+tone   0
+face   up
+song   road
+wave   C 1 0
+wave   C 2 92
+wave   C 3 92
+next
+wave   M 2 0
+wave   B 1 4
+wave   M 3 60
+wave   B 1 60
+next
+wave   S 1 0
+wave   C 2 4
+wave   C 3 60
+wave   S 2 60
+wave   C 1 92
+map
+......1.......
+..............
+.TT..TT..TT./.
+..............
+..............
+2..T......T...
+...T..SS..T...
+......SS......
+.\....P.....\.
+.............3
+..TT..##..TT..
+......./......

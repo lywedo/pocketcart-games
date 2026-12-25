@@ -1,0 +1,35 @@
+; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+name   THE TAIL
+heat   3
+lumps  4
+paint  cat
+face   up
+song   cat
+cat    2
+wave   A 1 0
+wave   A 1 20
+wave   A 1 20
+next
+wave   O 2 0
+wave   A 2 20
+wave   A 2 20
+next
+wave   B 1 0
+wave   A 2 20
+wave   A 2 20
+next
+wave   B 2 0
+wave   O 1 40
+map
+....1.........
+..............
+.........##...
+.#.......##...
+.#............
+....SS........
+....SS.....#..
+.......P...#..
+..............
+..##..........
+..##..........
+.........2....
