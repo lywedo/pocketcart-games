@@ -44,6 +44,9 @@
 #define GFX_NT_FAR_BANK          0
 #define GFX_STAGE_CYCLES         2
 #define GFX_TITLE_CYCLES         2
+#define GFX_TITLE_LIVE_BYTES     218
+#define GFX_TITLE_LIVE_BANDS     6
+#define GFX_TITLE_LIVE_CYCLES    3
 #define GFX_WORLD_X0             32
 #define GFX_DECK_LINE0           120
 #define GFX_DECK_W0              96
@@ -85,6 +88,8 @@ extern const unsigned char gfx_title_bands[];
 /* Packed screens in far bank GFX_NT_FAR_BANK: 960 tiles and 64 attribute bytes each. */
 extern const unsigned char gfx_nt_title_a[], gfx_nt_title_b[];
 extern const unsigned char gfx_pal_title[32];
+/* The title where solids are live, in the same bank: its left screen, and the start of a scene block with the rest. */
+extern const unsigned char gfx_nt_title_live[], gfx_title_live[GFX_TITLE_LIVE_BYTES];
 /* Each cycle: palette, steps, frames per step, then three colours a step. */
 extern const unsigned char * const gfx_title_cycles[];
 extern const unsigned char gfx_big_top[64], gfx_big_bot[64];

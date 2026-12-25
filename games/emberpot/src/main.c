@@ -47,6 +47,7 @@ static void game_run(void) {
 
 void main(void) {
     snd_init();
+    live = live_ready();
     for (;;) {
         stage = 0;
         title_run();

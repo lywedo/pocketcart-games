@@ -39,7 +39,7 @@ const MOTIFS = [0x5e, 0x7d];
 const PLAIN = 0x7e;
 const LIVE_RIM = [0x80, 0x8f];
 const READY = 0x90;
-const FIRST_CAT_TILE = 0x88;
+export const FIRST_CAT_TILE = 0x88;
 const SPARE = [0x4e, 0x5d];
 const NOT_WITH_CAT = ["rawPot", "warmPot", "slantA", "slantB"];
 const MOVING = 0x94;
@@ -84,6 +84,11 @@ class Bank {
     return number;
   }
 
+  /** A tile that nothing else may share: a solid takes its place. */
+  own(number, frames) {
+    this.tiles.set(number, frames);
+  }
+
   add(range, frames) {
     const known = this.find(frames);
     if (known !== undefined) return known;
@@ -106,7 +111,8 @@ class Bank {
 
 const quarters = (paper, x = 0, y = 0) => [[0, 0], [TILE, 0], [0, TILE], [TILE, TILE]].map(([i, j]) => paper.tile(x + i, y + j));
 
-/** spec.cat: one paper for each pose, 16 blocks side by side. spec.paint gives the field, 224 by 192, for a frame. */
+// spec.cat: one paper for each pose, 16 blocks side by side. spec.paint gives the field, 224 by 192, for a frame.
+// spec.box: the blocks of the paw or the tail, whose tiles lie row by row so that one solid can take their place.
 export function makePicture(spec) {
   const [above, below] = spec.frames;
   const solid = new Bank("slot 0", 1);
@@ -158,12 +164,23 @@ export function makePicture(spec) {
   }
   // The eyes stand in field row 1 only, so the lower half keeps their room for its painting.
   let eyeTiles = 0;
+  const box = { first: next, count: 0 };
   if (spec.cat) {
     const known = new Map();
+    const { from, columns, rows } = spec.box;
+    box.count = columns * rows * 4;
+    next += box.count;
     for (let n = 0; n < 16; n++) {
       const cut = spec.cat.map((paper) => quarters(paper, n * CELL, 0));
       block(FIRST_CAT + n, [0, 1, 2, 3].map((i) => {
         const tiles = cut.map((four) => four[i]);
+        const [row, column] = [Math.floor((n - from) / columns), (n - from) % columns];
+        if (row >= 0 && row < rows && n >= from) {
+          const number = box.first + (row * 2 + (i >> 1)) * columns * 2 + column * 2 + (i & 1);
+          upper.own(number, turn(tiles, above));
+          lower.own(number, turn(tiles, below));
+          return number;
+        }
         const found = solid.find([tiles[0]]);
         if (same(tiles) && found !== undefined) return found;
         const key = keyOf(tiles);
@@ -247,7 +264,7 @@ export function makePicture(spec) {
   if (firstArt + blockOf.size > BLOCKS) problems.push(`${blockOf.size} floor blocks, room for ${BLOCKS - firstArt}`);
   return {
     id: spec.id, frames: spec.frames, hold: spec.hold ?? 12, solid, upper, lower, hud: hud.tiles, names, attributes,
-    blockTile, blockPal, under, cat: Boolean(spec.cat), problems: problems.map((p) => `${spec.id}: ${p}`),
+    blockTile, blockPal, under, box, cat: Boolean(spec.cat), problems: problems.map((p) => `${spec.id}: ${p}`),
     report: [solid.report(), upper.report(), lower.report(), `${blockOf.size} floor blocks`],
   };
 }

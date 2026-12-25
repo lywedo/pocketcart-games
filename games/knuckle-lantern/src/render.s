@@ -5,8 +5,8 @@
 ; OAM is split into classes so that what is drawn on top can differ from what is dropped first.
 
 .export _rnd_draw, _phys_move, _phys_x, _fx_step, _rnd8, _rng
-.export draw_parts, place, bk
-.exportzp ptr, pal, flp, hitp, oamp, oend, ax, ay, lim, zone, own_ax, own_zone, own_oam
+.export draw_parts, place, bk, start, ends, more, use_slots
+.exportzp ptr, pal, flp, oamp, oend, ax, ay, lim, zone, own_ax, own_zone, own_oam, region, lost
 .export R_CORE : absolute
 
 .import _pc_oam
@@ -16,8 +16,9 @@
 .import _fxt_life, _fxt_base, _fxt_shift, _fxt_mask, _fxt_grav
 .import _rnd_shadow
 .import scn_row
-.import wpn_held, wpn_loose, wpn_back
+.import wpn_held, wpn_loose, wpn_back, arm_room
 .import post_draw, keep_draw, limbs
+.import _live_on, prop, crumble, crowd, broken, broken_x, broken_y
 .importzp scn_off, _f_wpn, _scn_travel
 
 .include "gfx_title.inc"
@@ -27,6 +28,8 @@ NFX     = 15
 RA_FLIP = $40
 RA_HIDE = $20
 FL_LOW  = $04
+FL_LIVE = $08
+FR_SWING = 37                   ; as in gfx_spr.h
 E_BLAST = 13                    ; as in game.h
 E_BOMB  = 19
 OAM    = _pc_oam
@@ -35,7 +38,10 @@ OAM    = _pc_oam
 R_HIT   = 0
 R_LIMB  = 14*4
 R_CORE  = 20*4
-WP_ROOM = 3*4
+HIT     = 0
+LIMB    = 1
+MAIN    = 2
+EXTRA   = 4*4
 
 .segment "ZEROPAGE"
 ptr:    .res 2
@@ -51,13 +57,16 @@ ax:     .res 1
 ay:     .res 1
 lim:    .res 1
 idx:    .res 1
-zone:   .res 1                  ; $00: no part can leave the picture. $40: near its left edge. $C0: near its right
+want:   .res 1                  ; the kind of effect being drawn: 0 or FL_LOW
+zone:  .res 1                  ; $00: no part can leave the picture. $40: near its left edge. $C0: near its right
 own_ax:   .res NF               ; where each fighter was drawn, for the weapon in its hand
 own_zone: .res NF
 own_oam:  .res NF
-hitp:   .res 1                  ; the next free HIT slot: a weapon that swings comes before the effects
+region: .res 1                  ; which of the classes oamp is in; $80: the slots end where they end
+lost:   .res 1                  ; the bucket of the last sprite in this frame that found its lines full
 
 NBK     = 131
+EMPTY   = 128-8                 ; a bucket with no sprite: the eighth makes it negative
 EDGE    = 32                    ; no part may start further than this from its object's anchor
 
 .segment "XBSS"
@@ -65,7 +74,6 @@ bk:    .res NBK
 ord:    .res NF
 nord:   .res 1
 oi:     .res 1
-want:   .res 1
 lb_x:   .res 8
 lb_y:   .res 8
 lb_t:   .res 8
@@ -75,7 +83,8 @@ hdx:    .res 1
 hdy:    .res 1
 mood:   .res 1
 bptr:   .res 2
-lowp:   .res 1
+start:  .res 3                  ; the first free slot of HIT, LIMB and MAIN
+hits:   .res 1                  ; not 0: a live solid takes more of the slots of the hit effects than a flat one
 bax:    .res 1
 bay:    .res 1
 tmp:    .res 1
@@ -87,12 +96,11 @@ _rng:   .res 2
 ; near an edge, a part whose x lands in the other half of the screen has left the picture.
 ; A part outside the body's middle 16 pixels is a limb: dropped before any body part.
 .macro PARTLOOP flipped, limbs, edge
-    .local loop, skip0, skip1, next, full, limb
+    .local loop, skip0, skip1, skip, next, full, limb
 loop:
     lda (ptr),y
 .if limbs
     tax
-    clc
     adc #16
     cmp #24
     bcs limb
@@ -101,11 +109,9 @@ loop:
   .endif
 .endif
 .if flipped
-    lda axb
-    sec
+    lda axb                     ; one more than the place: the carry is always clear up here
     sbc (ptr),y
 .else
-    clc
     adc axb
 .endif
     sta tx
@@ -125,8 +131,7 @@ loop:
     ora bk+1,x
     ora bk+2,x
     ora bk+3,x
-    and #8
-    bne skip1
+    bmi skip1
     inc bk,x
     inc bk+1,x
     inc bk+2,x
@@ -150,8 +155,7 @@ loop:
     sta OAM+3,x
     iny
     txa
-    clc
-    adc #4
+    adc #4-1                    ; the sbc left the carry set, for nothing gets into bucket 0
     sta oamp
     cmp oend
     beq full
@@ -160,9 +164,14 @@ next:
     bne loop
 full:
     rts
+.if edge
 skip0:
     iny
+    bne skip
+.endif
 skip1:
+    stx lost
+skip:
     iny
     iny
     iny
@@ -185,7 +194,7 @@ limb:
     bcs drop
 .if flipped
     lda axb
-    sec
+    clc
     sbc (ptr),y
 .else
     lda (ptr),y
@@ -227,17 +236,22 @@ drop1:
     rts
 .endmacro
 
+; Two loops to a page, which this segment starts: a branch into another page takes a cycle more.
+.segment "LOWCODE"
 parts_r:    PARTLOOP 0, 0, 0
 parts_l:    PARTLOOP 1, 0, 0
+defer_r:    DEFER 0
+.res <(parts_r - *)
 parts_rl:   PARTLOOP 0, 1, 0
 parts_ll:   PARTLOOP 1, 1, 0
+    .assert <parts_r = 0 && <parts_rl = 0, error, "the loops of render.s must start a page"
+defer_l:    DEFER 1
 edge_r:     PARTLOOP 0, 0, 1
 edge_l:     PARTLOOP 1, 0, 1
 edge_rl:    PARTLOOP 0, 1, 1
 edge_ll:    PARTLOOP 1, 1, 1
-defer_r:    DEFER 0
-defer_l:    DEFER 1
 
+.segment "CODE"
 ; A = an object's x on the ground, Y = the scanline of its feet: sets ax and zone. Changes A and Y.
 place:
     sta zone
@@ -266,7 +280,7 @@ place:
 
 draw_parts:
     lda (ptr),y
-    beq @none
+    beq no_parts
     asl a
     asl a
     sta cnt
@@ -277,10 +291,12 @@ draw_parts:
     sta cnt
     lda oamp
     cmp oend
-    beq @none
+    beq no_parts
+rest_of_parts:
     lda ay
     eor #$80
     sta ayb
+    clc
     lda flp
     bne @left
     lda ax
@@ -300,9 +316,9 @@ draw_parts:
     jmp edge_rl
 @left:
     lda ax
-    sec
-    sbc #8
+    sbc #6                      ; the carry is clear: ax - 8, and the one more
     sta axb
+    clc
     bit zone
     bvs @edge_l
     bit lim
@@ -316,7 +332,7 @@ draw_parts:
     jmp edge_l
 @edge_ll:
     jmp edge_ll
-@none:
+no_parts:
     rts
 
 draw_fighter:
@@ -422,11 +438,17 @@ draw_fighter:
     ldx idx
     lda _f_wpn,x
     beq @bare
+    lda _live_on
+    beq @keep
+    lda _f_frame,x              ; a live one that swings goes in front of everybody
+    cmp #FR_SWING
+    beq @bare
+@keep:
     lda oamp
     sta own_oam,x
     beq @bare
     clc
-    adc #WP_ROOM
+    adc arm_room
     bcc @kept
     lda #0
 @kept:
@@ -448,8 +470,7 @@ emit_limbs:
     ora bk+1,x
     ora bk+2,x
     ora bk+3,x
-    and #8
-    bne @next
+    bmi @lost
     inc bk,x
     inc bk+1,x
     inc bk+2,x
@@ -472,6 +493,10 @@ emit_limbs:
     cmp #R_CORE
     beq @done
 @next:
+    iny
+    bne @l
+@lost:
+    stx lost
     iny
     bne @l
 @done:
@@ -502,8 +527,11 @@ draw_fx:
     lda _fx_x,x
     jsr place
     lda _fx_fl,x
-    and #$83                    ; bit 7 turns the parts upside down
+    and #$83|FL_LIVE            ; bit 7 turns the parts upside down
     sta pal
+    and #FL_LIVE
+    bne @solid
+@flat:
     lda _fx_fl,x
     and #RA_FLIP
     sta flp
@@ -511,9 +539,10 @@ draw_fx:
     sta lim
     tay
     jsr draw_parts
+@drawn:
     lda oamp
     cmp oend
-    beq @done
+    beq @full
 @next:
     ldx idx
 @skip:
@@ -522,6 +551,87 @@ draw_fx:
     bne @e
 @done:
     rts
+@full:
+    jsr more
+    bcs @done
+    cpy cnt
+    beq @whole
+    jsr rest_of_parts
+@whole:
+    lda want                    ; more hit effects than these would take too long
+    bne @drawn
+    rts
+@solid:
+    eor pal
+    sta pal
+    lda _live_on
+    beq @flat
+    inc hits
+    txa
+    tay
+    jsr prop
+    ldx idx
+    bcs @flat
+    sty cnt                     ; put has seen to its slots itself
+    bcc @drawn
+
+; X = HIT, LIMB or MAIN: the next sprites go there, from its first free slot on. Keeps Y.
+use_slots:
+    stx region
+    lda start,x
+    sta oamp
+    lda ends,x
+    sta oend
+    rts
+
+keep_slots:
+    ldx region
+    lda oamp
+    sta start,x
+    rts
+
+; Once oamp has reached oend: goes on in what the classes before it left over. C = 1: nothing is left. Keeps Y.
+; From HIT it goes on behind the fighters, with the few slots that a live solid takes more than a flat one.
+more:
+    lda _live_on
+    beq @none
+    lda _scn_travel             ; a walk leaves no time for more
+    bne @none
+    ldx region
+    bmi @none
+    lda oend
+    sta start,x
+    dex
+    bpl @next
+    lda hits
+    beq @none
+    lda #0
+    sta hits
+    ldx #MAIN
+    jsr use_slots
+    lda oamp
+    beq @none
+    clc
+    adc #EXTRA
+    bcs @some
+    sta oend
+@some:
+    clc
+    rts
+@next:
+    jsr use_slots
+    cmp oamp
+    beq more
+    clc
+    rts
+@none:
+    sec
+    rts
+
+.segment "RODATA"
+ends:
+    .byte R_LIMB, R_CORE, 0
+.segment "CODE"
 
 draw_shadows:
     ldx #0
@@ -589,15 +699,18 @@ _rnd_draw:
 .repeat 64, I
     sta OAM+I*4
 .endrep
+    sta lost
 ; On a walk the post is counted here, all of it at once: it covers the same lines wherever it is.
-    ldx #0
-    ldy #0
+    lda #0
+    sta nlb
+    ldx #EMPTY
+    ldy #EMPTY
     lda _scn_travel
     beq @count
-    ldx #PP_HEAD_WIDE
-    ldy #1
+    ldx #EMPTY+PP_HEAD_WIDE
+    ldy #EMPTY+1
 @count:
-    lda #0
+    lda #EMPTY
 .repeat NBK, I
   .if I >= PP_HEAD_TOP / 2 && I < PP_HEAD_END / 2
     stx bk+I
@@ -607,7 +720,7 @@ _rnd_draw:
     sta bk+I
   .endif
 .endrep
-    sta nlb
+    asl bk                      ; full for good: a sprite there would be above the picture
     ldx #0
     ldy #0
 @col:
@@ -648,28 +761,48 @@ _rnd_draw:
 ; Hit effects claim line budget before limbs: a spark that lands where a fist was beats the fist.
 @limbs:
     lda oamp
-    sta lowp
+    sta start+MAIN
     lda #R_HIT
-    sta hitp
+    sta start+HIT
+    .assert R_HIT = 0, error, "no live solid is drawn yet"
+    sta hits
+    lda #R_CORE
+    sta start+LIMB
     jsr wpn_held
-    lda hitp
-    sta oamp
-    lda #R_LIMB
-    sta oend
+    ldx #HIT
+    jsr use_slots
     lda #0
     jsr draw_fx
-    jsr emit_limbs
-    lda #R_CORE
-    sta oend
-    jsr wpn_loose
-    lda lowp
-    sta oamp
+    jsr keep_slots
     lda #0
-    sta oend
+    sta hits
+    jsr emit_limbs
+    lda oamp
+    sta start+LIMB
+    jsr wpn_loose
+    ldx #MAIN
+    jsr use_slots
     jsr draw_shadows
+    jsr keep_slots
     jsr wpn_back
+    ldx #MAIN
+    jsr use_slots
     lda #FL_LOW
     jsr draw_fx
+    lda _live_on
+    beq @keep
+    lda broken
+    beq @whole
+    ldy broken_y
+    sty ay
+    lda broken_x
+    jsr place
+    lda #$80                    ; dust has only the slots that are left in MAIN
+    sta region
+    jsr crumble
+@whole:
+    jsr crowd
+@keep:
     jmp keep_draw
 
 ; Velocities stay under 7 px a frame, so sixteenths plus velocity never overflow a signed byte.
@@ -680,19 +813,19 @@ _rnd_draw:
     tay
     and #$0f
     sta sub,x
-    tya
-    cmp #$80
-    ror a
-    cmp #$80
-    ror a
-    cmp #$80
-    ror a
-    cmp #$80
-    ror a
+    lda whole,y
     clc
     adc pos,x
     sta pos,x
 .endmacro
+
+.segment "RODATA"
+; A signed number of sixteenths, in whole pixels.
+whole:
+.repeat 256, I
+    .byte (I >> 4) | (I / $80) * $f0
+.endrep
+.segment "CODE"
 
 _phys_move:
     tax

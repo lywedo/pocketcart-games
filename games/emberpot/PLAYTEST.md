@@ -29,6 +29,14 @@ From `SPEC.md` section 9.3. They stay open until the owner has played, and never
 - Does the Cat make people smile?
 - Did the player press Start again without being asked?
 
+New with the solids of 1.1, on PocketCart:
+
+- Can you still tell the enemies apart at a glance, now that they turn?
+- Does the pot show clearly which way it will fire?
+- Do the solids and the flat ant, cricket, moth and mouse look like one game?
+- Does the Cat's paw look heavy when it lands?
+- Does the picture stay smooth on your own phone, also in a full stage?
+
 ## Decided by the lead
 
 One row for each stop of `SPEC.md` section 12.3: what was looked at, the decision and its reason.
@@ -47,3 +55,12 @@ One row for each stop of `SPEC.md` section 12.3: what was looked at, the decisio
 | 2026-12-25 | 6, all gates | Passed, waits for the owner's playtest | Every gate passes on PocketCart and every run in the Mesen emulator. In 160,000 frames of random play over all 18 stages no frame is late and nothing stops. The busiest frame of a built crowd takes 27,507 of 29,780 cycles |
 | 2026-12-25 | Check before the release | One repair | Above 19 the hit counter of a Cat fight showed a broken digit, and no gate saw it. It was repaired and every gate was run again |
 | 2026-12-25 | Release of 1.0 | Released | lywedo asked for it before the playtest, which stays open |
+| 2026-12-26 | 1.1, the title | Passed | On PocketCart the big stove turns on the plate, beside the name, and answers the buttons |
+| 2026-12-26 | 1.1, what becomes solid in play | Pot, beetle, shellback, frog, pincer | They read well while they turn. The mouse stays flat after four tries, the ant and the cricket are too small and thin. A jar, an ember, a seed and a lump are 8 pixels wide, and nobody can see them turn |
+| 2026-12-26 | 1.1, shellback, frog and moth | Drawn again and compared with the flat ones at real size on all three dishes | The first solids of these three were yellow blobs. The shellback now shows its side with a coiled shell and is clearer than the flat one. The frog faces the player and reads as well as the flat one, and it can also squat, stretch and lean. The moth is clearer flat, so it is a solid only in its fall |
+| 2026-12-26 | 1.1, the pincer | It faces the player | A crab walks sideways, so it only sways, and its claws open and close |
+| 2026-12-26 | 1.1, the Cat | Paw and tail are solid | They are the largest things in the game. The arm behind the paw stays part of the flat picture |
+| 2026-12-26 | 1.1, cards | One large solid on the stage card, the result and the lost card | The dish cards have no room for one in their tiles |
+| 2026-12-26 | 1.1, the enemies on the stage cards | Five large models of their own | The small ones at double size were lost in the picture. The new ones are 48 to 60 pixels wide, like the paw, with wings, a coil, eyes and claws that move |
+| 2026-12-26 | 1.1, other emulators | Nothing changes | Without PocketCart's chip the 40 recorded runs of 1.0 give the same events and the same pictures, except for one pixel in 5 of 89,724. All 45 runs of 1.1 are fine in the Mesen emulator |
+| 2026-12-26 | 1.1, all gates | Passed, waits for a person | 550 gates pass on a local PocketCart with the chip. The busiest frame of a built crowd takes 28,328 of 29,780 cycles. Nobody has played it on a phone yet |

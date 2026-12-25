@@ -1,0 +1,12 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# She waits until she turns to you, then beats a Snips, which flies off. The camera has not moved yet.
+events 01 02
+until screen TITLE limit 300
+wait 30
+begin
+wait 60
+look 40,150,36,44 least 5 for 130
+until foe-gap < 72 limit 300
+hold b until snips beaten limit 200
+look 88,112,72,72 least 16 for 24
+shot snips-flies

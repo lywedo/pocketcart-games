@@ -38,7 +38,8 @@ credit:         .res 1
 row_end:        .res 1
 changed:        .res 1
 
-.segment "XBSS"
+; Nothing here is needed between two stages: cards run code in this memory, and path_build_now makes it all again.
+.segment "XPATH"
 _path_home:     .res CELLS
 _path_exit:     .res CELLS
 guard:          .res 16         ; the rows above and below the field: always NO_WAY

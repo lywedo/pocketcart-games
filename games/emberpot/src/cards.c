@@ -18,6 +18,8 @@
 #define RESULT_LAST  130
 #define RESULT_STEPS (JARS + 3)
 #define CARRY_STAGE  2
+#define WIDE_LINE    6
+#define WIDE_FROM    22
 
 #define ANY_KEY (PAD_START | PAD_A | PAD_B)
 
@@ -62,7 +64,7 @@ unsigned char gold_rims;
 
 #pragma bss-name (push, "XBSS")
 static char line[WIDE + 1];
-static unsigned char x, y, i, n, c;
+static unsigned char x, y, i, n, c, at_x;
 static unsigned char box[BOXES];
 static unsigned int best, wait, code, points;
 static unsigned char now, skip, kinds_seen;
@@ -74,12 +76,16 @@ static const unsigned char symbol[SYMBOLS] = {
     ICON_JAR, ICON_LUMP, ICON_GLAZE_RED, ICON_GLAZE_ICE, ICON_GLAZE_MOON, ICON_WAVE_NOW, ICON_ARROW_UP, ICON_PAW
 };
 
-/* line goes to x, y, with the picture on or off. */
+/* line goes to x, y, with the picture on or off. Beside a large solid only the widest lines keep their place. */
 static void show(void) {
+    at_x = x;
+    if (card_aside && y != WIDE_LINE && y < WIDE_FROM) {
+        at_x += card_aside;
+    }
     if (pc_ppu_mask) {
-        pc_put(x, y, line);
+        pc_put(at_x, y, line);
     } else {
-        pc_text(x, y, line);
+        pc_text(at_x, y, line);
     }
 }
 
@@ -279,7 +285,7 @@ void title_run(void) {
                 } else if (c & PAD_LEFT && stage) {
                     --stage;
                 }
-                y = 14;
+                y = live ? 27 : 14;
                 show_number();
             }
         } while (!(c & (PAD_START | PAD_SELECT)));

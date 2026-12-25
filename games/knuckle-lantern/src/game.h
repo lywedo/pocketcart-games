@@ -15,6 +15,7 @@
 #define RA_HIDE 0x20
 #define RA_FLIPV 0x80
 #define FL_LOW 0x04
+#define FL_LIVE 0x08
 #define NONE 0xff
 
 #define X_MIN 24

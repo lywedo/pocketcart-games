@@ -4,10 +4,11 @@
 
 .include "chr.inc"
 .include "gfx_title.inc"
+.include "live.inc"
 
-.export post_draw, keep_draw, limbs
+.export post_draw, keep_draw, limbs, keep_lift, keep_turn
 .export _post_open, _keep_open, _keep_close
-.import R_CORE, bk, sway, pc_far_move
+.import R_CORE, bk, sway, pc_far_move, _live, _live_on, solid_left, solid_drop
 .import _pc_oam, _pc_pal, _pc_chr_slot, _stage
 .import ps_from, ps_x, ps_y, ps_tile, ps_attr, ps_pole, ps_cols, kp_x, kp_count, kp_views
 .importzp oamp, ax, _scn_travel, _pc_pal_dirty
@@ -218,6 +219,8 @@ post_draw:
     bcc @bare
 
 @seen:
+    lda _live_on
+    bne live_head
     lda tmp2
     eor #$ff
     sta ptr3                    ; $ff: mirrored, for from the middle one sees the side that looks there
@@ -265,6 +268,9 @@ post_draw:
     iny
     cpy tmp3
     bne @part
+
+; X = how much of the list the head took.
+headed:
     txa
     clc
     adc #<HEAD_AT
@@ -293,10 +299,81 @@ post_draw:
 @done:
     rts
 
+; It turns by 3/16 of its distance from the middle, two steps at a time: a new picture every other frame.
+live_head:
+    lda #LIVE_POST
+    sta SOLID_CHANNEL
+    lda _stage
+    clc
+    adc #SHAPE_POST_STREET
+    sta SOLID_MODEL
+    lda tmp2
+    lsr a
+    lda tmp1
+    ror a
+    cmp #$80
+    ror a
+    sta ptr3
+    cmp #$80
+    ror a
+    cmp #$80
+    ror a
+    eor #$ff
+    sec
+    adc ptr3
+    and #$fe
+    sta SOLID_YAW
+    lda ax
+    sec
+    sbc solid_left+POST
+    sta ptr3
+    lda #PP_LINE
+    clc
+    adc solid_drop+POST
+    sta tmp3
+    ldx #$00
+    lda SOLID_LIST              ; reading the count makes the list
+    ldy #$01
+@band:
+    lda SOLID_LIST,y
+    beq headed
+    iny
+    clc
+    adc tmp3
+    sta ptr3+1
+@sprite:
+    lda ptr3+1
+    sta HEAD_AT,x
+    lda SOLID_LIST,y
+    iny
+    clc
+    adc ptr3
+    sta HEAD_AT+3,x
+    lda SOLID_LIST,y
+    iny
+    sta HEAD_AT+1,x
+    lda SOLID_LIST,y
+    iny
+    ora #POST_PAL
+    sta HEAD_AT+2,x
+    inx
+    inx
+    inx
+    inx
+    and #LAST_IN_BAND
+    beq @sprite
+    bne @band
+
 _keep_open:
     lda #CHR_SPR_CLEAR
     clc
     adc _stage
+    ldx _live_on
+    beq @flat
+    lda #LIVE_EMBLEM_NEAR
+    sta SOLID_CHANNEL
+    lda SOLID_BANK
+@flat:
     sta _pc_chr_slot+CLEAR_SLOT
     lda #KP_VIEWS - 1
     sta keep_view
@@ -321,6 +398,11 @@ no_keep:
 keep_draw:
     lda keep
     beq no_keep
+    lda _live_on
+    beq @flat
+    lda #LIVE_KEEP_TICK
+    jmp _live
+@flat:
     dec keep_hold
     bne @turned
     lda #KEEP_HOLD
@@ -399,8 +481,7 @@ keep_draw:
     ora bk+2,x
     ora bk+3,x
     ora bk+4,x
-    and #$08
-    bne @skip
+    bmi @skip
     inc bk+1,x
     inc bk+2,x
     inc bk+3,x

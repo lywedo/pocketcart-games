@@ -3,13 +3,13 @@
   "title": { "en": "Emberpot", "zh": "小炉守月" },
   "authors": [{ "name": "lywedo", "github": "lywedo" }],
   "year": "2026",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "GPL-3.0-only",
   "shell": { "color": "#EAF1FA", "material": "frosted", "board": "blue" },
   "tagline": { "en": "One ember bakes the wall. Two more smash it.", "zh": "一粒火星把泥墙烧成瓷，再来两粒就打碎。" },
   "description": {
-    "en": "The potter is asleep, and three moon jars must last until morning. Roll a little fire-pot over three painted dishes and guard the jars from ants, moths, tin frogs and one very curious cat.\nYour embers bake soft clay into porcelain that sends enemy seeds back. Hit the wall again and it cracks; a third hit smashes it. Scoop up clay, carry a jar to a safer place, and catch any thief before it reaches the rim. An ember wakes a stolen jar, and its light slows the thief.\n18 stages, 8 kinds of enemy, 4 glazes, 3 visits from the cat. The game's own text is in English.",
-    "zh": "陶工睡着了，三只月光罐得平安等到天亮。你就是那只小火炉，要在三只彩绘大盘上守住它们。打罐子主意的有蚂蚁、飞蛾、铁皮蛙，还有一只好奇心特别重的猫。\n火星打在软泥上，泥就烧成瓷，能把敌人的种子弹回去；再打一下会裂，第三下就碎。铲起泥团补墙，把罐子搬到稳妥的地方。罐子要是被偷了，赶在小偷翻出盘沿之前把它追回来。火星能唤醒被偷的罐子，月光会拖慢小偷。\n共 18 关，8 种敌人，4 种釉，猫还会来捣乱 3 次。游戏内文字为英文。"
+    "en": "The potter is asleep, and three moon jars must last until morning. Roll a little fire-pot over three painted dishes and guard the jars from ants, moths, tin frogs and one curious cat.\nYour embers bake soft clay into porcelain that sends enemy seeds back. A second hit cracks it, a third smashes it. Scoop up clay, carry a jar to safety, and catch any thief before it reaches the rim. An ember wakes a stolen jar, and its light slows the thief.\n18 stages, 8 kinds of enemy, 4 glazes, 3 visits from the cat. On PocketCart the pot, most enemies and the cat's paw turn in live 3D. The text is in English.",
+    "zh": "陶工睡着了，三只月光罐得平安等到天亮。你就是那只小火炉，要在三只彩绘大盘上守住它们。打罐子主意的有蚂蚁、飞蛾、铁皮蛙，还有一只好奇心特别重的猫。\n火星打在软泥上，泥就烧成瓷，能把敌人的种子弹回去；再打一下会裂，第三下就碎。铲起泥团补墙，把罐子搬到稳妥的地方。罐子要是被偷了，赶在小偷翻出盘沿之前把它追回来。火星能唤醒被偷的罐子，月光会拖慢小偷。\n共 18 关，8 种敌人，4 种釉，猫还会来捣乱 3 次。在 PocketCart 上，小炉、多数敌人和猫爪都是实时转动的立体模型。游戏内文字为英文。"
   },
   "controls": [
     { "input": { "en": "D-pad", "zh": "方向键" }, "action": { "en": "Roll in four directions", "zh": "向四个方向移动" } },
@@ -39,5 +39,5 @@
     "21": { "kind": "pulse", "color": "#FFC93C", "ms": 900, "strength": 3 },
     "22": { "kind": "pulse", "color": "#CFE8FF", "ms": 500, "strength": 1 }
   },
-  "screenshots": ["dish-1-carp-pool", "dish-2-ring-of-water", "dish-3-nine-vents", "cat-1-slap"]
+  "screenshots": ["boot-title", "dish-1-carp-pool", "dish-2-ring-of-water", "cat-1-slap"]
 }

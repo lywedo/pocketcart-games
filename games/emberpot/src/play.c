@@ -234,6 +234,9 @@ void play_frame(void) {
     vents_update();
     if (cat_fight) {
         cat_update();
+        if (live) {
+            live_cat();
+        }
     }
     if (fx_n) {
         effects_draw();

@@ -8,15 +8,15 @@
       "author": "lywedo",
       "year": "2026",
       "file": "games/knuckle-lantern/release/knuckle-lantern.nes",
-      "size": 327696,
-      "sha256": "90707e0138eb7ad9f94037a137f62840f6d84dbd60a562c623c680629b162e01",
-      "crc32": "C41B3B6D",
+      "size": 457793,
+      "sha256": "fb43dd7425529b7c1387bb7612c370b82457d60c74fde8d32d824f10e3529197",
+      "crc32": "6376F649",
       "mapper": 4,
       "battery": false,
       "shellColor": "#D9432B",
       "package": {
         "v": 1,
-        "version": "3.1.0",
+        "version": "3.2.0",
         "license": "GPL-3.0-only",
         "title": {
           "en": "Knuckle Lantern",
@@ -27,8 +27,8 @@
           "zh": "追着被偷的灯笼，一路向右打穿四关。连击不断，大招自己放！"
         },
         "description": {
-          "en": "Lantern Festival night. Boss Wok's crew stole the paper lantern that hung over your bun stall for three generations, and no lantern means no stall. You are Bao, a bun cook with very fast fists.\nChase it right through four stages, follow the GO arrow, and get past Chili, Mochi and Noodle to reach Wok.\nNothing to memorise: punch, kick, juggle, whirl, swing a pin or a pan. Keep hitting and skills fire by themselves.\nNew in 3.1: a new Market Street, and lanterns and lamp posts that turn as you pass. Punch the big lantern on the title with A or B!\nOn phones that can vibrate, you feel every hit.",
-          "zh": "元宵灯会之夜，大厨“铁锅”的手下偷走了包子铺挂了三代的纸灯笼。街上的规矩：没了灯笼，就没了铺子。你是小厨师阿包，拳头比刚出笼的包子还烫。\n一路向右追过四关：夜市、屋顶、庙会桥、金锅酒楼。打完一波，跟着 GO 箭头往右走；小辣椒、麻薯、面条挨个拦路，最后是铁锅。关卡之间有小故事，可以跳过。\n不用背招式：拳、脚、空中追打、灯笼旋风，擀面杖和平底锅捡起来就抡。连击不断，连中 8、16、24 下，大招自己放。\n3.1 新内容：夜市整条街重新画过，灯笼和灯柱从身边经过时会转动。标题画面还挂着一盏大灯笼，按 A 或 B 就能给它一拳！\n手机支持震动的话，每一拳都有手感。"
+          "en": "Lantern Festival night. Boss Wok's crew stole the paper lantern that hung over your bun stall for three generations, and no lantern means no stall. You are Bao, a bun cook with very fast fists.\nChase it right through four stages, follow the GO arrow, and get past Chili, Mochi and Noodle to reach Wok.\nNothing to memorise: punch, kick, juggle, whirl, swing a pin or a pan. Keep hitting and skills fire by themselves.\nNew in 3.2: on PocketCart the lanterns, the dragon, crates, pans and skills turn in live 3D. Punch the title's lantern with A or B!\nOn phones that can vibrate, you feel every hit.",
+          "zh": "元宵灯会之夜，大厨“铁锅”的手下偷走了包子铺挂了三代的纸灯笼。街上的规矩：没了灯笼，就没了铺子。你是小厨师阿包，拳头比刚出笼的包子还烫。\n一路向右追过四关：夜市、屋顶、庙会桥、金锅酒楼。打完一波，跟着 GO 箭头往右走；小辣椒、麻薯、面条挨个拦路，最后是铁锅。关卡之间有小故事，可以跳过。\n不用背招式：拳、脚、空中追打、灯笼旋风，擀面杖和平底锅捡起来就抡。连击不断，连中 8、16、24 下，大招自己放。\n3.2 新内容：在 PocketCart 上，灯笼、舞龙、木箱、平底锅和大招都是实时转动的立体模型。标题画面的大灯笼，按 A 或 B 就能给它一拳！\n手机支持震动的话，每一拳都有手感。"
         },
         "controls": [
           {
@@ -366,29 +366,29 @@
         "screenshots": [
           {
             "file": "shot-1.png",
-            "size": 17896,
-            "sha256": "0dd14706af822108da27876a5dd2eb9082a582e8bc5dcf9ef958a2a78a8dd841",
+            "size": 17411,
+            "sha256": "5f9dc5543cd7004929800df5ac73914e836b4ec4f050fbbf35cf45a25b232d78",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-2.png",
-            "size": 19062,
-            "sha256": "fe289ee6a29e039e8f5a460ca445bb41f894b54da4a880eb4d1bb0cc067edc9a",
+            "size": 19180,
+            "sha256": "57baccfb1c6788138a2c839480d35bff586f4434bfd418381834db200620bdd6",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-3.png",
-            "size": 15780,
-            "sha256": "7766ef99fa042055d5572996948f88524fcb4805aa65f6a86bad2237eb111dbb",
+            "size": 15976,
+            "sha256": "013ef8e7c3fa8139dc64b5ac554ce22073632386914dcb4e20a015a9e3b5157d",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-4.png",
-            "size": 18297,
-            "sha256": "4cf59e96b7ba8bebb19378af2191230cb7827cf4d3be23ceeaeaeae949f32e67",
+            "size": 18425,
+            "sha256": "caa028ad21b6e1fdb228b66c1a261207ea48fec8026e4d463609b2825f6ec09c",
             "width": 256,
             "height": 240
           }
@@ -402,15 +402,15 @@
       "author": "lywedo",
       "year": "2026",
       "file": "games/emberpot/release/emberpot.nes",
-      "size": 327696,
-      "sha256": "b58a24b6f2f1fcb3071bd8414cff33830e8da15439b1b301d1fcc7417f9e7c44",
-      "crc32": "1F353C31",
+      "size": 477990,
+      "sha256": "e6bfeee9efd83d53afc33f11737da265f3f9720168fb8e8620a2a12cd6be703a",
+      "crc32": "9840B93B",
       "mapper": 4,
       "battery": false,
       "shellColor": "#EAF1FA",
       "package": {
         "v": 1,
-        "version": "1.0.0",
+        "version": "1.1.0",
         "license": "GPL-3.0-only",
         "title": {
           "en": "Emberpot",
@@ -421,8 +421,8 @@
           "zh": "一粒火星把泥墙烧成瓷，再来两粒就打碎。"
         },
         "description": {
-          "en": "The potter is asleep, and three moon jars must last until morning. Roll a little fire-pot over three painted dishes and guard the jars from ants, moths, tin frogs and one very curious cat.\nYour embers bake soft clay into porcelain that sends enemy seeds back. Hit the wall again and it cracks; a third hit smashes it. Scoop up clay, carry a jar to a safer place, and catch any thief before it reaches the rim. An ember wakes a stolen jar, and its light slows the thief.\n18 stages, 8 kinds of enemy, 4 glazes, 3 visits from the cat. The game's own text is in English.",
-          "zh": "陶工睡着了，三只月光罐得平安等到天亮。你就是那只小火炉，要在三只彩绘大盘上守住它们。打罐子主意的有蚂蚁、飞蛾、铁皮蛙，还有一只好奇心特别重的猫。\n火星打在软泥上，泥就烧成瓷，能把敌人的种子弹回去；再打一下会裂，第三下就碎。铲起泥团补墙，把罐子搬到稳妥的地方。罐子要是被偷了，赶在小偷翻出盘沿之前把它追回来。火星能唤醒被偷的罐子，月光会拖慢小偷。\n共 18 关，8 种敌人，4 种釉，猫还会来捣乱 3 次。游戏内文字为英文。"
+          "en": "The potter is asleep, and three moon jars must last until morning. Roll a little fire-pot over three painted dishes and guard the jars from ants, moths, tin frogs and one curious cat.\nYour embers bake soft clay into porcelain that sends enemy seeds back. A second hit cracks it, a third smashes it. Scoop up clay, carry a jar to safety, and catch any thief before it reaches the rim. An ember wakes a stolen jar, and its light slows the thief.\n18 stages, 8 kinds of enemy, 4 glazes, 3 visits from the cat. On PocketCart the pot, most enemies and the cat's paw turn in live 3D. The text is in English.",
+          "zh": "陶工睡着了，三只月光罐得平安等到天亮。你就是那只小火炉，要在三只彩绘大盘上守住它们。打罐子主意的有蚂蚁、飞蛾、铁皮蛙，还有一只好奇心特别重的猫。\n火星打在软泥上，泥就烧成瓷，能把敌人的种子弹回去；再打一下会裂，第三下就碎。铲起泥团补墙，把罐子搬到稳妥的地方。罐子要是被偷了，赶在小偷翻出盘沿之前把它追回来。火星能唤醒被偷的罐子，月光会拖慢小偷。\n共 18 关，8 种敌人，4 种釉，猫还会来捣乱 3 次。在 PocketCart 上，小炉、多数敌人和猫爪都是实时转动的立体模型。游戏内文字为英文。"
         },
         "controls": [
           {
@@ -669,29 +669,29 @@
         "screenshots": [
           {
             "file": "shot-1.png",
-            "size": 23426,
-            "sha256": "5518c8b8b590394a6975ee11e8d8bf54f9c258cbc87b70e21f639e65fde48a88",
+            "size": 10976,
+            "sha256": "aba132b77a05cb3ca3c94b129225a8ca2d6c8ce0988a63e413a08ba251addefc",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-2.png",
-            "size": 22061,
-            "sha256": "f6769117b3f2335ffcd7b9c15e6e86c1997df38b0ae0fe6bc306ce611c0b0ffa",
+            "size": 23412,
+            "sha256": "b602c5a2af1280b780ab2d07f2229aed824654b14fa4d8b734efa4ebdda0b2bd",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-3.png",
-            "size": 21493,
-            "sha256": "8fac2b71ac2616c706f09325a4d08c73f65207359d97142d580de76966ff3e63",
+            "size": 22053,
+            "sha256": "6a645d158d18da4dfad08d7c6981672cf3017e226571816bcc28d5c79a6292a7",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-4.png",
-            "size": 22848,
-            "sha256": "b1be5e11de3f2e0384598543f738224d340b098e680a0ab0cbe732fbd317b364",
+            "size": 22709,
+            "sha256": "ec8e14b95114d38b6792a14204642ba5280082b51bcac2ca94f54d5f992c3fe4",
             "width": 256,
             "height": 240
           }
@@ -705,15 +705,15 @@
       "author": "lywedo",
       "year": "2026",
       "file": "games/tansy-runs-wild/release/tansy-runs-wild.nes",
-      "size": 327696,
-      "sha256": "b10675507364739303019e563730f68f606b376c813ac1a6da92f42cbb70ed2d",
-      "crc32": "F16063D9",
+      "size": 669850,
+      "sha256": "cf5b40dd86f1c712b348695452dec1ca8406c38ab16e037f3ed8da8ced3a2e24",
+      "crc32": "2FE9BD56",
       "mapper": 4,
       "battery": false,
       "shellColor": "#8CBF5A",
       "package": {
         "v": 1,
-        "version": "1.0.0",
+        "version": "1.1.0",
         "license": "GPL-3.0-only",
         "title": {
           "en": "Tansy Runs Wild",
@@ -724,8 +724,8 @@
           "zh": "跑、跳、射种子。打偏了也不亏：种子落地，长成你的路。"
         },
         "description": {
-          "en": "Baron Baize has mown the hills flat. Tansy, a seed courier with a brass popper and very poor aim, is going to fix that.\nRun to the right through three bright stages, from the Terraces to the Great Lawn, and break the machine at the end of each. Seeds that hit take the Trim Crew apart. Seeds that miss take root: an earth wall grows a leaf to climb, soft ground grows a bud that throws you high.\nFour kinds of seed, ten enemies, three bosses and 112 flower beds to bring back. Checkpoints are close and continues are free.",
-          "zh": "平绒男爵把山头都剃成了草坪。送种子的姑娘艾菊背着铜嘴弹籽枪出发了，她枪法很差，不过没关系。\n一路向右跑过三关，从清晨的梯田到男爵的大草坪，每关尽头都有一台大机器等着你。打中了，修剪队就散架；打偏了，种子就生根：土墙上长出能踩的叶子，松土里冒出能把你弹上天的花苞。\n四种种子，十种敌人，三个 Boss，一百一十二个等你种满的花坛。复活点很密，续关不限次数。"
+          "en": "Baron Baize has mown the hills flat. Tansy, a seed courier with a brass popper and very poor aim, is going to fix that.\nRun to the right through three bright stages, from the Terraces to the Great Lawn, and break the machine at the end of each. Seeds that hit take the Trim Crew apart. Seeds that miss take root: an earth wall grows a leaf to climb, soft ground grows a bud that throws you high.\nFour kinds of seed, ten enemies, three bosses and 112 flower beds to bring back. Checkpoints are close and continues are free.\nOn PocketCart Tansy, the Trim Crew and the bosses turn in live 3D.",
+          "zh": "平绒男爵把山头都剃成了草坪。送种子的姑娘艾菊背着铜嘴弹籽枪出发了，她枪法很差，不过没关系。\n一路向右跑过三关，从清晨的梯田到男爵的大草坪，每关尽头都有一台大机器等着你。打中了，修剪队就散架；打偏了，种子就生根：土墙上长出能踩的叶子，松土里冒出能把你弹上天的花苞。\n四种种子，十种敌人，三个 Boss，一百一十二个等你种满的花坛。复活点很密，续关不限次数。\n在 PocketCart 上，艾菊、修剪队和三个 Boss 都会变成实时转动的立体模型。"
         },
         "controls": [
           {
@@ -978,29 +978,29 @@
         "screenshots": [
           {
             "file": "shot-1.png",
-            "size": 17266,
-            "sha256": "b51b9762227f87d3cf98afe7de2c352b705180828daa0796e061cbfb1db1acbc",
+            "size": 14165,
+            "sha256": "afe03f753c2e9c1d08b7974382ccb2e18725669d3aca5658d00368dd2ca60665",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-2.png",
-            "size": 13277,
-            "sha256": "cbf28f5a3122c06aa65f452e86326dfdf61f4b78143cebbecf319586321e737e",
+            "size": 13591,
+            "sha256": "bcbff4e4df8b318f511283993b09af72876935a07530f21db36f06b15f29f149",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-3.png",
-            "size": 12665,
-            "sha256": "c7b71c318fa0fbbb9ab589c2b317183731c3ff57b13e7a58c28c440e595b7941",
+            "size": 12572,
+            "sha256": "9e768685c36997108776ce1be13044913b6415a93c4dba6970dc1dfd7c0502c8",
             "width": 256,
             "height": 240
           },
           {
             "file": "shot-4.png",
-            "size": 11460,
-            "sha256": "76738eb4f32472da8cfc6797a828691ee213ef4e938a9846840aab4065d416b5",
+            "size": 11516,
+            "sha256": "0a5eda20bab2d5a1a70b779e285205c01230f7dbf0e412b335b6674f2cd3b2e1",
             "width": 256,
             "height": 240
           }

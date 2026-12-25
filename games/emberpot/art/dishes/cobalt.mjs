@@ -3,7 +3,7 @@
 
 import { paintBoat } from "./boat.mjs";
 import { paintLeap, paintRing, paintSmallCarp, paintWide } from "./carp.mjs";
-import { catBlocks } from "./cat.mjs";
+import { catBlocks, PAW_BOX } from "./cat.mjs";
 
 const CLAY = [0x37, 0x17, 0x07];
 const RIM = [0x21, 0x12, 0x02];
@@ -38,7 +38,7 @@ export const cobalt = {
     c: { motifs: ["water", "lilyPad", "lotus"], paint: paintWide, frames: [4, 2], least: 20, seed: 7 },
     cat: {
       motifs: ["water", "shell", "lotus"], paint: paintRing, frames: [2, 2], least: 20, seed: 3,
-      cat: [0, 1].map((pose) => catBlocks(pose)), keep: inTheOpen,
+      cat: [0, 1].map((pose) => catBlocks(pose)), box: PAW_BOX, keep: inTheOpen,
     },
   },
 };

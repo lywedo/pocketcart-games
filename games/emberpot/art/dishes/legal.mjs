@@ -83,7 +83,8 @@ export function drawSprites(pixels, sprites) {
 // A cell counts when at least two of its tiles are in no other place on the screen and the rest are empty.
 export function uniqueCells({ names }, blocks) {
   const seen = new Map();
-  const name = (number, row) => (number < HALF ? `${number}` : `${row >= SEAM_ROW ? "low" : "up"}${number}`);
+  const sheet = (row) => (row >= SEAM_ROW ? "low" : row > SEPARATOR_ROW ? "up" : "line");
+  const name = (number, row) => (number < HALF ? `${number}` : `${sheet(row)}${number}`);
   names.forEach((number, i) => {
     const n = name(number, Math.floor(i / COLS));
     seen.set(n, (seen.get(n) ?? 0) + 1);

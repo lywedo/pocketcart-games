@@ -95,6 +95,7 @@ static unsigned int  wait, bonus, shown, limit;
 static unsigned int  far_at, middle_at, front_at;
 
 void draw_open(void);
+void title_tansy(void);         /* solids.s: nothing without the solid chip */
 
 static void __fastcall__ blank(unsigned char screen) {
     pc_screen_off();
@@ -189,6 +190,7 @@ void title_show(void) {
             pick();
         }
         valley();
+        title_tansy();
         frame();
     } while (!(pc_pad_new & PAD_START));
     sfx_play(SFX_MENU);

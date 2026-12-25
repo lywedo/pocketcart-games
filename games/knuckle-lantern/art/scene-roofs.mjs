@@ -53,7 +53,7 @@ function burst(pic, cx, cy, step) {
   }
 }
 
-function sky(pic, f) {
+function sky(pic, f, bare) {
   air(pic);
   for (const [x, y, phase] of STARS) pic.set(x, y, (f + phase) % 4 === 0 ? 2 : 3);
   for (const [x, y] of [[112, 52], [241, 53]]) {
@@ -64,7 +64,7 @@ function sky(pic, f) {
   burst(pic, 48, 56, f);
   burst(pic, 278, 56, f + 2);
   skyline(pic, f);
-  weatherVane(pic, 80, f);
+  weatherVane(pic, 80, f, bare);
   pagoda(pic, 137);
   pic.palette(4, 6, 7, 7, 2);
   pic.palette(32, 6, 37, 7, 2);
@@ -146,6 +146,12 @@ function washing(pic, x, part, f) {
     pic.stamp(at + Math.round((sway * j) / 9), top + j, [row])));
 }
 
+function rooftops(pic, f, bare = false) {
+  sky(pic, f, bare);
+  mid(pic, f);
+  near(pic, f);
+}
+
 export const scene = {
   name: "roofs",
   title: "THE ROOFTOPS",
@@ -173,10 +179,10 @@ export const scene = {
       [NIGHT, 0x15, 0x2c], [NIGHT, 0x25, 0x2c], [NIGHT, 0x15, 0x2c], [NIGHT, 0x25, 0x2c], [NIGHT, 0x25, 0x1c],
     ] },
   ],
-  paint(pic, f) {
-    sky(pic, f & 3);
-    mid(pic, f & 3);
-    near(pic, f & 3);
+  paint: (pic, f) => rooftops(pic, f & 3),
+  live: {
+    paint: (pic, f) => rooftops(pic, f & 3, true),
+    festival: (pic, f) => paintFestival(pic, f, true),
   },
   floor: { frames: 4, rate: 14, near: 3, share: 1, paint: paintRoof },
   steam: { pals: [...[0, 1, 2].map(() => [0x0f, NIGHT, 0x32, 0x30]), [0x0f, NIGHT, 0x03, 0x32]], hold: 4 },

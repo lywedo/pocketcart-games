@@ -27,8 +27,8 @@
 
 /* top, bottom and row are the cell in column 0. at is the column of the blow that falls now, end the last one. */
 #pragma bss-name (push, "ZEROPAGE")
-unsigned char cat_fight, cat_left, cat_state, cat_timer, cat_hits;
-static unsigned char move_row, left, right, top, bottom, way;
+unsigned char cat_fight, cat_left, cat_state, cat_timer, cat_hits, cat_way;
+static unsigned char move_row, left, right, top, bottom;
 static unsigned char at, end, row, block, i, n, cell;
 #pragma bss-name (pop)
 
@@ -74,7 +74,7 @@ static void choose(void) {
     left = cell & 15;
     top = cell & 0xf0;
     if (cat_fight == FIGHT_TAIL) {
-        way = left > MIDDLE ? DIR_RIGHT : DIR_LEFT;
+        cat_way = left > MIDDLE ? DIR_RIGHT : DIR_LEFT;
         left = FIRST_COL;
         right = LAST_COL;
         if (top == LAST_ROW) {
@@ -83,7 +83,7 @@ static void choose(void) {
         bottom = top + ROW;
         return;
     }
-    way = DIR_UP;
+    cat_way = DIR_UP;
     if (left != FIRST_COL) {
         --left;
     }
@@ -118,9 +118,9 @@ static void marks_draw(void) {
         draw_effect(EF_MARK);
     } while (n);
     if (cat_fight == FIGHT_TAIL) {
-        ef_x = way == DIR_RIGHT ? CELL_X(FIRST_COL) : CELL_X(LAST_COL);
+        ef_x = cat_way == DIR_RIGHT ? CELL_X(FIRST_COL) : CELL_X(LAST_COL);
         ef_y = bottom + 32;
-        draw_effect(EF_ARROW_RIGHT + way);
+        draw_effect(EF_ARROW_RIGHT + cat_way);
     }
 }
 
@@ -177,7 +177,7 @@ static void strike(void) {
         i = jar_in(cell);
         if (i != JARS && slapped[i] != slap) {
             slapped[i] = slap;
-            shove_way = way;
+            shove_way = cat_way;
             jar_shove(i);
         }
         n = field[cell];
@@ -271,7 +271,7 @@ static void cover(void) {
 /* The tail with its tip in column at. From the left its three cells begin outside for two steps. */
 static unsigned char tail_draw(void) {
     row_n = 3;
-    if (way == DIR_RIGHT) {
+    if (cat_way == DIR_RIGHT) {
         cover_x1[0] = at;
         block = BLK_CAT + CAT_TAIL_R;
         cell = at - 2;
@@ -299,10 +299,10 @@ static void sweep(void) {
     if (solid == 2) {
         --strength;
     }
-    if (shards || !strength || at == (way == DIR_RIGHT ? LAST_COL : FIRST_COL)) {
+    if (shards || !strength || at == (cat_way == DIR_RIGHT ? LAST_COL : FIRST_COL)) {
         lands();
     } else {
-        at += way_cell[way];
+        at += way_cell[cat_way];
     }
 }
 
@@ -347,7 +347,7 @@ static void reach(void) {
         strength = STRENGTH;
         cover_y0[0] = top >> 4;
         row = bottom;
-        at = way == DIR_RIGHT ? FIRST_COL : LAST_COL;
+        at = cat_way == DIR_RIGHT ? FIRST_COL : LAST_COL;
     }
 }
 
@@ -395,11 +395,11 @@ static void tail_back(void) {
     row_n = 1;
     field_row(top | at, RULES);
     field_row(bottom | at, RULES);
-    if (at == (way == DIR_RIGHT ? FIRST_COL : LAST_COL)) {
+    if (at == (cat_way == DIR_RIGHT ? FIRST_COL : LAST_COL)) {
         gone();
         return;
     }
-    at -= way_cell[way];
+    at -= way_cell[cat_way];
     cat_timer = MOVE(CM_LEAVE);
 }
 

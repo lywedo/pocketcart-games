@@ -32,6 +32,29 @@ export function paintFrame() {
   return { paper, palettes: squares([]) };
 }
 
+/** The tiles where a solid stands on the card with one large piece, and that card's place in bg-title. */
+export const PIECE_BOX = { left: 4, top: 10, columns: 8, rows: 10, first: 48 };
+export const PIECE_PAGE = 10;
+const TILE_RIM = 4;
+const PALETTE_OF_PIECE = 3;
+
+/** The frame with a white tile at the left; its middle stays empty. */
+export function paintPieceFrame() {
+  const { paper } = paintFrame();
+  const { left, top, columns, rows } = PIECE_BOX;
+  const [x0, y0, wide, high] = [left * 8 - TILE_RIM, top * 8 - TILE_RIM, columns * 8 + 2 * TILE_RIM, rows * 8 + 2 * TILE_RIM];
+  for (let y = 0; y < high; y++) {
+    for (let x = 0; x < wide; x++) {
+      const [side, up] = [Math.min(x, wide - 1 - x), Math.min(y, high - 1 - y)];
+      if (side + up < 2) continue;
+      const depth = side < 4 && up < 4 ? 5 - Math.round(Math.hypot(4 - side, 4 - up)) : Math.min(side, up);
+      const along = side < up ? y : x;
+      paper.set(x0 + x, y0 + y, depth === 1 ? 2 : depth === 2 && along % 4 < 2 ? 1 : 0);
+    }
+  }
+  return { paper, palettes: squares([[left / 2, top / 2, columns / 2, rows / 2, PALETTE_OF_PIECE]]) };
+}
+
 const DISH = { left: 36, top: 4, wide: 184, high: 152 };
 const INNER = { left: 3, top: 1, wide: 10, high: 8 };
 

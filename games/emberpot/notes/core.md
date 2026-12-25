@@ -38,6 +38,12 @@ Weak: 2 of 1,800 frames with 5 and 3 are still over 25,000, and the bench has no
 - `path_step(2)` does one row when six or more enemies are in the field: both maps in 59 frames instead of 30.
 - `draw.s` takes every record of four sprites as top left, top right, bottom left, bottom right around the middle, and every record of one as centred. All records of today are so; `test-draw.mjs` checks it.
 
+## Solids in the sprite list (1.1)
+
+- `draw.s` asks `model_of` for each enemy when `live` is 1. `feet`, set for each solid, is how far below a mover's middle it stands: 3 for what is seen from above, 7 for the frog and the shellback, which stand as low as the flat ones. Most views take four sprites in two bands, as the flat enemy does; tall ones take five or six in three bands. A solid is drawn whole or not at all, and one that finds a line full goes the way of every object that is left out.
+- The chip lists a solid in bands of 8 lines from the bottom up, 1 to 3 sprites each. `live_place.s` has a fast way for two bands of two and for three bands of two (the highest may have one); `mixed` takes every other list and asks for its widest band on all its lines.
+- The tables of `path.s` lie in the segment `XPATH` at `$7CC0`. They are valid only from `stage_load` to the end of a stage.
+
 ## What Play must know
 
 - An enemy stands on the middle of `m_next` with `ME_CENTRE` every frame until it gets a new `m_dir` and `m_next`. `ME_TIMER` comes once. `ME_BLOCKED` comes in the frames in which it would have moved a pixel.

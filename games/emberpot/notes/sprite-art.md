@@ -32,6 +32,18 @@ s.px[y][x];                                // 0 clear, else 1, 2 or 3
 spriteColours("cobalt")[s.palette][v - 1]; // console colour number of pixel value v
 ```
 
+## Solids (1.1)
+
+- `art/live/shape.mjs` has the building helpers, `pot.mjs` the pot and the big stove, `foes.mjs` the five enemies in play, `guests.mjs` the same five, large, for the stage cards, `things.mjs` the Cat's paw and tail and the moon jar. `art/stacks.mjs` gives each its colours, its tilt and its place in the tiles.
+- What works at 16 pixels: one body, one face, one thing that sticks out. A dark rim. Light from the front. A resting direction a little to the side, never straight.
+- What does not: legs and feelers thinner than two blocks, two colours side by side that are both light, a top view of a flat animal, one yellow for the whole of an animal.
+- The shellback and the frog have one clear view each, so they are drawn for it, row by row, and hardly leave it. The shellback is seen from its side: a coil on a pale foot that sticks out in front. Its lines are drawn on the outer slices, and the host adds no rim, which would join the two feelers. More than 4 of 256 off that side it is 17 pixels wide and takes a third sprite. The frog is seen from the front, at most 12 of 256 to a side.
+- The moth stays flat in the air. Its flat drawing is a view from above already, and every solid that was tried was harder to read. The solid of its fall is that drawing as a thin plate.
+- The large ones have one block for each pixel, 10 to 12 KB each. Their white is the paper of the card (`w: 0`), and a softer brown than the small ones (`BIG_BRASS`).
+- The pincer never turns away. Its eyes stand on stalks, and it is 24 pixels wide with its claws, as wide as the flat one.
+- Tried and left flat: the mouse (four tries), a carried jar of 8 pixels (two tries), and embers, seeds and lumps.
+- The fifth set, `spr-foe-live`, holds the flat ant, cricket, moth and mouse in its first 41 tiles and ten places of 8 empty tiles for the solid enemies.
+
 ## Measured
 
 - Overlap: shared area divided by the larger area, centred, also with one of the two flipped, every frame against every frame of every other kind. The largest are beetle/moth and cricket/moth, 64.7%.

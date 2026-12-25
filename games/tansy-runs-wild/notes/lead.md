@@ -1,6 +1,6 @@
 # Lead
 
-**State:** version 1.0 is released (2026-12-25) and still waits for its first play by a person. `PLAYTEST.md` has the form for the first play. SPEC.md section 15 says how the game ended up against its plan.
+**State:** version 1.0 is released (2026-12-25) and still waits for its first play by a person. Version 1.1 adds live solids on PocketCart; it is built and not released. `PLAYTEST.md` has the form for the first play. SPEC.md section 15 says how the game ended up against its plan, section 16 what is live and what stays flat.
 
 ## Open
 
@@ -8,6 +8,8 @@
 - Whether a corner of the Bellows Kite's room is safe for a player who only waits.
 - Whirr and the Magpie fly through banks. That is meant: they come from the sky, and stopping them would let a player hide.
 - The WIPO Global Brand Database has not been searched for the name.
+- `make-data.mjs --check` calls `src/gen_data.s` out of date, and did for 1.0 too: the mown flower stalks of stage 3 (block `U`) have palette 2 there, and palette 1 in `art/tiles-lawn.txt`. The file keeps the 2, so that the picture stays that of 1.0. A new run of `make-data.mjs` changes their colour.
+- The frame in which the Baron's carriage breaks takes 28,481 cycles with solids; the gate is 28,500.
 
 ## Settled while building (all in `src/engine.h`)
 

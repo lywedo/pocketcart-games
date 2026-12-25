@@ -217,7 +217,7 @@ const HUB = `
 `;
 
 /** A millstone with a worn flower that turns. The iron guard over its front, on an arm, stays. turn: in whole turns. */
-function rolly(turn) {
+export function rolly(turn, chipped = true) {
   const middle = (ROLLY_WIDE - 1) / 2;
   const at = (x, y) => {
     const [dx, dy] = [x - middle, y - middle];
@@ -229,7 +229,7 @@ function rolly(turn) {
       return far > 9 && far < 10.1 && angle > -1 && angle < -0.35 ? "w" : "#";
     }
     const around = (((angle / (Math.PI * 2) - turn) % 1) + 1) % 1;
-    if (Math.abs(around - CHIP_AT) * Math.PI * 2 * far < (far - 5.6) / 2) return "#";
+    if (chipped && Math.abs(around - CHIP_AT) * Math.PI * 2 * far < (far - 5.6) / 2) return "#";
     const petal = (around * PETALS) % 1;
     if (far > 8.8) return (petal + 0.08) % 1 < 0.16 ? "#" : dx + dy < -9 ? "w" : "o";
     if (far > 7.9) return "#";

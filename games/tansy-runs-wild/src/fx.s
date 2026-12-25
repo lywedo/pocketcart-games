@@ -6,14 +6,13 @@
 
 .export _fx_add, fx_here, bits_draw, bits_open, bit_kind, bit_t
 
-.import one
+.import one, live
 .importzp oam, tile, attr, class, cam, pt_x
 .import popa, popax
 .importzp tmp2, tmp3
 
 BITS       = 8
 DROP_REST  = 3
-OAM_MOST   = DRAW_BITS_UNTIL * 4
 HALF       = 4
 DIGIT_WIDE = 5
 POINTS_PAL = 3
@@ -37,6 +36,7 @@ newest:     .res 1
 at:         .res 1
 place:      .res 1
 number:     .res 1
+oam_most:   .res 1              ; a longer list has no more bits: a solid takes more sprites than a picture
 
 .segment "RODATA"
 lasts:      .byte 10, 14, 40, 30, 36
@@ -94,6 +94,12 @@ fx_here:
 
 ; Moves and draws them all.
 bits_draw:
+    lda #DRAW_BITS_UNTIL * 4
+    ldx live
+    beq @most
+    lda #DRAW_BITS_LIVE * 4
+@most:
+    sta oam_most
     lda #DROP_REST
     sta class
     ldx #BITS - 1
@@ -124,7 +130,7 @@ bits_draw:
     inc tile
 @show:
     lda oam
-    cmp #OAM_MOST
+    cmp oam_most
     bcs @next
     lda place
     sbc #HALF - 1               ; C is clear
@@ -186,7 +192,7 @@ bits_draw:
 @digit:
     sta tile
     lda oam
-    cmp #OAM_MOST
+    cmp oam_most
     bcs @over
     lda bit_y,x
     ldy place

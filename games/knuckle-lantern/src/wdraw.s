@@ -2,12 +2,14 @@
 
 .export wpn_held, wpn_loose, wpn_back, _wpn_move
 
-.import draw_parts, place
-.importzp ptr, pal, flp, hitp, oamp, oend, ax, ay, lim, zone, own_ax, own_zone, own_oam
+.import draw_parts, place, bk, start, ends, use_slots, _pc_oam
+.importzp ptr, pal, flp, oamp, oend, ax, ay, lim, zone, own_ax, own_zone, own_oam, region
 .import _gfx_weapon, _gfx_hand, _gfx_hand_big, _gfx_fx
 .import _f_y, _f_z, _f_frame, _f_rattr
 .importzp _f_wpn, _w_st, _w_kind, _w_hits, _w_own, _w_t, _w_x, _w_xs, _w_y, _w_z, _w_zs, _w_vx, _w_vz
 .import _wpn_icons, _wpn_digits
+.import arm, _live_on, arm_room
+.exportzp wx, pose
 
 NW       = 2
 W_GROUND = 1
@@ -16,19 +18,26 @@ W_FALL   = 3
 WP_COUNT = 13                   ; this and WP_TURN0 as in gfx_spr.h
 WP_GROUND = 0
 WP_TURN0 = 5
-WP_ROOM  = 3*4                  ; this and R_LIMB as in render.s, FR_SWING as in gfx_spr.h
-R_LIMB   = 14*4
-FR_SWING = 37
+HIT      = 0                    ; as in render.s, and so are the next two
+LIMB     = 1
+MAIN     = 2
+ROOM     = 5*4                  ; the most that a live weapon takes
+FR_SWING = 37                   ; as in gfx_spr.h
 RA_FLIP  = $40
 RA_HIDE  = $20
 GRAV     = 4
 FLOOR    = $c0
 HUD_X    = 104
 HUD_Y    = 12
+HUD_ROW  = (HUD_Y - 4) / 2      ; the bucket that the picture and its digit start in
+EMPTY    = 128-8                ; as in render.s
 
 .segment "ZEROPAGE"
 wx:     .res 1
 pose:   .res 1
+
+.segment "XBSS"
+lent:   .res 1                  ; the class whose slots a weapon has now
 
 .segment "FIXED"
 
@@ -54,13 +63,15 @@ wpn_loose:
     cmp #W_FALL
     bcc @next
     stx wx
+    ldx #LIMB
+    jsr slots
+    ldx wx
     lda _w_t,x
     lsr a
     and #7
     clc
     adc #WP_TURN0
     jsr loose
-    ldx wx
 @next:
     dex
     bpl @n
@@ -74,16 +85,56 @@ wpn_back:
     cmp #W_GROUND
     bne @next
     stx wx
+    ldx #MAIN
+    jsr slots
+    ldx wx
     lda #WP_GROUND
     jsr loose
-    ldx wx
 @next:
     dex
     bpl @n
-    lda _f_wpn
+    ldx #MAIN
+    jsr slots
+    jsr count
+give_back:
+    ldx lent
+    lda oamp
+    sta start,x
+    ldx wx
+    rts
+
+image:
+    asl a
+    tay
+    lda _gfx_fx,y
+    sta ptr
+    lda _gfx_fx+1,y
+    sta ptr+1
+nohud:
+    rts
+
+; Nearly always the lines of the picture and its digit are empty: then they need none of the checks of draw_parts.
+count:
+    ldx _f_wpn
     beq nohud
-    tax
     dex
+    ldy _w_kind,x
+    lda _w_hits,x
+    pha
+    lda _wpn_icons,y
+    jsr image
+    lda oend
+    sec
+    sbc oamp
+    cmp #3*4
+    bcc @parts
+    lda bk+HUD_ROW
+    ora bk+HUD_ROW+1
+    ora bk+HUD_ROW+2
+    ora bk+HUD_ROW+3
+    cmp #EMPTY
+    beq @quick
+@parts:
     lda #HUD_X
     sta ax
     lda #HUD_Y
@@ -93,31 +144,101 @@ wpn_back:
     sta pal
     sta flp
     sta lim
-    ldy _w_kind,x
-    lda _w_hits,x
-    pha
-    lda _wpn_icons,y
-    jsr effect
+    tay
+    jsr draw_parts
     pla
     cmp #10
     bcs nohud
     adc _wpn_digits
-    pha
+    jsr image
     lda #HUD_X+14
     sta ax
-    pla
-effect:
-    asl a
-    tay
-    lda _gfx_fx,y
-    sta ptr
-    lda _gfx_fx+1,y
-    sta ptr+1
     ldy #0
     jmp draw_parts
-nohud:
+@quick:
+    ldx oamp
+    ldy #3
+    lda (ptr),y
+    sta _pc_oam+1,x
+    iny
+    lda (ptr),y
+    sta _pc_oam+2,x
+    ldy #7
+    lda (ptr),y
+    sta _pc_oam+5,x
+    iny
+    lda (ptr),y
+    sta _pc_oam+6,x
+    lda #HUD_ROW*2-1
+    sta _pc_oam,x
+    sta _pc_oam+4,x
+    lda #HUD_X-8
+    sta _pc_oam+3,x
+    lda #HUD_X
+    sta _pc_oam+7,x
+    ldx #EMPTY+2
+    pla
+    cmp #10
+    bcs @counted
+    adc _wpn_digits
+    jsr image
+    ldx oamp
+    lda #HUD_ROW*2-1
+    sta _pc_oam+8,x
+    ldy #1
+    lda (ptr),y
+    clc
+    adc #HUD_X+14
+    sta _pc_oam+11,x
+    ldy #3
+    lda (ptr),y
+    sta _pc_oam+9,x
+    iny
+    lda (ptr),y
+    sta _pc_oam+10,x
+    ldx #EMPTY+3
+@counted:
+    stx bk+HUD_ROW
+    stx bk+HUD_ROW+1
+    stx bk+HUD_ROW+2
+    stx bk+HUD_ROW+3
+    txa
+    sec
+    sbc #EMPTY
+    asl a
+    asl a
+    adc oamp
+    sta oamp
     rts
 
+; X = the class that a weapon belongs to. Live ones need more slots: with too few there, the first class that has them.
+; Keeps Y.
+slots:
+    lda _live_on
+    beq @mine
+    jsr @room
+    bcs @mine
+    ldx #HIT
+@try:
+    jsr @room
+    bcs @mine
+    inx
+    cpx #MAIN
+    bcc @try
+@mine:
+    stx lent
+    jsr use_slots
+    lda #$80
+    sta region
+    rts
+@room:
+    lda ends,x
+    sec
+    sbc start,x
+    cmp #ROOM
+    rts
+
+; Draws a weapon that nobody holds, and gives the slots back. Keeps X.
 loose:
     sta pose
     ldy _w_y,x
@@ -131,31 +252,35 @@ loose:
     lsr a
     and #RA_FLIP
     sta flp
-    jmp draw_pose
+    jsr draw_pose
+    jmp give_back
 
 held:
     ldy _w_own,x
     lda _f_rattr,y
     and #RA_HIDE
-    bne nohud
+    bne @hidden
     lda _f_frame,y
     cmp #FR_SWING
-    bne @kept
-    lda hitp
-    sta oamp
-    lda #R_LIMB
-    sta oend
-    jsr @place
-    lda oamp
-    sta hitp
-    rts
-@kept:
+    beq @front
     ldx own_oam,y
-    beq nohud
+    bne @behind
+    lda _live_on
+    bne @front
+@hidden:
+    rts
+@front:
+    ldx #HIT
+    jsr slots
+    jsr @place
+    jmp give_back
+@behind:
     stx oamp
+    lda #$80
+    sta region
     txa
     clc
-    adc #WP_ROOM
+    adc arm_room
     bcc @room
     lda #0
 @room:
@@ -207,6 +332,10 @@ held:
     sta ay
     ldx wx
 draw_pose:
+    lda _live_on
+    beq @flat
+    jmp arm
+@flat:
     lda _w_kind,x
     beq @pin
     lda #WP_COUNT

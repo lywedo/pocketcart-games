@@ -6,7 +6,8 @@
 enum { FR_SIDE, FR_SIDE_2, FR_UP, FR_DOWN, FR_SPECIAL, FR_HURT, FOE_FRAMES };
 extern const unsigned char * const gfx_foe[];
 
-#define FOE_SETS 4
+#define FOE_SETS 5
+#define FOE_SET_LIVE 4
 extern const unsigned char foe_set_bank[FOE_SETS];
 extern const unsigned char foe_set_base[FOE_SETS * 8];
 extern unsigned char foe_base[8];

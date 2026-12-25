@@ -69,6 +69,9 @@ export class Pic {
 
 export const art = (text) => grid(text);
 
+/** A row whose every tile is the same; `lines` holds the colour of each of its lines. */
+export const uniform = (pic, row, lines) => [...lines].forEach((v, y) => pic.rect(0, row * 8 + y, pic.w, 1, Number(v)));
+
 // Pixels that differ. On a seam line none may; one that gains or loses the bright colour counts double.
 function apart(a, b) {
   let n = 0;
@@ -131,6 +134,11 @@ export function attributes(pal, screen) {
   return out;
 }
 
+export const screensOf = (nt, pal) => [0, 1].map((s) => [
+  ...Array.from({ length: ROWS * 32 }, (_, i) => nt[Math.floor(i / 32) * COLS + s * 32 + (i % 32)]),
+  ...attributes(pal, s),
+]);
+
 export const bandAt = (bands, row) => bands.findLast((b) => b.line <= row * 8);
 
 // At a joint the bank changes in the middle of the line above it, so that line is black in both banks: a number
@@ -191,9 +199,5 @@ export function layout({
   }
   if (bands.some((b) => b.joint)) matchJoints(nt, bands, banks);
   for (const { row, col, text } of texts) [...text].forEach((ch, i) => (nt[row * COLS + col + i] = ch.charCodeAt(0)));
-  const screen = (s) => [
-    ...Array.from({ length: ROWS * 32 }, (_, i) => nt[Math.floor(i / 32) * COLS + s * 32 + (i % 32)]),
-    ...attributes(pal, s),
-  ];
-  return { name, nt, pal, bands, bytes: [screen(0), screen(1)] };
+  return { name, nt, pal, bands, bytes: screensOf(nt, pal) };
 }

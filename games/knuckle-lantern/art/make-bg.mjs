@@ -16,6 +16,8 @@ import {
 import {
   PROMPT, TITLE_BANDS, TITLE_CYCLES, TITLE_FRAMES, TITLE_PALS, paintTitle, titleCommon, titleText,
 } from "./bg-title.mjs";
+import { LIVE_BANDS, LIVE_CYCLES, LIVE_PALS, LIVE_SPR_PALS, layoutLiveTitle } from "./bg-title-live.mjs";
+import { TITLE_BOX } from "./live-places.mjs";
 import { RUSH_FRAMES, rushBank } from "./bg-rush.mjs";
 import { SKILL_BIG } from "./bg-letters.mjs";
 import { RULES, checkScene, checkTitle, plainAreas } from "./bg-check.mjs";
@@ -87,6 +89,7 @@ if (whole) {
     lit.wanted = banks[name].used;
   }
 }
+const liveTitle = title ? layoutLiveTitle(title, common) : null;
 addBig(common, SKILL_BIG);
 const builtCards = orderCards(cards).filter((c) => whole || c.name === onlyCard).map((c) => buildCard(c, common));
 
@@ -115,6 +118,11 @@ for (const s of roofsFirst) {
   b.kb = [...sheets].filter(([name]) => !before.has(name)).reduce((n, [, one]) => n + one.kb, 0);
 }
 if (title) for (const [name, bank] of Object.entries(titleBanks)) sheet(name, bank);
+if (liveTitle) {
+  const [upper, lower] = liveTitle.pages;
+  sheet(TITLE_BOX.sheet, { frames: 2, tiles: upper.map((t, i) => [t, lower[i]]) });
+  console.log(`title for PocketCart: ${liveTitle.used.join(" and ")} of ${BANK_TILES} tiles`);
+}
 let cardKb = 0;
 for (const b of builtCards) {
   b.strips.forEach((s, i) => {
@@ -179,6 +187,7 @@ for (const b of builtCards) {
   }
   b.screenName = seen.get(content);
 }
+if (liveTitle) packed.title_live = [packScreen(liveTitle.bytes)];
 const sizes = Object.entries(packed).map(([name, halves]) => [name, halves.reduce((n, p) => n + p.length, 0)]);
 console.log(`packed screens: ${sizes.map(([name, size]) => `${name} ${size}`).join(", ")}`);
 if (draft) process.exit(0);
@@ -286,6 +295,23 @@ function blockRows(b) {
   ];
 }
 
+// The first part of a scene block, as far as its colours: all that the title for PocketCart needs of one.
+const TITLE_BLOCK = offsets.PAL_STAGE + 32;
+function titleBlockRows() {
+  const bandBytes = LIVE_BANDS.map((b) => (
+    `    .byte ${b.line - (b.joint ? BANK_LINE : 0)}, ${b.move}, ` +
+    `${b.bank ? `${symbol(b.bank)}+${2 * (b.page ?? 0)}` : "$ff"}, ${b.frames}, ${b.rate}`));
+  const cycles = LIVE_CYCLES.flatMap((c) => {
+    const row = cycleBytes(c);
+    return bytes([...row, ...new Array(CYCLE_BYTES - row.length).fill(0)]);
+  });
+  const at = (name) => `    .res _gfx_title_live + ${offsets[name]} - *, 0`;
+  return [
+    "_gfx_title_live:", at("BAND_TABLE"), ...bandBytes, at("CYCLE_TABLE"), ...cycles,
+    at("PAL_STAGE"), ...bytes([...LIVE_PALS.flat(), ...LIVE_SPR_PALS.flat()]),
+  ];
+}
+
 const far = [
   { bank: 0, room: FAR_BYTES, used: 0, rows: [] },
   {
@@ -332,7 +358,10 @@ function cardRows(b) {
 const records = builtCards.flatMap(cardRows);
 far.find((f) => f.bank === CARDS_FAR).rows.push("_gfx_cards:", ...records);
 if (far.some((f) => f.used > f.room)) throw new Error("a far bank is over full");
-if (screenBank.title) throw new Error("the title's screens must be in FAR0");
+if (screenBank.title || screenBank.title_live) throw new Error("the title's screens must be in FAR0");
+far[0].used += TITLE_BLOCK;
+far[0].rows.push(...titleBlockRows());
+if (far[0].used > far[0].room) throw new Error("FAR0 is over full");
 for (const { bank, used, room } of far) {
   console.log(`FAR${bank}: ${used} of ${room} bytes${bank === 1 ? " beside the music" : ""}`);
 }
@@ -348,7 +377,9 @@ const asm = [
   ".export _gfx_scenes, _gfx_cards",
   ".export _gfx_title_bands, _gfx_title_cycles, _gfx_nt_title_a, _gfx_nt_title_b",
   ".export _gfx_pal_title, _gfx_big_top, _gfx_big_bot",
+  ".export _gfx_title_live, _gfx_nt_title_live",
   "",
+  "_gfx_nt_title_live = nt_title_live_a",
   "_gfx_nt_title_a = nt_title_a",
   "_gfx_nt_title_b = nt_title_b",
   "",
@@ -389,6 +420,9 @@ const defines = {
   GFX_NT_FAR_BANK: 0,
   GFX_STAGE_CYCLES: roofs.cycles.length,
   GFX_TITLE_CYCLES: TITLE_CYCLES.length,
+  GFX_TITLE_LIVE_BYTES: TITLE_BLOCK,
+  GFX_TITLE_LIVE_BANDS: LIVE_BANDS.length,
+  GFX_TITLE_LIVE_CYCLES: LIVE_CYCLES.length,
   GFX_WORLD_X0: WORLD_X,
   GFX_DECK_LINE0: FLOOR_LINE,
   GFX_DECK_W0: STRIPS[0].weight,
@@ -430,6 +464,8 @@ const h = [
   "/* Packed screens in far bank GFX_NT_FAR_BANK: 960 tiles and 64 attribute bytes each. */",
   "extern const unsigned char gfx_nt_title_a[], gfx_nt_title_b[];",
   "extern const unsigned char gfx_pal_title[32];",
+  "/* The title where solids are live, in the same bank: its left screen, and the start of a scene block with the rest. */",
+  "extern const unsigned char gfx_nt_title_live[], gfx_title_live[GFX_TITLE_LIVE_BYTES];",
   "/* Each cycle: palette, steps, frames per step, then three colours a step. */",
   "extern const unsigned char * const gfx_title_cycles[];",
   "extern const unsigned char gfx_big_top[64], gfx_big_bot[64];",
@@ -445,3 +481,20 @@ const inc = [
     .map(([k, v]) => `${k.padEnd(22)} = ${v}`),
 ];
 writeFileSync(join(ROOT, "src", "gfx_bg.inc"), `${inc.join("\n")}\n`);
+
+const boxes = built.filter((b) => b.live);
+const word = (v) => [v >> 8, v];
+writeFileSync(join(ROOT, "src", "gfx_live_bg.inc"), `${[
+  "; Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.",
+  "; Generated by art/make-bg.mjs. What the live solids change in a stage's screens: video address (high, low), count,",
+  "; bytes, until an address of 0. Then the same for the block's banner rows: offset, count, bytes, until $ff.",
+  "",
+  "live_boxes:",
+  ...built.map((b) => `    .addr ${b.live ? `boxes_${b.scene.name}` : "0"}`),
+  ...boxes.flatMap(({ scene, live }) => [
+    `boxes_${scene.name}:`,
+    ...live.video.flatMap(({ at, ids }) => bytes([...word(at), ids.length, ...ids])), "    .byte 0",
+    ...live.restore.flatMap(({ at, ids }) => bytes([at, ids.length, ...ids])), "    .byte $ff",
+  ]),
+].join("\n")}\n`);
+for (const { scene, live } of boxes) console.log(`live solids in ${scene.name}: ${live.cells.length} cells of their own`);

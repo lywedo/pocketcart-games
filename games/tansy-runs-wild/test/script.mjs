@@ -167,7 +167,7 @@ export function readScript(text, file) {
   return { file, cheats, expected, agrees, crowd, steps: out.filter(({ words }) => !HEAD.includes(words[0])) };
 }
 
-/** Yields { pad, shot?, line }; is given the state after that frame. ground: groundOf() of state.mjs, for "travel". */
+/** Yields { pad, shot?, views?, where } and gets the state after that frame. ground: groundOf() of state.mjs. */
 export function* play({ steps, file }, first, { flights = null, ground = null } = {}) {
   let s = first;
   let arc = null;
@@ -176,13 +176,14 @@ export function* play({ steps, file }, first, { flights = null, ground = null } 
   const bare = [];                   // of each stage, the beds that "travel right planting" still has to shoot at
   let where = file;
   let shot = null;
+  let views = null;                   // "look": the area in which pcart-check counts the different pictures
   const cracked = new Set();           // columns of an arena, known by their sprigs: PocketCart does not show the map
 
   function* frame(pad) {
     const picture = shot;
     const before = s;
     shot = null;
-    s = yield { pad, shot: picture, where };
+    s = yield { pad, shot: picture, views, where };
     if (arc) follow(before);
     if (SCREENS[s.screen] !== "ARENA") cracked.clear();
     else for (let i = 0; i < s.oam.length; i += 4) if (s.oam[i] < SPRIGS_FROM && s.oam[i + 1] === SPRIG) cracked.add((s.oam[i + 3] + 4) >> 4);
@@ -648,6 +649,13 @@ export function* play({ steps, file }, first, { flights = null, ground = null } 
       case "wait":
         for (let i = 0; i < Number(rest[0]); i++) yield* frame(0);
         return;
+      case "look": {
+        const [area, , least, , frames, , buttons] = rest;
+        views = { area: area.split(",").map(Number), least: Number(least) };
+        for (let i = 0; i < Number(frames); i++) yield* frame(buttons ? padOf(buttons, where) : 0);
+        views = null;
+        return;
+      }
       case "press":
         for (let i = 0; i < PRESS; i++) yield* frame(padOf(rest[0], where));
         for (let i = 0; i < PRESS; i++) yield* release();

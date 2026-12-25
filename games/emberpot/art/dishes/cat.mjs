@@ -50,6 +50,9 @@ function paw(paper, out) {
   stroke(paper, [[MIDDLE, 3], [MIDDLE, 10], [MIDDLE, 16]], (t) => 2.6 - 1.6 * t, DARK);
 }
 
+export const PAW_BOX = { from: 3, columns: 3, rows: 3 };
+export const TAIL_BOX = { from: 0, columns: 3, rows: 2 };
+
 /** Blocks 0 to 2 the arm, 3 to 11 the paw, 12 to 15 the eyes, all in one row. */
 export function catBlocks(pose, eyes = null) {
   const out = new Paper(BLOCKS_OF_CAT * CELL, CELL);

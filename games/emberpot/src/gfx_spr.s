@@ -57,12 +57,13 @@ _gfx_foe:
     .addr pincer_side
     .addr pincer_side
 
-_foe_set_bank:  .byte CHR_SPR_FOE_0, CHR_SPR_FOE_1, CHR_SPR_FOE_2, CHR_SPR_FOE_3
+_foe_set_bank:  .byte CHR_SPR_FOE_0, CHR_SPR_FOE_1, CHR_SPR_FOE_2, CHR_SPR_FOE_3, CHR_SPR_FOE_LIVE
 _foe_set_base:
     .byte $80, $84, $94, $aa, $00, $00, $00, $00
     .byte $80, $84, $94, $aa, $b5, $b9, $00, $00
     .byte $80, $84, $94, $aa, $00, $00, $b5, $b9
     .byte $80, $84, $94, $00, $aa, $ae, $00, $b2
+    .byte $80, $00, $84, $9a, $a5, $00, $00, $00
 
 _gfx_pot:
     .addr pot_side

@@ -1,0 +1,15 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# Old Flatfoot rests at the left wall after a ride: the body and the drums turn back to you, and the clock runs.
+cheats pick-a-stage
+events 01 02 17
+until screen TITLE limit 300
+wait 30
+press down
+begin
+avoid off
+board limit 900
+hold b until not on-band limit 200
+hold right for 67
+until boss REST limit 400
+look 0,130,64,60 least 18 for 76
+shot rests

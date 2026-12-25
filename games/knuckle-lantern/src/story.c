@@ -5,6 +5,7 @@
 #include "scene.h"
 #include "story.h"
 #include "gfx_bg.h"
+#include "live.h"
 
 #define STRIPS 4
 #define NO_LINE 0xff
@@ -14,7 +15,7 @@
 #define PAGE_WAIT 480
 #define PAGE_LEN 100
 #define BLACK 0x0f
-#define TEXT_BANK PC_FAR1
+#define TEXT_BANK PC_FAR3
 
 struct strip {
   unsigned char line, bank, frames, rate;
@@ -42,7 +43,7 @@ enum {
 };
 enum { P_INTRO = 0, P_STAGE1 = 3, P_ENDING = 10 };
 
-#pragma rodata-name (push, "FAR1")
+#pragma rodata-name (push, "FAR3")
 /* From P_STAGE1 a stage's card and the words of its beaten rival take turns. */
 static const struct page pages[] = {
   { C_INTRO1, "LANTERN FESTIVAL NIGHT.\nONE PAPER LANTERN HAS HUNG\nOVER BAO'S BUN STALL FOR\nTHREE GENERATIONS." },
@@ -70,7 +71,7 @@ static struct page page;
 static unsigned char base[32];
 static unsigned char strip_t[STRIPS], strip_f[STRIPS];
 static unsigned char cyc_t, cyc_f;
-static unsigned char press, leave, live, pos, row, col, glyph;
+static unsigned char press, leave, moving, solids, pos, row, col, glyph;
 static unsigned int waited;
 
 #pragma code-name (push, "XDATA")
@@ -119,8 +120,11 @@ static void animate(void) {
 }
 
 static void frame(void) {
-  if (live) {
+  if (moving) {
     animate();
+  }
+  if (solids) {
+    live(LIVE_CARD_TICK);
   }
   pc_frame();
   snd_update();
@@ -148,13 +152,14 @@ static void __fastcall__ dim(unsigned char level) {
 
 static void picture_off(void) {
   static unsigned char level;
-  live = 0;
+  moving = 0;
   if (pc_ppu_mask) {
     memcpy(base, pc_pal, 32);
     for (level = 1; level <= FADE_STEPS; ++level) {
       dim(level);
     }
   }
+  solids = 0;
   pc_screen_off();
   snd_update();
   scene_close();
@@ -177,6 +182,12 @@ static void show_card(void) {
   cyc_f = 0;
   set_strips();
   memcpy(base, card.pal, 32);
+  if (live_on) {
+    live_card = page.card;
+    live(LIVE_CARD_OPEN);
+    memcpy(base + 16, live_pal, 16);
+    solids = 1;
+  }
   memset(pc_pal, BLACK, 32);
   pc_pal_dirty = 1;
   pc_screen_on();
@@ -185,7 +196,7 @@ static void show_card(void) {
     --level;
     dim(level);
   }
-  live = 1;
+  moving = 1;
 }
 
 static void type_one(void) {

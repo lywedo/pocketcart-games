@@ -17,7 +17,7 @@ const [BLACK, LIGHT, RED] = [1, 2, 3];
 const [SHADE, GOLD, SHINE] = [5, 6, 7];
 
 // Pictures: # red, o light, x black, a dot the paper itself.
-const PICTURES = {
+export const PICTURES = {
   chili: grid(`
     ......oooooo......
     ....oooooooooo....
@@ -103,7 +103,7 @@ const metal = (foot) => [
   { name: "bead", from: -18, to: -15, radius: () => 2 },
   { name: "tassel", from: -27.5, to: -18, radius: (z) => 2.4 + (-18 - z) * 0.13 },
 ];
-const LANTERNS = [
+export const LANTERNS = [
   { name: "chili", paper: RED, girth: barrel(2.4, 0.94), foot: 5 },
   { name: "mochi", paper: LIGHT, girth: barrel(3), foot: 7 },
   { name: "noodle", paper: RED, girth: barrel(6), foot: 7 },

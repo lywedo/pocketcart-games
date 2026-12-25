@@ -11,6 +11,24 @@
 
 ## Measured
 
+### 1.1 beside 1.0
+
+Worst frame in cycles, 1,800 frames each, real sound and scene, effects on. Always 5 big enemies, 3 ants, 8 shots and 3 loose jars, and a wall changed in every third frame. No late frame, at most 8 sprites on a line. A frame has 29,780 cycles; the limit for 1.1 was 28,500.
+
+| Crowd | 1.0 | 1.1 with the chip |
+|---|---|---|
+| 1-1: 3 beetles, moth, cricket | 28,142 | 27,896 |
+| 1-1: 2 frogs, cricket, mouse, pincer | 26,828 | 27,764 |
+| 2-3 with its streams: 2 mice, moth, shellback, cricket | 27,314 | 27,626 |
+| 3-5 with its nine vents: 2 frogs, moth, pincer, cricket | 27,824 | 28,112 |
+| 3-5: shellback, moth, beetle, frog, pincer | 27,692 | 28,328 |
+| 1-1: 2 beetles, 2 shellbacks, moth | 27,164 | 27,416 |
+| The paw or the tail over a field full of walls, two big enemies, `always-red`: 1-6, 2-6, 3-6 | 24,530, 24,350, 25,910 | 25,484, 24,728, 26,756 |
+
+Without the wall changes no crowd of 1.1 needs more than about 27,040. With a wall changed in every frame an earlier build of 1.1 had one late frame in two of six crowds and 1.0 had none. These crowds are harder than play: on an earlier build of 1.1 the 60 seconds of random buttons in `live-crowd` needed 21,764 at most.
+
+### 1.0, a lighter bench
+
 Crowd of 5 big and 3 ants, 1,800 frames each, real sound and scene, effects on, no late frame. The limit is 28,000. The 470 cycles of `scene_step` on a bank change are in these numbers.
 
 | Crowd | Mean | Worst |
@@ -23,13 +41,27 @@ Crowd of 5 big and 3 ants, 1,800 frames each, real sound and scene, effects on, 
 
 The worst frame moves by about 1,700 cycles from one build to the next, by which reports fall into one frame.
 
-Program: the home bank ends at `$E9F0`. 3,599 bytes are free, or **about 385 before the tenth that must stay free**. `$6000`: 1,379 bytes free; 1,300 of them are for the editor. The vents cost 640 bytes; making `foes.c` and `wave.c` smaller gave back 924 with the same behaviour.
+### Memory
+
+Program: the home bank ends at `$F04B`. 1,972 bytes are free, **1,242 less than the tenth that should stay free**. `$6000`: 1,322 bytes free; 1,300 of them are for the editor. Main memory: about 68 bytes free. Far banks 0 to 3: 2,928, 800, 3,477 and 1,757 bytes free. The vents cost 640 bytes; making `foes.c` and `wave.c` smaller gave back 924 with the same behaviour.
+
+1.1 already used two places that this file named before: the colour tables of `scene.c` went to far bank 0, and `$7CC0` to `$7FFF` is an overlay. It holds the way tables in play, `live_title.s` on the title and `live_card.s` on the cards around a stage. `card_load` copies them there, so nothing may ask for a way between a card and the next `stage_load`.
 
 If more room is needed, the first places to look:
 
-- An overlay for the cards and the Cat: about 3,600 bytes that never run at the same time. It needs a change in `cfg/`.
-- Colour tables of `scene.c` in the home bank, about 500 bytes, could go to a far bank.
+- The code of the cards and that of the Cat, about 3,600 bytes, never run at the same time. `cfg/mmc3.cfg` shows with `TITLE` and `PIECE` how two pieces share one place.
 - cc65 writes `a[i] = b[j] + 1` with a pointer, 20 bytes. With a variable in between it takes 9. The same for `a[i] = b[i] = 0` and `table[CONSTANT + i]`; write `(table + CONSTANT)[i]`.
+
+## Live solids (1.1)
+
+- `live` is 1 on PocketCart with the chip and 0 everywhere else. `live_ready` sets it once, at power on. Only drawing code may read it.
+- **`src/live.s`** picks what a mover shows: `live_foe` and `live_pot` set the chip's registers from the mover's kind, direction, state and timers. `model_of` says which kinds walk as a solid; 0 means that `draw.s` takes the flat record. A beaten moth goes to `live_moth`. `yaw_of` has one row of angles for the pot and the beetle, one for the frog, which only leans, and two for the shellback, one for each side that it can show.
+- **`src/live_place.s`** puts the chip's list of tiles into the sprite list and counts the lines. A list has one to three bands of sprites; `three` and `mixed` are the two shapes that cost most.
+- **`src/live_cat.s`** moves the paw and the tail. `cat.c` still stamps the blocks, now those of `bg-catlive-*`, whose empty tiles the chip fills.
+- **`src/live_title.s`, `live_card.s`:** the large solids. They run from the overlay (see Memory). `pieces` in `live_card.s` has one line for each: channel, model, pose, size, way of moving, colours. A stage card shows for about 85 frames: one turn takes 64 of them, so what an enemy can do has to show in the turn too.
+- **Text beside a large solid:** `card_load` sets `card_aside`, and `show` in `cards.c` moves the lines to the right by it, except row 6 and the rows from 22 on.
+- **Large solids:** a new angle in every second frame at most, never two large ones in one frame, and only one thing that changes. A phone draws a large picture slowly, and a picture that comes again costs it nothing. For the same reason every small angle is a multiple of 4.
+- A new solid: draw it in `art/live/`, name it in `art/stacks.mjs`, keep the order of the channels and models there, because the `live` files know them by number.
 
 ## What others must know
 
@@ -39,7 +71,7 @@ If more room is needed, the first places to look:
 
 | Card | Rows |
 |---|---|
-| Title | 14 the stage number (open shelf only), 18, 20, 22, 24 link line, 25 best |
+| Title | 14 the stage number (open shelf only; row 27 when `live`), 18, 20, 22, 24 link line, 25 best |
 | Potter's mark | 6, 13 boxes, 15 arrow, 18, 21 |
 | Dish cards | 20, 22, 24 |
 | Stage card | 7, 9, 12 mark, 17 enemies, 22 |

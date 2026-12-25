@@ -13,7 +13,10 @@ const SETS = [
   ["ant", "beetle", "cricket", "moth", "mouse", "snail"],
   ["ant", "beetle", "cricket", "moth", "frog", "pincer"],
   ["ant", "beetle", "cricket", "mouse", "snail", "pincer"],
+  // For a host that draws solids: the four that go flat. art/stacks.mjs gives the rest of the sheet to the solids.
+  ["ant", "cricket", "moth", "mouse"],
 ];
+const SET_SHEETS = ["spr-foe-0", "spr-foe-1", "spr-foe-2", "spr-foe-3", "spr-foe-live"];
 const BANK = 64;
 const SET_TILES = 128;
 const POT_FIRST = 0x00;
@@ -72,7 +75,7 @@ export function sheets() {
     return { tiles, base };
   });
   const room = [["spr-pot", potBank.tiles, BANK], ["spr-fx", fxBank.tiles, BANK],
-    ...sets.map(({ tiles }, i) => [`spr-foe-${i}`, tiles, SET_TILES])];
+    ...sets.map(({ tiles }, i) => [SET_SHEETS[i], tiles, SET_TILES])];
   for (const [name, tiles, most] of room) {
     if (tiles.length > most) problems.push(`${name} has ${tiles.length} tiles; at most ${most}`);
   }
@@ -91,7 +94,7 @@ export function sheets() {
 _gfx_foe:
 ${foes.map(table).join("\n")}
 
-_foe_set_bank:  .byte CHR_SPR_FOE_0, CHR_SPR_FOE_1, CHR_SPR_FOE_2, CHR_SPR_FOE_3
+_foe_set_bank:  .byte ${SET_SHEETS.map((name) => `CHR_${name.toUpperCase().replaceAll("-", "_")}`).join(", ")}
 _foe_set_base:
 ${sets.map(({ base }) => `    .byte ${FOE_NAMES.map((name) => byte(base[name] ?? 0)).join(", ")}`).join("\n")}
 

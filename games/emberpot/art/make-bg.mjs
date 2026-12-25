@@ -35,10 +35,12 @@ const sheet = (name, kilobytes, tiles) => writeSheet(SHEETS, name, kilobytes, ti
 const liveName = (dish, name) => (name === "cat" ? `bg-cat-${dish}` : `bg-live-${dish}${name}`);
 const solidTiles = (picture) => new Map([...picture.solid.tiles].map(([number, [tile]]) => [number, tile]));
 
-function liveTiles({ frames: [above], upper, lower }) {
+/** Without the tiles of `clear`, where a solid is drawn. */
+function liveTiles({ frames: [above], upper, lower }, clear = { first: 0, count: 0 }) {
   const tiles = new Map();
   for (const [bank, first] of [[upper, 0], [lower, above]]) {
     for (const [number, drawings] of bank.tiles) {
+      if (number >= clear.first && number < clear.first + clear.count) continue;
       drawings.forEach((tile, f) => tiles.set((first + f) * FRAME_KB * TILES_PER_KB + number - HALF, tile));
     }
   }
@@ -52,7 +54,10 @@ for (const dish of DISHES) {
     sheet(`bg-solid-${dish}${name}`, FRAME_KB, picture ? solidTiles(picture) : new Map());
     sheet(liveName(dish, name), name === "cat" ? CAT_KB : LIVE_KB[dish], picture ? liveTiles(picture) : new Map());
   }
+  const cat = pictures.get(`${dish}cat`);
+  sheet(`bg-catlive-${dish}`, CAT_KB, cat ? liveTiles(cat, cat.box) : new Map());
 }
+sheet("bg-kettle", FRAME_KB, new Map());
 sheet("bg-title", cards.title.kilobytes, cards.title.tiles);
 sheet("bg-card", cards.card.kilobytes, cards.card.tiles);
 
@@ -100,7 +105,11 @@ const text = `; Copyright (c) 2026 lywedo. GNU General Public License, version 3
 .export _pic_at, _plate_at, _dish_colours, _shine_colours, _sprite_colours, _card_at, _card_bank
 
 .segment "FAR0"
-${plates.join("")}${[...screens.values()].map(({ name, colours, screen }) => `card_${name}:\n${bytes(colours)}\n${bytes(packScreen(screen))}\n`).join("")}
+${plates.join("")}${[...screens.values()].map(({ name, colours, screen }) => `card_${name}:\n${bytes(colours)}\n${bytes(packScreen(screen))}\n`).join("")}_dish_colours:
+${lines(everyLook(sixteen))}
+_shine_colours:
+${lines(everyLook(shineOf))}
+
 .segment "FAR1"
 ${[...pictures.values()].map(record).join("")}
 .segment "RODATA"
@@ -112,10 +121,6 @@ _card_at:
     .word ${cards.screens.map(({ name }) => `card_${name}`).join(", ")}
 _card_bank:
     .byte ${cards.screens.map(({ bank }) => bank).join(", ")}
-_dish_colours:
-${lines(everyLook(sixteen))}
-_shine_colours:
-${lines(everyLook(shineOf))}
 _sprite_colours:
 ${lines(sprites)}
 `;

@@ -9,8 +9,9 @@
 
 .export _draw_all, _draw_open
 .export _drop_part, _seed_gone
-.export one
+.export one, lines, beat
 .exportzp oam, tile, attr, class
+.exportzp pic, mid, foot, base, mask, flip, drawn, count, top, line_at, way, room, left     ; solids.s borrows them
 
 .import _stage_block, _pc_oam, _pc_chr_slot
 .import _pic_shared, _pic_page
@@ -20,6 +21,7 @@
 .import _plant_on, _plant_col, _plant_row, _plant_age, _plant_life
 .import _pick_kind, _pick_x, _pick_y, _wall_hint
 .import bits_draw, bits_open
+.import live, cast_live, her_flat, foe_flat, solids_open, her_solid, foe_solid, wrecks, cart
 .importzp cam
 .importzp tmp1, tmp2, tmp3
 
@@ -81,7 +83,7 @@ attr:       .res 1
 class:      .res 1
 
 .segment "BSS"
-_drop_part: .res 4
+_drop_part: .res 5              ; four classes, and what solids.s leaves out of its wrecks
 _seed_gone: .res 1
 
 .segment "XBSS"
@@ -114,6 +116,7 @@ _draw_open:
     inx
     bne @park
     stx oam_was
+    jsr solids_open
     jmp bits_open
 
 _draw_all:
@@ -137,7 +140,9 @@ _draw_all:
     jsr pickups
     jsr buds
     jsr hint
+    jsr wrecks
     jsr bits_draw
+    jsr cart
 
     ldx oam                     ; hide what the frame before had more
     lda #$ff
@@ -505,6 +510,12 @@ one:
 ; ---- Tansy ----
 
 her:
+    lda live
+    beq @drawn
+    jsr her_solid
+    lda her_flat
+    beq @blink
+@drawn:
     ldx _hero_pic
     lda _pic_page,x
     clc
@@ -562,6 +573,9 @@ foes:
     ldy _foe_kind,x
     beq @next
     stx tmp3
+    lda cast_live
+    bne @solid
+@flat:
     lda _foe_y,x
     and #$fe
     sta foot
@@ -607,6 +621,13 @@ foes:
 @far:
     pla
     jmp @back
+@solid:
+    jsr foe_solid
+    lda foe_flat
+    beq @back
+    ldx tmp3
+    ldy _foe_kind,x
+    bne @flat
 
 ; ---- Shots ----
 

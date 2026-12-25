@@ -55,7 +55,7 @@ MMC_IRQON  = $e001
 
 SEL_SLOT1  = 1                  ; the select register always rests here, so the interrupt can skip writing it
 SEL_LOW    = 6
-HOME_LOW   = 4
+HOME_LOW   = 12
 CHR_SLOTS  = 6
 
 WRAM_ON    = $80
@@ -73,7 +73,7 @@ SWITCHES  = 8
 
 .segment "HEADER"
     .byte "NES", $1a
-    .byte 4                     ; 64 KB of program
+    .byte 8                     ; 128 KB of program
     .byte CHR_8K_BANKS
     .byte %01000001             ; mapper 4, two screens side by side, no battery
     .byte %00000000

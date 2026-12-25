@@ -2,8 +2,9 @@
 // Turns a scene module into screens and tile banks. art/README.md describes what a scene module exports.
 
 import { cut } from "./lib.mjs";
-import { BANK_BASE, COLS, FrameBank, Pic, art, layout } from "./bg-lib.mjs";
+import { BANK_BASE, COLS, FrameBank, Pic, art, layout, uniform } from "./bg-lib.mjs";
 import { BLANK } from "./bg-common.mjs";
+import { addBoxes } from "./bg-live.mjs";
 import { STEAM_FRAMES, STEAM_PALS, steamBank } from "./bg-steam.mjs";
 
 export const TRAVEL = 256;
@@ -62,8 +63,6 @@ export function bandsOf(scene) {
     })),
   ];
 }
-
-const uniform = (pic, row, lines) => [...lines].forEach((v, y) => pic.rect(0, row * 8 + y, pic.w, 1, Number(v)));
 
 function paintFloor(pic, scene, f) {
   const share = scene.floor.share ?? 1;
@@ -129,9 +128,10 @@ export function buildScene(scene, common) {
     lit[name].tiles = bank.tiles.map((have, i) => bank.lit[i] ?? litPics.map((_, f) => have[f % bank.frames]));
     lit[name].wanted = bank.used;
   }
-  const steam = steamBank(screen);
+  const live = addBoxes({ scene, screen, pics, litPics, banks, lit });
+  const steam = steamBank(screen, live?.cells);
   return {
-    scene, screen, pics, banks, lit, steam, crate, crateIds,
+    scene, screen, pics, banks, lit, steam, crate, crateIds, live,
     steamPals: scene.steam?.pals ?? STEAM_PALS, steamFrames: STEAM_FRAMES, blank: BLANK,
   };
 }

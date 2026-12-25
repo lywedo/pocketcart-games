@@ -19,17 +19,38 @@ const BOX = [
   "0000000000000000", "0222122222212220", "0122222221222220", "0000000000000000", "0111111111111110", "0000000000000000",
 ];
 
+const NAPPING = [
+  ".0..0..........", "030030.00000...", "033333033333300", "030303333333330", "033333323333330", ".0333323333330.", "..0000000000000",
+];
+const LOW_BOX = [
+  "00000000000000", "03333333333330", "02222222222220", "00000000000000", "01221222222120", "02222221222220", "00000000000000",
+];
+
+// Built from the steamers' tiles: their bank has none left.
+const CARVED_BEAM = [
+  "0".repeat(32), `0${"3".repeat(30)}0`, `0${"223".repeat(9)}2210`, `0${"212".repeat(9)}2110`,
+  `0${"223".repeat(9)}2210`, `0${"2".repeat(29)}10`, `0${"1".repeat(30)}0`, "0".repeat(32),
+];
+
 // Closed for the night. The big lantern in front ends above line 95, so it needs tiles of the upper bank only.
-function shutter(pic, x, f) {
+// On PocketCart a taller one hangs there from a carved beam, and lights the shutter red to its foot.
+function shutter(pic, x, f, live) {
   canopy(pic, x, 32, "silk", f);
   area(pic, x, 80, 32, 16, RED);
-  area(pic, x, 96, 32, 16, WOOD);
+  area(pic, x, 96, 32, 16, live ? RED : WOOD);
   pic.each(x, 72, 32, 47, (px, y) => {
     const i = px - x;
     if (y === 95 || i === 0 || i === 31 || i === 2 || i === 29) return 0;
     if (i === 1 || i === 30) return 1;
     return (y & 3) === 3 ? 0 : 1;
   });
+  if (live) {
+    pic.stamp(x, 72, CARVED_BEAM);
+    pic.stamp(x + 1, 112, NAPPING);
+    if (f > 1) pic.stamp(x + 11, 112, ["00000"]);
+    pic.stamp(x + 17, 112, LOW_BOX);
+    return;
+  }
   pic.stamp(x + 1, 107, CAT);
   if (f > 1) pic.stamp(x + 14, 110, ["00.", ".00"]);
   pic.stamp(x + 16, 107, BOX);
@@ -42,7 +63,7 @@ function platePile(pic, x, f) {
   pic.rect(x - 12, 95, 24, 1, 0);
 }
 
-function wall(pic, f) {
+function wall(pic, f, live = false) {
   area(pic, 0, 112, 512, 16, WOOD);
   inside(pic, 0, 32);
   inside(pic, 272, 32);
@@ -50,10 +71,10 @@ function wall(pic, f) {
   person(pic, 0, "bob", "folded");
   person(pic, 16, "elder", "jacket", { pal: COOL, up: f >> 1 });
   baoStall(pic, 32, f);
-  lanternPole(pic, 112, { kind: "tiles", low: POSTER, f });
+  lanternPole(pic, 112, { kind: "tiles", low: POSTER, f, bare: live });
   alley(pic, 128, f);
   noodleStall(pic, 160, f);
-  shutter(pic, 240, f);
+  shutter(pic, 240, f, live);
   canopy(pic, 272, 32, "silk", f);
   person(pic, 272, "cap", "jacket", { pal: COOL, up: f === 1 ? 1 : 0 });
   person(pic, 288, "back", "back", { pal: RED, up: f === 3 ? 1 : 0 });
@@ -68,7 +89,7 @@ function catOnRoof(pic, x, y, f) {
   pic.line(x + 8, y + 5, x + 10, y + 3 - swing(f), 3);
 }
 
-function roofs(pic, f) {
+function roofs(pic, f, live = false) {
   skyline(pic, [[0, 48, 56], [96, 16, 52], [160, 8, 56], [208, 24, 56], [248, 8, 52]]);
   lanternString(pic, f);
   teaHouse(pic, 112, ["who", "round", "who"]);
@@ -82,7 +103,7 @@ function roofs(pic, f) {
   flat(pic, 288, 40, 54, "dlcdl");
   plateSign(pic, 306, 52);
   chimney(pic, 276, f);
-  marketSign(pic, 48, f);
+  marketSign(pic, 48, f, live);
 }
 
 // Eight steps, two a frame would skip: a spark, then a ring that opens and falls apart.
@@ -104,7 +125,7 @@ function firework(pic, cx, cy, step) {
 
 const RISING = ["..222..", ".23332.", "2333332", "2333332", ".23332.", "..212.."];
 
-function festivalRoofs(pic, f) {
+function festivalRoofs(pic, f, live = false) {
   skyline(pic, []);
   pic.rect(0, 40, 512, 24, 0);
   for (let x = 0; x < 328; x += 24) {
@@ -119,12 +140,20 @@ function festivalRoofs(pic, f) {
     RISING.forEach((row, j) => pic.stamp(x, 40 + ((at + j) % 16), [row]));
   }
   tallSign(pic, 232, HANZI.tea, f);
-  marketSign(pic, 48, f);
+  marketSign(pic, 48, f, live);
 }
 
 const close = (pic) => {
   for (const y of [71, 119]) pic.rect(0, y, 512, 1, 0);
 };
+
+/** `live`: without what PocketCart hangs there itself. */
+function street(pic, f, top, live = false) {
+  top(pic, f % FRAMES, live);
+  wall(pic, f % FRAMES, live);
+  eaves(pic);
+  close(pic);
+}
 
 // The colour areas under the crates of both places (leg_col and leg_row in src/stage.c), by strip and row.
 const CRATE_CELLS = { 1: [[5, 6]], 3: [[6, 7], [4]] };
@@ -164,22 +193,16 @@ export const scene = {
     ] },
   ],
   steam: { hold: 4, pals: new Array(4).fill([0x0f, 0x0c, 0x32, 0x30]) },
-  paint(pic, f) {
-    roofs(pic, f % FRAMES);
-    wall(pic, f % FRAMES);
-    eaves(pic);
-    close(pic);
+  paint: (pic, f) => street(pic, f, roofs),
+  live: {
+    paint: (pic, f) => street(pic, f, roofs, true),
+    festival: (pic, f) => street(pic, f, festivalRoofs, true),
   },
   floor: { frames: 4, rate: 14, share: 1, near: 0, paint: floor },
   festival: {
     frames: FRAMES,
     hold: 4,
     pals: [[0x0f, 0x04, 0x28, 0x30], [0x0f, 0x06, 0x27, 0x38], [0x0f, 0x04, 0x27, 0x38], [0x0f, 0x04, 0x13, 0x34]],
-    paint(pic, f) {
-      festivalRoofs(pic, f);
-      wall(pic, f);
-      eaves(pic);
-      close(pic);
-    },
+    paint: (pic, f) => street(pic, f, festivalRoofs),
   },
 };

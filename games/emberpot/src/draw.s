@@ -6,8 +6,11 @@
 
 .export _draw_begin, _draw_again, _draw_effect, _draw_all
 .export _ef_x, _ef_y, _draw_left_out
-.export draw_reset
+.export draw_reset, strips, left_out, draw_one, draw_end, ask_12, ask_13, give_back, give_back_at
+.exportzp ox, oy, need, last, oam_at, free
 
+.import live_foe, live_moth, live_pot, live_reset, model_of
+.importzp _live
 .import _pc_oam
 .importzp _pc_frames
 .import _gfx_foe, _gfx_pot, _gfx_effect, _one_tile, _one_attr, _foe_base
@@ -24,6 +27,7 @@ TILE        = 8
 SPRITES     = 63                ; one less than the console has, so that oam_at never wraps to 0
 EFFECT_MOST = 12                ; sprites of effects in one frame
 LUMP_UP     = 8
+LIVE_UP     = 3                 ; how much higher the lid of the solid pot is
 FOES        = MOVERS - FOE_SLOT
 HIDDEN      = $ff
 OAM         = _pc_oam
@@ -39,6 +43,7 @@ last:           .res 1
 oam_at:         .res 1
 free:           .res 1
 strip:          .res 1
+jar_top:        .res 1          ; from a jar's middle up to its first line
 
 .segment "XBSS"
 strips:         .res STRIPS
@@ -66,7 +71,7 @@ draw_reset:
     sta oam_old
     sta turn
     sta asked
-    rts
+    jmp live_reset
 
 ; void draw_begin(void)
 _draw_begin:
@@ -106,6 +111,12 @@ fits:
     sta strips+n,x
 .endmacro
 
+ask_13:
+    ASK_STRIP 12
+ask_12:
+    ASK_STRIP 11
+    ASK_STRIP 10
+    ASK_STRIP 9
 ask_9:
     ASK_STRIP 8
 ask_8:
@@ -164,6 +175,7 @@ give_back:
     clc
     adc strip
     tax
+give_back_at:                   ; X = that strip itself
 @one:
     cpy last
     beq @done
@@ -480,7 +492,7 @@ draw_jar:
     sta ox
     lda _j_y,x
     sec
-    sbc #TILE
+    sbc jar_top
     tay
     lsr a
     tax
@@ -537,6 +549,20 @@ stand_at:
 ; X = an enemy that is in the field. Keeps X in id. Carry set: it was left out.
 draw_foe:
     stx id
+    lda _live
+    beq @flat
+    ldy _m_kind,x
+    lda model_of,y
+    beq @goes_flat
+    jmp live_foe
+@goes_flat:
+    cpy #K_MOTH
+    bne @flat
+    lda _m_frame,x
+    cmp #FR_HURT
+    bne @flat
+    jmp live_moth
+@flat:
     lda _m_flags,x
     bpl @shown
     lda _pc_frames
@@ -603,6 +629,8 @@ draw_pots:
     rts
 
 draw_pot:
+    lda _live
+    bne @shown
     lda _m_flags,x
     bpl @shown
     lda _pc_frames
@@ -622,9 +650,15 @@ draw_pot:
     cmp #POT_BURST
     bcs @bare
     jsr stand_at
-    lda oy
+    lda _live
+    beq @low
+    lda #LIVE_UP
+@low:
+    clc
+    adc #LUMP_UP
+    eor #$ff
     sec
-    sbc #LUMP_UP
+    adc oy
     sta oy
     ldy #ONE_LUMP
     jsr draw_one
@@ -633,9 +667,20 @@ draw_pot:
 @has_jar:
     tya
     tax
+    lda _live
+    beq @flat_lid
+    lda #TILE + LIVE_UP
+    sta jar_top
+@flat_lid:
     jsr draw_jar
+    lda #TILE
+    sta jar_top
     ldx owner
 @bare:
+    lda _live
+    beq @flat
+    jmp live_pot
+@flat:
     jsr stand_at
     lda #$00
     sta base
@@ -659,19 +704,63 @@ draw_pot:
 @done:
     rts
 
-; X = shot, Y = its drawing. Keeps X.
-draw_shot:
-    lda _s_x,x
-    sta ox
-    lda _s_y,x
-    sta oy
-    stx left
+; Y = the first of the two drawings that shots of this kind show by turns: leaves its tile in base, the rest in flip.
+shots_look:
     lda _pc_frames
     and #$04
     beq @first
     iny
 @first:
-    jsr draw_one
+    lda _one_tile,y
+    sta base
+    lda _one_attr,y
+    sta flip
+    rts
+
+; X = shot. Keeps X. What draw_one does, without its calls: there may be eight.
+draw_shot:
+    stx left
+    lda free
+    beq @out
+    lda _s_x,x
+    sec
+    sbc #TILE / 2
+    sta ox
+    lda _s_y,x
+    sec
+    sbc #TILE / 2
+    tay
+    lsr a
+    tax
+    bcs @odd
+    lda #3
+    sta last
+    jsr one_4
+    bcc @fits
+@out:
+    inc _draw_left_out
+    ldx left
+    rts
+@odd:
+    lda #4
+    sta last
+    jsr one_5
+    bcs @out
+@fits:
+    dec free
+    ldx oam_at
+    dey
+    tya
+    sta OAM,x
+    lda ox
+    sta OAM+3,x
+    lda base
+    sta OAM+1,x
+    lda flip
+    sta OAM+2,x
+    txa
+    adc #$04                    ; carry is clear
+    sta oam_at
     ldx left
     rts
 
@@ -680,16 +769,19 @@ _draw_all:
     lda #$00
     sta _draw_left_out
     sta oam_at
+    lda #TILE
+    sta jar_top
     lda #SPRITES
     sta free
 
     jsr draw_pots
 
+    ldy #ONE_SEED
+    jsr shots_look
     ldx #SHOTS - 1
 @seed:
     lda _s_on,x
     beq @no_seed
-    ldy #ONE_SEED
     jsr draw_shot
 @no_seed:
     dex
@@ -730,11 +822,12 @@ _draw_all:
     dex
     bpl @jar
 
+    ldy #ONE_EMBER
+    jsr shots_look
     ldx #SEED_SHOT - 1
 @ember:
     lda _s_on,x
     beq @no_ember
-    ldy #ONE_EMBER
     jsr draw_shot
 @no_ember:
     dex
@@ -743,6 +836,8 @@ _draw_all:
     jsr draw_foes
     jsr draw_effects
 
+; Hides what the last frame has beyond the list of this one.
+draw_end:
     ldx oam_at
     lda oam_old
     beq @hide

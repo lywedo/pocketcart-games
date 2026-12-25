@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
 // Runs the ROM in Mesen and prints the cycles of each module and the busiest frame.
-// Usage: profile.mjs [heavy | <a run in gates.json>] [--frames n] [--all]    heavy fills the grey stage by pokes.
+// Usage: profile.mjs [heavy | <a run in gates.json>] [--frames n] [--all] [--sprites n,n] [--chip [--lists file]]
+// With --chip the script answers as the solid chip that Mesen lacks: with the fullest lists, or those in a file.
+// With --sprites it prints the sprite list of those frames: line, column, tile and palette.
 
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { padLatch } from "./drivers.mjs";
 import { cheatCodes } from "./state.mjs";
@@ -25,7 +27,12 @@ const GAME = join(HERE, "..");
 const args = process.argv.slice(2);
 const option = args.indexOf("--frames");
 const frames = option < 0 ? 1500 : Number(args.splice(option, 2)[1]);
+const listsAt = args.indexOf("--lists");
+const listsFile = listsAt < 0 ? null : resolve(args.splice(listsAt, 2)[1]);
+const shownAt = args.indexOf("--sprites");
+const shown = shownAt < 0 ? [] : args.splice(shownAt, 2)[1].split(",").map(Number);
 const all = args.includes("--all");
+const chip = args.includes("--chip");
 const name = args.find((arg) => !arg.startsWith("--")) ?? "heavy";
 const heavy = name === "heavy";
 
@@ -138,6 +145,53 @@ function tables(word) {
   return new RegExp(`#define ${word}\\s+(\\d+)`).exec(text)?.[1] ?? fail(`gen_data.h has no ${word}`);
 }
 
+// Bands of sprites, from the feet up, for each model of art/stacks.mjs, whose numbers start at 1: the fullest it has.
+const FOE_BANDS = [2, 3, 3, 3, 2];
+const FOE_MODELS = 11;
+const PIECE_BANDS = [2, 3, 2];
+const SOLID_BANDS = [
+  [], [2, 2, 2, 2], [2, 2, 2], [1], ...new Array(FOE_MODELS).fill(FOE_BANDS), [], [], [2, 4, 5, 5, 5, 4, 4],
+  [2, 3, 2, 2, 2], PIECE_BANDS, [4, 4, 4, 3, 3, 3], [2, 2], [2, 3, 3, 3, 3, 2], [1, 2, 2, 1], PIECE_BANDS, PIECE_BANDS, PIECE_BANDS,
+];
+const SECOND_BANDS = [1, 2, 2, 2];
+const LAST_IN_BAND = 0x10;
+const listOf = (bands) => {
+  let tile = 0;
+  const rows = bands.flatMap((n, up) => [(-8 * (up + 1) - 1) & 255, ...Array.from({ length: n }, (_, i) => [i * 8, tile++, i === n - 1 ? LAST_IN_BAND : 0]).flat()]);
+  return [tile, ...rows, 0];
+};
+const LAYER_SECOND = 2;
+const luaTable = (entries) => `{ ${entries.map(([key, bytes]) => `[${JSON.stringify(key)}]={${bytes.join(",")}}`).join(",\n")} }`;
+const known = listsFile && existsSync(listsFile) ? Object.entries(JSON.parse(readFileSync(listsFile, "utf8"))) : [];
+// A file's keys are what the program wrote to $4111 to $411B, and it gets the keys it lacks in <file>.wanted.
+const CHIP_LUA = `
+local fullest = { ${[...SOLID_BANDS, SECOND_BANDS].map((bands, i) => `[${i}]={${listOf(bands).join(",")}}`).join(",")} }
+local exact = ${luaTable(known)}
+local wanted, asked = ${listsFile ? `io.open("${listsFile}.wanted", "w")` : "nil"}, {}
+local NEUTRAL = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
+local field, list = { table.unpack(NEUTRAL) }, nil
+local port = { [0x4100] = 0x50, [0x4101] = 0x43, [0x4102] = 4, [0x4103] = 0x10 }
+local function chosen()
+  local key = table.concat(field, ",")
+  if exact[key] then return exact[key] end
+  if wanted and not asked[key] then
+    asked[key] = true
+    wanted:write(key, "\\n")
+    wanted:flush()
+  end
+  return fullest[field[11] == ${LAYER_SECOND} and ${SOLID_BANDS.length} or field[1]] or { 0 }
+end
+emu.addMemoryCallback(function(a, v)
+  if a == 0x4111 then field = { table.unpack(NEUTRAL) } end
+  field[a - 0x4110] = v
+  list = nil
+end, emu.callbackType.write, 0x4111, 0x411b)
+emu.addMemoryCallback(function(a) return port[a] end, emu.callbackType.read, 0x4100, 0x4103)
+emu.addMemoryCallback(function(a)
+  list = list or chosen()
+  return list[a - 0x41ff] or 0
+end, emu.callbackType.read, 0x4200, 0x42ff)`;
+
 const scratch = mkdtempSync(join(tmpdir(), "tansy-profile-"));
 const out = join(scratch, "marks.bin");
 const more = {
@@ -152,8 +206,9 @@ local function poke(a, v) emu.write(a, v, mem) end
 local pads = { ${pads.map(([n, pad]) => `{${n},${pad}}`).join(",")} }
 local step, left, pad = 1, pads[1][1], 0
 ${heavy ? crowd() : "local function fill() end"}
-local function mark(id, a, b, c, d, e)
-  out:write(string.pack("<BI4BBBBB", id, emu.getState()["cpu.cycleCount"] & 0xffffffff, a or 0, b or 0, c or 0, d or 0, e or 0))
+local function mark(id, a, b, c, d, e, f, g, h, i)
+  local cycle = emu.getState()["cpu.cycleCount"] & 0xffffffff
+  out:write(string.pack("<BI4BBBBBBBBB", id, cycle, a or 0, b or 0, c or 0, d or 0, e or 0, f or 0, g or 0, h or 0, i or 0))
 end
 local function count(from, n)
   local sum = 0
@@ -165,15 +220,31 @@ local function sprites()
   for i = 0, 252, 4 do if peek(${at("_pc_oam")} + i) < 239 then n = n + 1 end end
   return n
 end
-local before = 0
+local before = { 0, 0, 0, 0, 0 }
 local function dropped()
-  local sum = 0
-  for i = 0, 3 do sum = sum + peek(${at("_drop_part")} + i) end
-  local n = sum - before & 255
-  before = sum
-  return n
+  local gone = {}
+  for i = 1, #before do
+    local now = peek(${at("_drop_part")} + i - 1)
+    gone[i] = now - before[i] & 255
+    before[i] = now
+  end
+  return table.unpack(gone)
+end
+local shown = { ${shown.map((n) => `[${n}]=true`).join(",")} }
+local function show()
+  local n = (emu.getState()["cpu.cycleCount"] + ${FRAME / 2}) // ${FRAME + 0.5}
+  if not shown[n] then return end
+  local text = { "frame " .. math.tointeger(n) .. ":" }
+  for i = 0, 252, 4 do
+    local a = ${at("_pc_oam")} + i
+    if peek(a) < 239 then text[#text + 1] = string.format("%d,%d,%02x,%d", peek(a), peek(a + 3), peek(a + 1), peek(a + 2) & 3) end
+  end
+  local file = io.open("${out}.txt", "a")
+  file:write(table.concat(text, " "), "\\n")
+  file:close()
 end
 ${cheatLua(codes)}
+${chip ? CHIP_LUA : ""}
 emu.addEventCallback(function() hold(pad, 0) end, emu.eventType.inputPolled)
 emu.addEventCallback(function()
   while pads[step] and left == 0 do step = step + 1; left = pads[step] and pads[step][1] or 0 end
@@ -181,7 +252,7 @@ emu.addEventCallback(function()
   pad = pads[step][2]
   left = left - 1
 end, emu.eventType.startFrame)
-${MARKS.map((label, id) => `emu.addMemoryCallback(function() ${id === HERO ? "fill() " : ""}mark(${id}${more[label] ? `, ${more[label]}` : ""}) end, emu.callbackType.exec, ${at(label)})`).join("\n")}
+${MARKS.map((label, id) => `emu.addMemoryCallback(function() ${id === HERO ? "fill() " : ""}${id === WAIT ? "show() " : ""}mark(${id}${more[label] ? `, ${more[label]}` : ""}) end, emu.callbackType.exec, ${at(label)})`).join("\n")}
 emu.addMemoryCallback(function() mark(${NMI}) end, emu.callbackType.exec, peek(0xfffa) + 256 * peek(0xfffb))
 emu.addMemoryCallback(function() mark(${IRQ}) end, emu.callbackType.exec, peek(0xfffe) + 256 * peek(0xffff))
 emu.addMemoryCallback(function() mark(${ROOTS}) end, emu.callbackType.exec, ${at("_seed_landed")})
@@ -194,12 +265,13 @@ try {
   const done = runMesen(mesen, rom, lua, { seconds: 300, files: true });
   if (done.status !== 0) fail(`Mesen stopped with ${done.status}: ${done.error ?? ""} ${done.output.slice(-1500)}`);
   marks = readFileSync(out);
+  if (shown.length) console.log(existsSync(`${out}.txt`) ? readFileSync(`${out}.txt`, "utf8") : "None of those frames was a play frame.");
 } finally {
   rmSync(scratch, { recursive: true, force: true });
 }
 
 // A game frame runs from its vertical blank to the call of pc_frame. Splits are taken out of the module they fell into.
-const SIZE = 10;
+const SIZE = 14;
 const games = [];
 let game = null;
 let current = WAIT;
@@ -221,7 +293,7 @@ for (let i = 0; i + SIZE <= marks.length; i += SIZE) {
   if (id === NMI) {
     if (current !== WAIT) continue;
     if (game?.played) games.push(game);
-    game = { spent: new Array(MARKS.length + 1).fill(0), splits: 0 };
+    game = { at: Math.round(cycle / (FRAME + 0.5)), spent: new Array(MARKS.length + 1).fill(0), splits: 0 };
   } else {
     if (!game || current === WAIT) continue;
     game.spent[current] += (cycle - from) >>> 0;
@@ -232,7 +304,8 @@ for (let i = 0; i + SIZE <= marks.length; i += SIZE) {
     if (id === WAIT) {
       [game.sprites, game.queue, game.cycle] = seen;
       game.jobs = (seen[3] - game.jobs) & 31;
-      game.dropped = seen[4];
+      game.gone = [...seen.subarray(4)];
+      game.dropped = game.gone.reduce((sum, n) => sum + n, 0);
       game.wanted = game.sprites + game.dropped;
     }
   }
@@ -268,7 +341,7 @@ const busiest = (list, cost) => list.reduce((best, g) => (cost(g) > cost(best) ?
 
 function show(title, g) {
   const line = (label, ...numbers) => console.log(`  ${label.padEnd(33)}${numbers.map((n) => String(n).padStart(13)).join("")}`);
-  console.log(`\n${title}: ${g.foes} enemies, ${g.seeds} seeds, ${g.shots} enemy shots,`);
+  console.log(`\n${title}, ${g.at}: ${g.foes} enemies, ${g.seeds} seeds, ${g.shots} enemy shots,`);
   console.log(`  ${g.sprites} sprites drawn and ${g.dropped} dropped,`);
   console.log(`  ${g.queue} bytes in the queue, ${g.jobs} changed blocks, palette ${g.cycle ? "sent" : "not sent"}`);
   line("module", "measured", "SPEC, high", "most seen");
@@ -278,7 +351,12 @@ function show(title, g) {
   line("Enemy thinking", thinking(g), 1800);
 }
 
+const short = settled.filter((g) => g.dropped);
+const [gone, most] = [short.reduce((sum, g) => sum + g.dropped, 0), Math.max(...settled.map((g) => g.sprites))];
 console.log(`${name}: ${settled.length} play frames, late frames ${settled.at(-1).lag}`);
+const ofClass = ["shots", "enemies", "seeds", "the rest", "wrecks"].map((what, i) => `${what} ${short.reduce((sum, g) => sum + g.gone[i], 0)}`);
+console.log(`At most ${most} sprites; ${gone} gave way, in ${short.length} frames: ${ofClass.join(", ")}`);
+if (all) console.log(`The frames: ${short.map((g) => `${g.at} (${g.gone.join(" ")})`).join(", ")}`);
 let passed;
 if (heavy) {
   const wanted = settled.filter((g) => full(g) && !g.landed);

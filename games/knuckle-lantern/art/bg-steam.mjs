@@ -63,7 +63,8 @@ function picture(f) {
   return rows;
 }
 
-export function steamBank(stage) {
+/** `spare`: cells with numbers that the stage itself may not show. */
+export function steamBank(stage, spare = []) {
   const pics = Array.from({ length: STEAM_FRAMES }, (_, f) => picture(f));
   const plain = Array.from({ length: STEAM_FRAMES }, () => new Uint8Array(64).fill(3));
   const bank = new FrameBank("steam", STEAM_FRAMES);
@@ -72,15 +73,21 @@ export function steamBank(stage) {
   const lower = second.strip ? stage.bands[1] : second;
   const first = (lower.line >> 3) + (lower.bank && !lower.joint ? 1 : 0);
   // The sky's rows go first, so that where bands share a number the lower rows, which show more of it, win.
+  const shown = new Set();
+  const fill = (id, row, col) => {
+    const part = row === 14 ? 4 : (row - first + 40) % 4;
+    bank.tiles[id] = pics.map((p) => (
+      Uint8Array.from({ length: 64 }, (_, i) => p[part * 8 + (i >> 3)][(col & 3) * 8 + (i & 7)])));
+  };
   for (let row = stage.bands[1].joint ? 5 : 6; row < 15; row++) {
     for (let col = COLS - 1; col >= 0; col--) {
       const id = stage.nt[row * COLS + col] - BANK_BASE;
       if (id < 0 || id >= BANK_TILES) continue;
-      const part = row === 14 ? 4 : (row - first + 40) % 4;
-      bank.tiles[id] = pics.map((p) => (
-        Uint8Array.from({ length: 64 }, (_, i) => p[part * 8 + (i >> 3)][(col & 3) * 8 + (i & 7)])));
+      shown.add(id);
+      fill(id, row, col);
     }
   }
+  for (const { id, row, col } of spare) if (!shown.has(id)) fill(id, row, col);
   bank.wanted = BANK_TILES;
   return bank;
 }

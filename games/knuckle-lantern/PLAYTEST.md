@@ -69,6 +69,42 @@ The fights, stages, story, weapons and skills are those of 3.0.0, so everything 
 - **Pan and pin** now spin flat when they fly. Do they look better, and can you still follow them?
 - **Lanterns, vane, umbrella, gong and plates** in the scenery turn slowly the whole time. Nice, or does it pull your eyes off the fight?
 
+### New in 3.2.0, for the same playtest
+
+Only on PocketCart, whose cartridge has a chip for it: many of the turning things are now solids that are drawn while you play. The fights are those of 3.1.0. A person should judge, on a phone:
+
+- **The title.** The great lantern is bigger, has a gold fist on both sides and three small sky lanterns behind it. Give it a punch with A or B, a few times and fast. Does it feel good?
+- **One landmark in each stage** is live: the bun and the lamps of Market Street, the rooster on the roofs, the dragon's head at the bridge, the lions, the wok and the stolen lantern at the gate. Do they make the place feel alive, or do they pull your eyes off the fight?
+- **Pan and pin** follow the hand and tumble through the air. In a crowd they hang straight and look thinner. Do you notice the change, and does it bother you?
+- **Crates** turn as they fall, roll when they fly and crumble where they break. Can you still tell at once where one will land?
+- **The Lantern Slam's wave and the festival's bombs** are solids. Is it still clear what hits you and what does not?
+- **Story cards** have an object that turns, looks about or rocks. Does it go with the portrait, or does it take over?
+- **Speed.** Does the picture stay smooth and the sound clean on your phone, on the title and in a fight with three people in it?
+
+## Agent playtest of 3.2, 2026-12-26
+
+No substitute for a person: nobody has played this version yet. Thirty-one scripted runs, on a local PocketCart with the chip for solids and again in Mesen without it, for the ROM with sha256 `fb43dd74…e3529197`: 100,855 frames for each pass. No frame was late; the busiest took 28,411 of 29,780 cycles.
+
+**The fights did not change.** The button presses recorded for 3.0.0 give the same events, vibration cues and results screens. With the chip, positions, speeds, health, weapons and the random numbers were also compared with 3.1.0 frame by frame in all 31 runs: they are equal, but for 36 blank frames in which a stage loads.
+
+**What the 230 screenshots and the frame-by-frame films show.**
+
+- The title is the strongest picture of the game now: a lantern almost half as high as the screen, with a gold fist that comes round (`title-later.png`).
+- Each stage has something that looks at you or swings: the big lantern with its shadow play (`stage-1-names.png`), the rooster (`stage-2-mochi.png`), the dragon's head (`stage-3-fight.png`), the lions and the stolen lantern (`stage-4-fight.png`, `stage-4-travel.png`).
+- The object on a card belongs to its rival at once: skewer, mochi rabbit, bowl of noodles, wok (`intro-stage-1-card.png`, `story-cards-stage-2-card.png`, `story-cards-stage-3-card.png`, `stage-4-card.png`). On the cards of the beaten it lies on its side (`story-cards-beaten-2.png`).
+- A pan or a pin follows the hand through a wind-up and a throw (`enemy-weapons-pan-warning.png`, `weapon-pan-wind-up.png`, `weapon-crate-pan.png`).
+- The lantern bombs of the festival are easy to see against the gold and purple street (`combo-festival-bombs.png`, `combo-festival-last-volley.png`).
+
+**What looks weak.**
+
+1. The wave of the Lantern Slam. It starts as a round flame and opens into a burning ring with tongues, but beside two people the sprite limit takes the tongues, or an end of the ring, for a few frames (`moves-slam.png`, `moves-slam-spread.png`).
+2. In a crowd a pan or a pin hangs straight and thin for much of the fight, so the live weapons are at their best with one enemy or on a walk.
+3. A pan that lies on the floor is seen from the side and looks a little like a bowl.
+4. The gold cap at the foot of the title's lantern touches the wrist of the fist.
+5. The lantern under `STAGE CLEAR!` still gets only the sprites that the fighters leave over, and in stage 4 it hangs over the gold letters of the sign (`stage-4-clear.png`).
+6. After Wok falls, the stolen lantern turns under the words while a lantern still hangs in his gate behind it.
+7. On the rooftop only the rooster is live, and the floor is still the least finished of the four.
+
 ## Agent playtest of 3.1, 2026-12-25
 
 No substitute for a person: nobody has played this version yet. Thirty-one scripted runs, on the live PocketCart and again in Mesen, for the ROM with sha256 `90707e01…9b162e01`: 100,855 frames for each pass. No frame was late; the busiest took 28,086 of 29,780 cycles.

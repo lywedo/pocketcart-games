@@ -5357,6 +5357,60 @@
         { "frames": 393, "shot": "results" }
       ],
       "expect": { "events": [1,2,22,16,21,16,23,21,17,18], "rumbles": 0, "haptics": {"1": 17, "4": 7, "5": 1, "6": 2, "8": 1, "16": 9, "17": 6, "19": 4}, "fx": {"2": 2, "3": 1, "4": 1, "5": 1, "8": 1, "16": 1, "22": 2} }
+    },
+    {
+      "name": "turns-title",
+      "steps": [
+        { "frames": 42 },
+        { "frames": 500, "views": {"area": [122,140,10,24], "least": 48} },
+        { "frames": 1, "shot": "turned" }
+      ],
+      "expect": { "events": [1], "rumbles": 0, "haptics": {}, "fx": {"8": 1} }
+    },
+    {
+      "name": "turns-tansy",
+      "steps": [
+        { "frames": 41 },
+        { "frames": 3, "hold": ["start"] },
+        { "frames": 3 },
+        { "frames": 3, "hold": ["start"] },
+        { "frames": 3 },
+        { "frames": 3, "hold": ["start"] },
+        { "frames": 3 },
+        { "frames": 3, "hold": ["start"] },
+        { "frames": 3 },
+        { "frames": 1, "hold": ["start"] },
+        { "frames": 93 },
+        { "frames": 130, "views": {"area": [40,150,36,44], "least": 5} },
+        { "frames": 15, "hold": ["b"] },
+        { "frames": 24, "views": {"area": [88,112,72,72], "least": 16} },
+        { "frames": 1, "shot": "snips-flies" }
+      ],
+      "expect": { "events": [1,2], "rumbles": 0, "haptics": {"1": 1, "4": 1}, "fx": {"8": 1, "16": 1} }
+    },
+    {
+      "name": "turns-flatfoot",
+      "cheats": ["pick-a-stage"],
+      "steps": [
+        { "frames": 41 },
+        { "frames": 3, "hold": ["down"] },
+        { "frames": 3 },
+        { "frames": 3, "hold": ["start"] },
+        { "frames": 3 },
+        { "frames": 3, "hold": ["start"] },
+        { "frames": 3 },
+        { "frames": 1, "hold": ["start"] },
+        { "frames": 128 },
+        { "frames": 13, "hold": ["a"] },
+        { "frames": 2, "hold": ["a", "b", "down"] },
+        { "frames": 18 },
+        { "frames": 39, "hold": ["right"] },
+        { "frames": 54, "hold": ["b"] },
+        { "frames": 67, "hold": ["right"] },
+        { "frames": 76, "views": {"area": [0,130,64,60], "least": 18} },
+        { "frames": 1, "shot": "rests" }
+      ],
+      "expect": { "events": [1,2,23], "rumbles": 0, "haptics": {"1": 5, "5": 1, "17": 1, "19": 1}, "fx": {"2": 1, "4": 1, "8": 1, "16": 1} }
     }
   ]
 }

@@ -57,8 +57,11 @@ enum {
 
 enum {
     CARD_TITLE, CARD_MARK, CARD_STAGE, CARD_RESULT, CARD_LOST,
-    CARD_DISH_1, CARD_DISH_2, CARD_DISH_3, CARD_END_1, CARD_END_2, CARD_END_3, CARDS
+    CARD_DISH_1, CARD_DISH_2, CARD_DISH_3, CARD_END_1, CARD_END_2, CARD_END_3,
+    CARD_TITLE_LIVE, CARD_PIECE, CARDS
 };
+/* 0, or how far the words stand to the right of their place, beside a large solid. */
+extern unsigned char card_aside;
 void __fastcall__ card_load(unsigned char card);
 void __fastcall__ card_step(unsigned char card);
 

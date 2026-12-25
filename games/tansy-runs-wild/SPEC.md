@@ -1,6 +1,6 @@
 # Tansy Runs Wild (籽弹花开): spec for 1.0
 
-Id `tansy-runs-wild`. Template `nes-mmc3`. Written 2026-12-24, before any code; revised the same day after a critique and the lead's rulings. Numbers marked "start" are where tuning begins. Numbers marked "estimate" have not been measured. Numbers marked "model" come from a small paper model of the rules (8.8 fixed point, the same formulas as section 4.2), not from the game. The game is built now: section 15, "As built", records where they ended. Where it differs from the sections before it, section 15 is right.
+Id `tansy-runs-wild`. Template `nes-mmc3`. Written 2026-12-24, before any code; revised the same day after a critique and the lead's rulings. Numbers marked "start" are where tuning begins. Numbers marked "estimate" have not been measured. Numbers marked "model" come from a small paper model of the rules (8.8 fixed point, the same formulas as section 4.2), not from the game. The game is built now: section 15, "As built", records where they ended. Where it differs from the sections before it, section 15 is right. Section 16 has the live solids of version 1.1.
 
 **1.0 is three finished stages:** the Terraces, Washday Ridge and the Great Lawn, with ten enemies, three bosses and the whole story. Two more stages are the roadmap (section 13). The data formats are ready for them.
 
@@ -521,7 +521,7 @@ The main tune is written here as note data. A second model, then the owner, list
 
 ### 7.1 Template: `nes-mmc3`
 
-The plain template holds one screen and 8 KB of tiles. This game needs stages of 3,000 pixels, bands and moving tile banks. MMC3 gives the split screen, 256 KB of tiles and 8 KB of extra memory. **`tools/` and the runtime stay equal to the template; `cfg/mmc3.cfg` differs, see section 15.** The one entry condition is in section 12.3, step 0: `pc_fx` must be in the template's `pcart.h`.
+The plain template holds one screen and 8 KB of tiles. This game needs stages of 3,000 pixels, bands and moving tile banks. MMC3 gives the split screen, 256 KB of tiles and 8 KB of extra memory. **`tools/` and the runtime stay equal to the template; `cfg/mmc3.cfg` differs, see sections 15 and 16.** The one entry condition is in section 12.3, step 0: `pc_fx` must be in the template's `pcart.h`.
 
 ### 7.2 The picture
 
@@ -739,7 +739,7 @@ The kite boss is 4 wide. The Baron on foot is 2 wide, 3 on the mallet's row. A b
 5. The rest of her shots.
 6. Pickups, the arena bud, then bits and stars, which may simply go.
 
-**The loss is counted, so a gate can see it.** `draw.s` adds one to `drop_part[class]` each time it skips a part: classes 0 enemy shots, 1 enemies, 2 her shots, 3 the rest. It also sets `seed_gone` in a frame where she has shots on screen and none was drawn. The counters are in every build; they cost nothing when nothing is skipped. The recorder reads them each frame:
+**The loss is counted, so a gate can see it.** `draw.s` adds one to `drop_part[class]` each time it skips a part: classes 0 enemy shots, 1 enemies, 2 her shots, 3 the rest, and 4 the wrecks of section 16, which only `profile.mjs` reads. It also sets `seed_gone` in a frame where she has shots on screen and none was drawn. The counters are in every build; they cost nothing when nothing is skipped. The recorder reads them each frame:
 
 | Limit (start) | In a stage run | In `crowd` |
 |---|---|---|
@@ -748,7 +748,7 @@ The kite boss is 4 wide. The Baron on foot is 2 wide, 3 on the mallet's row. A b
 | Class 1 | At most 3% of enemy parts | At most 20%, and no enemy fully missing for more than 2 frames in a row |
 | Class 2 | At most 5% | At most 35% |
 
-**Sprites in all.** Planned for 40 in a busy frame, never over 64: Tansy 7, five enemies at 5, six shots of any owner, and what is left for bits. `draw.s` stops bits at 40.
+**Sprites in all.** Planned for 40 in a busy frame, never over 64: Tansy 7, five enemies at 5, six shots of any owner, and what is left for bits. Bits stop at 40 sprites in the list, and at 48 while solids are live, because a solid takes more sprites than a picture (`DRAW_BITS_UNTIL` and `DRAW_BITS_LIVE` in `src/tune.h`). `drop_part` does not count what this limit leaves out.
 
 ### 7.8 Processor budget
 
@@ -1008,6 +1008,7 @@ shot first-leaf
 | `jump full`, `jump hop`, `shoot n`, `press <button>` | One action |
 | `climb`, `bud`, `avoid` | Small built-in habits. `avoid` hops over or shoots what comes within 32 pixels and is on by default while running |
 | `expect`, `shot`, `cheats` | A check, a screenshot, a cheat |
+| `look <x,y,w,h> least n for <frames> [buttons]` | Plays on for so many frames, at most 600, and wants at least n different pictures of that part of the screen. The camera has to stand still. It becomes a `views` step of `gates.json`, which proves that a solid turns |
 
 - Every wait has a limit. When it runs out, or an `expect` fails, the tool stops and says the **file, the line, the stage, Tansy's block, her hearts and the boss's state**, and saves a picture.
 - `play.mjs --record-all` records every script again and rewrites `gates.json`: one command after a tuning change. `play.mjs <run> --watch` prints a line a second.
@@ -1051,6 +1052,7 @@ shot first-leaf
 | `cheat-full-tins` | 40 volleys from a tin of 30 | |
 | `cheat-pick-a-stage` | Starts at the boss gate of stage 2 | |
 | `cheat-one-pop` | A Snips, and a Rolly from the front, fall to one seed each | |
+| `turns-title`, `turns-tansy`, `turns-flatfoot` | The live solids of section 16: the large Tansy goes once round; the small one turns to you, and a beaten Snips tumbles away; Old Flatfoot turns back and his clock runs. Each wants more different pictures than the flat art gives | `01`; `01 02`; `01 02 17` |
 | `soak` | 7,200 frames of mashing in stage 1, and the same in stage 3 | not listed |
 
 The event column shows the main events. Where a path also passes a pickup, a first leaf, the barn or a full bloom, `15`, `16`, `18` and `14` join the exact list when the run is recorded.
@@ -1400,10 +1402,11 @@ Everything in sections 1 to 9 that is not named here was built as written. Numbe
 
 | Room | Left |
 |---|---|
-| Home program (tables and code) | 2,396 bytes. `data/` may take 906 of them; the data banks are full |
-| The shared region: cards, stage 1, stage 2, stage 3 | 981, 1,574, 4 and 57 of 3,584 |
-| Work RAM, main memory, zero page | 348, 242 and 85 |
-| Data banks 0 to 3 | 113, 103, 82 and 50 |
+| Home program (tables and code) | 2,332 bytes in 1.1. `data/` may take 906 of them; the data banks are full |
+| The shared region: cards, stage 1, stage 2, stage 3 | 974, 1,552, 4 and 57 of 3,584 |
+| Work RAM, main memory, zero page | 285, 241 and 85 |
+| Data banks 0 to 3 | 105, 143, 67 and 104 |
+| Bank 4, the live solids | 4,464 of 8,192. Banks 5 to 11 are empty |
 
 A fourth stage fits only with packed stage maps or on a bigger board: the roadmap's reckoning in section 13 is too hopeful.
 
@@ -1438,3 +1441,51 @@ A fourth stage fits only with packed stage maps or on a bigger board: the roadma
 | Pits in stage 2 | 24% of its columns | 30% |
 
 **Not proven:** that a player can open all 48 beds of stage 2 in one go. How long a person needs, and everything else in 9.2 that only a person can judge.
+
+## 16. Live solids (version 1.1, 2026-12-26)
+
+PocketCart has a chip that draws a solid from any angle into the tiles of the game and lists the sprites that show it. Version 1.1 uses it. The rule of this section: **a solid only shows what the game has already worked out.** Nothing in the rules reads one, so speeds, hit boxes, timing and every recorded button press are those of 1.0. Without the chip, `solids_open` leaves `live` at 0 and `draw.s` draws the pictures of 1.0.
+
+**What is live**
+
+| Solid | Poses | When |
+|---|---|---|
+| `tansy-big` | 5 | On the title: looks to both sides, waves, goes once round |
+| `tansy`, `tansy-rolls`, `tansy-popper` | 29, 1, 5 | She turns on her heel, somersaults, leaves the ground, lands, is thrown, is hurt, cheers, or waits for a while and looks at you |
+| The ten enemies | 5 to 21 | Always. They glide round when they turn; beaten, they fly off, turn over and crumble |
+| `kite`, which she rides | 4 | Always; it hangs under her feet |
+| `cart-body`, `cart-drums`, `seat` | 16, 8, 7 | Old Flatfoot. He turns a little where he goes, his clock runs, and from half his health on he is cracked and dented |
+| `kite-boss` | 38 | The Bellows Kite. It looks at her and turns over when it falls |
+| `baron`, `blades` | 24, 1 | On the carriage and on foot he faces her; his knives come round the front |
+| `chunk`, `leg-piece`, `wheel-piece`, `canopy-piece`, `crown-piece` | 1 each | What flies off the three machines |
+
+**What stays flat, and why**
+
+- **Tansy while she stands, runs, ducks or shoots.** At her size the drawing has the clearer profile, and she is on screen all the time. Her solid is grown from that drawing and is the same pixel for pixel when it is seen from the side, so the change between the two does not show.
+- **The faces on Old Flatfoot's drums stay upright.** They are worn into the stone by design (4.7); only the iron lugs of the rim go round, as in 1.0.
+- **The Baron's carriage.** It is the background band of the arena, seen face on, and leaves grow on its dirty side.
+- **Berries, stars, tins, gourds, hats, pegs, drops and flags.** They are 8 pixels wide; a turn does not read at that size. Crates are blocks of the background.
+- **Grass, dust, rope and puffs** have no solid shape.
+
+**Where it is.** `art/stacks.mjs` lists the channels and the models, `art/solid-*.mjs` hold the shapes, and `src/solids.s` counts both in that order. The code did not fit beside the rest, so the program has 128 KB: the home banks are 12 to 15, bank 4 holds `solids.s`, which runs at `$8000` for the length of a call, and banks 5 to 11 are empty. That is the second reason why `cfg/mmc3.cfg` differs from the template.
+
+**Rules for a solid**
+
+- A new angle is a new picture to draw. Enemies turn in steps of 4 of 256, large solids take a new angle at most every second frame, and the first machine's body and drums take turns.
+- The tilt of a model is at least 0.2. The `TIP` of -8 takes it back, so that a solid grown from a drawing shows that drawing.
+- A solid gives way like a picture (7.7). With what was drawn before it, it never makes more than 8 sprites on a line; the wrecks come after everything that matters.
+- `bg-s1-room` is empty from tile `$40` on: the machine of stage 1 is drawn there.
+
+**Measured** in Mesen, with `profile.mjs <run> --chip --lists`, which answers as the chip with the lists that the chip gives. The figures for pictures are of the same ROM without the chip.
+
+| Run | Busiest frame, solids | Busiest frame, pictures | Most sprites, solids and pictures | Small things that gave way, solids and pictures |
+|---|---|---|---|---|
+| `boss-1` | 21,541 | 19,066 | 27 and 22 | 12 and 1 |
+| `boss-2` | 24,887 | 22,592 | 45 and 40 | 310 and 303 |
+| `boss-3` | 25,808 | 22,183 | 55 and 41 | 371 and 195 |
+| `stage-2` | 24,866 | 22,565 | 45 and 40 | 780 and 494 |
+| `stage-3` | 26,682 | 24,225 | 55 and 41 | 1,249 and 509 |
+| `crowd` | 23,317 | 18,715 | 44 and 32 | 880 and 293 |
+| `whole-game` | 28,481 | 23,783 | 56 and 42 | 2,403 and 1,151 |
+
+No late frame in any of them. The 28,481 is one single frame, the one in which the Baron's carriage breaks apart; the gate is 28,500 and a frame has 29,780. The next change to that moment should take something away first.

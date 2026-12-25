@@ -1,7 +1,7 @@
 // Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
 // Dish 3, the three-colour road: cream by day and sand in the evening, kiln vents, and its four pictures.
 
-import { catBlocks, catEyes } from "./cat.mjs";
+import { catBlocks, catEyes, PAW_BOX } from "./cat.mjs";
 import { vents } from "./moving.mjs";
 import { paintCamel, paintCaravan, paintHorse, paintHorseRing, paintSmallRoad } from "./road.mjs";
 
@@ -38,7 +38,7 @@ export const threecolour = {
     c: { motifs: ["grass", "cloud", "bamboo"], paint: paintCaravan, moving, frames, hold, least: 14, seed: 5 },
     cat: {
       motifs: ["grass", "cloud", "bamboo"], paint: paintHorseRing, frames: [2, 2], least: 15, seed: 2,
-      cat: [0, 1].map((pose) => catBlocks(pose, catEyes(pose))),
+      cat: [0, 1].map((pose) => catBlocks(pose, catEyes(pose))), box: PAW_BOX,
     },
   },
 };

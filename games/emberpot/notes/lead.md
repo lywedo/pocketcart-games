@@ -1,12 +1,14 @@
 # Lead
 
-**State:** version 1.0 is released (2026-12-25) and still waits for its first play by a person. `PLAYTEST.md` has the decisions of every step and the form for the first play.
+**State:** version 1.0 is released (2026-12-25). Version 1.1, live solids on PocketCart, is finished and not released (2026-12-26): it needs a PocketCart with the solid chip, and its gates pass only there. Both still wait for their first play by a person. `PLAYTEST.md` has the decisions of every step and the form for the first play.
 
 ## Open
 
 - A person plays it, listens to it and looks at it; then the checklist in `PROVENANCE.md` is signed.
 - Whether 2-4, 3-3 and 3-6 are too hard. The numbers are in `stages.md`.
 - The WIPO Global Brand Database has not been searched for the name.
+- The home bank is 1,242 bytes over the tenth that should stay free. `play.md` says where room could come from.
+- 12 KB of tiles are free, and the next two dishes need 56. Section 10.1 of `SPEC.md` has the choices.
 
 ## Settled while building
 

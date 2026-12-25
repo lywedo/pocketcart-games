@@ -30,6 +30,17 @@ export const PAL_RED = 1;
 export const PAL_BRASS = 2;
 export const PAL_FX = 3;
 
+/** The big pot of the title and its lid, which takes the place of a palette that the title does not use. */
+export const KETTLE = [0x27, 0x17, 0x0f];
+export const LID = [0x21, 0x12, 0x0f];
+export const PAL_LID = PAL_BRASS;
+
+/** The big moon jar of the cards. src/live_card.s turns the second colour into gold for a gold rim. */
+export const MOON = [0x31, 0x17, 0x02];
+
+/** The large brass enemies of the cards: a softer shade than that of the small ones. src/live_card.s has it too. */
+export const BIG_BRASS = [0x28, 0x17, 0x0f];
+
 const ON_PALE = [[0x27, 0x12, 0x0f], [0x26, 0x16, 0x0f], [0x28, 0x05, 0x0f], [0x30, 0x28, 0x17]];
 const ON_BLACK = [[0x27, 0x12, 0x31], [0x26, 0x16, 0x36], [0x28, 0x05, 0x38], [0x30, 0x28, 0x17]];
 

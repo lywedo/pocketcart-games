@@ -4,7 +4,9 @@ You are a small fire-pot on wheels on a painted dish. The potter is asleep, and 
 
 > 陶工睡着了，三只月光罐得平安等到天亮。你就是那只小火炉，在三只彩绘大盘上守住它们。一粒火星把软泥烧成瓷，第二粒打裂，第三粒打碎：唯一的武器，也是你的砌墙工具。
 
-Version 1.0: 18 stages on three dishes (blue-and-white, celadon, three-colour), eight kinds of enemy, four glazes, three visits from the Cat and an ending.
+Version 1.1: 18 stages on three dishes (blue-and-white, celadon, three-colour), eight kinds of enemy, four glazes, three visits from the Cat and an ending.
+
+**Live 3D on PocketCart, new in 1.1.** The pot, four of the eight enemies, the Cat's paw and tail, and one large object on the title and on the cards around a stage are solids that turn while you play. A fifth enemy, the moth, becomes one when it is beaten. In every other emulator the game shows its flat pictures and plays the same.
 
 **No person has played it yet.** Scripts have played every stage to the end. [PLAYTEST.md](PLAYTEST.md) has the form for the first play and the questions only a person can answer.
 
@@ -31,7 +33,7 @@ Version 1.0: 18 stages on three dishes (blue-and-white, celadon, three-colour), 
 
 ## Where it runs
 
-The ROM is a standard 327,696-byte file in the NES format (mapper 4, MMC3: 64 KB of program, 256 KB of tiles, 8 KB of work RAM, no battery), so it plays in any NES emulator that supports mapper 4. On [PocketCart](https://game.lywedo.com/) it also vibrates the phone, lights the space around the screen and offers five cheats.
+The ROM is a file in the NES format (mapper 4, MMC3: 64 KB of program, 256 KB of tiles, 8 KB of work RAM, no battery), so it plays in any NES emulator that supports mapper 4. It has 477,990 bytes: the game's own 327,696, and behind them the shapes of the solids, which other emulators ignore. Every scripted run was also played in Mesen. On [PocketCart](https://game.lywedo.com/) the game also draws its solids, vibrates the phone, lights the space around the screen and offers five cheats.
 
 ## Build and test
 
@@ -42,7 +44,7 @@ The tools run in the container of [pocketcart-game-maker](https://github.com/lyw
 ./pcart node tools/pcart-check.mjs ../pocketcart-games/games/emberpot
 ```
 
-The second command plays every run of `test/gates.json` on PocketCart's emulator and needs the network. After a change to the pictures or the stages, run these before the build:
+The first command also packs the solids of `art/stacks.mjs` and puts them behind the ROM. The second command plays every run of `test/gates.json` on PocketCart's emulator and needs the network, and a PocketCart that can draw solids. After a change to the pictures or the stages, run these before the build:
 
 ```sh
 ./pcart node ../pocketcart-games/games/emberpot/art/make-bg.mjs     # background sheets
@@ -60,11 +62,13 @@ The second command plays every run of `test/gates.json` on PocketCart's emulator
 | `src/pot.c`, `foes.c`, `wave.c`, `cat.c` | The pot, the enemies, the waves, the Cat |
 | `src/play.c`, `cards.c`, `hud.c`, `scene.c` | The course of a stage, the cards, the status line, streams and vents |
 | `src/field.s`, `path.s`, `move.s`, `shots.s`, `draw.s`, `load.s`, `scene_step.s` | The engine: walls, ways, movement, embers, drawing, loading |
+| `src/live*.s` | The solids of PocketCart: which way they look, how they move, where they stand |
 | `src/sound.s`, `songs.s` | The sound player and the music |
 | `src/core.h`, `scene.h`, `sound.h`, `gfx_spr.h`, `game.h` | What the modules promise each other; SPEC.md section 12.2 explains every name |
 | `src/runtime.s`, `far.s`, `pcart.*`, `chr.s`, `cfg/`, `tools/` | The game maker's `nes-mmc3` template |
 | `levels/*.txt` | The 18 stages as text |
 | `art/` | Scripts that draw the art and pack the stages |
+| `art/stacks.mjs`, `art/live/` | The solids: their colours and places, and their shapes |
 | `test/` | The scripted runs and the scripted players |
 | `notes/` | Each builder's notes |
 

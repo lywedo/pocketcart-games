@@ -641,10 +641,11 @@ function noodleStall(pic, x, f = 0) {
   flames(pic, x + 49, 119, [3, 5, 4, 6, 4, 5, 3], f);
 }
 
-function lanternPole(pic, x, { kind = "silk", low = LANTERN, f = 0 } = {}) {
+function lanternPole(pic, x, { kind = "silk", low = LANTERN, f = 0, bare = false } = {}) {
   canopy(pic, x, 16, kind, f);
   pic.rect(x, 80, 16, 39, 0);
-  lanternAt(pic, x, 80, swing(f));
+  if (bare) area(pic, x, 80, 16, 16, RED);
+  else lanternAt(pic, x, 80, swing(f));
   area(pic, x, LOW, 16, 16, RED);
   pic.stamp(x, LOW, low);
   pic.rect(x, 112, 16, 7, 0);
@@ -874,15 +875,17 @@ function lanternString(pic, f = 0) {
   }
 }
 
-function marketSign(pic, x, f = 0) {
+function marketSign(pic, x, f = 0, bare = false) {
   area(pic, x, 48, 48, 16, RED);
   pic.rect(x, 48, 48, 16, 0);
   for (let i = 0; i < 48; i += 2) {
     for (const y of [48, 63]) pic.set(x + i + (y & 1), y, f && ((i >> 1) + f) % 4 === 0 ? 2 : 3);
   }
   area(pic, x, 48, 16, 16, WOOD);
-  pic.disc(x + 8, 56.5, 7, 6, (_, y) => (y > 59 ? 2 : 3));
-  pic.stamp(x + 4, 50, ["...22...", "..2..2..", ".2....2.", "........", ".0....0.", ".0....0.", "...00...", "..0000.."]);
+  if (!bare) {
+    pic.disc(x + 8, 56.5, 7, 6, (_, y) => (y > 59 ? 2 : 3));
+    pic.stamp(x + 4, 50, ["...22...", "..2..2..", ".2....2.", "........", ".0....0.", ".0....0.", "...00...", "..0000.."]);
+  }
   neonMask(pic, x + 18, 50, SIGN_HANZI.bun, 3, 1);
   neonMask(pic, x + 33, 50, HANZI.market, f === 2 ? 2 : 3, 1);
   pic.rect(x, 47, 48, 1, 0);

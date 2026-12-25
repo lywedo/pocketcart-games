@@ -88,6 +88,35 @@ what hangs, `x, y` is the hook; for what stands, the foot. `{ from, to }` keeps 
 - The crate in `bg-scene.mjs` is a box drawn by hand: lit top in lines 1 and 2, below it a front with a cross of boards
   and a dark side. Lines 7 and 8 stay black; there they are the gap between two planks.
 
+## Live solids
+
+On PocketCart some things are drawn while the game runs, from any side: see "Live solids on PocketCart" in the game's
+README. They are built from slices like the things above, and the flat pictures stay for every other emulator.
+
+| File | Holds |
+| --- | --- |
+| `solids-title.mjs`, `solids-street.mjs`, `solids-roofs.mjs`, `solids-bridge.mjs`, `solids-gate.mjs` | the shapes of the title and of each stage |
+| `solids-props.mjs`, `solids-keep.mjs`, `solids-cards.mjs` | weapons, crate, shockwave and bomb; the lanterns under `STAGE CLEAR!`; the cards and the heads of the posts |
+| `solid-lib.mjs` | round bars, discs, boards and paint, on top of `tools/stack-shapes.mjs` |
+| `live-places.mjs` | the channels: which tiles each solid is drawn into, and the box of cells it fills in a scene |
+| `bg-live.mjs`, `bg-title-live.mjs` | the room for them in the scenes; the title's own picture behind the live lantern |
+| `stacks.mjs` | the list the build reads |
+
+Run `make-spr.mjs`, then `make-bg.mjs`, then `make-live.mjs`, then the build. A changed shape alone needs only the build.
+To look at a shape from many sides:
+
+    ./pcart node $G/tools/stack-preview.mjs lion rooster --game $G --out <folder>
+
+- A solid takes the colours of one palette. No face of it may use the background's own colour: it would be a hole.
+- A box in a scene needs its cells free of everything but its own flat picture, all in one palette. With `take: true` it
+  draws over the tiles of that flat picture, so the box costs only what is left.
+- A solid that crosses a joint is cut into parts, `part: true`, and one of them shows its row again in the lower bank.
+- A scene that paints the flat thing must be able to leave it out: `live: { paint, festival }` in its module.
+- Tile numbers choose the speed lines of a rush. `bg-live.mjs` keeps the last four bits of a number where it can.
+- What is wider than about 48 pixels gets a new angle at most every second frame, and two large ones take turns: a new
+  picture costs the player's phone time, an old one is free. An angle that comes back is an old picture.
+- A line shows 8 sprites. A lying skewer or a wide wok reaches that alone, so mind its size and lean.
+
 ## The floor
 
 The five strips slide at 96, 112, 128, 160 and 192 pixels a travel, nearer ones faster. At the end of a travel the game

@@ -1,7 +1,7 @@
 // Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
 // Dish 2, the celadon pond: jade by day and at dusk, streams, and its four pictures.
 
-import { tailBlocks } from "./cat.mjs";
+import { TAIL_BOX, tailBlocks } from "./cat.mjs";
 import { streams } from "./moving.mjs";
 import { paintDuckRing, paintDucks, paintHeron, paintPond, paintSmallPond } from "./pond.mjs";
 
@@ -37,7 +37,7 @@ export const celadon = {
     c: { motifs: ["mist", "lilyPad", "reeds"], paint: paintPond, moving, frames, hold, least: 14, seed: 13 },
     cat: {
       motifs: ["water", "shell", "reeds"], paint: paintDuckRing, frames: [2, 2], least: 16, seed: 6,
-      cat: [0, 1].map((pose) => tailBlocks(pose)),
+      cat: [0, 1].map((pose) => tailBlocks(pose)), box: TAIL_BOX,
     },
   },
 };

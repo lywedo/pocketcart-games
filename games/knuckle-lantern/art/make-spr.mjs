@@ -16,6 +16,7 @@ import {
   HANDS, NO_WEAPON, OWNER_COLOURS, POSE_NAMES, WEAPON_NAMES, WEAPON_POSES, WEAPON_TILES,
 } from "./weapons.mjs";
 import { KEEP_ROWS, KEEP_VIEWS, keepSheet } from "./keepsakes.mjs";
+import { ARM_TILES, THROWN_TILES } from "./live-places.mjs";
 import { POSTS, postSheet } from "./posts.mjs";
 import { LANTERN_PALS, titleSheet } from "./title-lantern.mjs";
 
@@ -165,7 +166,13 @@ const fightTiles = onlyFor(FIGHT_ONLY);
 const MOVES = new RegExp(`^(${FRAME_NAMES.filter((n) => !/^(WIN|LAUNCHED|TUMBLE|DOWN|HURT_)/.test(n)).join("|")})$`);
 const others = bank.tiles.map((_, i) => i).filter((i) => !goTiles.includes(i) && !fightTiles.includes(i));
 const moves = onlyFor(MOVES).filter((i) => others.includes(i));
-const needed = others.filter((i) => !moves.includes(i));
+// The tiles of the weapons, then of crate and wave, go first: PocketCart's live solids write over them.
+const armTiles = onlyFor(/^weapon$/);
+const thrownTiles = onlyFor(/^(SHOCK\d|CRATE)$/);
+check(armTiles.length === ARM_TILES, `the weapons have ${armTiles.length} tiles of their own, live-places.mjs says ${ARM_TILES}`);
+check(thrownTiles.length === THROWN_TILES, `crate and wave have ${thrownTiles.length} tiles of their own, live-places.mjs says ${THROWN_TILES}`);
+const solidTiles = [...armTiles, ...thrownTiles];
+const needed = [...solidTiles, ...others.filter((i) => !moves.includes(i) && !solidTiles.includes(i))];
 const CLEAR_AT = COMMON_TILES - BANK_TILES;
 const steady = [...needed, ...moves];
 check(needed.length <= CLEAR_AT, `STAGE CLEAR needs ${needed.length} tiles beside its lantern; ${CLEAR_AT} fit`);

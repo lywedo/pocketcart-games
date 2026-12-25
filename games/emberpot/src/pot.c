@@ -153,6 +153,7 @@ static void shoot(void) {
     if (shot_fire(POT)) {
         gap = wait;
         want_b = 0;
+        live_kick = 7;
         sfx_play(SFX_EMBER);
     }
 }

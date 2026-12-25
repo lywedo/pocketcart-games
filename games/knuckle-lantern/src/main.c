@@ -2,6 +2,7 @@
 
 #include <string.h>
 #include "fight.h"
+#include "live.h"
 #include "story.h"
 
 #define WORLD_COL (GFX_WORLD_X0 / 8)
@@ -179,6 +180,9 @@ static void load_stage(void) {
   pc_far_copy(scn_block, s->block, GFX_SC_SIZE, s->block_bank);
   pc_palette(scn_block + GFX_SC_PAL_STAGE);
   load_banks(stage + 1);
+  if (live_on) {
+    live(LIVE_STAGE_OPEN);
+  }
 }
 
 void clear_sprites(void) {
@@ -194,18 +198,34 @@ void clear_sprites(void) {
   rnd_draw();
 }
 
+#pragma rodata-name (push, "XDATA")
+static const struct scene live_scene = {
+  scn_block + GFX_SC_BAND_TABLE, stage_cycles, GFX_TITLE_LIVE_BANDS, GFX_TITLE_LIVE_CYCLES, 1, SCENE_TITLE
+};
+#pragma rodata-name (pop)
+
 void title_enter(void) {
   pc_screen_off();
   pc_palette(gfx_pal_title);
   pc_far_screen(gfx_nt_title_a, GFX_NT_FAR_BANK, 0x20);
   pc_far_screen(gfx_nt_title_b, GFX_NT_FAR_BANK, 0x24);
   load_banks(0);
+  if (live_on) {
+    pc_far_copy(scn_block, gfx_title_live, GFX_TITLE_LIVE_BYTES, GFX_NT_FAR_BANK);
+    pc_palette(scn_block + GFX_SC_PAL_STAGE);
+    pc_far_screen(gfx_nt_title_live, GFX_NT_FAR_BANK, 0x20);
+  }
   if (pc_link >= 2) {
     pc_text(GFX_TITLE_LINK_COL, GFX_TITLE_LINK_ROW, "RUMBLE WITH POCKETCART LINK");
   }
   clear_sprites();
-  lantern_open();
-  scene_open(&title_scene);
+  if (live_on) {
+    live(LIVE_TITLE_OPEN);
+    scene_open(&live_scene);
+  } else {
+    lantern_open();
+    scene_open(&title_scene);
+  }
   jobs = 0;
   jobs2 = 0;
   pc_screen_on();
@@ -474,6 +494,7 @@ void lose_tick(void) {
 
 void main(void) {
   snd_init();
+  live(LIVE_FIND);
   title_enter();
   for (;;) {
     pc_frame();
@@ -486,10 +507,18 @@ void main(void) {
       }
       scene_tick();
       if (pc_pad_new & (PAD_A | PAD_B)) {
-        lantern_punch();
+        if (live_on) {
+          live(LIVE_TITLE_PUNCH);
+        } else {
+          lantern_punch();
+        }
         sfx_play(SFX_HIT);
       }
-      lantern_tick();
+      if (live_on) {
+        live(LIVE_TITLE_TICK);
+      } else {
+        lantern_tick();
+      }
       if (pc_pad_new & PAD_START) {
         game_start(0);
       }
@@ -570,6 +599,9 @@ void main(void) {
     scene_tick();
     if (scn_calm == CALM_MOTION) {
       ppu_jobs();
+    } else if (live_on && !scn_calm && fx_hint == NFX - 1) {
+      /* The hint has moved in a frame that started an effect: those are full enough. */
+      live(LIVE_STAGE_TICK);
     }
     rnd_draw();
   }

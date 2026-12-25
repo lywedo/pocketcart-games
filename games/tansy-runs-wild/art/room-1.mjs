@@ -13,7 +13,7 @@ const TAU = Math.PI * 2;
 
 const RIVET = [".1.", "131", ".1."];
 
-function carriage() {
+export function carriage() {
   const pic = new Pic(64, 32);
   pic.fill(rect(0, 0, 64, 16), 2);
   pic.fill(rect(0, 0, 64, 1), 3).fill(rect(0, 1, 64, 1), 1).fill(rect(0, 6, 64, 1), 1);
@@ -78,7 +78,7 @@ const WEAR = [
   [8, 22, ["22.", ".22"]],
 ];
 
-function drum(frame) {
+export function drum(frame) {
   const face = new Pic(32, 32).stamp(5, 5, FACE);
   for (const [x, y, art] of WEAR) face.stamp(x, y, art);
   const pic = new Pic(32, 32);
@@ -150,10 +150,11 @@ function frieze() {
 
 /* ---- Tiles ---- */
 
+// From 0x40 the bank stays empty: art/stacks.mjs has the live machine there.
 const still = stillBank("bg-s1-room", {
   ground: [0x03, 16],
-  flatfoot: [0x13, 40],
-  "floor and props": [0x3b, 69],
+  flatfoot: [0x13, 24],
+  "floor and props": [0x2b, 21],
 });
 const moving = new Bank("bg-s1-xboss", 0x80, 4, {
   plants: [0x80, 44],

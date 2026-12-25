@@ -115,11 +115,11 @@ export function moonJar(paper, left, top) {
   stroke(paper, [[left + 6, top + 15], [left + 10, top + 15]], 1.4, DEEP);
 }
 
-/** The palette of each square of 16 by 16: 0, or 1 inside the rectangles [column, row, columns, rows]. */
+/** The palette of each square of 16 by 16: 0 outside the rectangles [column, row, columns, rows, palette]. */
 export function pictureSquares(rectangles) {
   const palettes = new Array(256).fill(0);
-  for (const [left, top, wide, high] of rectangles) {
-    for (let row = top; row < top + high; row++) palettes.fill(1, row * 16 + left, row * 16 + left + wide);
+  for (const [left, top, wide, high, palette = 1] of rectangles) {
+    for (let row = top; row < top + high; row++) palettes.fill(palette, row * 16 + left, row * 16 + left + wide);
   }
   return palettes;
 }
@@ -136,4 +136,20 @@ export function paintTitle(phase) {
   for (const x of [176, 192, 208]) moonJar(paper, x, 96);
   waterLine(paper, 176, 223, 115, BLUE);
   return { paper, palettes: pictureSquares([[2, 4, 4, 4], [11, 5, 3, 3], [12, 1, 2, 3]]) };
+}
+
+/** The tiles where the solid pot of the title stands. */
+export const KETTLE_BOX = { left: 4, top: 4, columns: 10, rows: 12 };
+
+/** The same dish with room for a big pot at the left; its box stays white. */
+export function paintLiveTitle(phase) {
+  const paper = new Paper(WIDE, HIGH);
+  paper.each((x, y) => paper.set(x, y, cloth(x, y)));
+  paintTray(paper, { left: 8, top: 6, wide: 240, high: 132, phase });
+  letters(paper, "EMBERPOT", 116, 30, 0.92);
+  CHARACTERS.forEach((text, i) => character(paper, text, 144 + i * LETTER, 64));
+  disc(paper, 224, 72, 8, PALE);
+  for (const x of [152, 168, 184]) moonJar(paper, x, 97);
+  waterLine(paper, 146, 206, 117, BLUE);
+  return { paper, palettes: pictureSquares([[2, 2, 5, 6, 3], [9, 6, 4, 2], [13, 4, 2, 1]]) };
 }

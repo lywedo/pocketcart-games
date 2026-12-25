@@ -1,6 +1,6 @@
-# Emberpot (小炉守月): spec for 1.0
+# Emberpot (小炉守月): spec for 1.0 and 1.1
 
-Status: this is the design that version 1.0 was built from. All 18 stages are in the ROM. Game id `emberpot`, template `nes-mmc3`. Numbers marked "estimate" were not measured. The enemy, Cat, wave and score numbers here are where tuning started; the ones in the game are in `src/tune.c` and `levels/`.
+Status: this is the design that version 1.0 was built from. All 18 stages are in the ROM. Version 1.1 changes no rule: it lets PocketCart draw the pot, most of the enemies, the Cat's paw and tail and the large pictures of some cards as solids that turn (section 5.8). Game id `emberpot`, template `nes-mmc3`. Numbers marked "estimate" were not measured. The enemy, Cat, wave and score numbers here are where tuning started; the ones in the game are in `src/tune.c` and `levels/`.
 
 **1.0 is three finished dishes:** 18 stages, 3 Cat fights, 8 enemies, an ending. What comes later is in section 10.
 
@@ -79,6 +79,8 @@ title -> (Select: potter's mark) -> dish card -> stage card -> play -> stage res
 | Stage result | The jars hop one by one and count points; the rim for this stage: clay (1 jar), glazed (2), gold (3 jars, pot never broken). Under 4 seconds, and a press skips it |
 | Lost card | `THE LAST JAR IS GONE` or `THE POT IS IN PIECES`, the stage's name and mark, `START: AGAIN   B: TITLE`. A retry gives 3 mends and score 0 and takes under 1 second |
 | Ending | After 3-6. Three pictures: dawn at the workshop window; the potter opens the kiln; the Cat asleep around the three jars. Final score and the number of gold rims |
+
+On PocketCart the title, the stage card, the stage result and the lost card each show one large object that turns (1.1, section 5.8). The texts, the times and the buttons are the same.
 
 **Story, told only on cards.** The potter is asleep. Three unglazed moon jars must last until the morning firing. At night the bugs, the wind-up toys from the box and the Cat all want them. The small fire-pot from under the bench rolls out to keep watch.
 
@@ -388,8 +390,8 @@ Console colour numbers, a first set. "Floor" is the shared backdrop.
 | Cobalt | `30` | `21 12 02` | `31 21 11` | `37 27 17` | `31 12 0F` |
 | Celadon | `3B` | `2B 1B 0B` | `3C 2B 2C` | `37 27 17` | `30 1C 0C` |
 | Three-colour | `37` | `2A 1A 0A` | `38 39 29` | `27 17 07` | `30 1A 0A` |
-| Black glaze (1.1) | `0F` | `10 30 22` | `01 02 12` | `17 27 37` | `11 10 30` |
-| Enamel (1.1) | `3C` | `25 15 05` | `2C 34 24` | `37 27 17` | `30 14 04` |
+| Black glaze (1.2) | `0F` | `10 30 22` | `01 02 12` | `17 27 37` | `11 10 30` |
+| Enamel (1.2) | `3C` | `25 15 05` | `2C 34 24` | `37 27 17` | `30 14 04` |
 
 | Sprite palette | Use | Cobalt, celadon, three-colour, enamel | Black glaze |
 |---|---|---|---|
@@ -463,7 +465,33 @@ The cartridge has 256 KB of tiles in 1 KB banks of 64 tiles.
 | `spr-foe-0` to `-3` | The four sets | 8 KB |
 | **Total** | | **198 KB of 256** |
 
-58 KB stay free. Two more dishes with two pictures each and one Cat fight each need about 56 KB (section 10).
+As built, 1.0 took 210 KB: the vents of dish 3 needed 12 KB more. The live solids of 1.1 took 34 KB, so **244 of 256 KB are used and 12 stay free**:
+
+| Sheet of 1.1 | What | Size |
+|---|---|---|
+| `bg-catlive-1` to `-3` | The Cat's sheets with empty tiles where the solid paw or tail is drawn | 24 KB |
+| `bg-title`, now 12 KB | A second title with room for the big pot, and the frame for the large solid of the cards | 6 KB |
+| `bg-kettle` | The tiles of the big pot, empty | 2 KB |
+| `spr-foe-live` | A fifth set: ant, cricket, moth and mouse, which go flat, and empty tiles for ten solid enemies | 2 KB |
+
+### 5.8 Live solids (1.1)
+
+PocketCart has a helper chip that draws an object made of small blocks from any side, while the game runs, into ordinary tiles. Emberpot asks once, at power on, whether the chip is there (`live_ready`). Without it the game shows the flat pictures of 1.0. The rules, the speeds and the random numbers are the same in both cases, and only the drawing knows which one it is.
+
+| Where | What is solid | How it moves |
+|---|---|---|
+| Title | The big stove and its lid | It turns, slower while it faces the player, and blinks. About once a second its lid rattles and a spark flies out. A presses it down, B also throws the lid up with five sparks, left and right turn it |
+| Play | The pot, beetle, shellback, frog, pincer; the moth once it is beaten | They turn into a new direction in a few steps, are pressed flat for a moment when they start or stop something, and tumble and fall apart when they are beaten. The pincer and the frog always face the player: one sways, the other leans the way it goes. The shellback always shows its side |
+| Cat stages | The paw with its toes, the tail | The paw comes down stretched, is pressed flat on the table, puts its claws out, kneads and shakes, and lifts. The tail twists round its own axis. The arm behind the paw stays part of the flat picture |
+| Stage card | The enemy that the player has met least, 48 to 60 pixels wide and with its own large model; the paw or the tail before a Cat fight | One turn; then the beetle hops and opens its wing case, the frog leaps, the moth beats its wings and the shellback stretches. The pincer only sways and snaps |
+| Stage result | A large moon jar, awake and smiling. Its rim turns gold when the stage earns a gold rim | One turn, then a hop |
+| Lost card | The moon jar asleep and cracked, or the stove | It shivers, breaks open and sways |
+
+**What stays flat, and why.** The moth in flight (its flat drawing is already a view from above, and its slanted flap is easier to read at 16 pixels than any solid that was tried), the mouse (four tries never read as a mouse from every side), the ant and the cricket (one tile, and thin legs), a carried or loose jar, embers, seeds and lumps (at 8 pixels a turn cannot be seen, and the flat jar has a clearer face). The dish cards use 115 to 127 of their 128 tiles, so a large solid has no room there; the endings were left as they are.
+
+**Rules for a solid.** At most 16 pixels wide with its dark rim, so two sprites on a line; the pincer is 24 wide, as its flat drawing is. A direction is shown a little from the side, never straight, because that shows the depth. An animal with one clear view keeps to it: the frog to its face, the shellback to its coil. A model of 16 pixels holds three ideas: one body, one face, one thing that sticks out. Anything thinner than two blocks disappears, except lines that are drawn on a flat side and hardly turn.
+
+**Rules for speed, on the player's device.** The chip keeps every picture it has drawn, so a picture that comes again costs nothing. Small solids use angles in steps of 4 of 256. A large one gets a new angle in every second frame at most, never two large ones in the same frame, and only one thing about it changes at a time.
 
 ## 6. Sound
 
@@ -624,6 +652,7 @@ A frame has 29,780 cycles and the gate allows 28,500. **Every number is an estim
 | More than 27,000 | 5 and 3, and the first fallback of risk 4 at once |
 
 - **Nothing is promised about a second player.** It needs about 1,600 cycles more for its pot and shots (estimate). Whether that fits is measured after 1.0, not before.
+- **With live solids (1.1)** six built crowds, each of five big enemies, three ants, eight shots, three loose jars and a wall changed in every third frame, need 27,416 to 28,328 cycles in their worst frame; 1.0 needs 26,828 to 28,142 on the same bench. A solid mostly takes four sprites in two rows, as the flat enemy does; a tall view takes a third row. When a line is full it waits a frame like every flat object. The table is in `notes/play.md`.
 - A frame over 25,000 before the art is in means stop and measure. A build switch `PROFILE=1` colours the border by module, for looking only. Its frames are never used as a gate.
 
 ### 7.8 Memory
@@ -659,6 +688,8 @@ A frame has 29,780 cycles and the gate allows 28,500. **Every number is an estim
 | Far 2, 8 KB | 8 songs | 5 KB |
 | Far 3, 8 KB | 18 stage records (about 120 bytes each, at most 176), dish colours, card texts, what runs from `$6000` | 6 KB |
 
+**As built in 1.1.** The home bank ends at `$F04B`: 1,972 bytes are free, 1,242 less than the tenth of this table. `$6000` has 1,322 bytes free, enough for the editor's 1,300. Main memory has about 68 bytes free. Far 0 now also holds the colour tables of the dishes, and far 2 the two pieces of code that turn the large solids of the title and the cards. Those two run from `$7CC0`, where the tables of the distance maps are during play; `card_load` copies the right one there.
+
 ### 7.9 Data formats
 
 **A stage is a text file**, `levels/2-3.txt`. This is the file the owner edits. A `;` starts a comment.
@@ -688,7 +719,7 @@ A frame has 29,780 cycles and the gate allows 28,500. **Every number is an estim
 | `T` | Brick | `1` to `6` | A gate with this number, on an edge |
 | `/` `\` | Slants | `<` `>` `^` `v` | Streams |
 
-`K` is kept for the wheel's knob in 1.1. A first wave starts 60 frames after play starts, plus its first number.
+`K` is kept for the wheel's knob in 1.2. A first wave starts 60 frames after play starts, plus its first number.
 
 **The packed record.** `art/make-levels.mjs` reads the text files and writes `src/levels.s`.
 
@@ -761,6 +792,8 @@ Read: heat 0, one lump; picture a; set 0, song 2 (cobalt); the pot in cell `68` 
 | `main.c`, `hud.c`, `cards.c` | Flow, message line, screens (`cards.c` runs from `$6000`) | C |
 | `scene.c`, `gfx_bg.s` | Picture loading, bank clock, colours, cards | C and data |
 | `sound.s`, `songs.s` | Sound | Assembly |
+| `live.s`, `live_place.s` | The solids of play: angles, squash, tumble, and their places in the sprite list (5.8) | Assembly |
+| `live_cat.s`, `live_title.s`, `live_card.s` | The large solids: paw and tail, title, cards | Assembly |
 | `gfx_spr.s`, `levels.s` | Written by scripts | Data |
 
 ### 7.11 Where the known pitfalls bite
@@ -782,7 +815,7 @@ Read: heat 0, one lump; picture a; set 0, song 2 (cobalt); the pot in cell `68` 
 
 ## 8. The package
 
-This was the first draft; `game.json` has the texts of the released game. The block follows `PACKAGE.md`. `haptics` patterns are in milliseconds.
+This was the first draft; `game.json` has the texts of the game. Since 1.1 its description also says that the pot, most enemies and the Cat's paw turn in live 3D on PocketCart. The block follows `PACKAGE.md`. `haptics` patterns are in milliseconds.
 
 ```json
 {
@@ -925,10 +958,16 @@ Fixed seed, so the same presses always give the same game. Every run: no late fr
 | `cheat-endless-clay` | Sets 6 lumps in a row in the first 290 frames of 1-1 | Exact | `01 02`, shot of six walls |
 | `cheat-always-red` | Four embers in flight at second 3, no glaze taken | Exact | `01 02 19`, 200 frames, a shot |
 | `cheat-open-shelf` | Right, right, Start on the title: the card of 1-3, then 60 frames of play | Exact | `01 02`, shot of the card |
+| `live-turn` (1.1) | The enemy on a stage card and the pot in play turn: enough different pictures (`views`) in their places | Exact | `01 02` |
+| `live-cat` (1.1) | The paw on its card and over the field | Exact | `01 02` |
+| `live-saved`, `live-lost` (1.1) | The large jar of the result and of the lost card | Exact | By hand |
+| `live-crowd` (1.1) | 60 seconds of random buttons in 3-5 with all cheats | Recorded | None late, never above 8 |
 | `soak` | 14,400 frames of random buttons from 1-1 on | Not checked | |
 | `soak-late` | The same with `open-shelf` in 3-5 | Not checked | |
 
 **As built.** `crowd`, `many-cells`, `soak` and `soak-late` are not in `gates.json`, because the first two need built scenes and the last two have no fixed result. `restless` plays 3-3 and `foe-pincer` 3-5; `notes/stages.md` says why. They were replaced by a bench of four crowds (five big enemies, three ants, a wall changed in every frame: at most 27,507 cycles, no late frame), a soak of all 18 stages (36 of 36 runs reach an end, no late frame), and 160,000 frames of random play (no stop, no late frame, the picture always equal to the map). Two claims were not measured: that no enemy of the crowd is missing for more than 2 frames in a row, and an oil-black glaze in the same second as a slap.
+
+**As built in 1.1.** `boot` and the five `live-` runs need PocketCart's chip, because they count the pictures of a solid. They are written by hand, and `test/play.mjs` leaves them alone. In Mesen the same presses run with the flat pictures. The 40 recorded runs of 1.0 were not recorded again: without the chip they give the same events, and their 89,724 pictures equal those of 1.0 except for one pixel in 5 of them, on the line where the picture is split.
 
 **A run with no input and `stuck-jars` does not stand still.** Thieves come, turn and leave; each counts as beaten, so waves end with `10` and 1-1 is won with `11`. The same goes on in 1-2. But thieves touch the pot, so after enough stages the pot may break: `15 16` and at last `04` are allowed. The claims are only: no `12`, no `13`, and at least one `11`.
 
@@ -936,7 +975,7 @@ Fixed seed, so the same presses always give the same game. Every run: no late fr
 - **Dim always ends.** `expect.fx` can only count, not order. So `play.mjs` also reads `bench.fx()` with its frames when it records `cat-3` and `win`, and refuses to write the run if a 7 is not followed by an 8 before the next stage's tint. In `gates.json` both runs count 7 once and 8 as often as there were stage starts, results, ending cards and titles.
 - A test-only build option is not allowed. Runs reach later stages with marks or the `open-shelf` cheat.
 - **On the desk, not on PocketCart:** the level checker (7.9), the silhouette, colour and seam checks and the tile count (5), all in the art scripts and all before the build.
-- Total: 44 runs and about 150,000 frames (estimate). If the tool takes too long, the enemy runs are joined in pairs.
+- Total: 45 runs in 1.1, 40 of them from 1.0. If the tool takes too long, the enemy runs are joined in pairs.
 
 ### 9.2 The scripted player, `test/play.mjs`
 
@@ -989,12 +1028,13 @@ These stay open until the owner has played. They are listed in `PLAYTEST.md` and
 
 ### 10.1 Roadmap, in this order
 
-1. **1.1: two more dishes and the wheel.** Stages 4-1 to 5-6, two Cat fights, two songs, 12 more marks. The ending moves behind 5-6.
-2. **1.2: the second player.** A cream jug on wheels (奶壶), controller 2, shared mends. Mover slot 1, `shot_fire(mover)` and the sprite count have room. **The processor time is not proven;** measure first.
-3. **1.3: the bench, a level editor.** One stage in edit, eight in memory until power off, tested with one button. A stage prints as a code to share. Uses the 1,300 bytes kept in 7.8. Keeping stages after power off needs a battery in the template: a question for the lead then.
-4. **Later:** all stages again with heat + 3; a daily stage made from a seed; a mode with one jar and no end.
+1. **1.1: live solids on PocketCart.** Done, section 5.8.
+2. **1.2: two more dishes and the wheel.** Stages 4-1 to 5-6, two Cat fights, two songs, 12 more marks. The ending moves behind 5-6.
+3. **1.3: the second player.** A cream jug on wheels (奶壶), controller 2, shared mends. Mover slot 1, `shot_fire(mover)` and the sprite count have room. **The processor time is not proven;** measure first.
+4. **1.4: the bench, a level editor.** One stage in edit, eight in memory until power off, tested with one button. A stage prints as a code to share. Uses the 1,300 bytes kept in 7.8. Keeping stages after power off needs a battery in the template: a question for the lead then.
+5. **Later:** all stages again with heat + 3; a daily stage made from a seed; a mode with one jar and no end.
 
-**What is ready for 1.1.** Ground code 15 and map letter `K` for the wheel; heat 7 to 9; colours for both dishes (5.4); 58 KB of tiles. A dish with two pictures (2 frames above, 2 below: 10 KB each), a Cat with one bank for both halves (2 poses and slot 0: 6 KB) and a card (2 KB) needs 28 KB, so two dishes 56 KB. The six more picture records go to far bank 0. The enemy sets are used again.
+**What is ready for 1.2.** Ground code 15 and map letter `K` for the wheel; heat 7 to 9; colours for both dishes (5.4). **Tiles are not ready:** 12 KB are free and the two dishes need 56. The three `bg-catlive` sheets take 24 KB; they could go if the chip painted over the Cat's own tiles, which the packer allows with `replaces: true`, but that was not tried. The rest would have to come from fewer pictures in a dish. A dish with two pictures (2 frames above, 2 below: 10 KB each), a Cat with one bank for both halves (2 poses and slot 0: 6 KB) and a card (2 KB) needs 28 KB, so two dishes 56 KB. The six more picture records, 3,696 bytes, no longer fit into one far bank: bank 0 has 2,928 bytes free, bank 1 800, bank 2 3,477 and bank 3 1,757. They have to be split. The enemy sets are used again.
 
 The wheel (转盘) is a 3 by 3 turntable with a knob in the middle. A shot that hits the knob turns the eight cells around it, and everything on them, a quarter turn; then 2 seconds of rest. Drawing it is 8 cells, 2 frames. If its odd cases stay a problem, it carries only walls and slants and does not turn while anyone stands on it.
 
@@ -1013,7 +1053,7 @@ The wheel (转盘) is a 3 by 3 turntable with a knob in the middle. A shot that 
 | 5-5 | The Last Shelf | Four waves | A6 B3 / O4 M4 / S3 C4 / K3 F4 B3 | 9 |
 | 5-6 | The Cat | Paw, tail, and the face at the top of the field | cat | 8 |
 
-Some of these waves need enemies from different sets. In 1.1 a set can be changed between two waves, because the slots are written in every vertical blank anyway.
+Some of these waves need enemies from different sets. In 1.2 a set can be changed between two waves, because the slots are written in every vertical blank anyway.
 
 ### 10.2 What the owner changes to tune the game
 
@@ -1059,7 +1099,7 @@ After a change in tuning, record the runs again with `test/play.mjs --all` and r
 **The quick test, done twice.** Take away the pictures: is it still another game's rule set?
 
 - **Against base-defence tank games: no.** The three-state wall, jars that can be won back and home-made power-ups are the core of play, and none of them comes from the genre's best-known game.
-- **Against theft-defence games: one loop is shared, and we say so.** Raiders from the edges, goods dragged off, a chase. A player who knows that game will name it. What is left when that loop is taken away is still most of this game: the ground you bake and break, enemies that find a way through it, returned seeds, glazes, streams and vents, the Cat. And inside the loop the goods have two rules of their own. So it is a shared mechanic, not a copied game. Two things follow: the game's README names theft defence as a borrowed habit; and because the older game was known for two players side by side, **the second player in 1.2 needs a role of its own** (the jug cannot bake, it lays slip that carries), not just a second gun. The lead checks this again before 1.2.
+- **Against theft-defence games: one loop is shared, and we say so.** Raiders from the edges, goods dragged off, a chase. A player who knows that game will name it. What is left when that loop is taken away is still most of this game: the ground you bake and break, enemies that find a way through it, returned seeds, glazes, streams and vents, the Cat. And inside the loop the goods have two rules of their own. So it is a shared mechanic, not a copied game. Two things follow: the game's README names theft defence as a borrowed habit; and because the older game was known for two players side by side, **the second player in 1.3 needs a role of its own** (the jug cannot bake, it lays slip that carries), not just a second gun. The lead checks this again before 1.3.
 
 Searches for other theft-defence games also gave a small 2024 game-jam tower defence in which enemies carry gold to an exit. It has no vehicle and no clay.
 
@@ -1308,7 +1348,7 @@ If mark 1 or 4 fails, use the first fallback of risk 1. If mark 3 fails, raise t
 | **3. The floor hides the action.** A rich painting under small enemies | In the still the lead needs more than a second to find the pot | Paler palette 1; no painting within one cell of the stand; the darker outline two pixels thick on the pot |
 | **4. Frame time.** All numbers are estimates | Over 25,000 cycles in step 1 or 2 | In this order: enemies move in two halves on alternate frames at double speed; one decision a frame; effects at half rate; 4 big enemies |
 | **5. The seam.** A bank switch inside the field has not been done in this template before | A wrong line in step 1 | Leave field row 6 free of painting on its top half. That costs the 8 crossing cells: dish 2 and 3 then have 40 and must take 2 cells of motif tiles for painting |
-| **6. The Cat.** Its drawing, stamping and rules are the newest part | `cat-1` still has wrong cells after two attempts | Fight 2 becomes a second paw fight with streams; the tail moves to 1.1 |
+| **6. The Cat.** Its drawing, stamping and rules are the newest part | `cat-1` still has wrong cells after two attempts | Fight 2 becomes a second paw fight with streams; the tail moves to a later version |
 | **7. The scripted player cannot win.** Everyone waits for it | Version 1 loses 1-4 or 1-5 | One run for each stage, reached by its mark; inputs recorded by hand (9.2) |
 | **8. Too much art.** 12 pictures and 198 KB of tiles is a lot of drawing | Dish 2 takes longer than dish 1 did | 2 frames instead of 4; picture b used for stages 3 to 5 of a dish. Never fewer unique cells: the floor is the look of this game |
 

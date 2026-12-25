@@ -81,7 +81,7 @@ function firework(pic, cx, cy, step) {
   }
 }
 
-function sky(pic, f) {
+function sky(pic, f, bare) {
   pic.each(0, SKY_TOP, SKY_WIDE, 24, (x, y) => {
     if (y < 52) return (x + y) & 1;
     if (y < 64) return 1;
@@ -93,7 +93,7 @@ function sky(pic, f) {
   firework(pic, 48, 57, f);
   firework(pic, 278, 57, f + 2);
   skyline(pic, f, 62);
-  weatherVane(pic, 80, f);
+  weatherVane(pic, 80, f, bare);
   pagoda(pic, 137);
   for (const [x, start] of [[210, 22], [34, 8]]) rise(pic, x, LARGE, 24, start, f);
 }
@@ -170,8 +170,8 @@ function near(pic, f) {
   for (let x = 0; x < NEAR_WIDE; x += 8) pic.rect(x + 2, 114, 3, 3, ((x >> 3) + f) & 1 ? 3 : 2);
 }
 
-export function paintFestival(pic, f) {
-  sky(pic, f);
+export function paintFestival(pic, f, bare = false) {
+  sky(pic, f, bare);
   mid(pic, f);
   near(pic, f);
 }

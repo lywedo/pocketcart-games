@@ -1,0 +1,7 @@
+# Copyright (c) 2026 lywedo. GNU General Public License, version 3 only; see LICENSE.
+# The large Tansy turns once round. The area lies inside her coat: the valley moves behind her.
+events 01
+until screen TITLE limit 300
+wait 31
+look 122,140,10,24 least 48 for 500
+shot turned

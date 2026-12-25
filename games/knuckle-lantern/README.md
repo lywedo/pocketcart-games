@@ -4,9 +4,9 @@ An original brawler with a story. On Lantern Festival night Boss Wok's crew stea
 
 > 原创剧情格斗清版游戏。元宵灯会之夜，大厨“铁锅”的手下偷走了阿包包子铺挂了三代的纸灯笼。小厨师阿包一路向右追过夜市四关：夜市、屋顶、庙会桥、金锅酒楼。每次两名敌人，每关最后有一名对手拦路，最后一关是大 Boss。出拳、踢腿、把对手打上天，跳起来用“灯笼旋风”连踢，捡起擀面杖和平底锅抡过去，再用“灯笼重锤”震地。连击不断，大招自己放：8 下“灯笼爆”，16 下“蒸笼爆”，24 下“灯会”。
 
-The ROM is a standard 327,696-byte file in the NES format (mapper 4, MMC3: 64 KB of program, 256 KB of tiles, 8 KB of work RAM, no battery), so it plays in any emulator. On [PocketCart](https://game.lywedo.com/) it also vibrates the phone with every hit and offers five cheats; see [Package](#package).
+The ROM is a file in the NES format (mapper 4, MMC3: 64 KB of program, 256 KB of tiles, 8 KB of work RAM, no battery), so it plays in any emulator. Behind the 327,696 bytes of the cartridge it carries 127 KB of solid shapes, which only [PocketCart](https://game.lywedo.com/) reads. There things turn in [live 3D](#live-solids-on-pocketcart), the phone vibrates with every hit, and there are five cheats; see [Package](#package).
 
-Version 3.1.0. New: a big paper lantern that turns on the title and takes a punch, a new Market Street, and things that turn like solid objects in all four stages ([Things that turn](#things-that-turn)): lanterns, a weather vane, an umbrella, a gong, the posts Bao walks past, the pan and the pin in the air, and a lantern under every `STAGE CLEAR!`. The banner now sits in the middle of the screen. The fights, the enemies, the weapons, the [chain skills](#chain-skills), the cheats and [the story](#the-story) are those of 3.0.0.
+Version 3.2.0. New: on PocketCart the lanterns, the landmark of every stage, the weapons, the crates, the shockwave of the slam, the lantern bombs, the posts of the walks and an object on every story card are real solids, drawn from any side while the game runs. Everywhere else the game looks and plays as 3.1.0 did. The fights, the enemies, the weapons, the [chain skills](#chain-skills), the cheats and [the story](#the-story) are those of 3.0.0.
 
 ## Controls
 
@@ -138,7 +138,7 @@ A split costs 79 processor cycles and spoils one scanline, the one just above th
 
 ### Things that turn
 
-The console can neither turn nor scale a picture. Everything here that turns is worked out beforehand, on the computer that builds the game: each object is described in code as a solid shape, drawn from every side it will show, and saved as small tiles. The game then only picks the right view for each frame, so what you see is a real shape turning, not a squeezed drawing.
+The console can neither turn nor scale a picture. In an ordinary emulator everything that turns is worked out beforehand, on the computer that builds the game: each object is described in code as a solid shape, drawn from every side it will show, and saved as small tiles. The game then only picks the right view for each frame, so what you see is a real shape turning, not a squeezed drawing.
 
 | What | Views | Drawn as | What it does |
 |---|---|---|---|
@@ -149,6 +149,26 @@ The console can neither turn nor scale a picture. Everything here that turns is 
 | Lanterns, vane, umbrella, gong, plates in the scenery | 4 | Background tiles | Turn, swing or wobble; they cost no time and no sprites |
 
 A line of the screen can show only 8 sprites. So the posts come only on a walk, when Bao is alone on the street, and the lantern under `STAGE CLEAR!` takes only what the fighters leave over. In a fight all the turning things but the weapons are part of the background.
+
+### Live solids on PocketCart
+
+PocketCart's cartridge has one more part: a chip that draws a solid shape as tiles, from any side, at any lean and size, while the game runs. The game asks whether the chip is there. If it is, these are live; if not, the pictures above are used. The fights never ask a solid anything, so they are the same with and without it.
+
+| Where | What is live | What it does |
+|---|---|---|
+| Title | The great lantern with a gold fist on both sides, its caps, ring and tassel; three paper sky lanterns | Turns and swings, slower when a fist faces you. A or B: a fist flies in and crumbles, the lantern spins and leans. The sky lanterns rise over the crowd |
+| Market Street | The bun over the market sign, the lamp over the poster, a carousel lantern with a shadow play on its paper | Turn, and swing when the ground shakes |
+| The Rooftops | The rooster on its vane | Swings in the wind |
+| Temple Bridge | The dragon's head, the umbrella in the canal | The dragon looks about and snaps its jaw; the umbrella turns |
+| The Golden Wok | The gilt wok on the sign with its fire, two jade lions, the stolen lantern | The fire licks, the lions look and open their mouths, the lantern turns in the gate |
+| Every fight | Pan and pin: in a hand, in the air, on the floor. Crates in the air. The shockwave of the Lantern Slam. The bombs of the Lantern Festival | Follow the hand, tumble on two axes, slide to a stop. A crate turns as it falls, rolls when it flies, and crumbles where it breaks |
+| Every walk | The heads of the posts | Turn past you in steps of three degrees |
+| `STAGE CLEAR!` | The four lanterns, now in six colours | Turn and swing |
+| Story cards | A lit wok over Boss Wok's shoulder, a lucky cat on Bao's shelf; a chili skewer, a mochi rabbit, a bowl of noodles and a tossing wok beside the four rivals; the first three again, knocked over, on the cards of the beaten; a big bun on Wok's counter; sky lanterns over the stall on the first and the last card | Turn, look about, toss, or rock where they lie |
+
+A line of the screen still holds only 8 sprites, and a live weapon is wider than a flat one. So while a line beside it is full, a weapon stands straight or lies level and is no wider than the flat one, and nobody loses a sprite to it. As soon as there is room it swings and tumbles again.
+
+The fighters are drawings on purpose: their poses say more than a turning figure of that size could. So are the bun, the splinters, the bursts, the crates that stand on the floor, and the big round lanterns, the gong and the plates in the scenery, which read as well or better flat.
 
 ## Hit feel
 
@@ -172,7 +192,7 @@ Every connecting blow freezes both fighters for a few frames (hitstop), flashes 
 | Enemies | two at a time; only one attacks at a time, and the one waiting keeps 16 pixels of depth away |
 | Enemies and weapons | an unarmed enemy within 80 pixels of a free weapon may fetch it; its swing is announced by 14 frames of flashing: 10 damage with the pin, 14 and a knockdown with the pan. Wok never takes one |
 
-Known limits: enemies start each game from the same random seed, so the same button presses always give the same fight; three colours per fighter, and all fighters share one body, so a rival is a head, three colours and a habit; a thrown pan loses half of its disc for a few frames when its line is full; the posts are thin sticks with a solid head, not round poles; when three fighters line up in depth the sprite budget drops a limb, a weapon, half of the whirl's ring or some of the Burst's flames for a frame rather than flicker; a rolling pin lying on the floor is small; the banner and the story are in English only (Chinese appears only as hand-drawn signs); the banner blanks the middle of the top band while it shows; on the busiest frames the scene's own animation and some HUD updates wait up to three frames.
+Known limits: enemies start each game from the same random seed, so the same button presses always give the same fight; three colours per fighter, and all fighters share one body, so a rival is a head, three colours and a habit; a thrown pan loses half of its disc for a few frames when its line is full; the posts are thin sticks with a solid head, not round poles; when three fighters line up in depth the sprite budget drops a limb, a weapon, half of the whirl's ring or some of the Burst's flames for a frame rather than flicker; a rolling pin lying on the floor is small; in a crowd of three a live pan or pin hangs straight for much of the fight instead of following the hand; the live wave of a slam loses its tongues of flame, or an end of its ring, where a line is full; the banner and the story are in English only (Chinese appears only as hand-drawn signs); the banner blanks the middle of the top band while it shows; on the busiest frames the scene's own animation and some HUD updates wait up to three frames.
 
 ## PocketCart Link
 
@@ -232,57 +252,58 @@ You feel them only on PocketCart, on a phone whose browser can vibrate, with "Ga
 
 ## Tests and limits
 
-Measured on this version, on the live PocketCart; the cycle counts come from Mesen.
+Measured on this version, on a local PocketCart with the chip for solids. The cycle counts come from PocketCart's own core, run frame by frame with the chip.
 
 | What | Value |
 |---|---|
-| Gates on PocketCart | 529 of 529 |
-| Runs in Mesen, with Link absent | 31 of 31 |
-| Busiest frame in the test runs | 28,086 of the 29,780 processor cycles in a frame, in a fight of stage 3; no late frames. A walk with its post takes 26,900 at most, `STAGE CLEAR!` with its lantern 24,561, the title with its lantern 18,670. The game's own limit is 28,500 |
+| Gates on PocketCart | 565 of 565 |
+| Runs in Mesen, with Link and chip absent | 31 of 31 |
+| Busiest frame in the test runs | 28,411 of the 29,780 processor cycles in a frame, in a fight of the run `story-cards`; no late frames. A walk with its post takes 27,347 at most, `STAGE CLEAR!` with its lantern 25,763, the title with its lantern 21,226. The game's own limit is 28,500 |
 | Sprites on one line | never more than 8 |
-| Program | 1,337 bytes free in the 32 KB of code, 379 in its fixed part. The four data banks of 8 KB have 776, 2,246, 1,256 and 2,391 bytes free: packed screens, music and the story's words, scene blocks and card records, and the code and tables that run from work RAM |
-| Tiles | 251 KB of the 256 KB used: 44 KB each for the street, the rooftop and the gate, 40 for the bridge, 32 for the story cards, 24 for the title, logo, fonts and speed lines, 23 for sprites (fighters and rivals 7, the title's lantern 8, the posts 4, the lanterns of `STAGE CLEAR!` 4) |
-| Variables | 190 bytes free below the C stack, 26 in zero page, 1,021 of the 8,192 in work RAM |
+| Program | full: 5 bytes free in the 32 KB of code, 6 in its fixed part. The four data banks of 8 KB have 122, 456, 1,256 and 954 bytes free: packed screens, music and the story's words, scene blocks and card records, and the code and tables that run from work RAM |
+| Tiles | 255 KB of the 256 KB used: 44 KB each for the street, the rooftop and the gate, 40 for the bridge, 32 for the story cards, 28 for the title, logo, fonts and speed lines, 23 for sprites (fighters and rivals 7, the title's lantern 8, the posts 4, the lanterns of `STAGE CLEAR!` 4) |
+| Solids | 38, in 127 KB behind the tiles |
+| Variables | 190 bytes free below the C stack, 24 in zero page, 723 of the 8,192 in work RAM |
 
 | Run | Frames | Gates | Events | Haptic cues, code × count | Cheats |
 |---|---|---|---|---|---|
-| `boot` | 60 | 10 | `01` | none | |
-| `title` | 300 | 11 | `01` | none | |
-| `intro` | 5,700 | 18 | `01 02 04 01 02` | 7 × 11, 16 × 1 | |
-| `stage-1` | 2,720 | 29 | `01 02 10 10 10 10 10 11` | 1 × 37, 2 × 12, 4 × 5, 6 × 3, 7 × 1, 8 × 1, 18 × 1, 19 × 3, 20 × 1, 21 × 1 | |
-| `stage-2` | 5,670 | 23 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11` | 1 × 77, 2 × 25, 4 × 11, 6 × 4, 7 × 5, 8 × 2, 18 × 1, 19 × 7, 20 × 3, 21 × 1 | |
-| `stage-3` | 9,530 | 23 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11` | 1 × 119, 2 × 32, 4 × 17, 6 × 11, 7 × 14, 8 × 3, 17 × 7, 18 × 5, 19 × 8, 20 × 3, 21 × 1 | |
-| `stage-4` | 4,960 | 26 | `01 02 10 10 10 10 10 10 11 03 02` | 1 × 19, 2 × 5, 3 × 14, 4 × 6, 5 × 1, 6 × 9, 7 × 14, 8 × 2, 17 × 3, 18 × 4, 19 × 2 | Straight to Wok |
-| `between` | 3,060 | 13 | `01 02 10 10 10 10 10 11` | 1 × 28, 2 × 5, 4 × 5, 6 × 4, 7 × 2, 8 × 1, 17 × 6, 18 × 3, 19 × 2, 20 × 2 | |
-| `story-cards` | 6,118 | 19 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11 03` | 4 × 23, 5 × 1, 6 × 8, 7 × 3, 8 × 5 | One Hit and Goodnight |
-| `checkpoint` | 7,600 | 15 | `01 02 10 10 10 10 10 11 04 02 10 10 10` | 1 × 43, 2 × 7, 4 × 8, 6 × 8, 7 × 17, 8 × 1, 16 × 1, 17 × 6, 18 × 6, 19 × 2, 20 × 2 | |
-| `win` | 14,404 | 34 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11 03 02` | 1 × 112, 2 × 35, 3 × 13, 4 × 23, 5 × 1, 6 × 15, 7 × 25, 8 × 5, 17 × 19, 18 × 14, 19 × 9, 20 × 3 | |
-| `moves` | 966 | 29 | `01 02` | 1 × 3, 2 × 5, 3 × 1, 7 × 2 | |
-| `camera` | 481 | 11 | `01 02` | none | |
-| `lose` | 4,640 | 16 | `01 02 04 02` | 7 × 11, 16 × 1 | |
-| `combo-burst` | 480 | 15 | `01 02` | 1 × 7, 2 × 1, 19 × 1 | |
-| `combo-steam` | 2,020 | 15 | `01 02 10 10 10 10` | 1 × 28, 2 × 6, 4 × 4, 6 × 3, 7 × 1, 18 × 1, 19 × 3, 20 × 1 | |
-| `combo-festival` | 2,440 | 19 | `01 02 10 10 10 10` | 1 × 35, 2 × 12, 4 × 4, 6 × 3, 7 × 1, 18 × 1, 19 × 3, 20 × 1, 21 × 1 | |
-| `combo-reset-hit` | 760 | 12 | `01 02` | 1 × 15, 2 × 2, 7 × 1, 19 × 1 | |
-| `combo-reset-timeout` | 420 | 11 | `01 02` | 1 × 2, 2 × 1, 6 × 1 | |
-| `cheat-endless-combo` | 768 | 14 | `01 02` | 1 × 2, 2 × 1, 7 × 1 | Endless Combo |
-| `skills-every-stage` | 10,780 | 19 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10` | 1 × 101, 2 × 39, 3 × 8, 4 × 21, 5 × 1, 6 × 14, 7 × 8, 8 × 3, 17 × 12, 18 × 6, 19 × 8, 20 × 8, 21 × 5 | Endless Combo |
-| `pause` | 354 | 13 | `01 02` | none | |
-| `soak` | 7,230 | 8 | `01 02 10 10` | 1 × 13, 2 × 9, 3 × 1, 4 × 2, 6 × 1, 7 × 3 | |
-| `bun` | 356 | 11 | `01 02` | 6 × 1 | |
-| `whirl` | 459 | 18 | `01 02` | 2 × 2, 7 × 1, 17 × 5 | |
-| `weapon` | 957 | 23 | `01 02` | 1 × 1, 2 × 2, 6 × 2, 18 × 3 | |
-| `enemy-weapons` | 760 | 14 | `01 02` | 7 × 3 | Iron Bao, Straight to Wok |
-| `cheat-iron-bao` | 4,460 | 12 | `01 02` | 7 × 12 | Iron Bao |
-| `cheat-one-punch` | 273 | 12 | `01 02 10` | 4 × 1 | One Hit and Goodnight |
-| `cheat-boss-now` | 1,360 | 15 | `01 02 10 10 10 10 10 10 11 03` | 4 × 6, 5 × 1, 6 × 3, 7 × 3, 8 × 2 | Straight to Wok, One Hit and Goodnight |
-| `cheat-pan-in-hand` | 769 | 16 | `01 02` | 7 × 1, 18 × 5 | Pan for Life |
+| `boot` | 60 | 11 | `01` | none | |
+| `title` | 300 | 12 | `01` | none | |
+| `intro` | 5,700 | 20 | `01 02 04 01 02` | 7 × 11, 16 × 1 | |
+| `stage-1` | 2,720 | 30 | `01 02 10 10 10 10 10 11` | 1 × 37, 2 × 12, 4 × 5, 6 × 3, 7 × 1, 8 × 1, 18 × 1, 19 × 3, 20 × 1, 21 × 1 | |
+| `stage-2` | 5,670 | 25 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11` | 1 × 77, 2 × 25, 4 × 11, 6 × 4, 7 × 5, 8 × 2, 18 × 1, 19 × 7, 20 × 3, 21 × 1 | |
+| `stage-3` | 9,530 | 25 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11` | 1 × 119, 2 × 32, 4 × 17, 6 × 11, 7 × 14, 8 × 3, 17 × 7, 18 × 5, 19 × 8, 20 × 3, 21 × 1 | |
+| `stage-4` | 4,960 | 28 | `01 02 10 10 10 10 10 10 11 03 02` | 1 × 19, 2 × 5, 3 × 14, 4 × 6, 5 × 1, 6 × 9, 7 × 14, 8 × 2, 17 × 3, 18 × 4, 19 × 2 | Straight to Wok |
+| `between` | 3,060 | 14 | `01 02 10 10 10 10 10 11` | 1 × 28, 2 × 5, 4 × 5, 6 × 4, 7 × 2, 8 × 1, 17 × 6, 18 × 3, 19 × 2, 20 × 2 | |
+| `story-cards` | 6,118 | 20 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11 03` | 4 × 23, 5 × 1, 6 × 8, 7 × 3, 8 × 5 | One Hit and Goodnight |
+| `checkpoint` | 7,600 | 16 | `01 02 10 10 10 10 10 11 04 02 10 10 10` | 1 × 43, 2 × 7, 4 × 8, 6 × 8, 7 × 17, 8 × 1, 16 × 1, 17 × 6, 18 × 6, 19 × 2, 20 × 2 | |
+| `win` | 14,404 | 35 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11 03 02` | 1 × 112, 2 × 35, 3 × 13, 4 × 23, 5 × 1, 6 × 15, 7 × 25, 8 × 5, 17 × 19, 18 × 14, 19 × 9, 20 × 3 | |
+| `moves` | 966 | 30 | `01 02` | 1 × 3, 2 × 5, 3 × 1, 7 × 2 | |
+| `camera` | 481 | 12 | `01 02` | none | |
+| `lose` | 4,640 | 17 | `01 02 04 02` | 7 × 11, 16 × 1 | |
+| `combo-burst` | 480 | 16 | `01 02` | 1 × 7, 2 × 1, 19 × 1 | |
+| `combo-steam` | 2,020 | 16 | `01 02 10 10 10 10` | 1 × 28, 2 × 6, 4 × 4, 6 × 3, 7 × 1, 18 × 1, 19 × 3, 20 × 1 | |
+| `combo-festival` | 2,440 | 20 | `01 02 10 10 10 10` | 1 × 35, 2 × 12, 4 × 4, 6 × 3, 7 × 1, 18 × 1, 19 × 3, 20 × 1, 21 × 1 | |
+| `combo-reset-hit` | 760 | 13 | `01 02` | 1 × 15, 2 × 2, 7 × 1, 19 × 1 | |
+| `combo-reset-timeout` | 420 | 12 | `01 02` | 1 × 2, 2 × 1, 6 × 1 | |
+| `cheat-endless-combo` | 768 | 15 | `01 02` | 1 × 2, 2 × 1, 7 × 1 | Endless Combo |
+| `skills-every-stage` | 10,780 | 20 | `01 02 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10 10 10 11 10 10 10 10` | 1 × 101, 2 × 39, 3 × 8, 4 × 21, 5 × 1, 6 × 14, 7 × 8, 8 × 3, 17 × 12, 18 × 6, 19 × 8, 20 × 8, 21 × 5 | Endless Combo |
+| `pause` | 354 | 14 | `01 02` | none | |
+| `soak` | 7,230 | 9 | `01 02 10 10` | 1 × 13, 2 × 9, 3 × 1, 4 × 2, 6 × 1, 7 × 3 | |
+| `bun` | 356 | 12 | `01 02` | 6 × 1 | |
+| `whirl` | 459 | 19 | `01 02` | 2 × 2, 7 × 1, 17 × 5 | |
+| `weapon` | 957 | 25 | `01 02` | 1 × 1, 2 × 2, 6 × 2, 18 × 3 | |
+| `enemy-weapons` | 760 | 15 | `01 02` | 7 × 3 | Iron Bao, Straight to Wok |
+| `cheat-iron-bao` | 4,460 | 13 | `01 02` | 7 × 12 | Iron Bao |
+| `cheat-one-punch` | 273 | 13 | `01 02 10` | 4 × 1 | One Hit and Goodnight |
+| `cheat-boss-now` | 1,360 | 16 | `01 02 10 10 10 10 10 10 11 03` | 4 × 6, 5 × 1, 6 × 3, 7 × 3, 8 × 2 | Straight to Wok, One Hit and Goodnight |
+| `cheat-pan-in-hand` | 769 | 17 | `01 02` | 7 × 1, 18 × 5 | Pan for Life |
 
 The other 5 gates check the ROM file. Cue codes are decimal here, as in `game.json`; 16 is `$10`, 17 is `$11`, 18 is `$12`, 19 to 21 are `$13` to `$15`. Together the runs are 100,855 frames, about 28 minutes of game time.
 
-What the runs show: `intro` the three intro pages and the stage 1 card, a fight lost by standing still, then the story skipped with Start; `stage-1` to `stage-4` each stage from its start to its clear with the arrow, the walk and the rival; `between` and `story-cards` the cards between stages, the ending and the results; `checkpoint` a fall in stage 2 and the stage begun again; `win` the whole game with no cheat; `skills-every-stage` the Blast and the Festival in stages 2 to 4. The events and cues a run expects were written down from a recorded run of 3.0.0. This version passes the same recordings with the same events, cues and results, which is how we know that the fights did not change; those gates do not prove by themselves that the counts are right. Six gates are new: they look at one small square of the screen over many frames and count different pictures, so the run fails if the title's lantern, the lantern of stage 1's `STAGE CLEAR!` or the big lantern in the scenery of any stage stands still.
+What the runs show: `intro` the three intro pages and the stage 1 card, a fight lost by standing still, then the story skipped with Start; `stage-1` to `stage-4` each stage from its start to its clear with the arrow, the walk and the rival; `between` and `story-cards` the cards between stages, the ending and the results; `checkpoint` a fall in stage 2 and the stage begun again; `win` the whole game with no cheat; `skills-every-stage` the Blast and the Festival in stages 2 to 4. The events and cues a run expects were written down from a recorded run of 3.0.0. This version passes the same recordings with the same events, cues and results, which is how we know that the fights did not change; those gates do not prove by themselves that the counts are right. Eleven gates look at one small square of the screen over many frames and count different pictures. Six of them came with 3.1.0: the title's lantern, the lantern of stage 1's `STAGE CLEAR!` and the big lantern in the scenery of each stage. For 3.2.0 the counts for the title and for the lantern of Market Street went up, so that the flat pictures no longer pass, and five gates are new: the skewer on the card of stage 1, the rooster of stage 2, the dragon of stage 3, a lion of stage 4 and a pan that tumbles out of its crate.
 
-No gate checks that the vane, the umbrella, the gong or the plates move, that a chain ends when it should, that Wok takes half damage from skills, that a skill never empties a fight, that the stolen lantern or any other piece of scenery is where the story needs it, that A or B punches the title's lantern, that a post passes on every walk, or how a card reads; those rest on the screenshots and the code. No run covers an enemy stepping out of a whirl and punishing the landing, or a fall in stages 1, 3 or 4. No person has played this version, and the game has not been run on a real console; a real cartridge would need an MMC3 board with work RAM.
+No gate checks that the umbrella, the gong or the plates move, that the live pieces on the other cards, in a slam or in a festival are there, that a chain ends when it should, that Wok takes half damage from skills, that a skill never empties a fight, that the stolen lantern or any other piece of scenery is where the story needs it, that A or B punches the title's lantern, that a post passes on every walk, or how a card reads; those rest on the screenshots and the code. No run covers an enemy stepping out of a whirl and punishing the landing, or a fall in stages 1, 3 or 4. No person has played this version, and the game has not been run on a real console; a real cartridge would need an MMC3 board with work RAM.
 
 ## Build
 
@@ -293,7 +314,7 @@ From a checkout of [pocketcart-game-maker](https://github.com/lywedo/pocketcart-
 ./pcart node tools/pcart-check.mjs ../pocketcart-games/games/knuckle-lantern     # the scripted test runs on PocketCart
 ```
 
-Without the container you need Node.js 22 and cc65 2.19. The art is drawn as text in `art/`; [`art/README.md`](art/README.md) explains how a scene and a card are made. `node art/make-spr.mjs` redraws `assets/chr/spr-*.png`, `src/gfx_spr.*`, `src/gfx_title.*` and `src/gfx_props.s`; then `node art/make-bg.mjs` redraws `assets/chr/bg-*.png` and `src/gfx_bg.*` and checks every scene and card against the split rules; `node art/make-cover.mjs` redraws the cover. All give the same bytes every time.
+Without the container you need Node.js 22 and cc65 2.19. The art is drawn as text in `art/`; [`art/README.md`](art/README.md) explains how a scene and a card are made. `node art/make-spr.mjs` redraws `assets/chr/spr-*.png`, `src/gfx_spr.*`, `src/gfx_title.*` and `src/gfx_props.s`; then `node art/make-bg.mjs` redraws `assets/chr/bg-*.png`, `src/gfx_bg.*` and `src/gfx_live_bg.inc` and checks every scene and card against the split rules; then `node art/make-live.mjs` writes the numbers of the live solids to `src/gfx_live.inc`. The build itself turns the solids of `art/stacks.mjs` into the data behind the cartridge. `node art/make-cover.mjs` redraws the cover. All give the same bytes every time.
 
 ## Files
 
@@ -308,12 +329,14 @@ Without the container you need Node.js 22 and cc65 2.19. The art is drawn as tex
 | `src/scene.s`, `src/scene.h` | A scene's camera, bands, tile frames, palette cycles, shake, the walk, and the rush, steam and festival backdrops |
 | `src/render.s`, `src/hot.s` | Sprite drawing with a budget of 8 sprites per line, physics, effects |
 | `src/title.s`, `src/props.s` | The title's lantern; the posts of the walks and the lanterns under `STAGE CLEAR!` |
+| `src/live.s`, `src/live.h`, `src/live.inc`, `src/live_fight.s`, `src/live_props.s`, `src/live_cards.s` | The live solids: the title and the scenery of the stages; what a fight sets up when it starts; weapons, crates, the shockwave and the bombs; the story cards and the lanterns under `STAGE CLEAR!` |
 | `src/sound.s`, `src/music.s`, `src/sound.h` | The sound engine, songs and sound effects |
-| `src/gfx_bg.*`, `src/gfx_spr.*`, `src/gfx_title.*`, `src/gfx_props.s`, `assets/chr/` | Graphics tables and tile sheets, written by `art/make-bg.mjs` and `art/make-spr.mjs`; `src/gfx.h` includes them for the C code |
+| `src/gfx_bg.*`, `src/gfx_spr.*`, `src/gfx_title.*`, `src/gfx_props.s`, `src/gfx_live.inc`, `src/gfx_live_bg.inc`, `assets/chr/` | Graphics tables and tile sheets, written by `art/make-bg.mjs`, `art/make-spr.mjs` and `art/make-live.mjs`; `src/gfx.h` includes them for the C code |
 | `art/scene-*.mjs`, `art/street-4.mjs`, `art/cards.mjs` | The four scenes, the street's stalls and roofs, and the twelve story cards |
 | `art/title-lantern.mjs`, `art/posts.mjs`, `art/keepsakes.mjs`, `art/weapons.mjs`, `art/stack-scenery.mjs` | The things that turn: the title's lantern, the posts, the lanterns under `STAGE CLEAR!`, pan and pin, and the objects in the scenery |
+| `art/stacks.mjs`, `art/solids-*.mjs`, `art/solid-lib.mjs`, `art/live-places.mjs`, `art/bg-live.mjs`, `art/bg-title-live.mjs` | The live solids: the list the build reads, the 38 shapes, the tools they share, where their tiles go, and the room for them in the scenes and on the title |
 | `game.json`, `assets/cover.png` | The package: text in English and Chinese, controls, cheats, vibration patterns; the cover, drawn by `art/make-cover.mjs` |
-| `src/runtime.s`, `src/far.s`, `src/stack.s`, `src/stack.h`, `src/pcart.c`, `src/pcart.h`, `src/chr.s`, `cfg/`, `tools/` | From the pocketcart-game-maker `nes-mmc3` template, unchanged but for the game's name in `tools/build.mjs`. `stack.s` is not in this ROM: the game draws its turning things with its own code, and its art scripts use the template's shape tools |
+| `src/runtime.s`, `src/far.s`, `src/stack.s`, `src/stack.h`, `src/pcart.c`, `src/pcart.h`, `src/chr.s`, `cfg/`, `tools/` | From the pocketcart-game-maker `nes-mmc3` template, unchanged but for the game's name in `tools/build.mjs`. `stack.s` is not in this ROM: the game looks for the chip and draws with its own code; the build and the art scripts use the template's shape tools |
 | `test/gates.json`, `test/out/` | The scripted test runs and the report of the run this release was built from |
 | `IDEA.md`, `SPEC.md` | The design; `SPEC.md` also records the name check |
 | `PROVENANCE.md`, `PLAYTEST.md` | Where every part comes from; the playtests |

@@ -95,14 +95,14 @@ export function pagoda(pic, x) {
   PAGODA.forEach((row, j) => pic.stamp(x, 48 + j, [row], j >= 16 ? { 2: 3 } : {}));
 }
 
-// A rooster in the wind on the ridge of a small roof; x is the middle.
-export function weatherVane(pic, x, f) {
+// A rooster in the wind on the ridge of a small roof; x is the middle. `bare` leaves only the roof.
+export function weatherVane(pic, x, f, bare = false) {
   for (let y = 64; y < 72; y++) {
     const half = y < 68 ? 3 + (y - 64) * 2 : 8;
     pic.rect(x - half, y, half * 2, 1, 0);
   }
   for (const at of [x - 5, x + 2]) pic.rect(at, 69, 3, 2, 3);
-  put(pic, "vane", x, 65, f, { from: 48, to: 64 });
+  if (!bare) put(pic, "vane", x, 65, f, { from: 48, to: 64 });
 }
 
 const GLYPHS = { ...NEON, ...LETTERS };

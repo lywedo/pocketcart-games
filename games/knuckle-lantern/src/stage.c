@@ -3,6 +3,7 @@
 /* The four stages of two parts each: who fights where, and the walk to the right between the parts. */
 
 #include "fight.h"
+#include "live.h"
 
 /* Bao walks no further right than this while the world moves instead. */
 #define WALK_X 128
@@ -130,7 +131,7 @@ void go_arrow(void) {
   go_fx = fx_keep(E_GO);
   go = GO_ARROW;
   walk_x = f_x[0];
-  pc_chr(5, CHR_SPR_WALK + stage);
+  pc_chr(5, CHR_SPR_WALK + (live_on ? 0 : stage));  /* the live heads of all posts share the first page */
   sfx_play(SFX_GO);
 }
 

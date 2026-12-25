@@ -71,5 +71,6 @@
 
 /* ---- DRAW ---- */
 #define DRAW_BITS_UNTIL   40
+#define DRAW_BITS_LIVE    48
 
 #endif

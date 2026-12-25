@@ -3,7 +3,7 @@
   "title": { "en": "Tansy Runs Wild", "zh": "籽弹花开" },
   "authors": [{ "name": "lywedo", "github": "lywedo" }],
   "year": "2026",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "GPL-3.0-only",
   "shell": { "color": "#8CBF5A", "material": "frosted", "board": "green" },
   "tagline": {
@@ -11,8 +11,8 @@
     "zh": "跑、跳、射种子。打偏了也不亏：种子落地，长成你的路。"
   },
   "description": {
-    "en": "Baron Baize has mown the hills flat. Tansy, a seed courier with a brass popper and very poor aim, is going to fix that.\nRun to the right through three bright stages, from the Terraces to the Great Lawn, and break the machine at the end of each. Seeds that hit take the Trim Crew apart. Seeds that miss take root: an earth wall grows a leaf to climb, soft ground grows a bud that throws you high.\nFour kinds of seed, ten enemies, three bosses and 112 flower beds to bring back. Checkpoints are close and continues are free.",
-    "zh": "平绒男爵把山头都剃成了草坪。送种子的姑娘艾菊背着铜嘴弹籽枪出发了，她枪法很差，不过没关系。\n一路向右跑过三关，从清晨的梯田到男爵的大草坪，每关尽头都有一台大机器等着你。打中了，修剪队就散架；打偏了，种子就生根：土墙上长出能踩的叶子，松土里冒出能把你弹上天的花苞。\n四种种子，十种敌人，三个 Boss，一百一十二个等你种满的花坛。复活点很密，续关不限次数。"
+    "en": "Baron Baize has mown the hills flat. Tansy, a seed courier with a brass popper and very poor aim, is going to fix that.\nRun to the right through three bright stages, from the Terraces to the Great Lawn, and break the machine at the end of each. Seeds that hit take the Trim Crew apart. Seeds that miss take root: an earth wall grows a leaf to climb, soft ground grows a bud that throws you high.\nFour kinds of seed, ten enemies, three bosses and 112 flower beds to bring back. Checkpoints are close and continues are free.\nOn PocketCart Tansy, the Trim Crew and the bosses turn in live 3D.",
+    "zh": "平绒男爵把山头都剃成了草坪。送种子的姑娘艾菊背着铜嘴弹籽枪出发了，她枪法很差，不过没关系。\n一路向右跑过三关，从清晨的梯田到男爵的大草坪，每关尽头都有一台大机器等着你。打中了，修剪队就散架；打偏了，种子就生根：土墙上长出能踩的叶子，松土里冒出能把你弹上天的花苞。\n四种种子，十种敌人，三个 Boss，一百一十二个等你种满的花坛。复活点很密，续关不限次数。\n在 PocketCart 上，艾菊、修剪队和三个 Boss 都会变成实时转动的立体模型。"
   },
   "controls": [
     { "input": { "en": "Left, Right", "zh": "左、右" }, "action": { "en": "Run", "zh": "奔跑" } },
@@ -48,5 +48,5 @@
     "21": { "kind": "burst", "color": "#F28CB0", "ms": 1600 },
     "22": { "kind": "pulse", "color": "#FFF1C2", "ms": 500, "strength": 1 }
   },
-  "screenshots": ["quilt-glow", "boss-1-first-ride", "stage-2-kite", "stage-3-rolly-comes"]
+  "screenshots": ["boot-title", "boss-1-first-ride", "stage-2-kite", "stage-3-rolly-comes"]
 }

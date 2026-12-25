@@ -108,4 +108,11 @@ extern unsigned char ef_x, ef_y;
 void draw_all(void);
 extern unsigned char draw_left_out;
 
+/* 1: the host draws solids, so the pot and the enemies turn. live_kick: the lid jumps for that many frames, up to 7. */
+extern unsigned char live, live_kick, live_yaw[MOVERS];
+#pragma zpsym("live")
+unsigned char live_ready(void);
+/* The Cat's paw or tail of this frame, after cat_update. */
+void live_cat(void);
+
 #endif

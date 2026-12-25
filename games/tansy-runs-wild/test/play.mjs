@@ -150,10 +150,10 @@ async function playOne(driver, name, script, codes) {
   const game = play(script, s, { flights, ground });
   try {
     for (let turn = game.next(); !turn.done; turn = game.next(s)) {
-      const { pad, shot } = turn.value;
+      const { pad, shot, views } = turn.value;
       const last = steps.at(-1);
-      if (last && !last.shot && last.pad === pad) last.frames++;
-      else steps.push({ frames: 1, pad });
+      if (last && !last.shot && last.pad === pad && last.views === views) last.frames++;
+      else steps.push({ frames: 1, pad, views });
       const seen = await driver.step(pad);
       s = stateOf(seen.bytes, s.frame + 1, seen.events);
       if (shot) {
@@ -180,7 +180,9 @@ async function playOne(driver, name, script, codes) {
   ].filter(Boolean);
   const run = {
     name, ...(script.cheats.length ? { cheats: script.cheats } : {}),
-    steps: steps.map(({ frames, pad, shot }) => ({ frames, ...(pad ? { hold: Object.keys(PAD).filter((button) => pad & PAD[button]) } : {}), ...(shot ? { shot } : {}) })),
+    steps: steps.map(({ frames, pad, shot, views }) => ({
+      frames, ...(pad ? { hold: Object.keys(PAD).filter((button) => pad & PAD[button]) } : {}), ...(shot ? { shot } : {}), ...(views ? { views } : {}),
+    })),
     expect: { events, rumbles: 0, haptics, fx },
   };
   const time = ((Date.now() - started) / 1000).toFixed(0);

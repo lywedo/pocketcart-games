@@ -69,6 +69,13 @@ Box poses 0 to 4 are `fly fill blow slack wince`; from half HP on use 5 to 9, th
 | 6 frames after a hit on foot | `hit` | - |
 | DOWN | `beaten`: a flower grows on his hat | - |
 
+**Solids** (`art/solid-*.mjs`, SPEC.md 16)
+- Tansy's (`solid-tansy.mjs`) is grown from her drawings in `tansy.mjs`: after a change there, look at the change between picture and solid when she turns. From the side the two are the same pixels.
+- The enemies (`solid-foes.mjs`) follow the size and the place of their flat pictures, and use the same palettes. Shapes and helpers they share are in `solid-parts.mjs`.
+- Old Flatfoot (`solid-cart.mjs`) takes `carriage()` and `drum()` from `room-1.mjs` as his front.
+- A solid of sprites is at most 6 wide on a line, better 3: what it takes, the things behind it lose.
+- `tools/stack-preview.mjs <name>` draws one from all sides.
+
 **Small sprites** (`art/small.mjs`): `$40` to `$69` in the order of `draw.s` and `fx.s`; `$5F` is empty.
 
 **Tile numbers differ by stage.** A kind that comes back has other tiles in each stage's sheet: use `stageCasts[number - 1]` of `make-spr.mjs`, not `cast`, for the game's data.

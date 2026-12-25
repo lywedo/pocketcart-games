@@ -1009,3 +1009,77 @@ Busiest frame of each state, in cycles, over all 31 runs:
 - No new song and no new cheat. No person has played this version.
 
 Section 14a still holds. Objects drawn from many sides beforehand are a common technique for this kind of console. The lantern with the fist, the posts, the four pictures on the lanterns and the street with its stalls were drawn for this game.
+
+## 21. Version 3.2.0: live solids, 2026-12-26
+
+The same rule as for 3.1.0: the fights stay as they are, down to the frame. PocketCart's cartridge has a chip that draws a solid as tiles while the game runs. Where it is present, much of what turns is now such a solid. Where it is not, the game shows the pictures of 3.1.0.
+
+### 21.1 What is new, on PocketCart
+
+| Where | What |
+|---|---|
+| Title | A larger great lantern: gold fists on both sides, caps, ring and tassel; three sky lanterns that rise over the crowd. A or B: a fist flies in and crumbles, the lantern spins, leans and glows |
+| Market Street | The bun over the market sign, the lamp over the poster, a carousel lantern whose paper shows a shadow play |
+| The Rooftops | The rooster on its vane |
+| Temple Bridge | The dragon's head, which looks about and snaps its jaw; the umbrella in the canal |
+| The Golden Wok | The wok on the sign with its fire, two lions, the stolen lantern in the gate |
+| Every fight | Pan and pin in a hand, in the air and on the floor; crates in the air, and their dust; the wave of the Lantern Slam; the bombs of the Lantern Festival |
+| Every walk | The heads of the posts |
+| `STAGE CLEAR!` | The four lanterns, in six colours |
+| Story cards | One object beside each portrait, knocked over on the cards of the beaten; sky lanterns on the first and the last card |
+
+In every emulator, 3.1.0's crate, lantern and festival pictures are unchanged. Some background tiles moved to new numbers to make room.
+
+### 21.2 How it works
+
+- **38 solids** are described in code, in the same way as the pictures of 3.1.0, and the build turns them into 127 KB of data behind the cartridge. An ordinary emulator ignores what follows the tiles.
+- **27 of the chip's 32 channels** are used. A channel is a set of tiles in one tile bank. The game writes shape, pose, three angles, size and light; the chip fills the tiles and gives back a list of sprites, a row at a time, each row starting at its leftmost filled pixel.
+- **Scenery** is drawn into background tiles: a stage load writes the numbers of those cells into the screen, and nothing else about the scene changes. One landmark a frame gets a new angle, and every angle follows from the same slow beat, so the same few pictures come round again.
+- **Large solids** take a new angle at most every second frame, and two of them take turns. The title's lantern shows the same fold of paper every 16 steps without its fists, so a few pictures serve for the whole turn; the fists are a second layer.
+- **The logic never reads a solid.** Hits, speeds and random numbers come from the same code and tables as before.
+- **Sprites on a line.** The order of 3.1.0 stays: bodies, held weapons, hit effects, limbs, loose weapons, shadows, low effects. A live weapon needs up to 5 sprites where a flat one has 2 or 3. The game remembers where the last sprite of a frame found its line full. A weapon near that line is drawn upright or level for the next 24 frames, no wider than the flat one, and beside its holder's head and not behind it.
+- **When a group of sprites is full**, a live crate, wave or bomb may borrow slots from the next group. On a walk it may not, for there is no time.
+
+### 21.3 As built
+
+The ROM is 457,793 bytes, sha256 `fb43dd7425529b7c1387bb7612c370b82457d60c74fde8d32d824f10e3529197`.
+
+| What | As built |
+|---|---|
+| Gates on PocketCart | 565 of 565 in 31 runs, 230 screenshots, 100,855 frames, no late frame, never more than 8 sprites on a line |
+| Runs in Mesen, Link and chip absent | 31 of 31 |
+| Busiest frame | 28,411 cycles in a fight (`story-cards`, frame 3,738); limit 28,500 |
+| Program free | 5 bytes at home, 6 in its fixed part; the four far banks 122, 456, 1,256 and 954 |
+| Memory free | 190 bytes of variables, 24 of zero page, 723 of work RAM |
+| Tiles | 255 KB of 256 KB: street 44, rooftop 44, bridge 40, gate 44, cards 32, title and common 28, sprites 23 |
+| Solids | 127 KB behind the tiles |
+
+Busiest frame of each state, in cycles, over all 31 runs. Both versions were measured with the same tool, PocketCart's own core run frame by frame, 3.2.0 with the chip:
+
+| State | 3.1.0 | 3.2.0 |
+|---|---|---|
+| Title | 18,680 | 21,226 |
+| Story card | 17,935 | 18,785 |
+| Fight | 28,093 | 28,411 |
+| Walk with a post | 26,898 | 27,347 |
+| `STAGE CLEAR!` | 24,578 | 25,763 |
+| `YOU WIN!` | 15,407 | 17,488 |
+| Walking off the screen | 16,931 | 17,206 |
+| Bao is down | 19,776 | 19,951 |
+| `TRY AGAIN?` | 17,775 | 21,632 |
+| Pause | 18,116 | 19,726 |
+| Results | 13,758 | 17,674 |
+
+**The fights are the same.** Every run recorded for 3.0.0 passes with its events, cues and results. With the chip, 3.1.0 was also compared with this version after every frame of all 31 runs, over positions, speeds, health, moves, weapons, effects, the combo and the random numbers. They are equal but for 36 blank frames, one each time a stage loads, where the new version stands at another step of the loading. Without the chip a comparison of the same list, less the speeds and the random numbers, found 6 such frames.
+
+**Five new gates**, and two changed. Each watches one small square and counts different pictures. New: the skewer on the card of stage 1 (at least 40), the rooster of stage 2 (9), the dragon of stage 3 (15), a lion of stage 4 (17), and a pan that tumbles out of its crate (12; the flat one shows 7). The title's lantern now has to show 66 and the lantern of Market Street 18, more than the flat pictures can.
+
+### 21.4 Choices and limits
+
+- The fighters stay drawings. At 24 by 40 pixels a drawn pose says more than a figure that turns.
+- Tried and kept flat: the bun, splinters, the flash and ring of a burst, a crate that stands (it is part of the background), the big round lanterns, the lamp and the water tank on the roofs, the dish, the boat, the lotus, the gong and the plates. They read as well flat, or better.
+- In stages 2 to 4, with three people in a fight, a line is full so often that a weapon is thin for about three frames in four.
+- Dust from a broken crate gets only the sprites that are left over. A festival or a slam can still lose a spark for a frame.
+- Without the chip, one thing looks different from 3.1.0: the speed lines on the bridge and at the gate stand in other cells of a few rows, because the tiles they use have new numbers. Same lines, same speed. 1,419 of the 100,855 frames of the runs are such frames.
+- The gold cap at the foot of the title's lantern touches the wrist of the fist when the fist faces front.
+- No new song and no new cheat. No person has played this version.

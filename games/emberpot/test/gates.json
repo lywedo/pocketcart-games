@@ -7,7 +7,7 @@
       "name": "boot",
       "steps": [
         { "frames": 60, "shot": "title" },
-        { "frames": 540, "shot": "rim-moved" }
+        { "frames": 540, "shot": "rim-moved", "views": { "area": [52, 72, 40, 36], "least": 60 } }
       ],
       "expect": { "events": [1] }
     },
@@ -9261,6 +9261,121 @@
         { "frames": 16 }
       ],
       "expect": { "events": [1, 2, 18] }
+    },
+    {
+      "name": "live-turn",
+      "steps": [
+        { "frames": 60 },
+        { "frames": 2, "hold": ["start"] },
+        { "frames": 20 },
+        { "frames": 2, "hold": ["start"] },
+        { "frames": 60, "shot": "beetle", "views": { "area": [32, 80, 64, 80], "least": 20 } },
+        { "frames": 2, "hold": ["start"] },
+        { "frames": 40 },
+        { "frames": 60, "hold": ["down"] },
+        { "frames": 90, "hold": ["right"] },
+        { "frames": 14, "hold": ["down"] },
+        { "frames": 14, "hold": ["right"], "views": { "area": [220, 204, 24, 24], "least": 4 } },
+        { "frames": 14, "hold": ["down"], "shot": "pot", "views": { "area": [220, 204, 24, 24], "least": 4 } }
+      ],
+      "expect": { "events": [1, 2] }
+    },
+    {
+      "name": "live-cat",
+      "cheats": ["iron-pot","stuck-jars","open-shelf"],
+      "steps": [
+        { "frames": 60 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["start"] },
+        { "frames": 60, "shot": "card", "views": { "area": [32, 80, 64, 80], "least": 8 } },
+        { "frames": 2, "hold": ["start"] },
+        { "frames": 187 },
+        { "frames": 70, "shot": "paw", "views": { "area": [96, 128, 48, 48], "least": 10 } }
+      ],
+      "expect": { "events": [1, 2] }
+    },
+    {
+      "name": "live-saved",
+      "steps": [
+        { "frames": 60 },
+        { "frames": 2, "hold": ["start"] },
+        { "frames": 20 },
+        { "frames": 2, "hold": ["start"] },
+        { "frames": 20 },
+        { "frames": 2, "hold": ["start"] },
+        { "frames": 1810, "hold": ["b"] },
+        { "frames": 26 },
+        { "frames": 66, "shot": "jar", "views": { "area": [32, 80, 64, 80], "least": 24 } }
+      ],
+      "expect": { "events": [1, 2, 25, 16, 18, 19, 16, 26, 16, 17] }
+    },
+    {
+      "name": "live-lost",
+      "steps": [
+        { "frames": 60 },
+        { "frames": 2, "hold": ["start"] },
+        { "frames": 20 },
+        { "frames": 2, "hold": ["start"] },
+        { "frames": 20 },
+        { "frames": 2, "hold": ["start"] },
+        { "frames": 2022 },
+        { "frames": 200, "shot": "jar", "views": { "area": [32, 80, 64, 80], "least": 8 } }
+      ],
+      "expect": { "events": [1, 2, 18, 19, 16, 21, 18, 22, 18, 19, 19, 4] }
+    },
+    {
+      "name": "live-crowd",
+      "cheats": ["iron-pot","stuck-jars","endless-clay","always-red","open-shelf"],
+      "steps": [
+        { "frames": 60 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["right"] },
+        { "frames": 4 },
+        { "frames": 2, "hold": ["start"] },
+        { "frames": 20 },
+        { "frames": 2, "hold": ["start"] },
+        { "frames": 20 },
+        { "mash": 3600, "seed": 5, "every": 8, "buttons": ["up", "down", "left", "right", "a", "b"], "shot": "crowd" }
+      ],
+      "expect": { "events": [1, 2, 27, 25, 16, 16, 26] }
     }
   ]
 }

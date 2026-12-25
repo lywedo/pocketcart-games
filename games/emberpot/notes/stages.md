@@ -7,7 +7,7 @@
 - `src/tune.c`, `src/tune.h`: the numbers of the game. What changed and why is below.
 - All 18 stages as text.
 - `test/player.mjs` and `test/play.mjs`: the scripted players and the recorder.
-- `test/gates.json`: `boot` is written by hand. Every other run is recorded by the script.
+- `test/gates.json`: `boot` and the five `live-` runs are written by hand. Every other run is recorded by the script, which leaves runs that it does not know alone.
 
 ## For everybody: when a gate fails after your change
 
@@ -18,6 +18,10 @@ The recorded runs hold the exact presses of one play. **Any change of rules, spe
 It plays each run, checks its claims and writes only the runs that keep them. A `FAIL` there is a real change of the game. `--record dish-1,cat-1` records only these two.
 
 `cheat-iron-pot` repeats the presses of `lose-pot`. Record both together.
+
+**Loading time is part of the game.** A stage load takes 13 or 14 frames, by where its work ends within a frame, and the runs hold that number. 1.1 loads each stage within about 200 cycles of 1.0; it may be about 630 cycles faster than 1.0 or 1,040 slower before a load of the recorded runs moves by a frame. Code that is added to `card_load`, `scene_load` or `stage_load` should be weighed against that. So should any change in the size of the home bank: the loops behind it move over page borders, and one such move made a load 600 cycles faster. One frame more in stage 8, 16 or 17 changed the play of `win`.
+
+**The `live-` runs** count the pictures of a solid with `views`: `live-turn` the beetle of a stage card and the pot in play, `live-cat` the paw on its card and over the field, `live-saved` and `live-lost` the large jar, `live-crowd` a full stage under random buttons. With the flat pictures the same places show at most 4 different pictures; with the solids 128 on the title, 30 for the beetle, 32 for the jar, 9 to 12 for the paw and the cracked jar, and 4 for the pot, which shows 2 when flat. The gates ask for a number between the two. They fail on a PocketCart without the chip.
 
 Two runs are in other stages than the test plan says. `restless` is in 3-3, where the first wave is three crickets and brick stops their seeds: in 1-4 the porcelain sends a seed back and beats the cricket long before the 40 seconds are over. The pot stands in the open there and only dodges. `foe-pincer` is in 3-5: in 3-4 the pincer can walk round every wall.
 

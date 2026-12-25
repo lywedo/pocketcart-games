@@ -57,8 +57,8 @@ const unsigned char fxt_grav[]  = {
   0,  0,  0,  0,  3,  0,  0,  4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 0,  0
 };
 const unsigned char fxt_fl[] = {
-  0, 3, 3, 3 | FL_LOW, 3 | FL_LOW, 3 | FL_LOW, 3 | FL_LOW, 3 | FL_LOW, 3, 3, 3, 3, 3, 3 | FL_LOW,
-  3, 3, 3 | FL_LOW, 3, 3, 3, 3, 3 | FL_LOW
+  0, 3, 3, 3 | FL_LOW, 3 | FL_LOW, 3 | FL_LOW, 3 | FL_LOW | FL_LIVE, 3 | FL_LOW, 3, 3, 3, 3 | FL_LIVE, 3, 3 | FL_LOW,
+  3, 3, 3 | FL_LOW, 3, 3, 3 | FL_LIVE, 3, 3 | FL_LOW
 };
 static const unsigned char cue_code[] = {
   0, HAPTIC_PICKUP, HAPTIC_LIGHT, HAPTIC_WHIRL, HAPTIC_PAN, HAPTIC_HEAVY, HAPTIC_SLAM, HAPTIC_KO,

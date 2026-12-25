@@ -4,11 +4,13 @@ An original run, jump and shoot game in which your misses grow into the way up. 
 
 > 原创横版跑跳射击游戏。平绒男爵把山头全剃成了草坪。送种子的艾菊只剩一袋种子、一把铜嘴弹籽枪，枪法还很差。打中了，敌人散架；打偏了，种子就生根：土墙上长出能踩的叶子，松土里冒出能把人弹上天的花苞，空花坛开满花。每一关的尽头都有一台大机器，借植物才好对付。
 
-Version 1.0: three stages with a machine at the end of each, ten kinds of enemy, four seeds, 112 flower beds to plant and an ending.
+Version 1.1: three stages with a machine at the end of each, ten kinds of enemy, four seeds, 112 flower beds to plant and an ending.
+
+**Live 3D on PocketCart, new in 1.1.** Tansy, all ten enemies and the three bosses are solids that turn while you play; [Live 3D](#live-3d) says what turns and when. In every other emulator the game shows its flat pictures, and it plays the same everywhere.
 
 **No person has played it yet.** Scripts have played it from the title to the ending, and nobody has listened to the sound. [PLAYTEST.md](PLAYTEST.md) has the form for the first play.
 
-The ROM is a standard 327,696-byte file in the NES format (mapper 4, MMC3: 64 KB of program, 256 KB of tiles, 8 KB of work RAM, no battery). On [PocketCart](https://game.lywedo.com/) it also vibrates the phone, lights the space around the screen and offers five cheats; see [PocketCart extras](#pocketcart-extras).
+The ROM is a file in the NES format (mapper 4, MMC3: 128 KB of program, 256 KB of tiles, 8 KB of work RAM, no battery). It has 669,850 bytes: the game's own 393,232, and behind them the shapes of the solids, which other emulators ignore. On [PocketCart](https://game.lywedo.com/) it also vibrates the phone, lights the space around the screen and offers five cheats; see [PocketCart extras](#pocketcart-extras).
 
 ## Controls
 
@@ -110,7 +112,20 @@ How long a person takes is not known yet.
 - **Light around the screen**: a colour for each stage, a flash at a checkpoint, a warning when a boss appears or only one heart is left, a glow for a new tin, a shake when something heavy hits the ground or a boss breaks, a burst for the whole quilt, a full bloom and the ending.
 - **Five cheats**, listed in `game.json`: Evergreen 四季常青, Deep roots 根深叶茂, Full tins 满罐种子, Pick a stage 任选关卡 and One pop 一籽到底. With Pick a stage, Left and Right on the title choose the stage, Up and Down the gate, up to the boss.
 
-In any other emulator the game plays the same without these.
+### Live 3D
+
+The solids only show what the game has already worked out. Speeds, hit boxes and timing are the same with and without them.
+
+| What | When you see it turn |
+|---|---|
+| Tansy on the title | She stands half as high as a barn, looks to both sides, waves and turns once round |
+| Tansy in play | When she turns on her heel, somersaults in a jump, lands, is thrown by a bud, is hurt, cheers, or stands still for a while. While she runs, ducks or shoots she is her flat picture |
+| The ten enemies and the kite she rides | When they turn round; Rolly and Edger also as they roll. A beaten enemy flies off, turns over and crumbles |
+| Old Flatfoot | The machine turns a little where it goes, its clock runs, and it gets cracks and dents. The seat turns too, and pieces fly when it breaks |
+| The Bellows Kite | It looks at Tansy from wherever it is, and turns over when it falls. Its legs come off |
+| Baron Baize | He turns to face her and tumbles when he is thrown. The knives in front of the carriage come round it, and its wheels, canopy and crown fly off. The carriage itself stays flat |
+
+In any other emulator the game plays the same without these extras.
 
 ## Build and test
 
@@ -127,6 +142,8 @@ Run these from the [pocketcart-game-maker](https://github.com/lywedo/pocketcart-
 ./pcart node tools/pcart-check.mjs <game>       # plays gates.json again on PocketCart and checks it
 ```
 
+The build also packs the solids of `art/stacks.mjs` and puts them behind the ROM. To see a solid from all sides, run `tools/stack-preview.mjs`. The `turns-` runs of `gates.json` need a PocketCart that can draw solids.
+
 The build does not run the three generators. After a change to their inputs, run them first; `make-data.mjs --check` says when its own files are out of date. Do not run `tools/make-art.mjs`: it draws the template's own art into this game.
 
 The scripts in `test/plays` look at the game and wait: for the start of play, for an enemy, for the ground. `gates.json` is a recording of them and holds buttons for a number of frames, so record it again after every change of the game.
@@ -139,6 +156,8 @@ The scripts in `test/plays` look at the game and wait: for the start of play, fo
 | `src/engine.h` | The contract between the modules |
 | `src/story.c` | Title, story, results, ending |
 | `src/special1.c`, `flatfoot.c`; `foes2.c`, `special2.c`, `kite.c`; `turf.s`, `statue.s`, `special3.c`, `thebaron.s` | What only stage 1, 2 or 3 has |
+| `src/solids.s` | The live solids: which one is shown, at what angle, and where its sprites go |
+| `art/stacks.mjs`, `art/solid-*.mjs` | The shapes of the solids |
 | `src/tune.h`, `data/*.txt` | Numbers and stages to tune |
 | `src/gen_*`, `src/*.inc` | Generated; never edited by hand |
 | `src/runtime.s`, `far.s`, `pcart.*`, `chr.s`, `tools/` | The template's |
